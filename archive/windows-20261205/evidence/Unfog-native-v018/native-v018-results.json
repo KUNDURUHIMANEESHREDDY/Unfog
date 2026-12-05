@@ -1,0 +1,13 @@
+{
+  "source_sha256": "22bf6632e37a56daa259d2e45ca45b7452e4546026733d721fc07239f9af177e",
+  "source_bytes": 2126,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "summary": {
+      "storage": 3,
+      "qwen": 3,
+      "clipboard": 3,
+      "total": 3
+    }
+  }
+}

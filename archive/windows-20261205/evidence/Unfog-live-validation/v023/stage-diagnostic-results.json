@@ -1,0 +1,121 @@
+{
+  "source_sha256": "5a52b7eaf63a76cc3d4400baae3524d6349df72ae6acc386c1759c637be12f74",
+  "source_bytes": 12951,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "adapterHash": "2d1bc9ad7d493bc50c841d0c6dac263e0ce791488610988432cec7397d5f53df",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "summary": {
+      "nested": {
+        "obligation": {
+          "correct": 1,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "none": 5,
+            "unclear": 4,
+            "deliverable": 3
+          }
+        },
+        "commitment": {
+          "correct": 4,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "unclear": 8,
+            "explicit": 3,
+            "revoked": 1
+          }
+        },
+        "relevance": {
+          "correct": 4,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "context": 9,
+            "project_scope": 3
+          }
+        },
+        "actor": {
+          "correct": 3,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "unspecified": 10,
+            "delivery_team": 2
+          }
+        },
+        "field": {
+          "correct": 2,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "None": 12
+          }
+        }
+      },
+      "staged": {
+        "obligation": {
+          "correct": 8,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "none": 5,
+            "behavior": 5,
+            "commercial": 1,
+            "acceptance": 1
+          }
+        },
+        "commitment": {
+          "correct": 4,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "background": 8,
+            "tentative": 1,
+            "explicit": 1,
+            "conditional": 1,
+            "revoked": 1
+          }
+        },
+        "relevance": {
+          "correct": 9,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "project_scope": 9,
+            "context": 2,
+            "procurement_process": 1
+          }
+        },
+        "actor": {
+          "correct": 7,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "unspecified": 2,
+            "delivery_team": 4,
+            "client": 2,
+            "third_party": 2,
+            "procurement": 1,
+            "end_user": 1
+          }
+        },
+        "field": {
+          "correct": 8,
+          "total": 12,
+          "classified": 12,
+          "distribution": {
+            "None": 6,
+            "Features": 3,
+            "Content ownership": 1,
+            "Budget": 1,
+            "Acceptance criteria": 1
+          }
+        }
+      }
+    },
+    "rows_count": 12,
+    "errors_count": 0
+  }
+}

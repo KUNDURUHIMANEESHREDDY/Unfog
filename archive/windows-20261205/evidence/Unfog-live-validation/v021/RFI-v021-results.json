@@ -1,0 +1,74 @@
+{
+  "source_sha256": "354d7a5ea12436c4f8f20581367411eac9617c13a638a873152f48ec53de9b6a",
+  "source_bytes": 14050,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "adapterHash": "94543c36fc625a96169451660adbb99b7062c9f4cb021f31499249eda27b2cac",
+    "sampleHash": "b3577e9aedbba8de0e060626b6eb88915df9dd359962bf7eeb5e9b8397d168ee",
+    "status": "measured",
+    "digests": {
+      "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"
+    },
+    "summary": {
+      "heldout": {
+        "baseline": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 7,
+          "fn": 0,
+          "errors": 0,
+          "precision": 0.5,
+          "recall": 1
+        },
+        "before": {
+          "tp": 6,
+          "tn": 5,
+          "fp": 2,
+          "fn": 1,
+          "errors": 0,
+          "precision": 0.75,
+          "recall": 0.8571428571428571
+        },
+        "after": {
+          "tp": 3,
+          "tn": 5,
+          "fp": 2,
+          "fn": 4,
+          "errors": 0,
+          "precision": 0.6,
+          "recall": 0.42857142857142855
+        }
+      },
+      "development": {
+        "baseline": {
+          "tp": 1,
+          "tn": 0,
+          "fp": 2,
+          "fn": 1,
+          "errors": 0,
+          "precision": 0.3333333333333333,
+          "recall": 0.5
+        },
+        "before": {
+          "tp": 0,
+          "tn": 0,
+          "fp": 2,
+          "fn": 2,
+          "errors": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "after": {
+          "tp": 0,
+          "tn": 1,
+          "fp": 1,
+          "fn": 2,
+          "errors": 0,
+          "precision": 0,
+          "recall": 0
+        }
+      }
+    }
+  }
+}

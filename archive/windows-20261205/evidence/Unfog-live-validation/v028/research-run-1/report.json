@@ -1,0 +1,213 @@
+{
+  "source_sha256": "573aec90128fb63ea5aa7f29c011d81427db8fb560614047f2eedbfadd4cbd6a",
+  "source_bytes": 6330,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "weights": {
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    },
+    "dataset_sha256": {
+      "PURE_train.csv": "be6bcfefe1e3bfa8675939d94c9afec42edfba239fe6cb088ae3f4e5f1092841",
+      "PURE_valid.csv": "7e57ddff4bcca4c3ac166da9612357d2a1082d7b69f32126313a8703888ae6fe",
+      "PURE_test.csv": "6cbd4f0423cb0bc6fbdf8fb900cca665397a596b0b54dd8c20124d71cd99e2a0"
+    },
+    "split_sha256": "c0927b18514b912e00f6fbd526ac125ceaf5daa06eb0c3836b09f4f63fb8030c",
+    "train": {
+      "positive": 622,
+      "documents": {
+        "2009 - library.doc": 114,
+        "beyond.pdf": 176,
+        "gparted.pdf": 106,
+        "inventory 2.0.pdf": 63,
+        "inventory-2.0.pdf": 240,
+        "inventory.pdf": 122,
+        "library.pdf": 132,
+        "peazip.pdf": 90,
+        "philips.doc": 52,
+        "split merge.pdf": 103
+      },
+      "groups": null
+    },
+    "validation": {
+      "positive": 159,
+      "documents": {
+        "e-store.doc": 141,
+        "virtual ed.doc": 150
+      },
+      "groups": null
+    },
+    "holdout": {
+      "positive": 147,
+      "documents": {
+        "ctc-network.pdf": 105,
+        "libra.doc": 149
+      },
+      "groups": null
+    },
+    "validation_dedup": {
+      "exact": 0,
+      "near": 0
+    },
+    "holdout_dedup": {
+      "exact": 0,
+      "near": 0
+    },
+    "torch": "2.7.1+cpu",
+    "transformers": "4.57.1",
+    "status": "measured",
+    "models": {
+      "standard": {
+        "validation": {
+          "n": 291,
+          "tp": 151,
+          "fp": 39,
+          "tn": 93,
+          "fn": 8,
+          "precision": 0.7947368421052632,
+          "recall": 0.949685534591195,
+          "f1": 0.8653295128939829
+        },
+        "threshold": 0.5,
+        "artifact_sha256": "509f38149f11d7358ad717055ce30d5136c6a2be78963dec53156b941ea3b72e",
+        "holdout": {
+          "n": 254,
+          "tp": 114,
+          "fp": 48,
+          "tn": 59,
+          "fn": 33,
+          "precision": 0.7037037037037037,
+          "recall": 0.7755102040816326,
+          "f1": 0.7378640776699029
+        },
+        "per_document": {
+          "ctc-network.pdf": {
+            "n": 105,
+            "tp": 59,
+            "fp": 17,
+            "tn": 19,
+            "fn": 10,
+            "precision": 0.7763157894736842,
+            "recall": 0.855072463768116,
+            "f1": 0.8137931034482758
+          },
+          "libra.doc": {
+            "n": 149,
+            "tp": 55,
+            "fp": 31,
+            "tn": 40,
+            "fn": 23,
+            "precision": 0.6395348837209303,
+            "recall": 0.7051282051282052,
+            "f1": 0.6707317073170732
+          }
+        }
+      },
+      "hard_negative": {
+        "validation": {
+          "n": 291,
+          "tp": 146,
+          "fp": 38,
+          "tn": 94,
+          "fn": 13,
+          "precision": 0.7934782608695652,
+          "recall": 0.9182389937106918,
+          "f1": 0.8513119533527697
+        },
+        "threshold": 0.4,
+        "artifact_sha256": "b5ea3664c5ffe1c4fadda6b65c673abecaa7a22292d4215f9b15327c1546d2a0",
+        "holdout": {
+          "n": 254,
+          "tp": 109,
+          "fp": 49,
+          "tn": 58,
+          "fn": 38,
+          "precision": 0.689873417721519,
+          "recall": 0.7414965986394558,
+          "f1": 0.7147540983606557
+        },
+        "per_document": {
+          "ctc-network.pdf": {
+            "n": 105,
+            "tp": 53,
+            "fp": 17,
+            "tn": 19,
+            "fn": 16,
+            "precision": 0.7571428571428571,
+            "recall": 0.7681159420289855,
+            "f1": 0.762589928057554
+          },
+          "libra.doc": {
+            "n": 149,
+            "tp": 56,
+            "fp": 32,
+            "tn": 39,
+            "fn": 22,
+            "precision": 0.6363636363636364,
+            "recall": 0.717948717948718,
+            "f1": 0.6746987951807228
+          }
+        }
+      },
+      "lexical_control": {
+        "validation": {
+          "n": 291,
+          "tp": 150,
+          "fp": 64,
+          "tn": 68,
+          "fn": 9,
+          "precision": 0.7009345794392523,
+          "recall": 0.9433962264150944,
+          "f1": 0.8042895442359249
+        },
+        "threshold": 0.4,
+        "holdout": {
+          "n": 254,
+          "tp": 126,
+          "fp": 68,
+          "tn": 39,
+          "fn": 21,
+          "precision": 0.6494845360824743,
+          "recall": 0.8571428571428571,
+          "f1": 0.7390029325513197
+        },
+        "per_document": {
+          "ctc-network.pdf": {
+            "n": 105,
+            "tp": 56,
+            "fp": 23,
+            "tn": 13,
+            "fn": 13,
+            "precision": 0.7088607594936709,
+            "recall": 0.8115942028985508,
+            "f1": 0.7567567567567568
+          },
+          "libra.doc": {
+            "n": 149,
+            "tp": 70,
+            "fp": 45,
+            "tn": 26,
+            "fn": 8,
+            "precision": 0.6086956521739131,
+            "recall": 0.8974358974358975,
+            "f1": 0.7253886010362695
+          }
+        }
+      }
+    },
+    "parameters": 22713216,
+    "train_embedding_ms": 17.131462103505797,
+    "validation_embedding_ms": 11.859750515463851,
+    "hard_negatives": 202,
+    "selected_on_validation": "standard",
+    "pretest_sha256": "48c998f1851183067cbcacc858a02791283f380f34a448ee88e53911458d9cef",
+    "holdout_embedding_ms": 20.19130393700727,
+    "elapsed_seconds": 32.0630000000001
+  }
+}

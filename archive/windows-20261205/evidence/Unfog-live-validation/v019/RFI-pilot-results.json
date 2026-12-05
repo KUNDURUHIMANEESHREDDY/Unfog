@@ -1,0 +1,33 @@
+{
+  "source_sha256": "85255d89952aeb2b99c002a8cf474d37413c4e6f714e8bdb5c53b9c49b0e4e2b",
+  "source_bytes": 8988,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "sampleHash": "8e2fca782e85050b926c39c6195b6177853d3b0d8f619b9c35ed1f7c5f27739d",
+    "adapterHash": "d0b20368b7a7faf850769b12e4799a70b746339ba9d98b2f016d31c65b91e320",
+    "summary": {
+      "completed": 30,
+      "attempted": 30,
+      "baseline": {
+        "tp": 14,
+        "tn": 6,
+        "fp": 9,
+        "fn": 1,
+        "precision": 0.6086956521739131,
+        "recall": 0.9333333333333333
+      },
+      "semantic": {
+        "tp": 14,
+        "tn": 6,
+        "fp": 9,
+        "fn": 1,
+        "precision": 0.6086956521739131,
+        "recall": 0.9333333333333333
+      },
+      "exact": true,
+      "splits": 1,
+      "admissions": 2
+    },
+    "rows_count": 30
+  }
+}

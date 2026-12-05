@@ -1,0 +1,121 @@
+{
+  "source_sha256": "aebd0ef43dd150e2bd0f112100418a97b8928316d37b29020e5470481d46ad88",
+  "source_bytes": 3596,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "model_id": "google/bert_uncased_L-2_H-128_A-2",
+    "revision": "12e6feda7b005864b03bd5f7f5b6a7d00f24c82e",
+    "pretrained_sha256": {
+      "config.json": "508e1f01aae55d73355cbdd82609be2f43ba5a0d3428837adbe56cf8391f8b39",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "model.safetensors": "7fb69ad9f6866d8983183c930e33828f326470bf6ad8bbb2ad4ed957a92e9414"
+    },
+    "dataset_sha256": {
+      "PURE_train.csv": "be6bcfefe1e3bfa8675939d94c9afec42edfba239fe6cb088ae3f4e5f1092841",
+      "PURE_valid.csv": "7e57ddff4bcca4c3ac166da9612357d2a1082d7b69f32126313a8703888ae6fe",
+      "PURE_test.csv": "6cbd4f0423cb0bc6fbdf8fb900cca665397a596b0b54dd8c20124d71cd99e2a0"
+    },
+    "torch": "2.7.1+cpu",
+    "transformers": "4.57.1",
+    "train": {
+      "positive": 488,
+      "documents": {
+        "2009 - library.doc": 114,
+        "gparted.pdf": 106,
+        "inventory 2.0.pdf": 63,
+        "inventory-2.0.pdf": 240,
+        "inventory.pdf": 122,
+        "library.pdf": 132,
+        "peazip.pdf": 90,
+        "split merge.pdf": 103
+      },
+      "groups": null
+    },
+    "validation": {
+      "positive": 159,
+      "documents": {
+        "e-store.doc": 141,
+        "virtual ed.doc": 150
+      },
+      "groups": null
+    },
+    "validation_dedup": {
+      "exact_removed": 0,
+      "near_removed": 0,
+      "cosine_threshold": 0.95
+    },
+    "train_conflicts": 2,
+    "validation_conflicts": 1,
+    "parameters": 4386178,
+    "trainable_parameters": 4386178,
+    "seed": 42,
+    "max_length": 96,
+    "batch_size": 16,
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6316150335921454,
+        "validation": {
+          "n": 291,
+          "tp": 125,
+          "fp": 47,
+          "tn": 85,
+          "fn": 34,
+          "precision": 0.7267441860465116,
+          "recall": 0.7861635220125787,
+          "f1": 0.7552870090634441
+        },
+        "threshold": 0.3
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.3506701472493791,
+        "validation": {
+          "n": 291,
+          "tp": 127,
+          "fp": 47,
+          "tn": 85,
+          "fn": 32,
+          "precision": 0.7298850574712644,
+          "recall": 0.7987421383647799,
+          "f1": 0.7627627627627628
+        },
+        "threshold": 0.3
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.22846828219816856,
+        "validation": {
+          "n": 291,
+          "tp": 136,
+          "fp": 51,
+          "tn": 81,
+          "fn": 23,
+          "precision": 0.7272727272727273,
+          "recall": 0.8553459119496856,
+          "f1": 0.7861271676300579
+        },
+        "threshold": 0.3
+      }
+    ],
+    "learning_rate": 0.0003,
+    "status": null,
+    "selected": {
+      "epoch": 3,
+      "train_loss": 0.22846828219816856,
+      "validation": {
+        "n": 291,
+        "tp": 136,
+        "fp": 51,
+        "tn": 81,
+        "fn": 23,
+        "precision": 0.7272727272727273,
+        "recall": 0.8553459119496856,
+        "f1": 0.7861271676300579
+      },
+      "threshold": 0.3
+    },
+    "artifact_sha256": "5a55dc7bcc2f02cc01e9ed26a60d064e358ff17b24ccacfa3b4525de9935bc77",
+    "artifact_bytes": 17549312
+  }
+}

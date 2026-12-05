@@ -1,0 +1,63 @@
+{
+  "source_sha256": "6f5fa91287dcbfbe61a551dc33ae666961ee2b251c0469c3da76cf2626b00db7",
+  "source_bytes": 56351,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "frozen": {
+      "qwen-structured.cjs": "76d46865ab2d7f03f600e26fefbd9703447f40c1015664ed40d119a6747afcda",
+      "qwen-clause.cjs": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+      "qwen-admission.cjs": "12fc67d68165cc6c28ccc1e2e4a0e025035a100b3943520166c657281f717a90",
+      "pure-frozen40.json": "5377c203f03ebaff83c8b5e687fe79f713c7f67c51c61b833058a3bc037e8db0"
+    },
+    "status": "measured",
+    "digests": {
+      "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"
+    },
+    "summary": {
+      "baseline": {
+        "completed": 40,
+        "tp": 17,
+        "fp": 14,
+        "tn": 6,
+        "fn": 3,
+        "precision": 0.5483870967741935,
+        "recall": 0.85,
+        "errors": 0,
+        "recovered": 0,
+        "reviewed": 0,
+        "reviewMedianMs": null,
+        "reviewP95Ms": null
+      },
+      "original": {
+        "completed": 40,
+        "tp": 11,
+        "fp": 3,
+        "tn": 17,
+        "fn": 9,
+        "precision": 0.7857142857142857,
+        "recall": 0.55,
+        "errors": 0,
+        "recovered": 0,
+        "reviewed": 36,
+        "reviewMedianMs": 264,
+        "reviewP95Ms": 844
+      },
+      "structured": {
+        "completed": 40,
+        "tp": 0,
+        "fp": 0,
+        "tn": 20,
+        "fn": 20,
+        "precision": null,
+        "recall": 0,
+        "errors": 0,
+        "recovered": 0,
+        "reviewed": 45,
+        "reviewMedianMs": 1382,
+        "reviewP95Ms": 2906
+      }
+    },
+    "rows_count": 40
+  }
+}

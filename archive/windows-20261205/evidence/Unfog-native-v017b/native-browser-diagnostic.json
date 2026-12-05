@@ -1,0 +1,10 @@
+{
+  "source_sha256": "4a5ca3c9939b1ca312f31b139080dca9be6edcbaff44381d916d048227ff8218",
+  "source_bytes": 387,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "storage": "failed",
+    "clipboard": null,
+    "errors_count": 3
+  }
+}

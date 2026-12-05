@@ -1,0 +1,37 @@
+{
+  "source_sha256": "e9899bc64c57c22d1db8e5cae13676cfb63a1088c89ce3efa963c024554f839e",
+  "source_bytes": 173128,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "sha": "54d3724ade202be9eb45ed6b72a18093a000a5606de2d995f42303c9521e769d",
+    "model": "qwen3.5:0.8b",
+    "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "fixturesSha256": "0887b545c9fdca1777c7d9b7b06b0544481a400de2c5baa326c7b680131f4355",
+    "status": "measured",
+    "summary": {
+      "attempted": 100,
+      "completed": 100,
+      "total": 100,
+      "tp": 274,
+      "predicted": 294,
+      "expected": 320,
+      "fp": 20,
+      "fn": 46,
+      "precision": 0.9319727891156463,
+      "recall": 0.85625,
+      "forbidden": 0,
+      "errors": 0
+    },
+    "cases_count": 100,
+    "derived_case_totals": {
+      "hits": 274,
+      "expected": 320,
+      "confirmed": 294,
+      "fp": 20,
+      "fn": 46,
+      "elapsedMs": 69478,
+      "case_errors": 0,
+      "forbidden_entries": 0
+    }
+  }
+}

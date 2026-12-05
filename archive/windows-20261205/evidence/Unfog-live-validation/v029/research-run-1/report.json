@@ -1,0 +1,235 @@
+{
+  "source_sha256": "290ce25ef4e403e4576e5853b7d920757272360941efda60ae4c8882922c6b09",
+  "source_bytes": 6853,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "weights": {
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    },
+    "split_sha256": "d128c42e6c3519f2e6673dc3469e118b36028de1c8f2876de4bd1d807101de23",
+    "train": {
+      "positive": 697,
+      "documents": {
+        "2009 - library.doc": 114,
+        "beyond.pdf": 176,
+        "gparted.pdf": 106,
+        "inventory 2.0.pdf": 63,
+        "inventory-2.0.pdf": 240,
+        "inventory.pdf": 122,
+        "library.pdf": 132,
+        "mashboot.pdf": 139,
+        "peazip.pdf": 90,
+        "philips.doc": 52,
+        "split merge.pdf": 103
+      },
+      "groups": null
+    },
+    "validation": {
+      "positive": 159,
+      "documents": {
+        "e-store.doc": 141,
+        "virtual ed.doc": 150
+      },
+      "groups": null
+    },
+    "holdout": {
+      "positive": 128,
+      "documents": {
+        "fishing.pdf": 95,
+        "warc iii.pdf": 148
+      },
+      "groups": null
+    },
+    "validation_dedup": {
+      "exact": 0,
+      "near": 0
+    },
+    "test_dedup": {
+      "exact": 0,
+      "near": 0
+    },
+    "models": {
+      "frozen": {
+        "trainable_encoder_parameters": 0,
+        "epochs": [
+          {
+            "epoch": 1,
+            "loss": 0.5888984914849565,
+            "validation": {
+              "n": 291,
+              "tp": 153,
+              "fp": 58,
+              "tn": 74,
+              "fn": 6,
+              "precision": 0.7251184834123223,
+              "recall": 0.9622641509433962,
+              "f1": 0.827027027027027
+            },
+            "threshold": 0.4
+          },
+          {
+            "epoch": 2,
+            "loss": 0.4807884620924716,
+            "validation": {
+              "n": 291,
+              "tp": 148,
+              "fp": 44,
+              "tn": 88,
+              "fn": 11,
+              "precision": 0.7708333333333334,
+              "recall": 0.9308176100628931,
+              "f1": 0.8433048433048433
+            },
+            "threshold": 0.4
+          }
+        ],
+        "selected": {
+          "epoch": 2,
+          "loss": 0.4807884620924716,
+          "validation": {
+            "n": 291,
+            "tp": 148,
+            "fp": 44,
+            "tn": 88,
+            "fn": 11,
+            "precision": 0.7708333333333334,
+            "recall": 0.9308176100628931,
+            "f1": 0.8433048433048433
+          },
+          "threshold": 0.4
+        },
+        "encoder_hash": "1377e9af0ca0b016a9f2aa584d6fc71ab3ea6804fae21ef9fb1416e2944057ac",
+        "head_hash": "67750e290915715e85d05f7ece8e0f1944169939f89e5ac63153a099538716fb",
+        "holdout": {
+          "n": 243,
+          "tp": 111,
+          "fp": 61,
+          "tn": 54,
+          "fn": 17,
+          "precision": 0.6453488372093024,
+          "recall": 0.8671875,
+          "f1": 0.74
+        },
+        "mean_forward_ms": 28.61080164608967,
+        "per_document": {
+          "fishing.pdf": {
+            "n": 95,
+            "tp": 69,
+            "fp": 14,
+            "tn": 9,
+            "fn": 3,
+            "precision": 0.8313253012048193,
+            "recall": 0.9583333333333334,
+            "f1": 0.8903225806451613
+          },
+          "warc iii.pdf": {
+            "n": 148,
+            "tp": 42,
+            "fp": 47,
+            "tn": 45,
+            "fn": 14,
+            "precision": 0.47191011235955055,
+            "recall": 0.75,
+            "f1": 0.5793103448275863
+          }
+        }
+      },
+      "partial": {
+        "trainable_encoder_parameters": 1774464,
+        "epochs": [
+          {
+            "epoch": 1,
+            "loss": 0.5599526599796298,
+            "validation": {
+              "n": 291,
+              "tp": 152,
+              "fp": 44,
+              "tn": 88,
+              "fn": 7,
+              "precision": 0.7755102040816326,
+              "recall": 0.9559748427672956,
+              "f1": 0.856338028169014
+            },
+            "threshold": 0.4
+          },
+          {
+            "epoch": 2,
+            "loss": 0.3997128512557086,
+            "validation": {
+              "n": 291,
+              "tp": 146,
+              "fp": 34,
+              "tn": 98,
+              "fn": 13,
+              "precision": 0.8111111111111111,
+              "recall": 0.9182389937106918,
+              "f1": 0.8613569321533924
+            },
+            "threshold": 0.4
+          }
+        ],
+        "selected": {
+          "epoch": 2,
+          "loss": 0.3997128512557086,
+          "validation": {
+            "n": 291,
+            "tp": 146,
+            "fp": 34,
+            "tn": 98,
+            "fn": 13,
+            "precision": 0.8111111111111111,
+            "recall": 0.9182389937106918,
+            "f1": 0.8613569321533924
+          },
+          "threshold": 0.4
+        },
+        "encoder_hash": "2b1e23b4d28078c4509b1b8fb172c606ab07e3fcdeb7d96a62cefdf22394599d",
+        "head_hash": "1126de8af01f8e67531d6974c2211a6c172ed904a02a2555ff5bf2f7d10e4d1e",
+        "holdout": {
+          "n": 243,
+          "tp": 105,
+          "fp": 46,
+          "tn": 69,
+          "fn": 23,
+          "precision": 0.695364238410596,
+          "recall": 0.8203125,
+          "f1": 0.7526881720430108
+        },
+        "mean_forward_ms": 28.135393004115045,
+        "per_document": {
+          "fishing.pdf": {
+            "n": 95,
+            "tp": 65,
+            "fp": 7,
+            "tn": 16,
+            "fn": 7,
+            "precision": 0.9027777777777778,
+            "recall": 0.9027777777777778,
+            "f1": 0.9027777777777778
+          },
+          "warc iii.pdf": {
+            "n": 148,
+            "tp": 40,
+            "fp": 39,
+            "tn": 53,
+            "fn": 16,
+            "precision": 0.5063291139240507,
+            "recall": 0.7142857142857143,
+            "f1": 0.5925925925925926
+          }
+        }
+      }
+    },
+    "status": "measured",
+    "selected_on_validation": "partial",
+    "pretest_sha256": "f341e807ae8065335b4ca701bdf16c5c68acfdf9c8a9e4dcd81b309b4e5c79c8",
+    "elapsed_seconds": 207.1869999999999
+  }
+}

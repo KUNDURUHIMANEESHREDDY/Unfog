@@ -1,0 +1,21 @@
+{
+  "source_sha256": "fa765121dbe9083d470c860e42e9a037ab9aad1e67c615067270dd93f103908c",
+  "source_bytes": 18806,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "model": "qwen3.5:0.8b",
+    "status": "measured",
+    "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "cases_count": 12,
+    "derived_case_totals": {
+      "hits": 35,
+      "expected": 35,
+      "confirmed": 35,
+      "fp": 0,
+      "fn": 0,
+      "elapsedMs": 7355,
+      "case_errors": 0,
+      "forbidden_entries": 0
+    }
+  }
+}

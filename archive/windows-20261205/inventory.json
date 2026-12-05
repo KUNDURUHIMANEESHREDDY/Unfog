@@ -1,0 +1,1252 @@
+{
+  "base_commit": "f408d25ab46d97004829812d2697fcb7babf591e",
+  "audit": {
+    "drive": "C:\\",
+    "directories": 95068,
+    "files": 496992
+  },
+  "denied_count": 196,
+  "skipped_links": 59,
+  "filename_hits": 65,
+  "limitations": "Filename audit only; protected paths, junctions, unrelated names and content not exhaustively inspected. Browser profiles, original import duplicate and unrelated Rust scopeguard excluded. No raw datasets, model weights, private client records or per-case evidence are included.",
+  "dispositions": {
+    "local-only data, checkpoint, configuration or generated output": 48,
+    "archived historical source": 48,
+    "aggregate evidence only": 34,
+    "existing identical file": 1,
+    "existing identical source": 32,
+    "withheld: pattern review": 1,
+    "local transfer helper": 7,
+    "withheld: proposal document permission/content review pending": 3
+  },
+  "files": [
+    {
+      "origin": "Unfog-live-validation/FNFC-selected100.json",
+      "sha256": "9928ede580459f901a5be06e3595e0dfa38d8a02f257a7abfced5c6f79438b7d",
+      "bytes": 21974,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/FNFC-source.csv",
+      "sha256": "1f5076ef70e9de21d32c1ff354152fa43509fa79efa249cb27f407d30d9f2439",
+      "bytes": 853720,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/FNFC-v018-benchmark.cjs",
+      "sha256": "01044e2a2b738188c0e665d8f5b4018c2bad728e9f7772d21932e967fd93376e",
+      "bytes": 2368,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/FNFC-v018-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/FNFC-v018-results.json",
+      "sha256": "e4a6cfd37c07df25673a954cdd7b6167019f9a8a83d3ff086236ce838bf3f2fa",
+      "bytes": 23975,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/FNFC-v018-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/complex-freeze-benchmark.cjs",
+      "sha256": "9e57e0a30939146f80f870410ed994d5d0fca78372b9efbde9bfce8682e1bdb7",
+      "bytes": 8287,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/complex-freeze-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/complex-freeze-cases.json",
+      "sha256": "fd61c73d9882386b0e0ed39393d33b07bd4ef3947e9781df22e49bc97235ac32",
+      "bytes": 5754,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/complex-freeze-results.json",
+      "sha256": "3d9f82e40634240d5e62c4949438642846ac57fe90971658eeac2a6ddf75dd54",
+      "bytes": 21792,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/complex-freeze-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/complex-v016-benchmark.cjs",
+      "sha256": "ec2a6554866c946bdc3cf7d4aee29e6f5a91d1f892385f071cfc2bf10bc557e0",
+      "bytes": 8290,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/complex-v016-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/complex-v016-final-benchmark.cjs",
+      "sha256": "7eee1d241db873b4585595cc575d24a2af0b20c51b047c106458e84e3540b9a3",
+      "bytes": 8296,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/complex-v016-final-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/complex-v016-final-results.json",
+      "sha256": "fa765121dbe9083d470c860e42e9a037ab9aad1e67c615067270dd93f103908c",
+      "bytes": 18806,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/complex-v016-final-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/complex-v016-results.json",
+      "sha256": "4b1121483b6beffd2b64427ab887c01d5c968cdb86a3d97d0ed31ad3d21c8d9f",
+      "bytes": 20734,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/complex-v016-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/fresh-benchmark.cjs",
+      "sha256": "4889347580c767537701914a2cc937c05e89f5feb10933e74a734fb6438464a6",
+      "bytes": 8271,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/fresh-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/fresh-results.json",
+      "sha256": "0063e8db6efb3e2c42adf26f0a0c707ffc947889ebfd839636068ea066c79db3",
+      "bytes": 17213,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/fresh-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/fresh-v017-benchmark.cjs",
+      "sha256": "f5a88c8f829fb8ca38c27d33ef7bb2d6c8bb18c2bafe2eaeb5a725c237f43db2",
+      "bytes": 8338,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/fresh-v017-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/fresh-v017-cases.json",
+      "sha256": "3f3221b62f6193500208426d38bb8227de978524f6662ec7cee1c88a22eae7c7",
+      "bytes": 13562,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/fresh-v017-results.json",
+      "sha256": "6caee466c688b574adb043f6a03978ed38390bdf1e6752302a27e2b493bee546",
+      "bytes": 52790,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/fresh-v017-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/fresh-v017b-dev-benchmark.cjs",
+      "sha256": "35d6cf24d4e7309131e693b294ecc321b0bc36ff46bd3cd48b6f1dc1607f2454",
+      "bytes": 8344,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/fresh-v017b-dev-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/fresh-v017b-dev-results.json",
+      "sha256": "433b2a57ced2acdc1fa5f4a6d8d2d0ce988ae327ac3bec43ab7741ff4bfe2c24",
+      "bytes": 52027,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/fresh-v017b-dev-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/fresh100-v016-benchmark.cjs",
+      "sha256": "9367c8adb4fb0da29b6e661268af17ffec99e3cb8a8a64f3f0ef092cd52a69e0",
+      "bytes": 7757,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/fresh100-v016-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/fresh100-v016-cases.json",
+      "sha256": "54b6ff0d420f85e99f4e94fb9c5bde940cc8502aa0f7aaec0886c71785b18ea3",
+      "bytes": 66612,
+      "disposition": "existing identical file",
+      "repo_paths": [
+        "fresh100-v016-cases.json"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/fresh100-v016-results.json",
+      "sha256": "a468d92812a850f8092d5302b391231b155e9ef6ff2eae38d7676297315f0bed",
+      "bytes": 214888,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/fresh100-v016-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/holdout-cases.json",
+      "sha256": "0c3ae4d53a3ca3daeb1da4aa9a75d7632d2731bbcca2e16b49e1675d194c0019",
+      "bytes": 5319,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/holdout100-v017b-benchmark.cjs",
+      "sha256": "bbdf71361dd64a8f5b08db9d00dfb358a9434a24567b26c247850be817a87a93",
+      "bytes": 3084,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/holdout100-v017b-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/holdout100-v017b-cases.json",
+      "sha256": "0887b545c9fdca1777c7d9b7b06b0544481a400de2c5baa326c7b680131f4355",
+      "bytes": 59397,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/holdout100-v017b-results.json",
+      "sha256": "e9899bc64c57c22d1db8e5cae13676cfb63a1088c89ce3efa963c024554f839e",
+      "bytes": 173128,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/holdout100-v017b-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/native-platform-probe.cjs",
+      "sha256": "9f8e4cd0d17f8f4b6c5eb47f336b3d9bcdcc30b5e8a0499badc14360bb708f56",
+      "bytes": 3324,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/native-platform-probe.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/native-platform-results.json",
+      "sha256": "bbb37addcc6de4f4beba96e7e049c997792ef1b2f3a83005158e509ab73f59cb",
+      "bytes": 196,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/native-platform-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/native-v018-prepare.cjs",
+      "sha256": "c984233f5e7a54c817729cbfd3c7cd8ff18bd15565135cb3da41bea147515a25",
+      "bytes": 4197,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/native-v018-prepare.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/original-benchmark.cjs",
+      "sha256": "8329c9f029ee389e57cc196facba83ab653c0e047c315903b6892aebf936dba6",
+      "bytes": 11550,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/original-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/original-results.json",
+      "sha256": "241d436aa2b0f5340069349e365977dad6c297f4b95fe0977cb34652f3bcf14d",
+      "bytes": 11945,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/original-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/patch-v016.cjs",
+      "sha256": "b686df1598cecf51b7830c0fe2363d1d1c0614ca5323e55518c0a1a6b8b6bbd2",
+      "bytes": 972,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/patch-v016.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/patch-v017.cjs",
+      "sha256": "b4e2417b765d5241f05ae99519e0a4e6f20e4929778e381fcad2d035272b3389",
+      "bytes": 3885,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "tests/patch-v017.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/patch-v017b.cjs",
+      "sha256": "d5d59e0afc809854c56275afe2d2fc09fbd07d51ef71ca251403728795de0c13",
+      "bytes": 1252,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "tests/patch-v017b.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/patch-v018.cjs",
+      "sha256": "4d5bc56fdecc15622b3e52bb764909bcb4c4db6c1793fe514798a0874331b9dd",
+      "bytes": 6344,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/patch-v018.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/qwen-clause-v016.cjs",
+      "sha256": "169744c9bed7003b89ae2fd2f94fcbf8f1d031c63423ba0396522d1e1c87bbb9",
+      "bytes": 9156,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/qwen-clause-v016.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/qwen-clause-v017.cjs",
+      "sha256": "f6b1d7dbc581545187d0a620389886c41ebd9b3422cb37c852588f823f8ee06b",
+      "bytes": 10777,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/qwen-clause-v017.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/qwen-clause-v017b.cjs",
+      "sha256": "54d3724ade202be9eb45ed6b72a18093a000a5606de2d995f42303c9521e769d",
+      "bytes": 10902,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/qwen-clause-v017b.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/qwen-clause-v018.cjs",
+      "sha256": "ba4dfb54ce317ddaca72546a75fe5df808791561ac5f586aed78cf1bc2f6c087",
+      "bytes": 14486,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/qwen-clause-v018.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/qwen-clause.cjs",
+      "sha256": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+      "bytes": 5204,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/qwen-clause.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/revised-original-results.json",
+      "sha256": "75ff50c8f2ad79d21b3f3cff20bdd43db08634875420f2f46756115e76160ec5",
+      "bytes": 15839,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/revised-original-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/revised-original.cjs",
+      "sha256": "f0eee96ef2a1c3f4920e8534e7cc611d64a25decbcfdeec26296eb4142c381f7",
+      "bytes": 11530,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/revised-original.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v018-development100-benchmark.cjs",
+      "sha256": "54a1c96297976ac48d3eb5bd09f9a4764b7d99b361c6f3878e5b85ee3acd61ea",
+      "bytes": 3098,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v018-development100-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v018-development100-results.json",
+      "sha256": "05f772e22970ead33a6ebd659382adcc58336c97e23aaa97e267eaa0f4db28f9",
+      "bytes": 169545,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v018-development100-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v019-diagnose.cjs",
+      "sha256": "07c3e8f9f6c474645772e1df3ec2eb0ebdf3d136cc0adbc6140414d80e6634d2",
+      "bytes": 739,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v019-diagnose.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v019-missed-diagnosis.json",
+      "sha256": "e5b6ced46b1d2eae6808c7169b8c8176e85ce3ac5c12dd27cb8cd1df1402890a",
+      "bytes": 4442,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v019-missed-diagnosis.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v019/Final_dataset_RFIs.csv",
+      "sha256": "8e7fba852fb84db1a6c7ef060149731f53f5a48831b662e894ebd584427198fe",
+      "bytes": 61516,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v019/RFI-pilot-results.json",
+      "sha256": "85255d89952aeb2b99c002a8cf474d37413c4e6f714e8bdb5c53b9c49b0e4e2b",
+      "bytes": 8988,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v019/RFI-pilot-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v019/RFI-pilot.cjs",
+      "sha256": "69a035581ac38ec9587cd70c59968de919005141d6523157fb4eac665d7f8ffd",
+      "bytes": 2355,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v019/RFI-pilot.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v019/RFI-pilot.json",
+      "sha256": "8e2fca782e85050b926c39c6195b6177853d3b0d8f619b9c35ed1f7c5f27739d",
+      "bytes": 7836,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v019/missed11-results.json",
+      "sha256": "68f89e422f1da5abc568f8e22f63ee2b288ae76c2eed8635a55c259b640da2cc",
+      "bytes": 2191,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v019/missed11-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v019/missed11.cjs",
+      "sha256": "d048e41f9d96e5df62b7db46d852743f667f578de116e7ab5da64a99d0efc39c",
+      "bytes": 1148,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v019/missed11.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v019/prepare.cjs",
+      "sha256": "b507e50cc107541ecdb3387ee8511eacbad3dbea6ba1be5e21142965e6eaa3c8",
+      "bytes": 6070,
+      "disposition": "withheld: pattern review",
+      "flags": [
+        "encoded_payload"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v019/qwen-clause.cjs",
+      "sha256": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+      "bytes": 14521,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-clause.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v019/qwen-semantic.cjs",
+      "sha256": "d0b20368b7a7faf850769b12e4799a70b746339ba9d98b2f016d31c65b91e320",
+      "bytes": 9419,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-semantic.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v020/RFI-fresh-balanced.json",
+      "sha256": "3fc2d28879a0a7d6e7ca6e0bad3fad57f81db539b56b151ae1f7b1990437f5bf",
+      "bytes": 9411,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v020/RFI-v020-benchmark.cjs",
+      "sha256": "aa485a1b5f0567aab95257c5ed9f5c2923041b3654bff7f0cff84563c792f36c",
+      "bytes": 4669,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v020/RFI-v020-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v020/RFI-v020-results.json",
+      "sha256": "87e13d796dfc4462138255483d6d8739fe872e052bcc7124a2c2b678ffbb0919",
+      "bytes": 30617,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v020/RFI-v020-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v020/eligible-rfi.json",
+      "sha256": "f87af8ef20535bf34ca063838a7c2716ff2213ceec01fefbd9a243111cd083c4",
+      "bytes": 24282,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v020/qwen-admission.cjs",
+      "sha256": "12fc67d68165cc6c28ccc1e2e4a0e025035a100b3943520166c657281f717a90",
+      "bytes": 4998,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-admission.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v020/qwen-clause.cjs",
+      "sha256": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+      "bytes": 14521,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-clause.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v020/select-fresh.cjs",
+      "sha256": "f2b41396e8bcdc327f0f4cf28e83f38c3c42fbec5a9b4c43e2b01ec3ea7028f2",
+      "bytes": 1450,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v020/select-fresh.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v021/RFI-remaining-balanced.json",
+      "sha256": "b3577e9aedbba8de0e060626b6eb88915df9dd359962bf7eeb5e9b8397d168ee",
+      "bytes": 3063,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v021/RFI-v021-benchmark.cjs",
+      "sha256": "27bb6fc33084c519e42190f9f2a638dd035dfb3456b0e859659da7133b2edf26",
+      "bytes": 3704,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v021/RFI-v021-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v021/RFI-v021-results.json",
+      "sha256": "354d7a5ea12436c4f8f20581367411eac9617c13a638a873152f48ec53de9b6a",
+      "bytes": 14050,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v021/RFI-v021-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v021/prepare.cjs",
+      "sha256": "a77443d981b53dd6cd9b2029df03a4ab720e3a4451bc867ff5a2fb3f56ff5756",
+      "bytes": 3277,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v021/prepare.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v021/qwen-admission.cjs",
+      "sha256": "94543c36fc625a96169451660adbb99b7062c9f4cb021f31499249eda27b2cac",
+      "bytes": 5375,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-admission-v021-experiment.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v021/qwen-clause.cjs",
+      "sha256": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+      "bytes": 14521,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-clause.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v022/PURE_test.csv",
+      "sha256": "6cbd4f0423cb0bc6fbdf8fb900cca665397a596b0b54dd8c20124d71cd99e2a0",
+      "bytes": 245114,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v022/pure-eligible.json",
+      "sha256": "462723ec0be5ea6571de28d11bd7c2c81759277a4808fa99a6982e3387c905d1",
+      "bytes": 114909,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v022/pure-frozen40.json",
+      "sha256": "5377c203f03ebaff83c8b5e687fe79f713c7f67c51c61b833058a3bc037e8db0",
+      "bytes": 6956,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v022/pure-v022-benchmark.cjs",
+      "sha256": "85f0cf8f57ad4e4cc2efff1fbb654d7a51230c9d8b1d13d3dc8043c12fbf895a",
+      "bytes": 3990,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v022/pure-v022-benchmark.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v022/pure-v022-results.json",
+      "sha256": "6f5fa91287dcbfbe61a551dc33ae666961ee2b251c0469c3da76cf2626b00db7",
+      "bytes": 56351,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v022/pure-v022-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v022/qwen-admission.cjs",
+      "sha256": "12fc67d68165cc6c28ccc1e2e4a0e025035a100b3943520166c657281f717a90",
+      "bytes": 4998,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-admission.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v022/qwen-clause.cjs",
+      "sha256": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+      "bytes": 14521,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-clause.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v022/qwen-structured.cjs",
+      "sha256": "76d46865ab2d7f03f600e26fefbd9703447f40c1015664ed40d119a6747afcda",
+      "bytes": 10480,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-structured.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v022/select-pure.cjs",
+      "sha256": "dcd5f32baaf6b2b386b6d984dada5aeced82363b068fd242846220e2ab6bc59a",
+      "bytes": 1639,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v022/select-pure.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v022/transfer-structured.cjs",
+      "sha256": "808aa14950164247bc3ee80d44a05c4e17d13697cab279ece2dfd75252af153d",
+      "bytes": 5562,
+      "disposition": "local transfer helper"
+    },
+    {
+      "origin": "Unfog-live-validation/v023/qwen-admission.cjs",
+      "sha256": "12fc67d68165cc6c28ccc1e2e4a0e025035a100b3943520166c657281f717a90",
+      "bytes": 4998,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-admission.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v023/qwen-clause.cjs",
+      "sha256": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+      "bytes": 14521,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-clause.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v023/qwen-staged.cjs",
+      "sha256": "2d1bc9ad7d493bc50c841d0c6dac263e0ce791488610988432cec7397d5f53df",
+      "bytes": 6862,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-staged.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v023/qwen-structured.cjs",
+      "sha256": "76d46865ab2d7f03f600e26fefbd9703447f40c1015664ed40d119a6747afcda",
+      "bytes": 10480,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-structured.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v023/stage-diagnostic-results.json",
+      "sha256": "5a52b7eaf63a76cc3d4400baae3524d6349df72ae6acc386c1759c637be12f74",
+      "bytes": 12951,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v023/stage-diagnostic-results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v023/stage-diagnostic.cjs",
+      "sha256": "d0ea9dbdfdf54b79c905111a7b1a66b60b65ac68898dbb8c39cb536fc68a060c",
+      "bytes": 4008,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v023/stage-diagnostic.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v024/qwen-binary.cjs",
+      "sha256": "aa5567df64cb60cc5a01032814f82a0fb91e0d26f3d901297ec76cd47b78cc36",
+      "bytes": 7284,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-binary.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v024/qwen-clause.cjs",
+      "sha256": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+      "bytes": 14521,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-clause.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v024/qwen-staged.cjs",
+      "sha256": "2d1bc9ad7d493bc50c841d0c6dac263e0ce791488610988432cec7397d5f53df",
+      "bytes": 6862,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-staged.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v024/qwen-structured.cjs",
+      "sha256": "76d46865ab2d7f03f600e26fefbd9703447f40c1015664ed40d119a6747afcda",
+      "bytes": 10480,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-structured.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v024/results.json",
+      "sha256": "0486e3cc4983fffce9723f71a3faba0146a33d0d0d20faadf2af08181461b535",
+      "bytes": 6759,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v024/results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v024/run-v024.cjs",
+      "sha256": "2e513e2a86d8050266b2ff878f9153a5612f710d043b159e5bcfe4ee68815ac3",
+      "bytes": 5519,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v024/run-v024.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v024/sample.json",
+      "sha256": "2d8f2ac62cc1c548a5e20ec2dc5f61e08f14cf50b89696197a0114f264a04e8d",
+      "bytes": 14777,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v024/transfer.cjs",
+      "sha256": "b3ea64a4054eac9754630785b7908357cf19dbdbb806957b7db7fbdc8ec03f4c",
+      "bytes": 4544,
+      "disposition": "local transfer helper"
+    },
+    {
+      "origin": "Unfog-live-validation/v025/binary-comparison.json",
+      "sha256": "074efa4ce0d92125bc616dc1479ca625d7246df88911de9d3bdc12236a756d1f",
+      "bytes": 34901,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v025/binary-comparison.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v025/compare-binary.cjs",
+      "sha256": "704ee056f0841f3a9b85fd04bbab2890e9782d590b6d7bf49681cffb9ce8ca4e",
+      "bytes": 3478,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v025/compare-binary.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v025/qwen-binary.cjs",
+      "sha256": "aa5567df64cb60cc5a01032814f82a0fb91e0d26f3d901297ec76cd47b78cc36",
+      "bytes": 7284,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-binary.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v025/qwen-clause.cjs",
+      "sha256": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+      "bytes": 14521,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-clause.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v025/qwen-focused.cjs",
+      "sha256": "a75003ca2bfef19cf71784807bed29a4ec6127fb402e44116866d6aed771c633",
+      "bytes": 6331,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-focused.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v025/qwen-staged.cjs",
+      "sha256": "2d1bc9ad7d493bc50c841d0c6dac263e0ce791488610988432cec7397d5f53df",
+      "bytes": 6862,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-staged.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v025/qwen-structured.cjs",
+      "sha256": "76d46865ab2d7f03f600e26fefbd9703447f40c1015664ed40d119a6747afcda",
+      "bytes": 10480,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/qwen-structured.cjs"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v025/results.json",
+      "sha256": "07a333462c18b97398375a30c536fbc1873551a0513ebc62880f3e45eb9453e7",
+      "bytes": 40306,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v025/results.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v025/run-v025.cjs",
+      "sha256": "44c26749ab09b0a44c7f8fce5820434fe8791a67dbf7f38e01455ee80e557133",
+      "bytes": 4714,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-live-validation/v025/run-v025.cjs"
+    },
+    {
+      "origin": "Unfog-live-validation/v025/transfer.cjs",
+      "sha256": "cc2994ed734dbdbddede1e8ebead6e1cf5669a6189df00fc27ccf69367f77885",
+      "bytes": 4009,
+      "disposition": "local transfer helper"
+    },
+    {
+      "origin": "Unfog-live-validation/v026/PURE_test.csv",
+      "sha256": "6cbd4f0423cb0bc6fbdf8fb900cca665397a596b0b54dd8c20124d71cd99e2a0",
+      "bytes": 245114,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v026/PURE_train.csv",
+      "sha256": "be6bcfefe1e3bfa8675939d94c9afec42edfba239fe6cb088ae3f4e5f1092841",
+      "bytes": 862186,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v026/PURE_valid.csv",
+      "sha256": "7e57ddff4bcca4c3ac166da9612357d2a1082d7b69f32126313a8703888ae6fe",
+      "bytes": 114783,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v026/train_detector.py",
+      "sha256": "c71e9066fb67c70c838b14f69e770ab2ef08650107febf54c3b04262f5fc8cd8",
+      "bytes": 8158,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "verification/v026/train_detector.py"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v026/transfer.cjs",
+      "sha256": "879003ee33734b39baed92939a8aec840acb32baff1c3885db1e18c31e83c970",
+      "bytes": 5057,
+      "disposition": "local transfer helper"
+    },
+    {
+      "origin": "Unfog-live-validation/v026/trained-run-1/hybrid.joblib",
+      "sha256": "7cb29565ee91b17a812f2da6fee758c633ff0327a7a0641d5fbd5944b39a38c3",
+      "bytes": 1910786,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v026/trained-run-1/latent_semantic.joblib",
+      "sha256": "b5c1e46e24ce605de0b27b92efedb774b9adf00861069598eff34f5f349159e5",
+      "bytes": 1547751,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v026/trained-run-1/lexical.joblib",
+      "sha256": "ce48f3a5f66f2b4a57a8a32959875981e03a67e46260c23b86e987aa50f733f1",
+      "bytes": 364179,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v026/trained-run-1/pretest.json",
+      "sha256": "f0abbe77884b2f14a8b7b583d52d701f37926af3805d4c100690696670d10bdf",
+      "bytes": 9873,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v026/trained-run-1/pretest.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v026/trained-run-1/report.json",
+      "sha256": "ebc752561d46c726b56a2522c6be13efaf4d318da7f5121fd9e766b64f713e39",
+      "bytes": 14074,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v026/trained-run-1/report.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/environment.txt",
+      "sha256": "e9ed10953e3c02a9dce7ddfd4219c75a4b704fa4d7e341e81f050cdff14a966f",
+      "bytes": 530,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/train_transformer.py",
+      "sha256": "015b781c9ba5e4dd3b4ccc0a5536d17cd0af8cab614cf6d8fbdac00352987bf3",
+      "bytes": 7260,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "verification/v027/train_transformer.py"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v027/transfer.cjs",
+      "sha256": "3e61fa5d58a9b3908d80b2e53b5cad3e65ad610fccc27fcc0e0ecb524050211e",
+      "bytes": 4668,
+      "disposition": "local transfer helper"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/bert-tiny/config.json",
+      "sha256": "508e1f01aae55d73355cbdd82609be2f43ba5a0d3428837adbe56cf8391f8b39",
+      "bytes": 382,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/bert-tiny/model.safetensors",
+      "sha256": "7fb69ad9f6866d8983183c930e33828f326470bf6ad8bbb2ad4ed957a92e9414",
+      "bytes": 17739144,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/bert-tiny/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "bytes": 231508,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/neural-run-1/pretest.json",
+      "sha256": "aebd0ef43dd150e2bd0f112100418a97b8928316d37b29020e5470481d46ad88",
+      "bytes": 3596,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v027/neural-run-1/pretest.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/neural-run-1/report.json",
+      "sha256": "d6bf88b284f392c91cd4d2e4cca16f655eb868948bf01672354937c9adfbd2b9",
+      "bytes": 4800,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v027/neural-run-1/report.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/neural-run-1/selected/config.json",
+      "sha256": "529796340362cac2740db7616d186bfc05f999b9b2e7353e8e7779bbb5d4edce",
+      "bytes": 668,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/neural-run-1/selected/model.safetensors",
+      "sha256": "5a55dc7bcc2f02cc01e9ed26a60d064e358ff17b24ccacfa3b4525de9935bc77",
+      "bytes": 17549312,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/neural-run-1/selected/special_tokens_map.json",
+      "sha256": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+      "bytes": 132,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/neural-run-1/selected/tokenizer.json",
+      "sha256": "c3bbeac7c7669ec478d44bac871031a47b39935533558d252d5b7699e7d4d457",
+      "bytes": 711659,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/neural-run-1/selected/tokenizer_config.json",
+      "sha256": "584049ddfff5d6aa7c6c839da38fdd25ae3af017385120c99db5140d77315d2f",
+      "bytes": 1358,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v027/neural-run-1/selected/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "bytes": 231508,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/expected-hashes.json",
+      "sha256": "945d4363cc46643c32876bff5d32d45c4122e538c51f4900e3af48f2273ff559",
+      "bytes": 541,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/research.py",
+      "sha256": "c578f7f0aba065615ab648a5cadf336c2e879e9a6c70186d75931e8cbacc84a2",
+      "bytes": 7925,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "verification/v028/research.py"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v028/minilm/config.json",
+      "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "bytes": 612,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/minilm/model.safetensors",
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "bytes": 90868376,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/minilm/special_tokens_map.json",
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "bytes": 112,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/minilm/tokenizer.json",
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "bytes": 466247,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/minilm/tokenizer_config.json",
+      "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "bytes": 350,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/minilm/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "bytes": 231508,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/research-run-1/frozen-splits.json",
+      "sha256": "c0927b18514b912e00f6fbd526ac125ceaf5daa06eb0c3836b09f4f63fb8030c",
+      "bytes": 281620,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/research-run-1/hard_negative.npz",
+      "sha256": "b5ea3664c5ffe1c4fadda6b65c673abecaa7a22292d4215f9b15327c1546d2a0",
+      "bytes": 3850,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/research-run-1/pretest.json",
+      "sha256": "48c998f1851183067cbcacc858a02791283f380f34a448ee88e53911458d9cef",
+      "bytes": 3744,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v028/research-run-1/pretest.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/research-run-1/report.json",
+      "sha256": "573aec90128fb63ea5aa7f29c011d81427db8fb560614047f2eedbfadd4cbd6a",
+      "bytes": 6330,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v028/research-run-1/report.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v028/research-run-1/standard.npz",
+      "sha256": "509f38149f11d7358ad717055ce30d5136c6a2be78963dec53156b941ea3b72e",
+      "bytes": 3850,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/partial.py",
+      "sha256": "894bde9011fb6dc2ff8dab93a2413fa4500e8b2b68462258eea288c724488484",
+      "bytes": 6606,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "verification/v029/partial.py"
+      ]
+    },
+    {
+      "origin": "Unfog-live-validation/v029/transfer.cjs",
+      "sha256": "6f32f0d822399e9e13f482d04ff329e9ceba567c86c283270c79ca077724ec87",
+      "bytes": 4102,
+      "disposition": "local transfer helper"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/research-run-1/frozen.npz",
+      "sha256": "67750e290915715e85d05f7ece8e0f1944169939f89e5ac63153a099538716fb",
+      "bytes": 3586,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/research-run-1/partial.npz",
+      "sha256": "1126de8af01f8e67531d6974c2211a6c172ed904a02a2555ff5bf2f7d10e4d1e",
+      "bytes": 3586,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/research-run-1/pretest.json",
+      "sha256": "f341e807ae8065335b4ca701bdf16c5c68acfdf9c8a9e4dcd81b309b4e5c79c8",
+      "bytes": 5076,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v029/research-run-1/pretest.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/research-run-1/report.json",
+      "sha256": "290ce25ef4e403e4576e5853b7d920757272360941efda60ae4c8882922c6b09",
+      "bytes": 6853,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-live-validation/v029/research-run-1/report.json"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/research-run-1/split.json",
+      "sha256": "d128c42e6c3519f2e6673dc3469e118b36028de1c8f2876de4bd1d807101de23",
+      "bytes": 301944,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/research-run-1/frozen/config.json",
+      "sha256": "694dff94e82d9cc0655747e0376c09f9f22fecbb94d6465da99a4a3db418a4bc",
+      "bytes": 636,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/research-run-1/frozen/model.safetensors",
+      "sha256": "1377e9af0ca0b016a9f2aa584d6fc71ab3ea6804fae21ef9fb1416e2944057ac",
+      "bytes": 90864192,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/research-run-1/partial/config.json",
+      "sha256": "694dff94e82d9cc0655747e0376c09f9f22fecbb94d6465da99a4a3db418a4bc",
+      "bytes": 636,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-live-validation/v029/research-run-1/partial/model.safetensors",
+      "sha256": "2b1e23b4d28078c4509b1b8fb172c606ab07e3fcdeb7d96a62cefdf22394599d",
+      "bytes": 90864192,
+      "disposition": "local-only data, checkpoint, configuration or generated output"
+    },
+    {
+      "origin": "Unfog-native-v017b/Unfog.html",
+      "sha256": "df1279bdcffa66ff01ba4c9d5707d38be596f5e09f65ca6fcb7fc6a9afe156ba",
+      "bytes": 214434,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v017b/Unfog.html"
+    },
+    {
+      "origin": "Unfog-native-v017b/app.js",
+      "sha256": "7455b046bdb4baebe46eb010b373b694a7e46ebffa7a4f54aa403cb77e3cf3d5",
+      "bytes": 99252,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v017b/app.js"
+    },
+    {
+      "origin": "Unfog-native-v017b/clipboard-diagnostic-prepare.cjs",
+      "sha256": "79579498f9222a45da868f419309b55caf274828de456fb77b1df599ca493f56",
+      "bytes": 1527,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v017b/clipboard-diagnostic-prepare.cjs"
+    },
+    {
+      "origin": "Unfog-native-v017b/engine.js",
+      "sha256": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+      "bytes": 4962,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v017b/engine.js"
+    },
+    {
+      "origin": "Unfog-native-v017b/index.html",
+      "sha256": "fe046f461412e3990aea05bd77b6549ceb336237a8342422d847828e2c515afb",
+      "bytes": 104205,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "index.html"
+      ]
+    },
+    {
+      "origin": "Unfog-native-v017b/native-browser-diagnostic.json",
+      "sha256": "4a5ca3c9939b1ca312f31b139080dca9be6edcbaff44381d916d048227ff8218",
+      "bytes": 387,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-native-v017b/native-browser-diagnostic.json"
+    },
+    {
+      "origin": "Unfog-native-v017b/native-browser-verification.json",
+      "sha256": "a06356143313f4eda6ece1d248ef2e3b689cba65600527d1ee90d018dd87e9c9",
+      "bytes": 509,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-native-v017b/native-browser-verification.json"
+    },
+    {
+      "origin": "Unfog-native-v017b/native-edge-diagnostic.cjs",
+      "sha256": "69bcf1106433d59fadde9c4363a3158fd566c2726a4614c814821fd9906df2bf",
+      "bytes": 7545,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v017b/native-edge-diagnostic.cjs"
+    },
+    {
+      "origin": "Unfog-native-v017b/native-edge-test.cjs",
+      "sha256": "37f536d2b11d09a689a7d8ca5d7a68a2713ec856e0b25889baa2dc2c3e86162b",
+      "bytes": 6651,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v017b/native-edge-test.cjs"
+    },
+    {
+      "origin": "Unfog-native-v017b/reconstruct.cjs",
+      "sha256": "0a9260eb622d136e7e1f131e68f91c9751b9d98bf984a64ef84681fdfb3a1b55",
+      "bytes": 1727,
+      "disposition": "local transfer helper"
+    },
+    {
+      "origin": "Unfog-native-v017b/server.js",
+      "sha256": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f",
+      "bytes": 2671,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v017b/server.js"
+    },
+    {
+      "origin": "Unfog-native-v017b/modules/briefcompiler.js",
+      "sha256": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e",
+      "bytes": 6075,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/briefcompiler.js"
+      ]
+    },
+    {
+      "origin": "Unfog-native-v017b/modules/qwen-clause.cjs",
+      "sha256": "54d3724ade202be9eb45ed6b72a18093a000a5606de2d995f42303c9521e769d",
+      "bytes": 10902,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v017b/modules/qwen-clause.cjs"
+    },
+    {
+      "origin": "Unfog-native-v018/Unfog.html",
+      "sha256": "cd68bf39ff8f2358fff823b61bb06695a1d2632ec8ffcc3cbcc2096a6c4cef68",
+      "bytes": 215151,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v018/Unfog.html"
+    },
+    {
+      "origin": "Unfog-native-v018/app.js",
+      "sha256": "6f03eb7c7bcd2a047a09aae8dd5b6d18d0a576c0a56c157d50b4c65f110e2ed6",
+      "bytes": 99969,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v018/app.js"
+    },
+    {
+      "origin": "Unfog-native-v018/engine.js",
+      "sha256": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+      "bytes": 4962,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v018/engine.js"
+    },
+    {
+      "origin": "Unfog-native-v018/index.html",
+      "sha256": "fe046f461412e3990aea05bd77b6549ceb336237a8342422d847828e2c515afb",
+      "bytes": 104205,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "index.html"
+      ]
+    },
+    {
+      "origin": "Unfog-native-v018/native-v018-results.json",
+      "sha256": "22bf6632e37a56daa259d2e45ca45b7452e4546026733d721fc07239f9af177e",
+      "bytes": 2126,
+      "disposition": "aggregate evidence only",
+      "repo_path": "archive/windows-20261205/evidence/Unfog-native-v018/native-v018-results.json"
+    },
+    {
+      "origin": "Unfog-native-v018/native-v018-test.cjs",
+      "sha256": "04613c80db95687abb80c2ae91c779cd4b4596fbbbaed7ab5e7c0abb1a749575",
+      "bytes": 10661,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v018/native-v018-test.cjs"
+    },
+    {
+      "origin": "Unfog-native-v018/server.js",
+      "sha256": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f",
+      "bytes": 2671,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v018/server.js"
+    },
+    {
+      "origin": "Unfog-native-v018/modules/briefcompiler.js",
+      "sha256": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e",
+      "bytes": 6075,
+      "disposition": "existing identical source",
+      "repo_paths": [
+        "modules/briefcompiler.js"
+      ]
+    },
+    {
+      "origin": "Unfog-native-v018/modules/qwen-clause.cjs",
+      "sha256": "ba4dfb54ce317ddaca72546a75fe5df808791561ac5f586aed78cf1bc2f6c087",
+      "bytes": 14486,
+      "disposition": "archived historical source",
+      "repo_path": "archive/windows-20261205/source/Unfog-native-v018/modules/qwen-clause.cjs"
+    },
+    {
+      "origin": "pdf/oops mini p/Unfog_Professional_Proposal.pdf",
+      "sha256": "fd8f1ddbe98ea290fe3d529e9627f46d839aa8696efe3504a71c4c4c84c7132c",
+      "bytes": 112621,
+      "disposition": "withheld: proposal document permission/content review pending"
+    },
+    {
+      "origin": "pdf/Unfog_Refined_Round_1.pdf",
+      "sha256": "75827f73f9836e339eef3b40e40ec31d1ee7e7a5ee4af7aa829ee9cfca59f9f8",
+      "bytes": 3055334,
+      "disposition": "withheld: proposal document permission/content review pending"
+    },
+    {
+      "origin": "pdf/Unfog_Refined_Round_1_Proposal.pdf",
+      "sha256": "75827f73f9836e339eef3b40e40ec31d1ee7e7a5ee4af7aa829ee9cfca59f9f8",
+      "bytes": 3055334,
+      "disposition": "withheld: proposal document permission/content review pending"
+    }
+  ]
+}

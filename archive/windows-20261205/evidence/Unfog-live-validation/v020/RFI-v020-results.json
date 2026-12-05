@@ -1,0 +1,63 @@
+{
+  "source_sha256": "87e13d796dfc4462138255483d6d8739fe872e052bcc7124a2c2b678ffbb0919",
+  "source_bytes": 30617,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "sampleHash": "3fc2d28879a0a7d6e7ca6e0bad3fad57f81db539b56b151ae1f7b1990437f5bf",
+    "adapterHash": "12fc67d68165cc6c28ccc1e2e4a0e025035a100b3943520166c657281f717a90",
+    "baseHash": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+    "modelDigests": {
+      "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+      "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    },
+    "status": "measured",
+    "summary": {
+      "baseline": {
+        "attempted": 40,
+        "tp": 19,
+        "fp": 13,
+        "tn": 7,
+        "fn": 1,
+        "precision": 0.59375,
+        "recall": 0.95,
+        "errors": 0,
+        "reviewed": 0,
+        "rejected": 0,
+        "uncertain": 0,
+        "medianMs": 407,
+        "p95Ms": 492
+      },
+      "qwen3.5:0.8b": {
+        "attempted": 40,
+        "tp": 7,
+        "fp": 4,
+        "tn": 16,
+        "fn": 13,
+        "precision": 0.6363636363636364,
+        "recall": 0.35,
+        "errors": 0,
+        "reviewed": 47,
+        "rejected": 1,
+        "uncertain": 35,
+        "medianMs": 367,
+        "p95Ms": 478
+      },
+      "qwen2.5:3b-instruct": {
+        "attempted": 40,
+        "tp": 18,
+        "fp": 2,
+        "tn": 18,
+        "fn": 2,
+        "precision": 0.9,
+        "recall": 0.9,
+        "errors": 0,
+        "reviewed": 47,
+        "rejected": 15,
+        "uncertain": 3,
+        "medianMs": 259,
+        "p95Ms": 819
+      }
+    },
+    "rows_count": 40
+  }
+}

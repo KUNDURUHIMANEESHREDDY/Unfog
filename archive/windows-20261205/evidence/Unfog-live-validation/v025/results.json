@@ -1,0 +1,84 @@
+{
+  "source_sha256": "07a333462c18b97398375a30c536fbc1873551a0513ebc62880f3e45eb9453e7",
+  "source_bytes": 40306,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "frozen": {
+      "qwen-focused.cjs": "a75003ca2bfef19cf71784807bed29a4ec6127fb402e44116866d6aed771c633",
+      "qwen-structured.cjs": "76d46865ab2d7f03f600e26fefbd9703447f40c1015664ed40d119a6747afcda",
+      "qwen-clause.cjs": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc"
+    },
+    "sampleHash": "2d8f2ac62cc1c548a5e20ec2dc5f61e08f14cf50b89696197a0114f264a04e8d",
+    "priorReportHash": "0486e3cc4983fffce9723f71a3faba0146a33d0d0d20faadf2af08181461b535",
+    "holdout": null,
+    "status": "measured",
+    "digests": {
+      "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"
+    },
+    "summary": {
+      "diagnostic": {
+        "commitment": {
+          "correct": 6,
+          "total": 12,
+          "classified": 12
+        },
+        "conditional": {
+          "correct": 7,
+          "total": 8,
+          "classified": 8
+        },
+        "obligation": {
+          "correct": 4,
+          "total": 12,
+          "classified": 12
+        },
+        "relevance": {
+          "correct": 9,
+          "total": 12,
+          "classified": 12
+        },
+        "actor": {
+          "correct": 9,
+          "total": 12,
+          "classified": 12
+        },
+        "field": {
+          "correct": 6,
+          "total": 12,
+          "classified": 12
+        }
+      },
+      "recovery": {
+        "completed": 11,
+        "attempted": 11,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 11,
+        "precision": null,
+        "recall": 0,
+        "errors": 0,
+        "recoveredStatements": 0,
+        "exact": 11
+      },
+      "holdout": {
+        "completed": 20,
+        "attempted": 20,
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 10,
+        "precision": null,
+        "recall": 0,
+        "errors": 0,
+        "recoveredStatements": 0,
+        "exact": 20
+      }
+    },
+    "diagnostic_count": 12,
+    "recovery_count": 11,
+    "holdout_count": 20,
+    "errors_count": 0
+  }
+}

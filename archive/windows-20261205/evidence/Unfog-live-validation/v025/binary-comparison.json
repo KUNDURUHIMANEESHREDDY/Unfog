@@ -1,0 +1,50 @@
+{
+  "source_sha256": "074efa4ce0d92125bc616dc1479ca625d7246df88911de9d3bdc12236a756d1f",
+  "source_bytes": 34901,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "frozen": {
+      "qwen-binary.cjs": "aa5567df64cb60cc5a01032814f82a0fb91e0d26f3d901297ec76cd47b78cc36",
+      "qwen-structured.cjs": "76d46865ab2d7f03f600e26fefbd9703447f40c1015664ed40d119a6747afcda",
+      "qwen-clause.cjs": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+      "qwen-staged.cjs": "2d1bc9ad7d493bc50c841d0c6dac263e0ce791488610988432cec7397d5f53df"
+    },
+    "sampleHash": "2d8f2ac62cc1c548a5e20ec2dc5f61e08f14cf50b89696197a0114f264a04e8d",
+    "holdout": null,
+    "status": "measured",
+    "digests": {
+      "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"
+    },
+    "summary": {
+      "recovery": {
+        "completed": 11,
+        "attempted": 11,
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 10,
+        "precision": 1,
+        "recall": 0.09090909090909091,
+        "errors": 0,
+        "recoveredStatements": 1,
+        "exact": 11
+      },
+      "holdout": {
+        "completed": 20,
+        "attempted": 20,
+        "tp": 1,
+        "fp": 0,
+        "tn": 10,
+        "fn": 9,
+        "precision": 1,
+        "recall": 0.1,
+        "errors": 0,
+        "recoveredStatements": 0,
+        "exact": 20
+      }
+    },
+    "recovery_count": 11,
+    "holdout_count": 20
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "source_sha256": "f0abbe77884b2f14a8b7b583d52d701f37926af3805d4c100690696670d10bdf",
+  "source_bytes": 9873,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "dataset_sha256": {
+      "PURE_train.csv": "be6bcfefe1e3bfa8675939d94c9afec42edfba239fe6cb088ae3f4e5f1092841",
+      "PURE_valid.csv": "7e57ddff4bcca4c3ac166da9612357d2a1082d7b69f32126313a8703888ae6fe",
+      "PURE_test.csv": "6cbd4f0423cb0bc6fbdf8fb900cca665397a596b0b54dd8c20124d71cd99e2a0"
+    },
+    "sklearn": "1.8.0",
+    "train": {
+      "positive": 647,
+      "documents": {
+        "2009 - library.doc": 114,
+        "e-store.doc": 141,
+        "gparted.pdf": 106,
+        "inventory 2.0.pdf": 63,
+        "inventory-2.0.pdf": 240,
+        "inventory.pdf": 122,
+        "library.pdf": 132,
+        "peazip.pdf": 90,
+        "split merge.pdf": 103,
+        "virtual ed.doc": 150
+      },
+      "groups": null
+    },
+    "train_conflicting_duplicates_removed": 3,
+    "validation": null,
+    "models": {
+      "lexical": {
+        "threshold": 0.35,
+        "group_cv": {
+          "n": 1261,
+          "tp": 564,
+          "fp": 341,
+          "tn": 273,
+          "fn": 83,
+          "precision": 0.6232044198895028,
+          "recall": 0.8717156105100463,
+          "f1": 0.7268041237113402
+        },
+        "threshold_grid": null,
+        "artifact_sha256": "ce48f3a5f66f2b4a57a8a32959875981e03a67e46260c23b86e987aa50f733f1",
+        "artifact_bytes": 364179
+      },
+      "latent_semantic": {
+        "threshold": 0.35,
+        "group_cv": {
+          "n": 1261,
+          "tp": 559,
+          "fp": 341,
+          "tn": 273,
+          "fn": 88,
+          "precision": 0.6211111111111111,
+          "recall": 0.8639876352395672,
+          "f1": 0.7226890756302521
+        },
+        "threshold_grid": null,
+        "artifact_sha256": "b5c1e46e24ce605de0b27b92efedb774b9adf00861069598eff34f5f349159e5",
+        "artifact_bytes": 1547751
+      },
+      "hybrid": {
+        "threshold": 0.35,
+        "group_cv": {
+          "n": 1261,
+          "tp": 557,
+          "fp": 308,
+          "tn": 306,
+          "fn": 90,
+          "precision": 0.6439306358381502,
+          "recall": 0.8608964451313755,
+          "f1": 0.7367724867724867
+        },
+        "threshold_grid": null,
+        "artifact_sha256": "7cb29565ee91b17a812f2da6fee758c633ff0327a7a0641d5fbd5944b39a38c3",
+        "artifact_bytes": 1910786
+      }
+    },
+    "selected_on_cv": "hybrid"
+  }
+}

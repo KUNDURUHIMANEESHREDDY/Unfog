@@ -1,0 +1,28 @@
+{
+  "source_sha256": "e4a6cfd37c07df25673a954cdd7b6167019f9a8a83d3ff086236ce838bf3f2fa",
+  "source_bytes": 23975,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "datasetSha256": "1f5076ef70e9de21d32c1ff354152fa43509fa79efa249cb27f407d30d9f2439",
+    "sampleSha256": "9928ede580459f901a5be06e3595e0dfa38d8a02f257a7abfced5c6f79438b7d",
+    "adapterSha": "ba4dfb54ce317ddaca72546a75fe5df808791561ac5f586aed78cf1bc2f6c087",
+    "model": "qwen3.5:0.8b",
+    "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "status": "measured",
+    "summary": {
+      "attempted": 100,
+      "completed": 100,
+      "positive": 89,
+      "expected": 100,
+      "coverage": 0.89,
+      "errors": 0,
+      "exactSpans": true
+    },
+    "cases_count": 100,
+    "derived_case_totals": {
+      "confirmed": 194,
+      "elapsedMs": 40056,
+      "case_errors": 0
+    }
+  }
+}

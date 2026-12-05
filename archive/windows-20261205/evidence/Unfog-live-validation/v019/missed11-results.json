@@ -1,0 +1,8 @@
+{
+  "source_sha256": "68f89e422f1da5abc568f8e22f63ee2b288ae76c2eed8635a55c259b640da2cc",
+  "source_bytes": 2191,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "record_count": 11
+  }
+}

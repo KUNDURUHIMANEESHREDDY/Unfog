@@ -50,3 +50,7 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 ## Repository publication
 - The user authorized creation of the Unfog GitHub repository and publication to `main`. This supersedes earlier no-push notes for this initial import only; no deployment, public visibility change or future release is authorized by it. Preserve independent validation gates and the frozen frontend.
 - Never commit private client briefs, completed human review packets, consent records, credentials, downloaded external corpora, model weights, caches, or private machine state. Keep research evidence in aggregate reports and test fixtures that are cleared for sharing.
+
+## Windows historical consolidation (2026-12-05)
+- User authorized the historical archive push to main. See archive/windows-20261205/inventory.json for source fingerprints, disposition and limitations. Archived research scripts are inactive; do not execute older patch or benchmark scripts without checking their dependencies and paths.
+- Raw corpora, model weights, private data, encoded transfer payloads and browser profiles remain local. Only aggregate reports and eligible historical source were imported. Proposal PDFs remain local pending permission/content review. No frontend/runtime change, no deployment and no change to the ScopeGuard gate.

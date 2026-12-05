@@ -1,0 +1,77 @@
+{
+  "source_sha256": "0486e3cc4983fffce9723f71a3faba0146a33d0d0d20faadf2af08181461b535",
+  "source_bytes": 6759,
+  "kind": "aggregate projection; not original raw report",
+  "metrics": {
+    "sampleHash": "2d8f2ac62cc1c548a5e20ec2dc5f61e08f14cf50b89696197a0114f264a04e8d",
+    "adapterHash": "aa5567df64cb60cc5a01032814f82a0fb91e0d26f3d901297ec76cd47b78cc36",
+    "holdout": [],
+    "status": "running",
+    "digests": {
+      "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"
+    },
+    "summary": {
+      "diagnostic": {
+        "commitment": {
+          "correct": 11,
+          "total": 12,
+          "classified": 12
+        },
+        "conditional": {
+          "correct": 8,
+          "total": 8,
+          "classified": 12
+        },
+        "obligation": {
+          "correct": 6,
+          "total": 12,
+          "classified": 12
+        },
+        "relevance": {
+          "correct": 8,
+          "total": 12,
+          "classified": 12
+        },
+        "actor": {
+          "correct": 6,
+          "total": 12,
+          "classified": 12
+        },
+        "field": {
+          "correct": 8,
+          "total": 12,
+          "classified": 12
+        }
+      },
+      "recovery": {
+        "completed": 0,
+        "attempted": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "errors": 0,
+        "recoveredStatements": 0
+      },
+      "holdout": {
+        "completed": 0,
+        "attempted": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "errors": 0,
+        "recoveredStatements": 0
+      }
+    },
+    "diagnostic_count": 12,
+    "recovery_count": 0,
+    "holdout_count": 0,
+    "errors_count": 0
+  }
+}
