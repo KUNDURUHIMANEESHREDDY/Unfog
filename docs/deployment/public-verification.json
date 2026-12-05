@@ -1,0 +1,60 @@
+{
+  "scope": "public HTTPS static demo, fresh Edge context; not hosted AI",
+  "passed": 9,
+  "checks": [
+    "no-login initial page and session-only default",
+    "example analysis, three decision classes, exact original source",
+    "questions and editable checklist",
+    "actual clipboard and Markdown export match edited draft",
+    "client clarification and reanalysis",
+    "injected mode cannot invoke AI; untrusted markup stays text",
+    "mobile overflow check",
+    "no external requests, no model API, no CSP violations or JS errors",
+    "CSP blocks explicit network fetch"
+  ],
+  "observed_requests": 4,
+  "page_errors": [],
+  "intentional_csp_probe": true,
+  "asset_verification": {
+    "index.html": {
+      "http": 200,
+      "sha256": "13394de8c3bcd10ac8c208c1b1eb86be8fd6c69a4bd674030a46e445486378c7",
+      "matches_prepared_asset_ignoring_line_endings": true
+    },
+    "app.js": {
+      "http": 200,
+      "sha256": "3c9fad455d5ae2d380e2e5f04a2c34aec5f6334845966defbace18cb54be46fe",
+      "matches_prepared_asset_ignoring_line_endings": true
+    },
+    "engine.js": {
+      "http": 200,
+      "sha256": "fdb8f64fe17a51dff2cbf090ba27162a85fae2735ec501d4e4f2cb668fabe238",
+      "matches_prepared_asset_ignoring_line_endings": true
+    },
+    "modules/briefcompiler.js": {
+      "http": 200,
+      "sha256": "8c550a0423f1e9e94ca7cb6cce642ef954f129da2c5050a50656fda54e72750f",
+      "matches_prepared_asset_ignoring_line_endings": true
+    },
+    "server.js": {
+      "http": 404,
+      "not_served": true
+    },
+    "AGENTS.md": {
+      "http": 404,
+      "not_served": true
+    },
+    "archive/windows-20261205/inventory.json": {
+      "http": 404,
+      "not_served": true
+    },
+    "verification/mvp/release-validation.json": {
+      "http": 404,
+      "not_served": true
+    },
+    ".git/config": {
+      "http": 404,
+      "not_served": true
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "base_commit": "e44d9ba6d1c4f03ecf96631c60362acc36e94fcb",
+  "scope": "Non-destructive reorganization",
+  "moves": [
+    {
+      "original_path": "fresh100-v016-cases.json",
+      "current_path": "docs/validation/historical/fixtures/fresh100-v016-cases.json",
+      "sha256_before_move": "15e7b8085090677c471198c398ca1e910f3318c8423ae5c6e4667aa7b6975397"
+    },
+    {
+      "original_path": "frontend-audit-v0.15.json",
+      "current_path": "docs/validation/historical/ui/frontend-audit-v0.15.json",
+      "sha256_before_move": "888da5b5f0c5321a31cf076dd5e775f3cb6a0dc9a7b9ebb48219460f631b5ff7"
+    },
+    {
+      "original_path": "live-benchmark.json",
+      "current_path": "docs/validation/historical/benchmarks/live-benchmark.json",
+      "sha256_before_move": "36b2ceca0d06b14024029bf1ced8216f53cbc5dec83321e992ffe4e65e62d21f"
+    },
+    {
+      "original_path": "live-holdout.json",
+      "current_path": "docs/validation/historical/benchmarks/live-holdout.json",
+      "sha256_before_move": "a60050016b27e5a9c0937396afd9cd35a51a0ff8141f77bc170779a8e7dadb3e"
+    },
+    {
+      "original_path": "live-qwen-validation-v0.4.json",
+      "current_path": "docs/validation/historical/benchmarks/live-qwen-validation-v0.4.json",
+      "sha256_before_move": "67bc78c778d30ea8c929d3618997cbd03b46642b4fcd1e3849a3e1104875fc78"
+    },
+    {
+      "original_path": "live-unfamiliar.json",
+      "current_path": "docs/validation/historical/benchmarks/live-unfamiliar.json",
+      "sha256_before_move": "f1170056c7710e299328fab8d86fc88ae10c181c5f7f44f46e988712e93f92a4"
+    },
+    {
+      "original_path": "ui-validation-v0.10.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.10.json",
+      "sha256_before_move": "44d0b07a9ff24d479b1bf5cea9a915157b5cb4d9aeebdda6df03a0c5a9bc1b18"
+    },
+    {
+      "original_path": "ui-validation-v0.11.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.11.json",
+      "sha256_before_move": "14bd266380489ff60e90f9a1906ff84b5df04bf1be055481f13dca14ccc9a28b"
+    },
+    {
+      "original_path": "ui-validation-v0.12.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.12.json",
+      "sha256_before_move": "43895d37303163701bee3ec380a9eed198f272cc4040a16021bd58e349761792"
+    },
+    {
+      "original_path": "ui-validation-v0.13.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.13.json",
+      "sha256_before_move": "5c6c80fee7a4dec96cabf5ed1b205b3a5d2617085a0f4c4835a2be3d159f1617"
+    },
+    {
+      "original_path": "ui-validation-v0.14.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.14.json",
+      "sha256_before_move": "bd923a48b389708a75be03aba414feeb7c235b62ce936d51fa08c3e668a46dcb"
+    },
+    {
+      "original_path": "ui-validation-v0.15.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.15.json",
+      "sha256_before_move": "5660a2d001ebc71210413227e9cd493a764748b1cb51699967395cbf9d94fc55"
+    },
+    {
+      "original_path": "ui-validation-v0.6.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.6.json",
+      "sha256_before_move": "2effbc29dfb1a880103b9e4f38331f69f35acc15a0abc88da1e1874e70e32e75"
+    },
+    {
+      "original_path": "ui-validation-v0.7.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.7.json",
+      "sha256_before_move": "b0e4a6fe16bbc3b22113170a8e778f9bc108c232a3039c33c146809aaae8e0f9"
+    },
+    {
+      "original_path": "ui-validation-v0.8.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.8.json",
+      "sha256_before_move": "c704e54193175218c63ba2fe0f62dc3730ad218c3838b5bd7ad44a09fd307d72"
+    },
+    {
+      "original_path": "ui-validation-v0.9.json",
+      "current_path": "docs/validation/historical/ui/ui-validation-v0.9.json",
+      "sha256_before_move": "36ca763f05eba87dc7a36a22b10dff8c1f9d5cce498137277d4464c03d83c5a8"
+    },
+    {
+      "original_path": "unit-results.txt",
+      "current_path": "docs/validation/historical/unit/unit-results.txt",
+      "sha256_before_move": "4f18de3ec7bcf126e6b8f6121649590b02b021a45503dcf82d801a7d4e8aaecb"
+    },
+    {
+      "original_path": "unit-v0.10.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.10.txt",
+      "sha256_before_move": "e5c1afc3f192133d6cb423b3834a77a13e5fe1d1dcf8505e65ceb9f97a3bf373"
+    },
+    {
+      "original_path": "unit-v0.11.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.11.txt",
+      "sha256_before_move": "d817506ceb9bdd2b7229810c0975fbc9ccad5d05ca94be8c4ea3f8ba98d66ea7"
+    },
+    {
+      "original_path": "unit-v0.12.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.12.txt",
+      "sha256_before_move": "67babaea04a08242054f068e67fe0bdd0422da223138b1bba0ff4ffe9cf213bb"
+    },
+    {
+      "original_path": "unit-v0.13.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.13.txt",
+      "sha256_before_move": "8138098f7061b551cbab90bda1e36187137168d1d6d207cb23b7fa0d921f746e"
+    },
+    {
+      "original_path": "unit-v0.14.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.14.txt",
+      "sha256_before_move": "5fc2f993dfc738eb99fd41c100104fa372b24c450a58926aae42aec28bd65442"
+    },
+    {
+      "original_path": "unit-v0.15.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.15.txt",
+      "sha256_before_move": "1ea60599ba16104b27e1e7ee5efa302ba48c215f968bc202eb7fae42e62ecf0e"
+    },
+    {
+      "original_path": "unit-v0.16.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.16.txt",
+      "sha256_before_move": "ab071ccf9eaa4a33aa078f675e7f36e8b409191bc8e1916996c23c53677399fb"
+    },
+    {
+      "original_path": "unit-v0.17.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.17.txt",
+      "sha256_before_move": "2bd028e379a75a3c1e73d39b2814e75995108aa6750fa566a3fc984d7a1b191a"
+    },
+    {
+      "original_path": "unit-v0.18.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.18.txt",
+      "sha256_before_move": "a799d36393bf75a598fe2a79a9963a087b761053f70c505f713a617e156b3561"
+    },
+    {
+      "original_path": "unit-v0.6.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.6.txt",
+      "sha256_before_move": "c375122a2f7f3fd3c303c314312246f6e500041d48d2ea3de8d41f1659cff04b"
+    },
+    {
+      "original_path": "unit-v0.7.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.7.txt",
+      "sha256_before_move": "6f92fb3e1f6dd01e9e8d23668408c469a602432f740cd128110f9cdf6d57590a"
+    },
+    {
+      "original_path": "unit-v0.8.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.8.txt",
+      "sha256_before_move": "310ee07c463cdc6de3e0f1ac7143fa1d00c888d6d17506eedae3392595ad9852"
+    },
+    {
+      "original_path": "unit-v0.9.txt",
+      "current_path": "docs/validation/historical/unit/unit-v0.9.txt",
+      "sha256_before_move": "b76f10eaf8295d1ba8790cda56dc3b495ffbf1c171cbe309789148201376be20"
+    },
+    {
+      "original_path": "verification-v0.16.json",
+      "current_path": "docs/validation/historical/benchmarks/verification-v0.16.json",
+      "sha256_before_move": "2e3ad66818c0c4457e20fed5a3a33765cdfe88dfa130660f8ccb5c7b0dd7f42d"
+    },
+    {
+      "original_path": "verification-v0.17.json",
+      "current_path": "docs/validation/historical/benchmarks/verification-v0.17.json",
+      "sha256_before_move": "28ac0b64e95c27ef04ac1c4b4de19741c6d224e4674dff37d553c34a091564ce"
+    },
+    {
+      "original_path": "verification-v0.18.json",
+      "current_path": "docs/validation/historical/benchmarks/verification-v0.18.json",
+      "sha256_before_move": "f70f322688288cf607aac73223edcdbfde2d2723dee35ae258bd79d24c25e1a9"
+    },
+    {
+      "original_path": "verification-v0.19.json",
+      "current_path": "docs/validation/historical/benchmarks/verification-v0.19.json",
+      "sha256_before_move": "5b68ac1ec5eb5172c8ac2079e31c27d243b87b27471e4dfbfff0128c3b1679ff"
+    },
+    {
+      "original_path": "IMPORT-MANIFEST.json",
+      "current_path": "archive/import-v030/IMPORT-MANIFEST.json",
+      "sha256_before_move": "6a75ba1f7906413e756f13db8a687cc1217842ab701093c761072acea7510d6e"
+    },
+    {
+      "original_path": "README.md",
+      "current_path": "archive/README-history-through-mvp.md",
+      "sha256_before_move": "e7eb3785e752df2f5673d8610d2adf813cdacae6cf7a929438f32b2ae9aa712c"
+    }
+  ]
+}

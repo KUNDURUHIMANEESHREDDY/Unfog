@@ -41,3 +41,6 @@ research-run-*/
 # Operating system metadata
 .DS_Store
 Thumbs.db
+
+# Generated static preview (publish only its contents)
+/public-demo/
