@@ -1,0 +1,134 @@
+{
+  "scope": "Authored revision pairs; simulated explicit reviewer selections, real Edge and upstream Qwen",
+  "fixtureSha256": "be6edd8ea8f4bb5906d9d9a44ab7625542e0db53a7d30fe026317bfbf6958889",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "cases": [
+    {
+      "id": "SG01",
+      "passed": true,
+      "beforeMs": 1877,
+      "afterMs": 461,
+      "kinds": [
+        "scope-expansion",
+        "interpretation-review",
+        "open-decision"
+      ],
+      "riskCount": 10,
+      "pageErrors": []
+    },
+    {
+      "id": "SG02",
+      "passed": true,
+      "beforeMs": 695,
+      "afterMs": 423,
+      "partialPassed": true,
+      "kinds": [
+        "dependency-impact",
+        "scope-removal",
+        "open-decision"
+      ],
+      "riskCount": 10,
+      "pageErrors": []
+    },
+    {
+      "id": "SG03",
+      "passed": true,
+      "afterMs": 618,
+      "kinds": [
+        "unresolved-conflict",
+        "baseline-missing",
+        "open-decision",
+        "coverage-gap"
+      ],
+      "riskCount": 9,
+      "pageErrors": []
+    },
+    {
+      "id": "SG04",
+      "passed": true,
+      "afterMs": 464,
+      "kinds": [
+        "baseline-missing",
+        "interpretation-review",
+        "assumption-review",
+        "open-decision"
+      ],
+      "riskCount": 11,
+      "pageErrors": []
+    },
+    {
+      "id": "SG05",
+      "passed": true,
+      "beforeMs": 361,
+      "afterMs": 364,
+      "kinds": [
+        "scope-modification",
+        "open-decision"
+      ],
+      "riskCount": 7,
+      "pageErrors": []
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "successfulAnalyses": 8
+  },
+  "rawReportSha256": "7d40d7c4821ec2d225240820030d69797f4d32995c0c721143b90686abd2048c",
+  "redReportSha256": "c2e2d827de65aa8cb6250f0319587ceba0f8d380584f670dfb029ad24c98f876",
+  "redSummary": {
+    "passed": 0,
+    "total": 1,
+    "successfulAnalyses": 2
+  },
+  "redFailure": "Missing ScopeGuard tab",
+  "apiRed": "Missing endpoint returned 404 instead of rejecting cross-origin request with 403",
+  "runtimeAndTestSha256": {
+    "app.js": "6745453699afeeb9a9a9f8641464ea2c7c31833e2a1cec09300746ce878b42f7",
+    "index.html": "98395a54549a36edf2b037950e3467a1985266cd973711b178d4c3d375ab3d6b",
+    "server.js": "ce8c5d00fa7bd054f98cee2934251b53f37fb1865ac57a12df0f113a66e7d0d3",
+    "modules/scopeguard.cjs": "014f6afab300daa9c106a5ca3840d4263eef4f6c2ad445ed9b7c923bdc8d0438",
+    "modules/scopeguard-view.js": "70cb9ffb0a243d8389183cdfc4927cad2eefa4e2fe023be99551c745c8fd768b",
+    "modules/scopedna-view.js": "74ad792d111e1b4ce7b361302fcb0dd976ef0a06f12dbf5610601fd5d7469b09",
+    "modules/scopedna.cjs": "4fc78e9f3a8441d573b676b15a752dca047ba84e4498fa8759f4d16e1efb19f7",
+    "modules/clienttwin.cjs": "5b1ce18b8c1c1408bc3995397e5aa96ec026ce9f3d0e31f2e73b662f280bdbf5",
+    "modules/ambiguitylab.cjs": "2967271f33693729d9e8b8626ea5bdd353b9aa509a0514c92a041039cf978e05",
+    "modules/qwen-clause.cjs": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+    "tests/server.test.js": "969e7130306c00ecff6667af55414a02087ce3691348a8801011da5fee0912f2",
+    "tests/scopeguard.test.js": "c27750532cd340646344e487a29f109b0e9c83ce4bbad3bb59b136e28b973795",
+    "verification/mvp/build-static-demo.cjs": "f3384332fc35c080294fa68f15146ae07549d0379d96fb0ecc1024018be2c1c9",
+    "verification/scopeguard/test-browser.py": "e509eeb073654ee5b1ea8418cabb91c1e86df61b5d6ee0d51c9d2ad0268a117d",
+    "verification/scopeguard/fixtures.json": "be6edd8ea8f4bb5906d9d9a44ab7625542e0db53a7d30fe026317bfbf6958889"
+  },
+  "automatedTests": 224,
+  "staticBrowserChecks": 9,
+  "riskCards": 47,
+  "regressions": {
+    "scopedna": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 10
+    },
+    "clienttwin": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 6
+    },
+    "ambiguitylab": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 6,
+      "findings": 8
+    }
+  },
+  "regressionReportSha256": {
+    "scopedna": "30b7b19acba0a21220008be88afe167626b6bac16196b3c143ccb6077d953d6e",
+    "clienttwin": "512f2d979b71e61b3a81059594e6463b93cd1f0c735837ec9cef083c0f33eadb",
+    "ambiguitylab": "a1c7164e1e991a1dc47a170344e037c96b6cb73318f9c8e2b1fde94c53a1a681"
+  },
+  "approvalAutomation": "locked",
+  "independentAcceptance": false,
+  "publicDeploymentChanged": false,
+  "standaloneChanged": false,
+  "limitations": "Repeated authored development scenarios and simulated baseline reviewer selections, not human acceptance. Current and baseline evidence navigation and question copying/answer focus verified; actual clarification reanalysis in ScopeGuard, delayed response race, history restoration and failure-recovery lifecycle still need dedicated tests. ScopeGuard is local-only, manual on-demand, no persistence of risk output. Priority order is not calibrated severity."
+}

@@ -1,0 +1,88 @@
+{
+  "scope": "Five authored development scenarios, synthetic review selections, real upstream Qwen; not independent human acceptance",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "fixtureSha256": "be6edd8ea8f4bb5906d9d9a44ab7625542e0db53a7d30fe026317bfbf6958889",
+  "moduleHashes": {
+    "scopeguard.cjs": "014f6afab300daa9c106a5ca3840d4263eef4f6c2ad445ed9b7c923bdc8d0438",
+    "scopedna.cjs": "4fc78e9f3a8441d573b676b15a752dca047ba84e4498fa8759f4d16e1efb19f7",
+    "clienttwin.cjs": "5b1ce18b8c1c1408bc3995397e5aa96ec026ce9f3d0e31f2e73b662f280bdbf5",
+    "ambiguitylab.cjs": "2967271f33693729d9e8b8626ea5bdd353b9aa509a0514c92a041039cf978e05",
+    "qwen-clause.cjs": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+    "briefcompiler.js": "83a300639b462ca97f8f12f57ecb01d7144afa7f176538c1a1138e5ef3644f64"
+  },
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "successfulUpstreamAnalyses": 8,
+    "maxAssessmentMs": 12.58639999999832
+  },
+  "baseCommit": "b291ee608e4739088293f0a44dc13b50b15885e2",
+  "rawReportSha256": "d758ad5049bc16ab50f2f29e83bcd8e8102d236174245ef039ae0375f5d5ade9",
+  "targetedTests": 12,
+  "combinedTests": 223,
+  "initialRed": "Missing ScopeGuard module",
+  "cases": [
+    {
+      "id": "SG01",
+      "passed": true,
+      "kinds": [
+        "scope-expansion",
+        "interpretation-review",
+        "open-decision"
+      ],
+      "assessmentMs": 12.58639999999832,
+      "omitted": 0
+    },
+    {
+      "id": "SG02",
+      "passed": true,
+      "kinds": [
+        "dependency-impact",
+        "scope-removal",
+        "open-decision"
+      ],
+      "assessmentMs": 2.4755999999997584,
+      "omitted": 0,
+      "partialPassed": true
+    },
+    {
+      "id": "SG03",
+      "passed": true,
+      "kinds": [
+        "unresolved-conflict",
+        "baseline-missing",
+        "open-decision",
+        "coverage-gap"
+      ],
+      "assessmentMs": 3.5913999999993393,
+      "omitted": 0
+    },
+    {
+      "id": "SG04",
+      "passed": true,
+      "kinds": [
+        "baseline-missing",
+        "interpretation-review",
+        "assumption-review",
+        "open-decision"
+      ],
+      "assessmentMs": 0.775100000000748,
+      "omitted": 0
+    },
+    {
+      "id": "SG05",
+      "passed": true,
+      "kinds": [
+        "scope-modification",
+        "open-decision"
+      ],
+      "assessmentMs": 0.9234999999989668,
+      "omitted": 0
+    }
+  ],
+  "approvalAutomation": "locked",
+  "independentAcceptance": false,
+  "uiIntegrated": false,
+  "publicDeploymentChanged": false
+}

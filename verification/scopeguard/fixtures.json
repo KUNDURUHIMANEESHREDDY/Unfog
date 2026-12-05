@@ -1,0 +1,79 @@
+[
+  {
+    "id": "SG01",
+    "before": "Build a craft store website. Include search.",
+    "after": "Build a craft store website. Include search. Include online payments.",
+    "expect": [
+      "scope-expansion",
+      "open-decision"
+    ],
+    "forbid": [
+      "scope-removal",
+      "scope-modification",
+      "dependency-impact"
+    ],
+    "evidence": "Include online payments."
+  },
+  {
+    "id": "SG02",
+    "before": "Build a booking website. Include login. Include checkout. checkout depends on login.",
+    "review": [
+      "Build a booking website.",
+      "Include login.",
+      "Include checkout."
+    ],
+    "after": "Build a booking website. Include checkout.",
+    "expect": [
+      "scope-removal",
+      "dependency-impact"
+    ],
+    "forbid": [
+      "scope-expansion",
+      "scope-modification"
+    ],
+    "baselineEvidence": "checkout depends on login.",
+    "partial": true
+  },
+  {
+    "id": "SG03",
+    "after": "Build a rehearsal booking website. The deadline is 2027-06-12. The deadline is 2027-07-15.",
+    "expect": [
+      "baseline-missing",
+      "unresolved-conflict"
+    ],
+    "forbid": [
+      "scope-expansion",
+      "scope-removal",
+      "dependency-impact"
+    ]
+  },
+  {
+    "id": "SG04",
+    "after": "Build a museum catalogue website. Make it scalable. Assume the client supplies images.",
+    "expect": [
+      "baseline-missing",
+      "open-decision",
+      "assumption-review",
+      "interpretation-review"
+    ],
+    "forbid": [
+      "scope-expansion",
+      "scope-removal",
+      "unresolved-conflict"
+    ]
+  },
+  {
+    "id": "SG05",
+    "before": "Build an inventory dashboard. Budget is INR 18000.",
+    "after": "Build an inventory dashboard. Budget is INR 24000.",
+    "expect": [
+      "scope-modification"
+    ],
+    "forbid": [
+      "scope-expansion",
+      "scope-removal",
+      "dependency-impact"
+    ],
+    "evidence": "INR 24000"
+  }
+]

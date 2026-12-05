@@ -34,3 +34,28 @@ test('ScopeDNA local review and comparison require same-origin JSON and preserve
   assert.equal((await call(server,{method:'GET',url:'/modules/scopedna.cjs'})).status,404);
  }finally{await new Promise(r=>server.close(r));}
 });
+
+test('ScopeGuard loopback endpoint recomputes advisory findings and cannot approve',async()=>{
+ const {analyze,reviewOnly}=require('../engine'),{createBaseline}=require('../modules/scopedna.cjs'),port=18085;
+ const server=createServer({port,adapter:{async extract(){throw Error('No model call allowed');}}});
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});
+ const post=(body,other={})=>call(server,{url:'/api/scopeguard',body:JSON.stringify(body),...other});
+ try{
+  const b=analyze('Build a website. Include notifications.');
+  const baseline=createBaseline(b,{projectId:'p1',reviewedRecordIds:b.confirmed.map(r=>r.id),reviewedBy:'test-reviewer',reviewedAt:'2026-12-05T12:00:00Z'});
+  const input={action:'assess',brief:analyze('Build a website.'),options:{projectId:'p1',history:[baseline],completeRevision:true}};
+  assert.equal((await post(input,{origin:'https://evil.example'})).status,403);
+  assert.equal((await post(input,{host:'evil.example'})).status,403);
+  assert.equal((await post(input,{type:'text/plain'})).status,403);
+  const response=await post(input);assert.equal(response.status,200);
+  const result=JSON.parse(response.body);assert.equal(result.approvalAutomation,'locked');
+  assert(result.risks.some(r=>r.kind==='scope-removal'&&r.evidence.some(e=>e.source==='baseline')));
+  assert.equal((await post({...input,action:'approve'})).status,400);
+  assert.equal((await post({...input,options:{...input.options,projectId:'other'}})).status,400);
+  assert.equal((await post({...input,options:{...input.options,history:[{...baseline,fingerprint:'bad'}]}})).status,400);
+  const failed=await post({...input,brief:reviewOnly('Build a website.')});assert.equal(failed.status,200);
+  assert.equal(JSON.parse(failed.body).status,'unavailable');assert.deepEqual(JSON.parse(failed.body).risks,[]);
+  assert.equal((await call(server,{method:'GET',url:'/modules/scopeguard-view.js'})).status,200);
+  assert.equal((await call(server,{method:'GET',url:'/modules/scopeguard.cjs'})).status,404);
+ }finally{await new Promise(r=>server.close(r));}
+});

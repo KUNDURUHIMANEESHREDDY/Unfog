@@ -2,7 +2,7 @@
 // Local-only presentation. History follows workspace opt-in storage, never imported/exported review approvals.
 (function(root){
  let panel,ui,generation=0;
- const verified=new WeakMap();let invalidateRequest=()=>{};
+ const verified=new WeakMap();let invalidateRequest=()=>{},reviewContext=()=>null;
  function mount(helpers){
   ui=helpers;
   const button=ui.element('button','ScopeDNA');button.id='tab-scopedna';button.type='button';button.dataset.tab='scopedna';button.setAttribute('role','tab');button.setAttribute('aria-controls','scopedna');button.setAttribute('aria-selected','false');button.tabIndex=-1;
@@ -19,7 +19,7 @@
  }
  function render(r,project){
   if(!panel)return;
-  const epoch=++generation;invalidateRequest=()=>{};
+  const epoch=++generation;invalidateRequest=()=>{};reviewContext=()=>null;root.ScopeGuardView?.refresh();
   panel.replaceChildren(el('h3','ScopeDNA - Reviewed scope and revisions','section-title'),el('p','Reviewed baselines stay in this session unless workspace storage is enabled. Histories are not exported or imported. Comparisons propose changes; they never approve them. Save only requirements you have explicitly reviewed with the client. Reviewer name is self-declared, not authenticated.','small'));
   if(!r||!project)return;
   const sameView=()=>generation===epoch&&ui.getProject()===project&&ui.getResult()===r;
@@ -81,7 +81,8 @@
   changes.append(complete.label,mapping,compare,output);
   const matches=()=>mappingInputs.filter(x=>x.value).map(x=>({requirementId:x.dataset.sdMatch,recordId:x.value}));
   const uniqueMatches=()=>new Set(matches().map(x=>x.recordId)).size===matches().length;
-  function invalidate(){nonce++;comparison=null;output.replaceChildren();attest.input.checked=false;sync();}
+  reviewContext=()=>sameView()&&uniqueMatches()?{history,completeRevision:!!base&&complete.input.checked,matches:matches()}:null;
+  function invalidate(){nonce++;comparison=null;output.replaceChildren();attest.input.checked=false;sync();root.ScopeGuardView?.refresh();}
   let lastSource=r.source;
   invalidateRequest=()=>{if(!sameView()||ui.getSource()===lastSource)return;lastSource=ui.getSource();invalidate();status.textContent=ui.getSource()===r.source?'Recompare before advancing.':'Request changed. Analyze before comparing or reviewing.';};
   for(const x of mappingInputs)x.onchange=invalidate;
@@ -155,8 +156,8 @@
    finally{pending=false;complete.input.disabled=false;sync();}
   };
   if(history.length>=20)status.textContent='History limit reached; existing history remains available.';
-  sync();queueMicrotask(()=>{if(sameView())sync();});
+  sync();root.ScopeGuardView?.refresh();queueMicrotask(()=>{if(sameView())sync();});
  }
  function clear(project){if(project){delete project.sdHistory;delete project.sdHistoryInvalid;verified.delete(project);}}
- root.ScopeDNAView=Object.freeze({mount,render,clear,sourceChanged:()=>invalidateRequest()});
+ root.ScopeDNAView=Object.freeze({mount,render,clear,sourceChanged:()=>invalidateRequest(),reviewContext:()=>reviewContext()});
 })(globalThis);

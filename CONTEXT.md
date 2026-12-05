@@ -14,3 +14,6 @@
 - **Proposed scope change:** An addition, removal or modification awaiting explicit review against a baseline.
 - **Complete revision:** A replacement request explicitly designated as the full intended scope, not a partial clarification.
 - **Dependency candidate:** A source-supported relationship between requirements awaiting review.
+
+- **Scope risk finding:** An advisory, evidence-linked question about a potential scope change, conflict, dependency impact or review gap; not an approval decision or verified business impact.
+- **Dependency impact candidate:** A possible effect on a surviving dependent when its explicitly stated prerequisite changes; requires human verification.

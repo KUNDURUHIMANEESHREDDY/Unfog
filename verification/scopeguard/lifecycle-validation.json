@@ -1,0 +1,109 @@
+{
+  "scope": "Native Edge, real local Ollama; authored lifecycle scenarios",
+  "checks": [
+    {
+      "name": "Initial review and partial revision assessment",
+      "passed": true
+    },
+    {
+      "name": "Explicit baseline advancement removes previous expansion finding",
+      "passed": true
+    },
+    {
+      "name": "Actual clarification reanalysis clears resolved budget question without baseline mutation",
+      "passed": true
+    },
+    {
+      "name": "Project isolation and recomputation without additional inference",
+      "passed": true
+    },
+    {
+      "name": "Delayed real response rejected after switching projects",
+      "passed": true
+    },
+    {
+      "name": "Source edits clear findings and detached controls cannot act",
+      "passed": true
+    },
+    {
+      "name": "Opt-in restoration validates history and recomputes risks",
+      "passed": true
+    },
+    {
+      "name": "Real unavailable-model failure clears findings and preserves baseline",
+      "passed": true
+    },
+    {
+      "name": "Restored model recovers assessment and opt-out erases storage",
+      "passed": true
+    },
+    {
+      "name": "Zero browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "summary": {
+    "passed": 10,
+    "total": 10,
+    "apiRequests": 6,
+    "pageErrors": []
+  },
+  "baseCommit": "b291ee608e4739088293f0a44dc13b50b15885e2",
+  "automatedTests": 224,
+  "staticBrowserChecks": 9,
+  "regressionRun": "20261205-111039",
+  "regressions": {
+    "scopeguard": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 8
+    },
+    "scopedna": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 10
+    },
+    "clienttwin": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 6
+    },
+    "ambiguitylab": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 6,
+      "findings": 8
+    }
+  },
+  "reportSha256": {
+    "scopeguard": "adaa35aad80dd85c0a36a831cfdfdbc026c86300a68a2c845e959c78800d463d",
+    "scopedna": "a04596557634612cafbd32f599196b5f98cafad8fa22b6c13a33f8e759ac2a73",
+    "clienttwin": "5ae6dd54b92f5eac537a8e9af61955ebd09fa1ddfdcf519a96205b70c32246dc",
+    "ambiguitylab": "67063640e4025d62be2a7c14977d3406452c27ebfb3a7b54da6f3c56a6fb6346",
+    "lifecycle": "05c2afa8cf052b9d31d5b61647138f4b4b87fedb1cd6df3c304bca1e27f42a31"
+  },
+  "runtimeAndTestSha256": {
+    "app.js": "6745453699afeeb9a9a9f8641464ea2c7c31833e2a1cec09300746ce878b42f7",
+    "index.html": "98395a54549a36edf2b037950e3467a1985266cd973711b178d4c3d375ab3d6b",
+    "server.js": "ce8c5d00fa7bd054f98cee2934251b53f37fb1865ac57a12df0f113a66e7d0d3",
+    "modules/scopeguard.cjs": "014f6afab300daa9c106a5ca3840d4263eef4f6c2ad445ed9b7c923bdc8d0438",
+    "modules/scopeguard-view.js": "70cb9ffb0a243d8389183cdfc4927cad2eefa4e2fe023be99551c745c8fd768b",
+    "modules/scopedna-view.js": "74ad792d111e1b4ce7b361302fcb0dd976ef0a06f12dbf5610601fd5d7469b09",
+    "modules/scopedna.cjs": "4fc78e9f3a8441d573b676b15a752dca047ba84e4498fa8759f4d16e1efb19f7",
+    "modules/clienttwin.cjs": "5b1ce18b8c1c1408bc3995397e5aa96ec026ce9f3d0e31f2e73b662f280bdbf5",
+    "modules/ambiguitylab.cjs": "2967271f33693729d9e8b8626ea5bdd353b9aa509a0514c92a041039cf978e05",
+    "modules/qwen-clause.cjs": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+    "tests/server.test.js": "969e7130306c00ecff6667af55414a02087ce3691348a8801011da5fee0912f2",
+    "tests/scopeguard.test.js": "c27750532cd340646344e487a29f109b0e9c83ce4bbad3bb59b136e28b973795",
+    "verification/mvp/build-static-demo.cjs": "f3384332fc35c080294fa68f15146ae07549d0379d96fb0ecc1024018be2c1c9",
+    "verification/scopeguard/test-browser.py": "e509eeb073654ee5b1ea8418cabb91c1e86df61b5d6ee0d51c9d2ad0268a117d",
+    "verification/scopeguard/fixtures.json": "be6edd8ea8f4bb5906d9d9a44ab7625542e0db53a7d30fe026317bfbf6958889",
+    "verification/scopeguard/test-lifecycle.py": "825e774b421b3709dbbb8bd7bff1ae4eb2f38564e991c94826d70a8753e853d5"
+  },
+  "runtimeFixesRequired": false,
+  "approvalAutomation": "locked",
+  "independentAcceptance": false,
+  "publicDeploymentChanged": false,
+  "limitations": "Authored development cases and simulated review/clarification; not independent human approval. Delayed response test holds genuine server response at browser seam. One real unavailable-model failure included in six lifecycle model requests. No second-device or comprehensive security audit."
+}
