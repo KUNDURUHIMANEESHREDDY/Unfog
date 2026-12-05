@@ -261,3 +261,6 @@ See `verification/v029/` for a controlled frozen versus last-layer MiniLM experi
 
 ## v0.30 — independent annotation collection checkpoint
 Separate offline review tool, original-source collection form and blank manifest in `verification/v030/`. No human data obtained or generated; existing models, frontend and runtime unchanged. Tests cover source-span integrity and compatibility with the previous three-reviewer adjudication pipeline. See `verification/v030/README.md` for exact collection, review and validation steps. Approval-status training and ScopeGuard remain gated.
+
+## Verified MVP submission candidate (2026-12-05)
+See [MVP setup and deployment preparation](verification/mvp/README.md) and [release validation](verification/mvp/release-validation.json). This supersedes historical no-push notes for the authorized MVP consolidation. 158 automated tests, nine static browser checks and five repeated authored live Qwen workflows passed. The static public preview is explicitly rules-only; the local edition performs actual Qwen inference. No independent approval-status acceptance or public deployment. ScopeGuard remains gated.

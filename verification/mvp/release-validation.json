@@ -1,0 +1,67 @@
+{
+  "scope": "MVP release candidate on existing Windows machine; not independent acceptance or public deployment",
+  "base_commit": "69abe37e13d4db89d017b84fe77a091d7e4975de",
+  "model": "qwen3.5:0.8b",
+  "model_digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "fixture_sha256": "5c48d77ba9a1a7399b89756280e9c71e4d65c020a0aa3940b2742cf83ce7428b",
+  "live_report_sha256": "53cc1db9d4124b3d249ddce6575af48428f614a968a22b8462b710a8989c2f71",
+  "live": {
+    "functional_passed": 5,
+    "total": 5,
+    "initial": {
+      "expected": 16,
+      "matched": 16,
+      "confirmed": 16,
+      "forbidden": 0
+    },
+    "after_clarification": {
+      "expected": 21,
+      "matched": 21,
+      "confirmed": 21,
+      "forbidden": 0
+    },
+    "clarifications_confirmed": 5,
+    "live_successful_analyses": 10,
+    "median_wall_ms": 859.5,
+    "max_wall_ms": 2391,
+    "failure_recovery": null
+  },
+  "unit_tests": 158,
+  "static_browser": {
+    "scope": "static demo, real Edge loopback origin, not public HTTPS or live AI",
+    "passed": 9,
+    "checks": [
+      "no-login initial page and session-only default",
+      "example analysis, three decision classes, exact original source",
+      "questions and editable checklist",
+      "actual clipboard and Markdown export match edited draft",
+      "client clarification and reanalysis",
+      "injected mode cannot invoke AI; untrusted markup stays text",
+      "mobile overflow check",
+      "no external requests, no model API, no CSP violations or JS errors",
+      "CSP blocks explicit network fetch"
+    ],
+    "observed_requests": 4,
+    "page_errors": [],
+    "intentional_csp_probe": true
+  },
+  "runtime_sha256": {
+    "app.js": "5d5b8f88c090765f3238df992a674aec925f3eed9fc199b50d204a744d496415",
+    "engine.js": "2cfcae0e8c1ea67f889e92c5f1b8c4b6be569013bea0b2a854e7b91660913ea7",
+    "index.html": "11838c872812fadea515cf7da2a381152c84d88b23caada6cf43d20f39045b67",
+    "server.js": "05054780336c1e317d302fdb1c695fae8ce2685fd13c3b2aeb32d6e74c0893a1",
+    "modules/briefcompiler.js": "83a300639b462ca97f8f12f57ecb01d7144afa7f176538c1a1138e5ef3644f64",
+    "modules/qwen-clause.cjs": "0e3487c9276069f48b5f41581faccd7c30d3d4cc4a08e1fc44825074da7c617c",
+    "Unfog.html": "1e033c6d64db34c0d97631143f1f0a540b377c52a839e9868d840fbfb8d52274"
+  },
+  "static_files": {
+    "app.js": "7dfdfef80a464a8a54a0727191033ee144b935a1c1534cba60a5097fe138bf01",
+    "engine.js": "2cfcae0e8c1ea67f889e92c5f1b8c4b6be569013bea0b2a854e7b91660913ea7",
+    "index.html": "e72ffced32ab9433119e1fac4a968c9c73c302d12cc8c3dad5afd82f4fd8b2f1",
+    "modules/briefcompiler.js": "83a300639b462ca97f8f12f57ecb01d7144afa7f176538c1a1138e5ef3644f64"
+  },
+  "zip_sha256": "02bf8c604b6ee37245c09f5f715e861ffa1f7757acb44be5a0e57e037cbc23b7",
+  "zip_bytes": 59135,
+  "scopeguard_locked": true,
+  "public_deployment": false
+}

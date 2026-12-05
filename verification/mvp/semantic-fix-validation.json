@@ -1,0 +1,94 @@
+﻿{
+    "scope":  "Bounded adapter fix; original regression and new assistant-authored cases; not independent approval acceptance",
+    "red":  "3 failed, 2 passed",
+    "green":  "5 passed",
+    "combined_unit_tests":  154,
+    "runs":  [
+                 {
+                     "run":  "Unfog-live-workflow-fixed-20261205",
+                     "scope":  "actual Edge -\u003e actual Node API -\u003e installed local Ollama; authored functional fixtures, not independent semantic gold",
+                     "commit":  "69abe37e13d4db89d017b84fe77a091d7e4975de",
+                     "model":  "qwen3.5:0.8b",
+                     "digest":  "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+                     "runtime_sha256":  {
+                                            "app.js":  "5d5b8f88c090765f3238df992a674aec925f3eed9fc199b50d204a744d496415",
+                                            "engine.js":  "0bc399913924f9faaa50a3662ac63359a8d8e8b1877b7673fb4c898b2407ae09",
+                                            "index.html":  "11838c872812fadea515cf7da2a381152c84d88b23caada6cf43d20f39045b67",
+                                            "server.js":  "05054780336c1e317d302fdb1c695fae8ce2685fd13c3b2aeb32d6e74c0893a1",
+                                            "modules/qwen-clause.cjs":  "f4caec716083111d975c00d93d88c063506b22ef1dafb4d746a11f9e6d1e726f"
+                                        },
+                     "fixture_sha256":  "b978fcb8931318418e175521a2d1349fd8452a48ae3565731748e93145674617",
+                     "report_sha256":  "90b35c0cda3172df818a3a20394e2e076d84a23b4bb94e798b6082b87ceed065",
+                     "summary":  {
+                                     "functional_passed":  6,
+                                     "total":  6,
+                                     "initial":  {
+                                                     "expected":  16,
+                                                     "matched":  16,
+                                                     "confirmed":  16,
+                                                     "forbidden":  0
+                                                 },
+                                     "after_clarification":  {
+                                                                 "expected":  16,
+                                                                 "matched":  16,
+                                                                 "confirmed":  23,
+                                                                 "forbidden":  0
+                                                             },
+                                     "clarifications_confirmed":  6,
+                                     "live_successful_analyses":  12,
+                                     "median_wall_ms":  805.0,
+                                     "max_wall_ms":  9641,
+                                     "failure_recovery":  true
+                                 },
+                     "failure_recovery":  {
+                                              "passed":  true,
+                                              "http":  503,
+                                              "cause":  "real Ollama uninstalled model tag; no model mock or global service interruption"
+                                          }
+                 },
+                 {
+                     "run":  "Unfog-live-workflow-unseen-20261205",
+                     "scope":  "actual Edge -\u003e actual Node API -\u003e installed local Ollama; authored functional fixtures, not independent semantic gold",
+                     "commit":  "69abe37e13d4db89d017b84fe77a091d7e4975de",
+                     "model":  "qwen3.5:0.8b",
+                     "digest":  "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+                     "runtime_sha256":  {
+                                            "app.js":  "5d5b8f88c090765f3238df992a674aec925f3eed9fc199b50d204a744d496415",
+                                            "engine.js":  "0bc399913924f9faaa50a3662ac63359a8d8e8b1877b7673fb4c898b2407ae09",
+                                            "index.html":  "11838c872812fadea515cf7da2a381152c84d88b23caada6cf43d20f39045b67",
+                                            "server.js":  "05054780336c1e317d302fdb1c695fae8ce2685fd13c3b2aeb32d6e74c0893a1",
+                                            "modules/qwen-clause.cjs":  "f4caec716083111d975c00d93d88c063506b22ef1dafb4d746a11f9e6d1e726f"
+                                        },
+                     "fixture_sha256":  "65a427a19ee894872a71817f84fa34cf0e91acc658f853dd6f972268615f955d",
+                     "report_sha256":  "7fe2a39102e88632b5b07308bebff24f7c20ffd15c397395da16b343ac69d3b0",
+                     "summary":  {
+                                     "functional_passed":  6,
+                                     "total":  6,
+                                     "initial":  {
+                                                     "expected":  16,
+                                                     "matched":  16,
+                                                     "confirmed":  16,
+                                                     "forbidden":  0
+                                                 },
+                                     "after_clarification":  {
+                                                                 "expected":  16,
+                                                                 "matched":  16,
+                                                                 "confirmed":  23,
+                                                                 "forbidden":  0
+                                                             },
+                                     "clarifications_confirmed":  6,
+                                     "live_successful_analyses":  12,
+                                     "median_wall_ms":  782.0,
+                                     "max_wall_ms":  1718,
+                                     "failure_recovery":  true
+                                 },
+                     "failure_recovery":  {
+                                              "passed":  true,
+                                              "http":  503,
+                                              "cause":  "real Ollama uninstalled model tag; no model mock or global service interruption"
+                                          }
+                 }
+             ],
+    "after_clarification_caveat":  "Scorer matches original expectations only; 23 confirmations vs 16 original + 6 expected clarifications in each run; extra confirmation not independently adjudicated",
+    "scopeguard_locked":  true
+}

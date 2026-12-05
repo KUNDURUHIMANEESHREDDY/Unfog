@@ -1,0 +1,61 @@
+﻿{
+    "scope":  "Same five assistant-authored pilot cases; not independent acceptance",
+    "fixture_sha256":  "5c48d77ba9a1a7399b89756280e9c71e4d65c020a0aa3940b2742cf83ce7428b",
+    "model":  "qwen3.5:0.8b",
+    "digest":  "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "before_report_sha256":  "32a4c61c74f286e7e049de197c2bd59a18da5e7c26e4ad923003640b6e76d305",
+    "after_report_sha256":  "1b86855eac2804fd911bcf004c2d3e864719e8a979556afa415aa4b36d004800",
+    "before":  {
+                   "functional_passed":  5,
+                   "total":  5,
+                   "initial":  {
+                                   "expected":  16,
+                                   "matched":  16,
+                                   "confirmed":  16,
+                                   "forbidden":  0
+                               },
+                   "after_clarification":  {
+                                               "expected":  21,
+                                               "matched":  21,
+                                               "confirmed":  23,
+                                               "forbidden":  0
+                                           },
+                   "clarifications_confirmed":  5,
+                   "live_successful_analyses":  10,
+                   "median_wall_ms":  859.0,
+                   "max_wall_ms":  8968,
+                   "failure_recovery":  null
+               },
+    "after":  {
+                  "functional_passed":  5,
+                  "total":  5,
+                  "initial":  {
+                                  "expected":  16,
+                                  "matched":  16,
+                                  "confirmed":  16,
+                                  "forbidden":  0
+                              },
+                  "after_clarification":  {
+                                              "expected":  21,
+                                              "matched":  21,
+                                              "confirmed":  21,
+                                              "forbidden":  0
+                                          },
+                  "clarifications_confirmed":  5,
+                  "live_successful_analyses":  10,
+                  "median_wall_ms":  859.5,
+                  "max_wall_ms":  2297,
+                  "failure_recovery":  null
+              },
+    "runtime_sha256":  {
+                           "app.js":  "5d5b8f88c090765f3238df992a674aec925f3eed9fc199b50d204a744d496415",
+                           "engine.js":  "2cfcae0e8c1ea67f889e92c5f1b8c4b6be569013bea0b2a854e7b91660913ea7",
+                           "index.html":  "11838c872812fadea515cf7da2a381152c84d88b23caada6cf43d20f39045b67",
+                           "server.js":  "05054780336c1e317d302fdb1c695fae8ce2685fd13c3b2aeb32d6e74c0893a1",
+                           "modules/qwen-clause.cjs":  "0e3487c9276069f48b5f41581faccd7c30d3d4cc4a08e1fc44825074da7c617c"
+                       },
+    "red":  "3 failed; 1 control passed",
+    "green":  "4 passed",
+    "combined_unit_tests":  158,
+    "scopeguard_locked":  true
+}

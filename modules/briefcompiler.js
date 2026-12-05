@@ -13,6 +13,11 @@ const fields=[
 const vague=[['Design expectations',/\b(?:modern|clean|premium|professional|beautiful|intuitive|user-friendly|sleek|simple|minimalist)\b/gi,'Which design references, brand guidelines or accessibility standards should we follow?'],['Delivery timing',/\b(?:ASAP|urgent(?:ly)?|soon|quickly|fast turnaround|next week|tomorrow|end of (?:the )?(?:week|month))\b/gi,'What exact deadline and timezone should we use?'],['Performance expectations',/\b(?:fast|scalable|high performance|efficient|seamless|robust|secure)\b/gi,'What measurable performance, capacity or security requirements apply?'],['Scope uncertainty',/\b(?:maybe|possibly|perhaps|if possible|not sure|etc\.?|some features|anything else|as needed|TBD|flexible|affordable)\b/gi,'Which of these possible expectations should become explicit requirements?']];
 
 const allowed = new Set([...fields,...vague].map(([field])=>field));
+// Only standalone, known document labels are structural. Never discard
+// substantive text after a colon or unknown headings.
+function isStructuralHeading(text){
+ return typeof text==='string'&&/^(?:#{1,6}\s+)?(?:client clarification|original request|project brief|requirements|features|deliverables|scope|budget|deadline|acceptance criteria)\s*:\s*$/i.test(text.normalize('NFKC').trim());
+}
 function validateInput(source){
  if(typeof source!=='string'||!source.trim())throw Error('Paste a client request first.');
  if(source.length>20000)throw Error('Please keep the request under 20,000 characters.');
@@ -44,5 +49,5 @@ function extract(source){
  for(const [field,pattern,q] of vague)for(const m of source.matchAll(pattern))add('unclear',field,m,q);
  return records;
 }
-const api={extract,validateRecord,validateInput,uncertain,fields};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BriefCompiler=api;
+const api={extract,validateRecord,validateInput,uncertain,fields,isStructuralHeading};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BriefCompiler=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

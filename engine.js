@@ -7,7 +7,7 @@ const extras=[['Catalogue scope',/\b(?:e-commerce|store|catalogue|catalog|checko
 function analyze(input, semantic=null){
  compiler.validateInput(input);
  const source=input, records=[], seen=new Set();
- function add(status,field,evidence,question,start=null){const key=[status,field,evidence?.toLowerCase()].join('|');if(seen.has(key))return;seen.add(key);if(evidence!==null && source.slice(start,start+evidence.length)!==evidence)throw Error('Invalid evidence');records.push({id:`R${records.length+1}`,status,field,evidence,span:start===null?null:[start,start+evidence.length],question:status==='confirmed'?null:question});}
+ function add(status,field,evidence,question,start=null){if(evidence!==null&&source.slice(start,start+evidence.length)!==evidence)throw Error('Invalid evidence');if(compiler.isStructuralHeading(evidence))return;const key=[status,field,evidence?.toLowerCase()].join('|');if(seen.has(key))return;seen.add(key);records.push({id:`R${records.length+1}`,status,field,evidence,span:start===null?null:[start,start+evidence.length],question:status==='confirmed'?null:question});}
  // BriefCompiler owns extraction and evidence validation; downstream aggregation is unchanged.
  for(const record of (semantic===null?compiler.extract(source):semantic))add(record.status,record.field,record.evidence,record.question,record.span[0]);
  for(const [field,trigger,explicit,q] of extras){if(!trigger.test(source))continue;if(semantic!==null){if(!records.some(r=>r.field===field))add('missing',field,null,q);continue;}const m=source.match(explicit);if(m&&!compiler.uncertain(source,m))add('confirmed',field,m[0],q,m.index);else if(m)add('unclear',field,m[0],q,m.index);else add('missing',field,null,q);}

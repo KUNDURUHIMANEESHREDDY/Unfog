@@ -1,0 +1,45 @@
+﻿{
+    "scope":  "actual Edge -\u003e actual Node API -\u003e installed local Ollama; authored functional fixtures, not independent semantic gold",
+    "commit":  "69abe37e13d4db89d017b84fe77a091d7e4975de",
+    "model":  "qwen3.5:0.8b",
+    "digest":  "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "fixture_sha256":  "b978fcb8931318418e175521a2d1349fd8452a48ae3565731748e93145674617",
+    "raw_report_sha256":  "c42b2f255e65e4a2a7764b441ff22a7fd5e6a73718521df8ba7e4e3374ad8500",
+    "runtime_sha256":  {
+                           "app.js":  "5d5b8f88c090765f3238df992a674aec925f3eed9fc199b50d204a744d496415",
+                           "engine.js":  "0bc399913924f9faaa50a3662ac63359a8d8e8b1877b7673fb4c898b2407ae09",
+                           "index.html":  "11838c872812fadea515cf7da2a381152c84d88b23caada6cf43d20f39045b67",
+                           "server.js":  "05054780336c1e317d302fdb1c695fae8ce2685fd13c3b2aeb32d6e74c0893a1",
+                           "modules/qwen-clause.cjs":  "621d1f993a43771b1d1834384878b8c97c256880a1b1909927f0e5d13ee3d2b4"
+                       },
+    "summary":  {
+                    "functional_passed":  6,
+                    "total":  6,
+                    "initial":  {
+                                    "expected":  16,
+                                    "matched":  15,
+                                    "confirmed":  16,
+                                    "forbidden":  1
+                                },
+                    "after_clarification":  {
+                                                "expected":  16,
+                                                "matched":  15,
+                                                "confirmed":  22,
+                                                "forbidden":  1
+                                            },
+                    "clarifications_confirmed":  5,
+                    "live_successful_analyses":  12,
+                    "median_wall_ms":  788.5,
+                    "max_wall_ms":  9687,
+                    "failure_recovery":  true
+                },
+    "failure_recovery":  {
+                             "passed":  true,
+                             "http":  503,
+                             "cause":  "real Ollama uninstalled model tag; no model mock or global service interruption"
+                         },
+    "automated_tests":  149,
+    "independent_acceptance":  false,
+    "runtime_changed":  false,
+    "deployment":  false
+}
