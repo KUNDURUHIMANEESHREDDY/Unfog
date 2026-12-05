@@ -8,8 +8,6 @@ Unfog helps freelancers and software teams clarify deliverables, requirements an
 
 > **MVP:** Public rule-based preview is live. Local AI runs Qwen through Ollama. Extracted requirements are candidates for human review, not client approval. ScopeGuard and other proposed engines are not integrated.
 
-![Unfog public preview of the brief-review workspace](docs/deployment/public-demo-screenshot.png)
-
 ## Features
 
 - Paste a request and preserve its exact wording.
@@ -117,3 +115,12 @@ ScopeGuard remains locked pending at least 100 independently adjudicated full br
 CodeAstra India 2026, BriefReady challenge, Team Outlier (solo). Significant ChatGPT-assisted development, testing and documentation. Prior prototype work predates the Round 2 window; organiser eligibility confirmation and judge-accessible source access remain pending. See [submission review materials](docs/submission/README.md). History is preserved; no final submission filed.
 
 Engineering instructions: [AGENTS.md](AGENTS.md). Review third-party licenses before redistributing research data or model artifacts.
+
+## Screenshots
+
+<details>
+<summary>View application screenshot</summary>
+
+![Unfog public preview of the brief-review workspace](docs/deployment/public-demo-screenshot.png)
+
+</details>
