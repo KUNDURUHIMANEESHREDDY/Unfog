@@ -23,4 +23,4 @@ Next.js/FastAPI plans simplified to dependency-light JavaScript and Node/Ollama.
 ## Contribution and integrity
 Solo participant, Team Outlier: project direction, design decisions, review, integration and submission responsibility. Significant ChatGPT-assisted engineering, code generation, testing, research and documentation. Existing prototype and research predate Round 2. Preserve history, disclose pre-window work and obtain organiser eligibility confirmation. Judge-accessible repository access pending. No primary interviews or independent human annotations completed. No submission filed.
 
-Basis: organiser selection email (4 December 2026), BriefReady Problem Statement and General Rules, Round 1 proposal, release e44d9ba and deployment verification. Exact five-page review PDF pending transfer.
+Basis: organiser selection email (4 December 2026), BriefReady Problem Statement and General Rules, Round 1 proposal, release e44d9ba and deployment verification. [Original five-page review PDF](Unfog_Round_2_MVP_Report.pdf).

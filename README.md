@@ -4,7 +4,7 @@
 
 Unfog helps freelancers and software teams clarify deliverables, requirements and open decisions before committing to scope. It preserves the original request and produces an editable draft, a checklist and client questions.
 
-[Live demo](https://unfog-briefready.onrender.com) | [Local AI setup](verification/mvp/README.md) | [Deployment](docs/deployment/README.md) | [Validation](verification/mvp/release-validation.json) | [Round 2 materials](docs/submission/README.md)
+[Live demo](https://unfog-briefready.onrender.com) | [Local AI setup](verification/mvp/README.md) | [Deployment](docs/deployment/README.md) | [Validation](verification/mvp/release-validation.json) | [Round 2 materials](docs/submission/README.md) | [MVP report (PDF)](docs/submission/Unfog_Round_2_MVP_Report.pdf)
 
 > **MVP:** Public rule-based preview is live. Local AI runs Qwen through Ollama. Extracted requirements are candidates for human review, not client approval. ScopeGuard and other proposed engines are not integrated.
 
