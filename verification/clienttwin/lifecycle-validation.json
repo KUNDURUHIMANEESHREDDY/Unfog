@@ -1,0 +1,48 @@
+{
+  "scope": "Native Edge, real local Ollama; authored lifecycle scenarios",
+  "checks": [
+    {
+      "name": "Session-only reload clears advisory and source",
+      "passed": true
+    },
+    {
+      "name": "Project switching isolates advisory and requires no inference",
+      "passed": true
+    },
+    {
+      "name": "Opt-in reload restores two projects and recomputes advisory",
+      "passed": true
+    },
+    {
+      "name": "Cross-tab write pauses persistence without corrupting advisory",
+      "passed": true
+    },
+    {
+      "name": "Opt-out erases persisted workspace and reload clears advisory",
+      "passed": true
+    },
+    {
+      "name": "Real unavailable model removes stale advisory and confirms nothing",
+      "passed": true
+    },
+    {
+      "name": "Real model recovery regenerates advisory and reset clears it",
+      "passed": true
+    },
+    {
+      "name": "Zero browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "summary": {
+    "passed": 8,
+    "total": 8,
+    "apiRequests": 6,
+    "pageErrors": []
+  },
+  "rawReportSha256": "3e0d4ab9246add5a4d831cc21c34bf13134de914b26c8b17b3bda44dd0847d41",
+  "initialHarnessIssue": "Non-Qwen test tag rejected before server startup; corrected to valid uninstalled Qwen tag. No production change.",
+  "independentAcceptance": false,
+  "publicDeploymentChanged": false
+}

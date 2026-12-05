@@ -1,0 +1,73 @@
+{
+  "scope": "Repeated authored fixtures, real Edge/Node/Ollama; deterministic ClientTwin; not independent acceptance",
+  "fixtureSha256": "9d3b515cc8a9db7f8dc388de3e7333df76982963ea27da9ce309c3877049d726",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "cases": [
+    {
+      "id": "CT01",
+      "passed": true,
+      "modelMs": 677,
+      "advisories": 8,
+      "pageErrors": []
+    },
+    {
+      "id": "CT02",
+      "passed": true,
+      "modelMs": 562,
+      "advisories": 8,
+      "pageErrors": []
+    },
+    {
+      "id": "CT03",
+      "passed": true,
+      "modelMs": 532,
+      "advisories": 8,
+      "pageErrors": []
+    },
+    {
+      "id": "CT04",
+      "passed": true,
+      "modelMs": 454,
+      "advisories": 5,
+      "clarificationMs": 588,
+      "clarificationPassed": true,
+      "pageErrors": []
+    },
+    {
+      "id": "CT05",
+      "passed": true,
+      "modelMs": 465,
+      "advisories": 7,
+      "pageErrors": []
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "successfulAnalyses": 6
+  },
+  "redSummary": {
+    "passed": 0,
+    "total": 5,
+    "successfulAnalyses": 5
+  },
+  "redFailure": "Missing ClientTwin tab after real model analysis",
+  "redReportSha256": "4e04942a7e889276dcf2eb39432515782e575929f6bbf3f7524d3e2c813483f7",
+  "greenReportSha256": "1423e340add9561ed74cc948dd4d418e8d52549ae9d0fb2a0a573c5809d684f4",
+  "runtimeAndTestSha256": {
+    "app.js": "a480b0df8e45ab1b18df718bf0989455e4d4b38a0e46f954218d43df4b8447df",
+    "index.html": "f91fbf88a407e9f4b23445903c396c22972efd77e74e0afdbcc7d07bf0b5bc51",
+    "server.js": "12ecb75dadce9963f8e4157b05fb8ad35df89cceb23ae7b448502844d9f405b9",
+    "modules/clienttwin.cjs": "5b1ce18b8c1c1408bc3995397e5aa96ec026ce9f3d0e31f2e73b662f280bdbf5",
+    "modules/qwen-clause.cjs": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+    "verification/mvp/build-static-demo.cjs": "6f7e429957586d6062945a16b217d2debf8c2b08d4c0f81ea66658c87e980e41",
+    "verification/clienttwin/test-browser.py": "a2125d9747251d10ee327d600330b9b81da7f6141ab3c37b08de29714fe024df",
+    "verification/clienttwin/fixtures.json": "9d3b515cc8a9db7f8dc388de3e7333df76982963ea27da9ce309c3877049d726"
+  },
+  "automatedTests": 174,
+  "staticBrowserChecks": 9,
+  "publicDeploymentChanged": false,
+  "standaloneChanged": false,
+  "independentAcceptance": false,
+  "limitations": "Same five authored cases. One actual budget clarification reanalysis; other four exercised source jump, question copying and answer focus without inventing answers. Separate browser context per case, no independent human acceptance or second-machine verification. Local-only ClientTwin, deterministic advisory not additional AI inference."
+}

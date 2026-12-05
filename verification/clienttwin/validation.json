@@ -1,0 +1,63 @@
+{
+  "scope": "Five newly authored development cases; real upstream Qwen, deterministic ClientTwin; not independent human validation",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "fixtureSha256": "9d3b515cc8a9db7f8dc388de3e7333df76982963ea27da9ce309c3877049d726",
+  "moduleSha256": "caba5abdccf8b819dc66b17bb3d3c1ac869c5c320341b0d951e080cd6f7b86cf",
+  "adapterSha256": "0e3487c9276069f48b5f41581faccd7c30d3d4cc4a08e1fc44825074da7c617c",
+  "summary": {
+    "passed": 4,
+    "total": 5,
+    "successfulUpstreamAnalyses": 6,
+    "advisoryDecisions": 35,
+    "maxSimulationMs": 2.301499999999578,
+    "clarificationPassed": true
+  },
+  "baseCommit": "60d5ccfe622f0e3b9212081482e59566e17f7ca9",
+  "rawReportSha256": "92b19431f55018c07ee066d7386a5bdd403c1f6190ef085cef0f51ed2caa67e3",
+  "targetedTests": 12,
+  "combinedTests": 170,
+  "cases": [
+    {
+      "id": "CT01",
+      "passed": true,
+      "modelMs": 9614,
+      "simulationMs": 2.301499999999578,
+      "manualReviewCount": 0
+    },
+    {
+      "id": "CT02",
+      "passed": true,
+      "modelMs": 423,
+      "simulationMs": 0.7985000000007858,
+      "manualReviewCount": 0
+    },
+    {
+      "id": "CT03",
+      "passed": true,
+      "modelMs": 494,
+      "simulationMs": 0.8816999999999098,
+      "manualReviewCount": 2
+    },
+    {
+      "id": "CT04",
+      "passed": true,
+      "modelMs": 439,
+      "simulationMs": 0.064700000000812,
+      "manualReviewCount": 0,
+      "clarificationPassed": true
+    },
+    {
+      "id": "CT05",
+      "passed": false,
+      "modelMs": 508,
+      "simulationMs": 0.16719999999986612,
+      "manualReviewCount": 3,
+      "error": "Expected advisory decision missing"
+    }
+  ],
+  "blocker": "CT05: live upstream Qwen classified Make it scalable. as a confirmed Deliverable; ClientTwin intentionally consumes only unresolved decisions. Diagnostic repeated the classification. No adapter changes or tuning.",
+  "uiIntegrated": false,
+  "publicDeployment": false,
+  "independentAcceptance": false
+}

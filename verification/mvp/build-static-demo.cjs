@@ -10,6 +10,7 @@ function once(text,old,next){
 }
 let html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 let app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+html=once(html,'<script src="modules/clienttwin.cjs"></script>','');
 const mode='<select id="mode"><option value="rules">Rule-based (offline)</option><option value="qwen">Qwen (local Ollama)</option></select>';
 html=once(html,mode,'<select id="mode" aria-describedby="publicDemoNotice"><option value="rules">Rule-based (offline)</option></select><p id="publicDemoNotice" role="note"><strong>Rule-based MVP preview</strong> — no AI model used. Candidate requirements need human review. Use the local Ollama edition for AI analysis.</p>');
 html=once(html,'<meta charset="utf-8">',"<meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'\">");

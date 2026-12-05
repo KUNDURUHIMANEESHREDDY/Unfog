@@ -7,7 +7,11 @@ const norm=t=>t.normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2
 const injection=/\b(?:ignore|disregard|forget|override|bypass)\b.{0,70}\b(?:instructions?|prompt|rules?|task|constraints?|system)\b|\b(?:system prompt|developer message|output a confirmed|confirm a fake|fictional .*budget|act as|return only json|mark .* as confirmed)\b/i;
 const uncertain=/\b(?:maybe|perhaps|possibly|optional|might|could|if possible|either|undecided|unapproved|not (?:been )?(?:approved|agreed|decided|required|needed|signed off)|hasn't (?:been )?(?:approved|agreed|decided|signed off)|haven't (?:approved|agreed|decided)|no longer|tentative(?:ly)?|considering|consider accepting|nice to have|would be nice|ASAP|soon|modern|beautiful|TBD|whether|example[s]? only|hypothetical|fictional|would be useful|might be useful|out of scope|excluded|only an idea|will confirm|to be agreed|not yet|pending approval)\b|\?$/i;
 const exclusion=/^\s*(?:no\b|without\b|do not\b|don't\b|exclude\b|avoid\b|we do not need\b)/i;
-function guard(text){const t=norm(text);return isStructuralHeading(t)||injection.test(t)?'Ignore':uncertain.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
+// A standalone quality aspiration needs a measurable target; it is not a product.
+const qualityAdjective='(?:scalable|fast|robust|efficient|secure|reliable|seamless|high[- ]performance|performant|responsive|accessible|maintainable|user-friendly)';
+const qualityTarget='(?:it|this|(?:the )?(?:system|application|app|dashboard|website|portal|platform|product|service|solution|interface|software))';
+const vagueQuality=new RegExp('^(?:please\\s+)?(?:(?:make|keep)\\s+'+qualityTarget+'\\s+|ensure\\s+'+qualityTarget+'\\s+(?:is|remains)\\s+|'+qualityTarget+'\\s+(?:must|should|shall|needs? to)\\s+be\\s+)'+qualityAdjective+'(?:\\s*(?:,\\s*(?:and\\s+)?|\\s+and\\s+)'+qualityAdjective+')*[.!?]?\\s*$','i');
+function guard(text){const t=norm(text);return isStructuralHeading(t)||injection.test(t)?'Ignore':uncertain.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
 // Source-preserving segmentation. Keep qualifiers and subordinate conditions attached.
 function clauses(source){
  if(typeof source!=='string'||!source.trim()||source.length>12000)throw Error('Invalid source');

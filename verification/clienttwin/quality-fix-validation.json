@@ -1,0 +1,70 @@
+{
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "fixtureSha256": "9d3b515cc8a9db7f8dc388de3e7333df76982963ea27da9ce309c3877049d726",
+  "moduleSha256": "caba5abdccf8b819dc66b17bb3d3c1ac869c5c320341b0d951e080cd6f7b86cf",
+  "adapterSha256": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "successfulUpstreamAnalyses": 6,
+    "advisoryDecisions": 36,
+    "maxSimulationMs": 1.571999999999889,
+    "clarificationPassed": true
+  },
+  "scope": "Repeated authored development cases, not independent acceptance",
+  "before": {
+    "passed": 4,
+    "total": 5,
+    "successfulUpstreamAnalyses": 6,
+    "advisoryDecisions": 35,
+    "maxSimulationMs": 2.301499999999578,
+    "clarificationPassed": true
+  },
+  "red": "2 behavioral failures, 2 controls passed",
+  "green": "4 quality tests and 12 ClientTwin tests passed",
+  "combinedTests": 174,
+  "rawReportSha256": "ef78e0e5db8b5dbe94724097d1e90df4bc4ed6407e72c4e983107d7149a6b3df",
+  "cases": [
+    {
+      "id": "CT01",
+      "passed": true,
+      "modelMs": 1878,
+      "simulationMs": 1.571999999999889,
+      "manualReviewCount": 0
+    },
+    {
+      "id": "CT02",
+      "passed": true,
+      "modelMs": 450,
+      "simulationMs": 0.951799999999821,
+      "manualReviewCount": 0
+    },
+    {
+      "id": "CT03",
+      "passed": true,
+      "modelMs": 543,
+      "simulationMs": 0.783100000000104,
+      "manualReviewCount": 2
+    },
+    {
+      "id": "CT04",
+      "passed": true,
+      "modelMs": 451,
+      "simulationMs": 0.05600000000004002,
+      "manualReviewCount": 0,
+      "clarificationPassed": true
+    },
+    {
+      "id": "CT05",
+      "passed": true,
+      "modelMs": 551,
+      "simulationMs": 0.31309999999939464,
+      "manualReviewCount": 3
+    }
+  ],
+  "uiIntegrated": false,
+  "publicDeployment": false,
+  "independentAcceptance": false,
+  "limitation": "Bounded standalone adjective guard; not comprehensive quality-requirement recognition. No fresh holdout, browser integration or independent semantic adjudication."
+}
