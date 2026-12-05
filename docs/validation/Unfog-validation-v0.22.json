@@ -1,0 +1,105 @@
+{
+  "version": "0.22-candidate",
+  "status": "experimental failed live acceptance; not promoted",
+  "implemented": [
+    "five-axis structured admission schema and deterministic policy",
+    "bounded full-parent recovery subject to same gate and final reconciliation",
+    "opt-in server wiring with existing review-only failure behavior",
+    "frozen full-brief acceptance runner with per-case checkpoint and model/source hashes"
+  ],
+  "tests": {
+    "unit": {
+      "passed": 106,
+      "total": 106,
+      "new": 17
+    },
+    "main_browser": "passed; mocked API and clipboard",
+    "native_windows_full_app": "not rerun",
+    "frontend_and_prior_adapter_byte_identical": {
+      "index.html": true,
+      "app.js": true,
+      "engine.js": true,
+      "Unfog.html": true,
+      "modules/briefcompiler.js": true,
+      "modules/qwen-clause.cjs": true,
+      "modules/qwen-admission.cjs": true
+    }
+  },
+  "live": {
+    "dataset": "ReqExp PURE_test.csv",
+    "url": "https://zenodo.org/records/4630687",
+    "published_md5": "c3c049205dda22cfcab37f442883b6c8",
+    "download_sha256": "6cbd4f0423cb0bc6fbdf8fb900cca665397a596b0b54dd8c20124d71cd99e2a0",
+    "sample_sha256": "5377c203f03ebaff83c8b5e687fe79f713c7f67c51c61b833058a3bc037e8db0",
+    "raw_results_sha256": "6f5fa91287dcbfbe61a551dc33ae666961ee2b251c0469c3da76cf2626b00db7",
+    "cases": 40,
+    "positive": 20,
+    "negative": 20,
+    "prior_overlap": "excluded normalized duplicate text from FNFC and RFI pilots",
+    "models": {
+      "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+      "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    },
+    "adapter_sha256": "76d46865ab2d7f03f600e26fefbd9703447f40c1015664ed40d119a6747afcda",
+    "baseline": {
+      "tp": 17,
+      "fp": 14,
+      "tn": 6,
+      "fn": 3,
+      "precision": 0.5483870967741935,
+      "recall": 0.85,
+      "errors": 0
+    },
+    "original_admission": {
+      "tp": 11,
+      "fp": 3,
+      "tn": 17,
+      "fn": 9,
+      "precision": 0.7857142857142857,
+      "recall": 0.55,
+      "errors": 0,
+      "review_median_ms": 264,
+      "review_p95_ms": 844,
+      "reviewed": 36
+    },
+    "structured": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 20,
+      "fn": 20,
+      "precision": null,
+      "recall": 0,
+      "errors": 0,
+      "review_median_ms": 1382,
+      "review_p95_ms": 2906,
+      "reviewed": 45,
+      "recovered": 0
+    },
+    "positive_candidate_audit": {
+      "candidates": 24,
+      "field_None": 24,
+      "commitment_unclear": 22,
+      "uncertain": 23,
+      "reject": 1
+    },
+    "scope": "statement-level binary proxy; not full brief, not forbidden confirmation labels; clustered sample"
+  },
+  "release_gate": {
+    "independent_full_briefs_obtained": 0,
+    "required": 100,
+    "precision_threshold": 0.95,
+    "recall_threshold": 0.95,
+    "independent_full_brief_precision": null,
+    "independent_full_brief_recall": null,
+    "forbidden_confirmations": null,
+    "scopeguard_unlocked": false,
+    "promotion": false
+  },
+  "decisions": [
+    "retain default baseline and original opt-in admission",
+    "keep structured gate opt-in and retain negative benchmark",
+    "no GitHub push/deployment",
+    "no synthetic independent gold labels"
+  ],
+  "raw_laptop_path": "Downloads\\Unfog-live-validation\\v022"
+}

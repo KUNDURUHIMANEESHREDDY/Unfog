@@ -1,0 +1,11 @@
+'use strict';
+// Run only with real Ollama. Gold labels never enter adapter.extract.
+const {createClauseAdapter:createAdapter}=require('../modules/qwen-clause.cjs');const {analyze}=require('../engine');const {score,summarize}=require('./metrics');const fs=require('node:fs');const path=require('node:path');
+const suite=process.argv[2]||'unfamiliar';if(!['unfamiliar','holdout'].includes(suite))throw Error('Choose unfamiliar or holdout');
+const cases=require('./'+suite+'.json');const output=process.argv[3]||path.join(__dirname,'..',`live-${suite}.json`);
+(async()=>{const adapter=createAdapter();const baseline=cases.map(f=>({id:f.id,...score(f,analyze(f.source).records)}));const report={timestamp:new Date().toISOString(),suite,model:adapter.model,modelRuntime:'Ollama /api/chat',metric:'one-to-one field/phrase proxy; human review required',cases:[],baseline,baselineSummary:summarize(baseline,cases)};
+ const save=()=>fs.writeFileSync(output,JSON.stringify(report,null,2));
+ try{const tags=await fetch('http://127.0.0.1:11434/api/tags',{signal:AbortSignal.timeout(3000)});if(!tags.ok)throw Error('Ollama unavailable');const data=await tags.json();const model=data.models?.find(x=>x.name===adapter.model||x.model===adapter.model);if(!model)throw Error('Requested Qwen model is not installed');report.digest=model.digest||null;const version=await fetch('http://127.0.0.1:11434/api/version',{signal:AbortSignal.timeout(3000)});if(version.ok)report.runtimeVersion=(await version.json()).version;}catch(e){report.status='blocked';report.blocker=e.message;report.liveMetrics=null;save();console.error('BLOCKED: '+e.message);process.exitCode=2;return;}
+ report.status='running';save();for(const f of cases){try{const r=await adapter.extract(f.source);const m=score(f,r.records);report.cases.push({id:f.id,...m,elapsedMs:r.elapsedMs,records:r.records});console.log(f.id,JSON.stringify(m));}catch(e){report.cases.push({id:f.id,error:e.message});console.log(f.id,e.message);}report.liveMetrics=summarize(report.cases,cases);save();}
+ report.status='measured';save();console.log(report.liveMetrics);if(report.liveMetrics.completed!==cases.length||report.liveMetrics.fn||report.liveMetrics.fp)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=2;});

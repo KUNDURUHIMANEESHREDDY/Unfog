@@ -1,0 +1,10 @@
+test_family_grouping (test_detector.TrainingChecks.test_family_grouping) ... ok
+test_filtering_duplicates_and_conflicts (test_detector.TrainingChecks.test_filtering_duplicates_and_conflicts) ... ok
+test_metrics_empty_positive (test_detector.TrainingChecks.test_metrics_empty_positive) ... ok
+test_models_train_and_predict (test_detector.TrainingChecks.test_models_train_and_predict) ... ok
+test_normalization (test_detector.TrainingChecks.test_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.055s
+
+OK

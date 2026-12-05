@@ -1,0 +1,134 @@
+{
+  "responsive_checks": 20,
+  "contrast_checks": [
+    {
+      "selector": ".landing15 h1",
+      "ratio": 14.384174560910097,
+      "minimum": 3,
+      "theme": "light"
+    },
+    {
+      "selector": ".landing15 h1 em",
+      "ratio": 6.301468950341251,
+      "minimum": 3,
+      "theme": "light"
+    },
+    {
+      "selector": ".landing-copy>p",
+      "ratio": 4.955308452679717,
+      "minimum": 4.5,
+      "theme": "light"
+    },
+    {
+      "selector": ".demo-source p",
+      "ratio": 14.384174560910097,
+      "minimum": 4.5,
+      "theme": "light"
+    },
+    {
+      "selector": ".demo-line div>span",
+      "ratio": 4.955308452679717,
+      "minimum": 4.5,
+      "theme": "light"
+    },
+    {
+      "selector": ".demo-icon.ok",
+      "ratio": 7.141717376305391,
+      "minimum": 4.5,
+      "theme": "light"
+    },
+    {
+      "selector": ".demo-icon.open",
+      "ratio": 7.041938639709786,
+      "minimum": 4.5,
+      "theme": "light"
+    },
+    {
+      "selector": ".demo-icon.missing",
+      "ratio": 6.320036930660938,
+      "minimum": 4.5,
+      "theme": "light"
+    },
+    {
+      "selector": "#landingStart",
+      "ratio": 12.221176952467216,
+      "minimum": 4.5,
+      "theme": "light"
+    },
+    {
+      "selector": ".landing15 h1",
+      "ratio": 12.15478121503482,
+      "minimum": 3,
+      "theme": "dark"
+    },
+    {
+      "selector": ".landing15 h1 em",
+      "ratio": 9.280566527772544,
+      "minimum": 3,
+      "theme": "dark"
+    },
+    {
+      "selector": ".landing-copy>p",
+      "ratio": 7.271511568327013,
+      "minimum": 4.5,
+      "theme": "dark"
+    },
+    {
+      "selector": ".demo-source p",
+      "ratio": 12.15478121503482,
+      "minimum": 4.5,
+      "theme": "dark"
+    },
+    {
+      "selector": ".demo-line div>span",
+      "ratio": 7.271511568327013,
+      "minimum": 4.5,
+      "theme": "dark"
+    },
+    {
+      "selector": ".demo-icon.ok",
+      "ratio": 7.555345932031592,
+      "minimum": 4.5,
+      "theme": "dark"
+    },
+    {
+      "selector": ".demo-icon.open",
+      "ratio": 9.009973564859457,
+      "minimum": 4.5,
+      "theme": "dark"
+    },
+    {
+      "selector": ".demo-icon.missing",
+      "ratio": 6.423614552786862,
+      "minimum": 4.5,
+      "theme": "dark"
+    },
+    {
+      "selector": "#landingStart",
+      "ratio": 9.482484902868958,
+      "minimum": 4.5,
+      "theme": "dark"
+    }
+  ],
+  "inline_load_ms": [
+    195.78,
+    387.28,
+    175.95,
+    499.74,
+    353.13
+  ],
+  "offline_analysis_ms": [
+    294.39,
+    119.75,
+    190.63,
+    418.54,
+    179.15
+  ],
+  "html_bytes": 215151,
+  "gzip_bytes": 56767,
+  "dom_elements": 602,
+  "contrast_passed": 18,
+  "inline_load_median_ms": 353.13,
+  "offline_analysis_median_ms": 190.63
+}
+PASS: isolated practice, focus return, skip link, keyboard Escape, responsive and contrast checks

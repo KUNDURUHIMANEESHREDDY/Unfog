@@ -1,0 +1,27 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+html=(root/'index.html').read_text()
+for f in ['modules/briefcompiler.js','engine.js','app.js']:
+    html=html.replace(f'<script src="{f}"></script>',f'<script>{(root/f).read_text()}</script>')
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);pg=b.new_page(viewport={'width':1440,'height':1000},reduced_motion='reduce');errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.on('dialog',lambda d:d.accept());pg.set_default_timeout(3000);pg.set_content(html)
+    pg.evaluate("window.__copied='';document.execCommand=()=>{window.__copied=document.activeElement.value;return true}")
+    pg.click('#example');pg.click('#analyze');pg.click('#tab-map');pg.click('#fitMap');node=pg.locator('.graph-node').first
+    def position():return node.evaluate('n=>[parseFloat(n.style.left),parseFloat(n.style.top)]')
+    before=position();pg.click('#snapGrid');node.focus();pg.keyboard.press('Alt+ArrowRight');moved=position();assert moved!=before and all(v%12==0 for v in moved),(before,moved)
+    pg.click('#undoLayout');assert position()==before;pg.click('#redoLayout');assert position()==moved;pg.click('#undoLayout');node.focus();pg.keyboard.press('Alt+ArrowDown');assert pg.locator('#redoLayout').is_disabled()
+    pg.click('#autoLayout');coords=pg.locator('.graph-node').evaluate_all('ns=>ns.map(n=>({x:parseFloat(n.style.left),y:parseFloat(n.style.top),w:n.offsetWidth,h:n.offsetHeight}))');assert len(coords)>1 and all(c['x']%12==c['y']%12==0 for c in coords)
+    assert all(a['x']+a['w']<=b['x'] or b['x']+b['w']<=a['x'] or a['y']+a['h']<=b['y'] or b['y']+b['h']<=a['y'] for i,a in enumerate(coords) for b in coords[i+1:]);pg.click('#undoLayout');pg.click('#redoLayout');assert pg.locator('.graph-node').evaluate_all('ns=>ns.map(n=>({x:parseFloat(n.style.left),y:parseFloat(n.style.top),w:n.offsetWidth,h:n.offsetHeight}))')==coords
+    node.focus();pg.keyboard.press('Control+z');pg.keyboard.press('Control+Shift+z');assert pg.locator('.graph-node').evaluate_all('ns=>ns.map(n=>({x:parseFloat(n.style.left),y:parseFloat(n.style.top),w:n.offsetWidth,h:n.offsetHeight}))')==coords
+    pg.click('[data-map-filter=confirmed]');pg.click('[data-map-filter=all]');assert pg.locator('.graph-node').evaluate_all('ns=>ns.map(n=>({x:parseFloat(n.style.left),y:parseFloat(n.style.top),w:n.offsetWidth,h:n.offsetHeight}))')==coords
+    pg.click('#fitMap');pg.screenshot(path=str(root.parent/'unfog-v0.10-canvas.png'))
+    pg.keyboard.press('Control+k');assert pg.locator('#commandDialog').is_visible();pg.fill('#commandSearch','document review changes');assert pg.locator('.command-item').count()==1;pg.screenshot(path=str(root.parent/'unfog-v0.10-palette.png'));pg.keyboard.press('Enter');pg.wait_for_function("!document.getElementById('docReview').hidden")
+    draft=pg.locator('#draft');baseline=draft.input_value();assert pg.locator('.revision-card').count()>1;pg.click('#reviewChanged');assert pg.locator('.revision-card').count()==0
+    pg.fill('#draft',baseline+'\n\n## Additional decision\nClient to review <img src=x onerror=alert(1)>');row=pg.locator('.revision-card').filter(has_text='Additional decision');assert row.count()==1 and 'added' in row.locator('.revision-state').text_content(), (row.count(),pg.locator('#revisionList').inner_text());row.locator('summary').click();assert row.locator('img').count()==0;assert '<img' in row.locator('pre').last.inner_text();row.locator('input[type=text]').fill('Confirm ownership');row.locator('input[type=checkbox]').check();assert '1/' in pg.locator('#reviewProgress').inner_text();pg.click('#copyReview');assert 'Confirm ownership' in pg.evaluate('window.__copied');assert draft.input_value().endswith('alert(1)>')
+    pg.fill('#draft',draft.input_value()+'\nMore detail');assert not row.locator('input[type=checkbox]').is_checked();assert row.locator('input[type=text]').input_value()=='Confirm ownership';pg.click('#reviewAll');pg.locator('#docReview').scroll_into_view_if_needed();pg.screenshot(path=str(root.parent/'unfog-v0.10-review.png'))
+    pg.click('#focusEditor');pg.keyboard.press('Control+k');assert pg.locator('#commandDialog').is_visible();pg.fill('#commandSearch','scope canvas');assert pg.locator('.command-item').count()==0;pg.keyboard.press('Escape');pg.wait_for_function("!document.getElementById('commandDialog').open");assert pg.locator('#focusDialog').is_visible();pg.keyboard.press('Escape');pg.wait_for_function("!document.getElementById('focusDialog').open")
+    for w in [320,390,768,1024,1440]:
+        pg.set_viewport_size({'width':w,'height':844});assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth'),w;pg.click('#tab-map');assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth'),w;pg.click('#tab-brief')
+    pg.set_viewport_size({'width':390,'height':844});pg.locator('#docReview').scroll_into_view_if_needed();pg.screenshot(path=str(root.parent/'unfog-v0.10-mobile.png'));pg.click('#reset');pg.click('#example');pg.click('#analyze');pg.click('#tab-map');assert pg.locator('#undoLayout').is_disabled();pg.click('#tab-brief');assert pg.locator('#docReview').is_hidden();assert not errors,errors;b.close()
+print('PASS: grid snapping, layout history, keyboard undo/redo, collision-free auto arrange, filter persistence, palette search and focus modal, editorial comparison, mark invalidation, local notes and summary, markup safety, responsive widths, reset')

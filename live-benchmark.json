@@ -1,0 +1,109 @@
+{
+  "model": "qwen3.5:0.8b",
+  "modelRuntime": "Ollama /api/chat",
+  "cases": [],
+  "baseline": [
+    {
+      "id": "U01",
+      "hits": 0,
+      "expected": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 0
+    },
+    {
+      "id": "U02",
+      "hits": 0,
+      "expected": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 0
+    },
+    {
+      "id": "U03",
+      "hits": 1,
+      "expected": 3,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 1
+    },
+    {
+      "id": "U04",
+      "hits": 0,
+      "expected": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 0
+    },
+    {
+      "id": "U05",
+      "hits": 1,
+      "expected": 3,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 1
+    },
+    {
+      "id": "U06",
+      "hits": 1,
+      "expected": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 1
+    },
+    {
+      "id": "U07",
+      "hits": 0,
+      "expected": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 0
+    },
+    {
+      "id": "U08",
+      "hits": 1,
+      "expected": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 1
+    },
+    {
+      "id": "U09",
+      "hits": 0,
+      "expected": 1,
+      "forbidden": [],
+      "unmatched": [
+        "dashboard"
+      ],
+      "confirmed": 1
+    },
+    {
+      "id": "U10",
+      "hits": 1,
+      "expected": 3,
+      "forbidden": [],
+      "unmatched": [
+        "Search"
+      ],
+      "confirmed": 2
+    },
+    {
+      "id": "U11",
+      "hits": 0,
+      "expected": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 0
+    },
+    {
+      "id": "U12",
+      "hits": 0,
+      "expected": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "confirmed": 0
+    }
+  ],
+  "status": "blocked",
+  "blocker": "fetch failed"
+}

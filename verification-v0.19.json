@@ -1,0 +1,84 @@
+{
+  "version": "0.19 candidate",
+  "release_gate": "FAIL: independent full-brief adjudication missing; external RFI pilot below precision and recall thresholds",
+  "scopeguard": "not integrated",
+  "frontend": "unchanged from v0.18; frozen visual design",
+  "default_adapter": "clause adapter with narrowed dropped revocation cue",
+  "experimental_adapter": "UNFOG_EXPERIMENTAL_SEMANTIC=1; same-model proposal and verification; no automatic promotion",
+  "hashes": {
+    "index.html": "fe046f461412e3990aea05bd77b6549ceb336237a8342422d847828e2c515afb",
+    "app.js": "6f03eb7c7bcd2a047a09aae8dd5b6d18d0a576c0a56c157d50b4c65f110e2ed6",
+    "Unfog.html": "cd68bf39ff8f2358fff823b61bb06695a1d2632ec8ffcc3cbcc2096a6c4cef68",
+    "engine.js": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+    "server.js": "3375483c2153ebc318c335d1f5e103dc931d1dbf940f62eb1327be1a80e2d305",
+    "modules/briefcompiler.js": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e",
+    "modules/qwen-clause.cjs": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+    "modules/qwen-semantic.cjs": "d0b20368b7a7faf850769b12e4799a70b746339ba9d98b2f016d31c65b91e320"
+  },
+  "unit_tests": {
+    "passed": 69,
+    "total": 69
+  },
+  "browser_tests": {
+    "main_regression": "passed; Qwen and clipboard mocked",
+    "other_11_suites": "not rerun",
+    "native_windows": "v0.18 verified 3/3, not rerun for v0.19"
+  },
+  "model": {
+    "name": "qwen3.5:0.8b",
+    "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"
+  },
+  "missed11_diagnosis": {
+    "ignored": 6,
+    "unclear": 4,
+    "false_revocation": 1,
+    "retested": 11,
+    "recovered": 2,
+    "lexical_fix_recovery": 1,
+    "semantic_recovery": 1,
+    "remaining": 9,
+    "exact_spans": true,
+    "runtime_seconds": 37.01,
+    "qualification": "previously missed development cases; full 100 FNFC sample not rerun"
+  },
+  "RFI_pilot": {
+    "dataset": "ReqExp: BERT-based ML Model for Extracting Software Requirements",
+    "source": "https://zenodo.org/records/4630687",
+    "paper": "https://arxiv.org/abs/2202.02135",
+    "file": "Final_dataset_RFIs.csv",
+    "verified_md5": "ad37e0db5856370c1c270bfac611bd2a",
+    "source_rows": 380,
+    "positive_rows": 266,
+    "negative_rows": 114,
+    "sample_selection": "15 positive and 15 negative unique statements selected by deterministic spaced sampling in lexicographically sorted neutral subset; excludes specified domains and keywords; sample not representative of full population",
+    "sample_sha256": "8e2fca782e85050b926c39c6195b6177853d3b0d8f619b9c35ed1f7c5f27739d",
+    "attempted": 30,
+    "completed": 30,
+    "baseline_and_semantic": {
+      "tp": 14,
+      "tn": 6,
+      "fp": 9,
+      "fn": 1,
+      "precision": 0.6086956521739131,
+      "recall": 0.9333333333333333
+    },
+    "exact_spans": true,
+    "parents_split": 1,
+    "atoms_admitted": 2,
+    "runtime_seconds": 65.05,
+    "qualification": "binary sentence-level proxy; predicted positive if at least one confirmed record; cannot establish atomic extraction or forbidden confirmation metric"
+  },
+  "adjudication": {
+    "independent_complete_briefs": "not obtained",
+    "protocol": "verification/v019/full-brief-adjudication.md",
+    "scorer": "verification/v019/score-full-briefs.cjs",
+    "forbidden_confirmation_rate": "unverified on full independently annotated briefs"
+  },
+  "remote_raw_results": "C:\\Users\\himan\\Downloads\\Unfog-live-validation\\v019",
+  "limitations": [
+    "No arbitrary semantic decomposition guarantee; exact span checks do not prove entailment.",
+    "Semantic fallback retains baseline false positives. The new adapter does not improve binary RFI precision/recall.",
+    "Same Qwen model is used for proposal and verification; errors may be correlated.",
+    "No full independent status-annotated corpus, no ScopeGuard integration, no deployment, no GitHub push."
+  ]
+}

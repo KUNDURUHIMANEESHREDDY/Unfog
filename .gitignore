@@ -1,0 +1,43 @@
+# Local dependencies and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+# Secrets and private data (keep out of this repository)
+.env
+.env.*
+*.pem
+*.key
+private/
+private-data/
+local-data/
+review-returns/
+consent-records/
+sources.json
+review-blank.json
+reviewA.json
+reviewB.json
+adjudication-blank.json
+adjudicated.json
+*gold.json
+# External training corpora and downloaded checkpoints
+PURE_*.csv
+Final_dataset_RFIs.csv
+FNFC.csv
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.joblib
+*.pkl
+*.npz
+trained-run-*/
+neural-run-*/
+research-run-*/
+# Operating system metadata
+.DS_Store
+Thumbs.db

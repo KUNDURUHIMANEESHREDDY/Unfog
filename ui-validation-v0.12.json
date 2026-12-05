@@ -1,0 +1,51 @@
+{
+  "version": "0.12",
+  "unit_tests": {
+    "passed": 33,
+    "total": 33
+  },
+  "browser_suites": {
+    "passed": 9,
+    "total": 9,
+    "new_suite": "library_test.py",
+    "download_and_import": "real browser download and file input; in-page content",
+    "storage": "simulated; native origin navigation unavailable",
+    "qwen_and_clipboard": "mocked in existing regression suites"
+  },
+  "responsive_widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "engine_and_server_hashes": {
+    "engine.js": {
+      "sha256": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+      "identical_to_v0.11": true
+    },
+    "server.js": {
+      "sha256": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f",
+      "identical_to_v0.11": true
+    },
+    "modules/briefcompiler.js": {
+      "sha256": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e",
+      "identical_to_v0.11": true
+    },
+    "modules/qwen-clause.cjs": {
+      "sha256": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+      "identical_to_v0.11": true
+    },
+    "modules/qwen.js": {
+      "sha256": "e485db0843937ba4b93c03e1046f4de0193862dab27e8e4b3851523936492714",
+      "identical_to_v0.11": true
+    }
+  },
+  "limitations": [
+    "12 projects, 20 versions per project, 2 million serialized character backup cap; import is additive and requires available slots.",
+    "Six built-in reusable templates; no custom template authoring.",
+    "Unencrypted local backups, no cloud sync. Imported historical analysis is not independently reverified; review marks and checklist ticks are cleared.",
+    "No native storage or physical device validation; no live Qwen rerun.",
+    "No GitHub push or deployment."
+  ]
+}

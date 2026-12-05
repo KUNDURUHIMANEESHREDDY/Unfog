@@ -1,0 +1,9 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');const {prepare,adjudicatorPacket,assemble}=require('../verification/v020/review-intake.cjs');
+// Test-only synthetic fixture; not evidence of independent review.
+const source='Record stock counts.';const manifest={cases:[{id:'test-only',source,provenance:'synthetic unit test',permissionCleared:true,independentlyAuthored:true}]};const opts={min:1};
+function complete(packet,id){packet.reviewer=id;for(const c of packet.cases){c.completed=true;c.records=[{field:'Features',status:'confirmed',span:[0,source.length],evidence:source}];c.forbidden=[];c.reason='test-only agreement';}return packet;}
+test('production intake requires 100 briefs and declared permission',()=>{assert.throws(()=>prepare(manifest),/Insufficient/);assert.throws(()=>prepare({cases:[{...manifest.cases[0],permissionCleared:false}]},opts),/permission/);});
+test('review packet contains no predictions or populated labels',()=>{const p=prepare(manifest,opts);assert.equal(p.cases[0].completed,false);assert.deepEqual(p.cases[0].records,[]);assert(!('predictions' in p));});
+test('reviewers must be distinct and source cannot change',()=>{const a=complete(prepare(manifest,opts),'A'),b=complete(prepare(manifest,opts),'A');assert.throws(()=>adjudicatorPacket(manifest,a,b,opts),/Distinct/);b.reviewer='B';b.cases[0].source+='!';assert.throws(()=>adjudicatorPacket(manifest,a,b,opts),/integrity/);});
+test('adjudication needs completed third review; assembled evidence is exact',()=>{const a=complete(prepare(manifest,opts),'A'),b=complete(prepare(manifest,opts),'B'),p=adjudicatorPacket(manifest,a,b,opts);assert.throws(()=>assemble(manifest,a,b,p,opts));const c=complete(p,'C');assert.equal(assemble(manifest,a,b,c,opts).cases[0].records[0].evidence,source);c.cases[0].records[0].evidence='invented';assert.throws(()=>assemble(manifest,a,b,c,opts),/evidence/);});

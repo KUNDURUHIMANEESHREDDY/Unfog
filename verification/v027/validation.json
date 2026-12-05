@@ -1,0 +1,181 @@
+{
+  "version": "0.27",
+  "status": "research_candidate_failed_acceptance",
+  "training": "actual Windows CPU fine-tuning; no runtime promotion",
+  "model": {
+    "id": "google/bert_uncased_L-2_H-128_A-2",
+    "revision": "12e6feda7b005864b03bd5f7f5b6a7d00f24c82e",
+    "parameters": 4386178,
+    "trainable_parameters": 4386178,
+    "torch": "2.7.1+cpu",
+    "transformers": "4.57.1",
+    "epochs": 3,
+    "seed": 42,
+    "learning_rate": 0.0003,
+    "max_length": 96,
+    "batch_size": 16,
+    "threshold": 0.3,
+    "selected_epoch": 3
+  },
+  "dataset": {
+    "source": "https://zenodo.org/records/4630687",
+    "train": {
+      "rows": 970,
+      "positive": 488,
+      "documents": 8,
+      "families": 5
+    },
+    "validation": {
+      "rows": 291,
+      "positive": 159,
+      "documents": 2
+    },
+    "test": {
+      "rows": 1268,
+      "positive": 380,
+      "documents": {
+        "clarus high.doc": 393,
+        "hats.pdf": 875
+      }
+    },
+    "exact_and_near_cross_split_removed": {
+      "validation": {
+        "exact": 0,
+        "near": 0
+      },
+      "test": {
+        "exact": 0,
+        "near": 0
+      }
+    },
+    "near_duplicate_cosine_threshold": 0.95,
+    "sha256": {
+      "PURE_train.csv": "be6bcfefe1e3bfa8675939d94c9afec42edfba239fe6cb088ae3f4e5f1092841",
+      "PURE_valid.csv": "7e57ddff4bcca4c3ac166da9612357d2a1082d7b69f32126313a8703888ae6fe",
+      "PURE_test.csv": "6cbd4f0423cb0bc6fbdf8fb900cca665397a596b0b54dd8c20124d71cd99e2a0"
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6316150335921454,
+      "validation": {
+        "tp": 125,
+        "fp": 47,
+        "tn": 85,
+        "fn": 34,
+        "precision": 0.7267441860465116,
+        "recall": 0.7861635220125787,
+        "f1": 0.7552870090634441
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3506701472493791,
+      "validation": {
+        "tp": 127,
+        "fp": 47,
+        "tn": 85,
+        "fn": 32,
+        "precision": 0.7298850574712644,
+        "recall": 0.7987421383647799,
+        "f1": 0.7627627627627628
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.22846828219816856,
+      "validation": {
+        "tp": 136,
+        "fp": 51,
+        "tn": 81,
+        "fn": 23,
+        "precision": 0.7272727272727273,
+        "recall": 0.8553459119496856,
+        "f1": 0.7861271676300579
+      }
+    }
+  ],
+  "holdout": {
+    "n": 1268,
+    "tp": 253,
+    "fp": 435,
+    "tn": 453,
+    "fn": 127,
+    "precision": 0.36773255813953487,
+    "recall": 0.6657894736842105,
+    "f1": 0.4737827715355805
+  },
+  "per_document": {
+    "clarus high.doc": {
+      "n": 393,
+      "tp": 64,
+      "fp": 121,
+      "tn": 136,
+      "fn": 72,
+      "precision": 0.34594594594594597,
+      "recall": 0.47058823529411764,
+      "f1": 0.3987538940809969
+    },
+    "hats.pdf": {
+      "n": 875,
+      "tp": 189,
+      "fp": 314,
+      "tn": 317,
+      "fn": 55,
+      "precision": 0.3757455268389662,
+      "recall": 0.7745901639344263,
+      "f1": 0.5060240963855421
+    }
+  },
+  "performance": {
+    "warm_forward_mean_ms_per_statement": 1.4955209779178655,
+    "model_bytes": 17549312,
+    "training_evaluation_seconds": 32.233999999999924
+  },
+  "remote_evidence": {
+    "path": "Downloads/Unfog-live-validation/v027/neural-run-1",
+    "report_sha256": "d6bf88b284f392c91cd4d2e4cca16f655eb868948bf01672354937c9adfbd2b9",
+    "pretest_sha256": "aebd0ef43dd150e2bd0f112100418a97b8928316d37b29020e5470481d46ad88",
+    "selected_model_sha256": "5a55dc7bcc2f02cc01e9ed26a60d064e358ff17b24ccacfa3b4525de9935bc77",
+    "training_script_sha256": "015b781c9ba5e4dd3b4ccc0a5536d17cd0af8cab614cf6d8fbdac00352987bf3"
+  },
+  "tests": {
+    "javascript_passed": 140,
+    "javascript_failed": 0,
+    "python_v027_passed": 9,
+    "python_v027_failed": 0,
+    "native_browser_rerun": false,
+    "application_files_unchanged": {
+      "index.html": "fe046f461412e3990aea05bd77b6549ceb336237a8342422d847828e2c515afb",
+      "app.js": "a3e67897a78630b17b80af822c4c1aac2d3298d57d2e5c947f0c0556a62f646e",
+      "engine.js": "3adf2b5be9f282fb2dd0e894a093433f1dd478a4882b7ce211d5e2a1a8485b75",
+      "Unfog.html": "78c9af67c6c5fb63cf6a3ff578284f85f1f5308fe439da2bd8c05861f8514387",
+      "server.js": "27485e0dbdac3aa3033ecad6c5a89815dc8e7c53cbdcfed2f29e7e2869b8d539"
+    }
+  },
+  "approval_status": {
+    "human_adjudicated_briefs_obtained": 0,
+    "acceptance_target": 100,
+    "training_executed": false,
+    "preparation_script": "verification/v027/prepare_approval_data.py",
+    "provenance_external_verification_required": true
+  },
+  "gates": {
+    "binary_precision_ge_95": false,
+    "binary_recall_ge_95": false,
+    "independent_full_brief_precision": null,
+    "independent_full_brief_recall": null,
+    "forbidden_confirmations": null,
+    "scopeguard_unlocked": false
+  },
+  "limitations": [
+    "Binary external labels do not establish confirmed scope or atomic extraction.",
+    "Only two new held-out source documents; filtering and limited document families constrain generalizability.",
+    "Prior PURE corpus versions were acquired before this run; new document families were reserved for this experiment, not a novel external corpus.",
+    "Near-duplicate heuristic is not proof of absence of semantic leakage.",
+    "Warm forward-pass timing excludes tokenization, loading and application overhead.",
+    "No independent human gold received. Approval classifier cannot legitimately be trained.",
+    "No runtime integration, deployment or push."
+  ]
+}

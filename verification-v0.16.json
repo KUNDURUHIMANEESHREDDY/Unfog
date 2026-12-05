@@ -1,0 +1,115 @@
+{
+  "version": "0.16-candidate",
+  "frontend_frozen_at": "0.15",
+  "frontend_and_unmodified_engine_hash_checks": {
+    "index.html": true,
+    "Unfog.html": true,
+    "app.js": true,
+    "engine.js": true,
+    "server.js": true,
+    "modules/briefcompiler.js": true,
+    "modules/qwen.js": true
+  },
+  "adapter_sha256": "169744c9bed7003b89ae2fd2f94fcbf8f1d031c63423ba0396522d1e1c87bbb9",
+  "fixtures_sha256": "54b6ff0d420f85e99f4e94fb9c5bde940cc8502aa0f7aaec0886c71785b18ea3",
+  "model": "qwen3.5:0.8b",
+  "model_digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "unit_tests": {
+    "passed": 39,
+    "total": 39,
+    "mocked_model_for_unit_tests": true
+  },
+  "browser_regression": {
+    "suite": "tests/browser_test.py",
+    "result": "passed",
+    "boundaries": "mocked Qwen and clipboard; no full native app test"
+  },
+  "windows_native_probe": {
+    "scope": "isolated Edge, minimal local HTTP page, not full app",
+    "storage": "passed: native set, reload, delete",
+    "clipboard": "blocked: Uncaught (in promise)",
+    "full_unfog_native_verification": "not run: archive not present on Windows device"
+  },
+  "complex_development": {
+    "baseline": {
+      "tp": 24,
+      "expected": 35,
+      "fp": 14,
+      "fn": 11,
+      "forbidden": 6
+    },
+    "first_candidate": {
+      "tp": 30,
+      "expected": 35,
+      "fp": 6,
+      "fn": 5,
+      "forbidden": 1
+    },
+    "tuned_candidate": {
+      "completed": 12,
+      "tp": 35,
+      "expected": 35,
+      "fp": 0,
+      "fn": 0,
+      "forbidden": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "live100": {
+    "scope": "post-freeze synthetic fixtures: 20 domains x 5 templates; not independently authored blind evaluation; field/phrase matching proxy",
+    "completed": 100,
+    "total": 100,
+    "tp": 320,
+    "expected": 340,
+    "predicted": 320,
+    "fp": 0,
+    "fn": 20,
+    "precision": 1,
+    "recall": 0.9411764705882353,
+    "f1": 0.9696969696969697,
+    "forbidden": 0,
+    "errors": 0,
+    "median_ms": 846.5,
+    "p95_ms": 1049,
+    "runtime_seconds": 82.07,
+    "by_variant": [
+      {
+        "variant": "compound list",
+        "cases": 20,
+        "tp": 100,
+        "expected": 100
+      },
+      {
+        "variant": "approval plus tentative",
+        "cases": 20,
+        "tp": 60,
+        "expected": 60
+      },
+      {
+        "variant": "revocation and injection",
+        "cases": 20,
+        "tp": 20,
+        "expected": 40
+      },
+      {
+        "variant": "negation contradiction",
+        "cases": 20,
+        "tp": 60,
+        "expected": 60
+      },
+      {
+        "variant": "mixed decisions",
+        "cases": 20,
+        "tp": 80,
+        "expected": 80
+      }
+    ],
+    "failure": "global conflict/revocation safeguard demotes unrelated feature when deadline withdrawn",
+    "acceptance_gate": "failed: recall < 0.95"
+  },
+  "raw_reports_windows": "C:\\Users\\himan\\Downloads\\Unfog-live-validation",
+  "scopeguard": "not integrated; gate failed",
+  "github_push": false,
+  "deployment": false
+}

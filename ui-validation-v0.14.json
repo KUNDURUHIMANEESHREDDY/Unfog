@@ -1,0 +1,47 @@
+{
+  "version": "0.14",
+  "scope": "UI only",
+  "unit_tests": {
+    "passed": 33,
+    "failed": 0
+  },
+  "browser_suites": {
+    "browser_test": "passed",
+    "canvas_polish_test": "passed",
+    "canvas_presentation_test": "passed",
+    "editor_ui_test": "passed",
+    "focus_map_test": "passed",
+    "library_organization_test": "passed",
+    "library_test": "passed",
+    "project_history_test": "passed",
+    "ui_test": "passed",
+    "workspace_review_test": "passed",
+    "appearance_analytics_test": "passed"
+  },
+  "new_responsive_modal_checks": 15,
+  "tested_widths_px": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "backend_sha256_unchanged": {
+    "engine.js": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+    "server.js": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f",
+    "modules/qwen-clause.cjs": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+    "modules/qwen.js": "e485db0843937ba4b93c03e1046f4de0193862dab27e8e4b3851523936492714",
+    "modules/briefcompiler.js": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e"
+  },
+  "regression_fixed": "Duplicate resetLayout ID; workspace panel reset and canvas reset now separate controls. All existing browser suites rerun after fix.",
+  "limitations": [
+    "Browser storage tested with simulated storage boundary, not real-origin persistence.",
+    "Qwen and clipboard mocked in existing browser suites; no live Qwen rerun.",
+    "Notification center is session-only, maximum 50 entries; no OS notifications.",
+    "Analytics aggregates local retained records and activity, not delivery forecasts.",
+    "Layout preferences are stored only with consent.",
+    "Physical touch, cross-browser, and comprehensive contrast/accessibility audit pending."
+  ],
+  "github_push": false,
+  "deployed": false
+}

@@ -1,0 +1,540 @@
+{
+  "status": "measured",
+  "source": "Transcribed per-case output and summaries returned by the Windows laptop; full raw records remain on the laptop.",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "adapterSha256": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+  "remoteAdapterSha256": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+  "metric": "One-to-one field and evidence phrase proxy on labeled synthetic requests; no independent semantic review.",
+  "original_v031_reproduction": {
+    "completed": 6,
+    "total": 12,
+    "tp": 0,
+    "expected": 26,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null,
+    "errors": 6,
+    "cases": [
+      {
+        "id": "U01",
+        "expected": 2,
+        "hits": 0,
+        "error": null,
+        "elapsedMs": 49012
+      },
+      {
+        "id": "U02",
+        "expected": 2,
+        "hits": null,
+        "error": "Incomplete verification schema",
+        "elapsedMs": 2286
+      },
+      {
+        "id": "U03",
+        "expected": 3,
+        "hits": 0,
+        "error": null,
+        "elapsedMs": 3796
+      },
+      {
+        "id": "U04",
+        "expected": 2,
+        "hits": 0,
+        "error": null,
+        "elapsedMs": 2555
+      },
+      {
+        "id": "U05",
+        "expected": 3,
+        "hits": null,
+        "error": "Incomplete verification schema",
+        "elapsedMs": 2011
+      },
+      {
+        "id": "U06",
+        "expected": 2,
+        "hits": null,
+        "error": "Incomplete verification schema",
+        "elapsedMs": 2150
+      },
+      {
+        "id": "U07",
+        "expected": 2,
+        "hits": 0,
+        "error": null,
+        "elapsedMs": 2475
+      },
+      {
+        "id": "U08",
+        "expected": 2,
+        "hits": 0,
+        "error": null,
+        "elapsedMs": 2989
+      },
+      {
+        "id": "U09",
+        "expected": 1,
+        "hits": null,
+        "error": "Incomplete verification schema",
+        "elapsedMs": 1592
+      },
+      {
+        "id": "U10",
+        "expected": 3,
+        "hits": null,
+        "error": "Incomplete verification schema",
+        "elapsedMs": 2299
+      },
+      {
+        "id": "U11",
+        "expected": 2,
+        "hits": 0,
+        "error": null,
+        "elapsedMs": 2859
+      },
+      {
+        "id": "U12",
+        "expected": 2,
+        "hits": null,
+        "error": "Incomplete verification schema",
+        "elapsedMs": 1897
+      }
+    ]
+  },
+  "revised_original": {
+    "completed": 12,
+    "total": 12,
+    "tp": 26,
+    "expected": 26,
+    "fp": 0,
+    "fn": 0,
+    "forbidden": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "medianElapsedMs": 585.0,
+    "cases": [
+      {
+        "id": "U01",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 650,
+        "evalCount": 34,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Unclear"
+        }
+      },
+      {
+        "id": "U02",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 601,
+        "evalCount": 33,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Features"
+        }
+      },
+      {
+        "id": "U03",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 655,
+        "evalCount": 43,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Budget",
+          "c3": "Content ownership"
+        }
+      },
+      {
+        "id": "U04",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 602,
+        "evalCount": 34,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Unclear"
+        }
+      },
+      {
+        "id": "U05",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 551,
+        "evalCount": 43,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Deadline",
+          "c3": "Unclear"
+        }
+      },
+      {
+        "id": "U06",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 506,
+        "evalCount": 44,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Unclear",
+          "c3": "Content ownership"
+        }
+      },
+      {
+        "id": "U07",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 602,
+        "evalCount": 33,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Features"
+        }
+      },
+      {
+        "id": "U08",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 531,
+        "evalCount": 35,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Acceptance criteria"
+        }
+      },
+      {
+        "id": "U09",
+        "hits": 1,
+        "expected": 1,
+        "confirmed": 1,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 569,
+        "evalCount": 36,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Deliverable",
+          "c2": "Unclear"
+        }
+      },
+      {
+        "id": "U10",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 603,
+        "evalCount": 42,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Features",
+          "c3": "Deadline"
+        }
+      },
+      {
+        "id": "U11",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 455,
+        "evalCount": 34,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Unclear"
+        }
+      },
+      {
+        "id": "U12",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 526,
+        "evalCount": 34,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Unclear"
+        }
+      }
+    ]
+  },
+  "revised_fresh": {
+    "completed": 12,
+    "total": 12,
+    "tp": 31,
+    "expected": 31,
+    "fp": 0,
+    "fn": 0,
+    "forbidden": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "medianElapsedMs": 547.5,
+    "cases": [
+      {
+        "id": "H01",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 846,
+        "evalCount": 34,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Unclear"
+        }
+      },
+      {
+        "id": "H02",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 593,
+        "evalCount": 44,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Content ownership",
+          "c3": "Unclear"
+        }
+      },
+      {
+        "id": "H03",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 618,
+        "evalCount": 42,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Deadline",
+          "c3": "Budget"
+        }
+      },
+      {
+        "id": "H04",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 605,
+        "evalCount": 43,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Features",
+          "c3": "Unclear"
+        }
+      },
+      {
+        "id": "H05",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 519,
+        "evalCount": 43,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Budget",
+          "c3": "Unclear"
+        }
+      },
+      {
+        "id": "H06",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 481,
+        "evalCount": 35,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Acceptance criteria"
+        }
+      },
+      {
+        "id": "H07",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 604,
+        "evalCount": 44,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Unclear",
+          "c3": "Unclear"
+        }
+      },
+      {
+        "id": "H08",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 539,
+        "evalCount": 44,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Content ownership",
+          "c3": "Unclear"
+        }
+      },
+      {
+        "id": "H09",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 519,
+        "evalCount": 43,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Deadline",
+          "c3": "Unclear"
+        }
+      },
+      {
+        "id": "H10",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 556,
+        "evalCount": 43,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Features",
+          "c3": "Unclear"
+        }
+      },
+      {
+        "id": "H11",
+        "hits": 3,
+        "expected": 3,
+        "confirmed": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 538,
+        "evalCount": 44,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Budget",
+          "c3": "Acceptance criteria"
+        }
+      },
+      {
+        "id": "H12",
+        "hits": 2,
+        "expected": 2,
+        "confirmed": 2,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0,
+        "elapsedMs": 524,
+        "evalCount": 34,
+        "rawLabels": {
+          "c0": "Deliverable",
+          "c1": "Features",
+          "c2": "Unclear"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "The old pipeline was reproduced in a standalone Windows harness, not through the full original server.",
+    "The revised module hash matched byte-for-byte between Windows and the source checkpoint.",
+    "Fresh fixtures were separate from the original run but were inspected before the revised adapter was designed, so not a blind holdout.",
+    "The revised pipeline uses Qwen plus deterministic typing and exclusions; these are hybrid scores, not model-only accuracy.",
+    "One label per clause can miss compound statements; rules may misclassify complex or contradictory inputs. The second same-model semantic review was removed; independent semantic verification remains pending.",
+    "Browser path was mocked; full live browser-to-Ollama end-to-end workflow remains unverified."
+  ]
+}

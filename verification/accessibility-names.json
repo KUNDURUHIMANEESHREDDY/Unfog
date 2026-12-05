@@ -1,0 +1,47 @@
+{
+  "landing": {
+    "named_controls": 25,
+    "total_controls": 25,
+    "unnamed": []
+  },
+  "onboarding": {
+    "named_controls": 3,
+    "total_controls": 3,
+    "unnamed": []
+  },
+  "review": {
+    "named_controls": 53,
+    "total_controls": 53,
+    "unnamed": []
+  },
+  "document": {
+    "named_controls": 61,
+    "total_controls": 61,
+    "unnamed": []
+  },
+  "revision_desk": {
+    "named_controls": 78,
+    "total_controls": 78,
+    "unnamed": []
+  },
+  "history": {
+    "named_controls": 82,
+    "total_controls": 82,
+    "unnamed": []
+  },
+  "canvas": {
+    "named_controls": 58,
+    "total_controls": 58,
+    "unnamed": []
+  },
+  "library": {
+    "named_controls": 22,
+    "total_controls": 22,
+    "unnamed": []
+  },
+  "settings": {
+    "named_controls": 16,
+    "total_controls": 16,
+    "unnamed": []
+  }
+}

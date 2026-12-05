@@ -1,0 +1,1 @@
+PASS: project isolation, inline diff safety, checkpoint comparison and restore, note/layout restoration, storage opt-in, reload recovery, opt-out deletion, corrupt-storage rejection, responsive widths

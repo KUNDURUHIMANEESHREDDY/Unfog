@@ -1,0 +1,289 @@
+{
+  "timestamp": "2026-12-04T18:40:03.023Z",
+  "suite": "holdout",
+  "model": "qwen3.5:0.8b",
+  "modelRuntime": "Ollama /api/chat",
+  "metric": "one-to-one field/phrase proxy; human review required",
+  "cases": [],
+  "baseline": [
+    {
+      "id": "H01",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "roster for volunteer ferry stewards"
+        ],
+        [
+          "Features",
+          "Each shift needs one certified first-aider"
+        ]
+      ]
+    },
+    {
+      "id": "H02",
+      "hits": 0,
+      "expected": 3,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 3,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "register of donated musical instruments"
+        ],
+        [
+          "Features",
+          "Log the donor and instrument condition"
+        ],
+        [
+          "Content ownership",
+          "treasurer will provide the initial records"
+        ]
+      ]
+    },
+    {
+      "id": "H03",
+      "hits": 1,
+      "expected": 3,
+      "confirmed": 1,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "tool to track laboratory sample transfers"
+        ],
+        [
+          "Features",
+          "record the receiving technician"
+        ]
+      ]
+    },
+    {
+      "id": "H04",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "searchable index of local theatre scripts"
+        ],
+        [
+          "Features",
+          "filter by language"
+        ]
+      ]
+    },
+    {
+      "id": "H05",
+      "hits": 1,
+      "expected": 3,
+      "confirmed": 1,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "wildlife rehabilitation feeding calendar"
+        ],
+        [
+          "Features",
+          "feeding schedule by enclosure"
+        ]
+      ]
+    },
+    {
+      "id": "H06",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "sign-out ledger for pottery studio tools"
+        ],
+        [
+          "Acceptance criteria",
+          "ten concurrent reservations are recorded without losing an entry"
+        ]
+      ]
+    },
+    {
+      "id": "H07",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "tracker for seed exchange parcels"
+        ],
+        [
+          "Features",
+          "Print a batch reference for each parcel"
+        ]
+      ]
+    },
+    {
+      "id": "H08",
+      "hits": 0,
+      "expected": 3,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 3,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "classroom equipment inspection form"
+        ],
+        [
+          "Features",
+          "record the inspection date"
+        ],
+        [
+          "Content ownership",
+          "facilities team will provide the equipment list"
+        ]
+      ]
+    },
+    {
+      "id": "H09",
+      "hits": 1,
+      "expected": 3,
+      "confirmed": 1,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "schedule for mobile library stops"
+        ],
+        [
+          "Features",
+          "Show the assigned driver for each stop"
+        ]
+      ]
+    },
+    {
+      "id": "H10",
+      "hits": 0,
+      "expected": 3,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 3,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "register for textile restoration jobs"
+        ],
+        [
+          "Features",
+          "Record material type for every job"
+        ],
+        [
+          "Features",
+          "Record the agreed collection date for every job"
+        ]
+      ]
+    },
+    {
+      "id": "H11",
+      "hits": 1,
+      "expected": 3,
+      "confirmed": 2,
+      "fp": 1,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [
+        {
+          "field": "Features",
+          "evidence": "booking"
+        }
+      ],
+      "missed": [
+        [
+          "Deliverable",
+          "tool for booking community hall rehearsal slots"
+        ],
+        [
+          "Content ownership",
+          "committee supplies the venue descriptions"
+        ]
+      ]
+    },
+    {
+      "id": "H12",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 1,
+      "fp": 1,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [
+        {
+          "field": "Deliverable",
+          "evidence": "dashboard"
+        }
+      ],
+      "missed": [
+        [
+          "Deliverable",
+          "dashboard for community rainfall readings"
+        ],
+        [
+          "Features",
+          "Measurements must be downloadable as CSV"
+        ]
+      ]
+    }
+  ],
+  "baselineSummary": {
+    "completed": 12,
+    "total": 12,
+    "tp": 4,
+    "expected": 31,
+    "predicted": 6,
+    "fp": 2,
+    "fn": 27,
+    "precision": 0.6666666666666666,
+    "recall": 0.12903225806451613,
+    "f1": 0.2162162162162162,
+    "forbidden": 0,
+    "errors": 0
+  },
+  "status": "blocked",
+  "blocker": "fetch failed",
+  "liveMetrics": null
+}

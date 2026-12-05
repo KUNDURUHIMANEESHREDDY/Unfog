@@ -1,0 +1,35 @@
+{
+  "version": "0.6",
+  "scope": "frontend only",
+  "node_tests": {
+    "passed": 33,
+    "total": 33
+  },
+  "chromium_suites": {
+    "browser_test.py": "passed",
+    "ui_test.py": "passed",
+    "editor_ui_test.py": "passed"
+  },
+  "viewport_widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "engine_sha256": {
+    "engine.js": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+    "server.js": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f",
+    "modules/qwen.js": "e485db0843937ba4b93c03e1046f4de0193862dab27e8e4b3851523936492714",
+    "modules/qwen-clause.cjs": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+    "modules/briefcompiler.js": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e"
+  },
+  "unchanged_from_v0.5": true,
+  "limitations": [
+    "Browser API and clipboard mocked",
+    "No public hosting",
+    "No live browser-to-Ollama retest",
+    "No independent visual acceptance",
+    "Markdown subset, not rich-text WYSIWYG"
+  ]
+}

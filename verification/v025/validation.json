@@ -1,0 +1,174 @@
+{
+  "version": "0.25-candidate",
+  "status": "focused experiment failed live; default and previous adapters preserved",
+  "prior_v024_retrieval": {
+    "status": "running checkpoint; 12 diagnostic statements completed; zero recovery/holdout rows",
+    "sha256": "0486e3cc4983fffce9723f71a3faba0146a33d0d0d20faadf2af08181461b535"
+  },
+  "diagnostics": {
+    "scope": "same 12 self-authored development statements; conditional denominator 8",
+    "v024": {
+      "commitment": [
+        11,
+        12
+      ],
+      "conditional": [
+        8,
+        8
+      ],
+      "obligation": [
+        6,
+        12
+      ],
+      "relevance": [
+        8,
+        12
+      ],
+      "actor": [
+        6,
+        12
+      ],
+      "field": [
+        8,
+        12
+      ]
+    },
+    "v025": {
+      "commitment": [
+        6,
+        12
+      ],
+      "conditional": [
+        7,
+        8
+      ],
+      "obligation": [
+        4,
+        12
+      ],
+      "relevance": [
+        9,
+        12
+      ],
+      "actor": [
+        9,
+        12
+      ],
+      "field": [
+        6,
+        12
+      ]
+    }
+  },
+  "live": {
+    "scope": "known FNFC misses and frozen 20-statement PURE binary proxy; not independently adjudicated full-brief gold",
+    "v024_binary": {
+      "recovery": {
+        "completed": 11,
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 10,
+        "precision": 1.0,
+        "recall": 0.09090909090909091,
+        "inference_errors": 0,
+        "exact_span_cases": 11,
+        "recovered_statements": 1
+      },
+      "holdout": {
+        "completed": 20,
+        "tp": 1,
+        "fp": 0,
+        "tn": 10,
+        "fn": 9,
+        "precision": 1.0,
+        "recall": 0.1,
+        "inference_errors": 0,
+        "exact_span_cases": 20,
+        "recovered_statements": 0
+      }
+    },
+    "v025_focused": {
+      "recovery": {
+        "completed": 11,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 11,
+        "precision": null,
+        "recall": 0.0,
+        "inference_errors": 0,
+        "exact_span_cases": 11,
+        "recovered_statements": 0
+      },
+      "holdout": {
+        "completed": 20,
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 10,
+        "precision": null,
+        "recall": 0.0,
+        "inference_errors": 0,
+        "exact_span_cases": 20,
+        "recovered_statements": 0
+      }
+    },
+    "recovery_evidence": {
+      "fnfc_sample_id": 40,
+      "span": [
+        0,
+        77
+      ],
+      "field": "Features",
+      "baseline_positive": false,
+      "final_positive": true,
+      "origin": "recovered",
+      "decision": "accept",
+      "atomic_semantic_correctness": "not independently adjudicated"
+    },
+    "focused_positive_candidate_audit": {
+      "recovery": 15,
+      "holdout": 13,
+      "all_commitment_unclear": true,
+      "note": "short-circuited defaults after negative binary commitment, not independent later-stage predictions"
+    },
+    "model_digests": {
+      "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"
+    },
+    "windows_artifacts_sha256": {
+      "v025/results.json": "07a333462c18b97398375a30c536fbc1873551a0513ebc62880f3e45eb9453e7",
+      "v025/binary-comparison.json": "074efa4ce0d92125bc616dc1479ca625d7246df88911de9d3bdc12236a756d1f",
+      "v025/run-v025.cjs": "44c26749ab09b0a44c7f8fce5820434fe8791a67dbf7f38e01455ee80e557133",
+      "v025/compare-binary.cjs": "704ee056f0841f3a9b85fd04bbab2890e9782d590b6d7bf49681cffb9ce8ca4e",
+      "v025/qwen-focused.cjs": "a75003ca2bfef19cf71784807bed29a4ec6127fb402e44116866d6aed771c633",
+      "v024/sample.json": "2d8f2ac62cc1c548a5e20ec2dc5f61e08f14cf50b89696197a0114f264a04e8d"
+    }
+  },
+  "engineering": {
+    "unit_passed": 140,
+    "unit_total": 140,
+    "new_tests": 11,
+    "main_browser": "passed; mocked API and clipboard boundaries",
+    "native_full_app": "not rerun",
+    "prior_frontend_and_modules_byte_identical": true,
+    "windows_focused_adapter_sha256_verified": true,
+    "opt_in_flag": "UNFOG_EXPERIMENTAL_FOCUSED=1",
+    "default_changed": false
+  },
+  "acceptance": {
+    "independently_adjudicated_full_briefs_received": 0,
+    "required": 100,
+    "precision": null,
+    "recall": null,
+    "forbidden_confirmations": null,
+    "scopeguard_unlocked": false,
+    "blocker": "independent human annotations unavailable; no gold JSON found in Windows validation folder; benchmark proxy recall inadequate"
+  },
+  "decisions": [
+    "do not promote focused experiment or binary candidate",
+    "preserve older default and flags",
+    "no cosmetic changes, push, deployment or ScopeGuard integration"
+  ]
+}

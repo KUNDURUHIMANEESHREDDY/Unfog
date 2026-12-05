@@ -1,0 +1,51 @@
+{
+  "version": "0.11",
+  "unit_tests": {
+    "passed": 33,
+    "total": 33
+  },
+  "browser_suites": {
+    "passed": 8,
+    "total": 8,
+    "prior_suites": 7,
+    "new_suite": "project_history_test.py",
+    "storage_boundary": "in-memory Storage API shim; local HTTP and file navigation blocked by environment",
+    "qwen_and_clipboard": "existing regressions mock integration boundaries"
+  },
+  "responsive_widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "engine_and_server_hashes": {
+    "engine.js": {
+      "sha256": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+      "identical_to_v0.10": true
+    },
+    "server.js": {
+      "sha256": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f",
+      "identical_to_v0.10": true
+    },
+    "modules/briefcompiler.js": {
+      "sha256": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e",
+      "identical_to_v0.10": true
+    },
+    "modules/qwen.js": {
+      "sha256": "e485db0843937ba4b93c03e1046f4de0193862dab27e8e4b3851523936492714",
+      "identical_to_v0.10": true
+    },
+    "modules/qwen-clause.cjs": {
+      "sha256": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+      "identical_to_v0.10": true
+    }
+  },
+  "limitations": [
+    "Real browser-origin storage, reload and cross-tab behavior not independently verified.",
+    "LocalStorage is unencrypted; opt-in only; 2,000,000 serialized-character application cap.",
+    "12 projects, 20 checkpoints per project, 80,000 characters per checkpoint; oldest versions evicted.",
+    "Word/whitespace LCS diff has bounded coarse fallback; draft restore does not change source evidence.",
+    "No GitHub push, no deployment."
+  ]
+}

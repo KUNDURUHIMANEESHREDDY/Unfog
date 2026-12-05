@@ -1,0 +1,33 @@
+{
+  "version": "0.30-candidate",
+  "scope": "independent human annotation tooling; no model experimentation or runtime changes",
+  "unit_tests": {
+    "passed": 148,
+    "failed": 0,
+    "new": 8
+  },
+  "browser_test": {
+    "status": "passed",
+    "browser": "system Chromium",
+    "mode": "in-memory document loaded from actual reviewer.html",
+    "direct_file_navigation": "blocked by test environment; not verified on Windows",
+    "http_requests_observed": 0
+  },
+  "independent_acceptance_briefs": 0,
+  "required_acceptance_briefs": 100,
+  "approval_status_training": "blocked; no genuine human gold",
+  "full_brief_acceptance": "not run",
+  "scopeguard": "locked",
+  "changed_existing_files": [
+    "AGENTS.md",
+    "README.md"
+  ],
+  "git_push": false,
+  "deployment": false,
+  "human_independence": "not verified by software",
+  "artifacts": {
+    "reviewer.html": "b17ed99948052005de847d8b3e3f254607a488d1f05e49d36f54f2303bd8dbf9",
+    "reviewer-core.cjs": "8869bcdbdf7f6671611add341fcdb5f6acba4a1ad8b745cf80e6c6e3ac19c4b9",
+    "source-collection-form.md": "eb439684aaa80a436b7246c699f2ea86a09cb4e2dd20edce7105d782a6990cb2"
+  }
+}

@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: standalone extraction yields typed source-verified records
+ok 1 - standalone extraction yields typed source-verified records
+  ---
+  duration_ms: 7.816847
+  type: 'test'
+  ...
+# Subtest: rejects nonexistent, shifted, fractional, out-of-bounds and empty evidence
+ok 2 - rejects nonexistent, shifted, fractional, out-of-bounds and empty evidence
+  ---
+  duration_ms: 0.752729
+  type: 'test'
+  ...
+# Subtest: exact substring is not enough to promote the wrong field
+ok 3 - exact substring is not enough to promote the wrong field
+  ---
+  duration_ms: 0.26001
+  type: 'test'
+  ...
+# Subtest: rejects unknown status and field and unresolved records with no question
+ok 4 - rejects unknown status and field and unresolved records with no question
+  ---
+  duration_ms: 0.369304
+  type: 'test'
+  ...
+# Subtest: questions, examples, alternatives, and explicit exclusions are not promoted
+ok 5 - questions, examples, alternatives, and explicit exclusions are not promoted
+  ---
+  duration_ms: 1.396424
+  type: 'test'
+  ...
+# Subtest: normal explicit requirements remain candidates
+ok 6 - normal explicit requirements remain candidates
+  ---
+  duration_ms: 2.636956
+  type: 'test'
+  ...
+# Subtest: input bounds and unicode source offsets
+ok 7 - input bounds and unicode source offsets
+  ---
+  duration_ms: 0.720871
+  type: 'test'
+  ...
+# Subtest: proposal example
+ok 8 - proposal example
+  ---
+  duration_ms: 9.038319
+  type: 'test'
+  ...
+# Subtest: exact spans for multiple domains
+ok 9 - exact spans for multiple domains
+  ---
+  duration_ms: 6.071078
+  type: 'test'
+  ...
+# Subtest: negated and tentative features not confirmed
+ok 10 - negated and tentative features not confirmed
+  ---
+  duration_ms: 0.441422
+  type: 'test'
+  ...
+# Subtest: client questions deduplicated
+ok 11 - client questions deduplicated
+  ---
+  duration_ms: 0.281462
+  type: 'test'
+  ...
+# Subtest: blank, oversize, unrecognized
+ok 12 - blank, oversize, unrecognized
+  ---
+  duration_ms: 0.442394
+  type: 'test'
+  ...
+# Subtest: revalidation adds exact budget evidence
+ok 13 - revalidation adds exact budget evidence
+  ---
+  duration_ms: 1.176705
+  type: 'test'
+  ...
+# Subtest: source markup remains plain data
+ok 14 - source markup remains plain data
+  ---
+  duration_ms: 0.314321
+  type: 'test'
+  ...
+# Subtest: one confirmed output cannot claim two gold requirements
+ok 15 - one confirmed output cannot claim two gold requirements
+  ---
+  duration_ms: 0.836424
+  type: 'test'
+  ...
+# Subtest: forbidden promotions never receive credit
+ok 16 - forbidden promotions never receive credit
+  ---
+  duration_ms: 0.142194
+  type: 'test'
+  ...
+# Subtest: duplicate predictions count as false positives
+ok 17 - duplicate predictions count as false positives
+  ---
+  duration_ms: 0.118628
+  type: 'test'
+  ...
+# Subtest: maximum matching avoids greedy undercount
+ok 18 - maximum matching avoids greedy undercount
+  ---
+  duration_ms: 0.116825
+  type: 'test'
+  ...
+# Subtest: failed cases remain in recall denominator
+ok 19 - failed cases remain in recall denominator
+  ---
+  duration_ms: 0.397596
+  type: 'test'
+  ...
+# Subtest: clause IDs preserve exact original source including currency and whitespace
+ok 20 - clause IDs preserve exact original source including currency and whitespace
+  ---
+  duration_ms: 4.516676
+  type: 'test'
+  ...
+# Subtest: incomplete or unknown clause labels fail closed
+ok 21 - incomplete or unknown clause labels fail closed
+  ---
+  duration_ms: 0.700661
+  type: 'test'
+  ...
+# Subtest: guard excludes obvious instructions and flags optional or excluded claims
+ok 22 - guard excludes obvious instructions and flags optional or excluded claims
+  ---
+  duration_ms: 1.469044
+  type: 'test'
+  ...
+# Subtest: separate repeated exact spans remain distinguishable
+ok 23 - separate repeated exact spans remain distinguishable
+  ---
+  duration_ms: 0.175253
+  type: 'test'
+  ...
+# Subtest: semantic candidate outside original regex can pass two-stage contract
+ok 24 - semantic candidate outside original regex can pass two-stage contract
+  ---
+  duration_ms: 5.694412
+  type: 'test'
+  ...
+# Subtest: reject absent, duplicate, repeated, unknown and extra field candidates
+ok 25 - reject absent, duplicate, repeated, unknown and extra field candidates
+  ---
+  duration_ms: 0.525007
+  type: 'test'
+  ...
+# Subtest: verification rejects incomplete, extra or duplicate verdict IDs
+ok 26 - verification rejects incomplete, extra or duplicate verdict IDs
+  ---
+  duration_ms: 0.3197
+  type: 'test'
+  ...
+# Subtest: wrong-field rejected and uncertain evidence never upgraded
+ok 27 - wrong-field rejected and uncertain evidence never upgraded
+  ---
+  duration_ms: 0.469144
+  type: 'test'
+  ...
+# Subtest: review may downgrade but never upgrade unclear candidates
+ok 28 - review may downgrade but never upgrade unclear candidates
+  ---
+  duration_ms: 0.711538
+  type: 'test'
+  ...
+# Subtest: semantic mode does not re-promote deterministic extras
+ok 29 - semantic mode does not re-promote deterministic extras
+  ---
+  duration_ms: 0.474903
+  type: 'test'
+  ...
+# Subtest: invalid second response fails closed, no silent model result
+ok 30 - invalid second response fails closed, no silent model result
+  ---
+  duration_ms: 0.476875
+  type: 'test'
+  ...
+# Subtest: connection failure propagates to UI fallback boundary
+ok 31 - connection failure propagates to UI fallback boundary
+  ---
+  duration_ms: 0.277065
+  type: 'test'
+  ...
+# Subtest: unfamiliar request fixture contracts and exact spans (mock model outputs, not model accuracy)
+ok 32 - unfamiliar request fixture contracts and exact spans (mock model outputs, not model accuracy)
+  ---
+  duration_ms: 4.420131
+  type: 'test'
+  ...
+# Subtest: local server API routes, origin restrictions, bad input and upstream failure
+ok 33 - local server API routes, origin restrictions, bad input and upstream failure
+  ---
+  duration_ms: 26.188777
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 160.121631

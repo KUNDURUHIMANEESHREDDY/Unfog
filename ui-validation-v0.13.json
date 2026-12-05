@@ -1,0 +1,57 @@
+{
+  "version": "0.13",
+  "unit_tests": {
+    "passed": 33,
+    "total": 33
+  },
+  "browser_suites": {
+    "passed": 10,
+    "total": 10,
+    "names": [
+      "browser_test.py",
+      "canvas_polish_test.py",
+      "canvas_presentation_test.py",
+      "editor_ui_test.py",
+      "focus_map_test.py",
+      "library_organization_test.py",
+      "library_test.py",
+      "project_history_test.py",
+      "ui_test.py",
+      "workspace_review_test.py"
+    ]
+  },
+  "responsive_widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "new_responsive_view_checks": 20,
+  "backend_hashes_unchanged": {
+    "engine.js": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+    "server.js": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f",
+    "modules/qwen-clause.cjs": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+    "modules/qwen.js": "e485db0843937ba4b93c03e1046f4de0193862dab27e8e4b3851523936492714",
+    "modules/briefcompiler.js": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e"
+  },
+  "verified": [
+    "custom templates create/edit, deduplicated headings",
+    "folders create/assign/remove without deleting projects",
+    "favorites",
+    "combined filters and scoped search",
+    "project activity search",
+    "settings density and sort",
+    "actual JSON download/import and template collision preservation",
+    "simulated reload and storage opt-out",
+    "template outline distinct from evidence"
+  ],
+  "limitations": [
+    "native browser storage not verified; tests use shim",
+    "activity is bounded and not an audit log",
+    "unencrypted local backups and storage",
+    "no live Qwen rerun",
+    "no public deployment or GitHub push"
+  ],
+  "regression_note": "Parallel suite batch timed out after all printed PASS; two suites lacking exit codes rerun individually and exited successfully."
+}

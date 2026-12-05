@@ -1,0 +1,32 @@
+{
+  "unit_tests": {
+    "passed": 33,
+    "failed": 0
+  },
+  "browser_suites": [
+    "browser_test",
+    "ui_test",
+    "editor_ui_test",
+    "focus_map_test",
+    "canvas_presentation_test"
+  ],
+  "new_ui_checks": [
+    "zoom buttons and fit",
+    "pointer drag",
+    "keyboard pan and zoom",
+    "Ctrl-wheel zoom",
+    "source highlighting",
+    "outline heading selection and preview navigation",
+    "presentation reflects edited draft",
+    "keyboard navigation and Escape",
+    "responsive widths 320/390/768/1024/1440",
+    "draft preservation"
+  ],
+  "backend_and_modules_byte_identical": true,
+  "limitations": [
+    "Browser Qwen and clipboard boundaries mocked in existing regression",
+    "Canvas relationships are review suggestions, not verified dependencies",
+    "No real touch pinch test or browser-to-Ollama test",
+    "Presentation is read-only browser mode, not exported slides"
+  ]
+}

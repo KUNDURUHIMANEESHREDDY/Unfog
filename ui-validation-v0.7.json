@@ -1,0 +1,35 @@
+{
+  "unit_tests": {
+    "passed": 33,
+    "total": 33
+  },
+  "browser_suites": {
+    "passed": 4,
+    "total": 4,
+    "names": [
+      "focus_map_test.py",
+      "ui_test.py",
+      "editor_ui_test.py",
+      "browser_test.py"
+    ]
+  },
+  "responsive_widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "engine_and_server_byte_identical": {
+    "engine.js": true,
+    "server.js": true,
+    "modules/qwen.js": true,
+    "modules/qwen-clause.cjs": true,
+    "modules/briefcompiler.js": true
+  },
+  "limitations": [
+    "Qwen and clipboard mocked at browser boundaries",
+    "Map links are category-level review suggestions, not verified dependency edges",
+    "Local workspace only"
+  ]
+}

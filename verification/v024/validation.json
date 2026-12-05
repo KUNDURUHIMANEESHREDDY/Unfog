@@ -1,0 +1,51 @@
+{
+  "version": "0.24-candidate",
+  "status": "experimental; unit and mocked browser regressions passed; live accuracy and recovery unverified",
+  "implemented": [
+    "binary commitment classifier with separate conditional decision",
+    "letter-coded actor/category/obligation/relevance classification",
+    "early abstention and strict schema validation",
+    "opt-in server flag",
+    "versioned full-brief runner"
+  ],
+  "tests": {
+    "unit_passed": 129,
+    "unit_total": 129,
+    "new": 11,
+    "main_browser": "passed (mocked API and clipboard boundaries)",
+    "native_windows_full_app": "not rerun",
+    "frozen_ui_and_prior_adapters_byte_identical": true
+  },
+  "live": {
+    "adapter_sha256": "aa5567df64cb60cc5a01032814f82a0fb91e0d26f3d901297ec76cd47b78cc36",
+    "windows_transfer_hash_verified": true,
+    "windows_syntax_check_passed": true,
+    "previous_v023_combined_results": "absent in read-only Windows listing; prior call records expired",
+    "script": "Downloads\\Unfog-live-validation\\v024\\run-v024.cjs",
+    "pid": 17008,
+    "output_call_id": "3441ac0c-4127-4761-9fe8-b0c654cca9e5",
+    "status": "launch acknowledged; connector output pending; no observed live results",
+    "planned_diagnostic": 12,
+    "planned_development_recovery": 11,
+    "planned_fresh_external_binary": 20,
+    "recovery_count": null,
+    "precision": null,
+    "recall": null,
+    "forbidden_confirmations": null
+  },
+  "release_gate": {
+    "independently_adjudicated_briefs": 0,
+    "required": 100,
+    "precision": null,
+    "recall": null,
+    "forbidden_confirmations": null,
+    "scopeguard_unlocked": false
+  },
+  "decisions": [
+    "retain prior default pipeline",
+    "no synthetic independent labels",
+    "no confirmation when binary commitment not established",
+    "do not promote on mocked tests",
+    "no cosmetic changes, GitHub push, or deployment"
+  ]
+}

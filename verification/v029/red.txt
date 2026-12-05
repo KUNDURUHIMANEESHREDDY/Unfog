@@ -1,0 +1,17 @@
+E
+======================================================================
+ERROR: test_partial (unittest.loader._FailedTest.test_partial)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_partial
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/mnt/data/unfog-v0.29-candidate/verification/v029/test_partial.py", line 3, in <module>
+    from partial import TRAIN_DOCS, VALID, TEST_DOCS, RETIRED, configure
+ModuleNotFoundError: No module named 'partial'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

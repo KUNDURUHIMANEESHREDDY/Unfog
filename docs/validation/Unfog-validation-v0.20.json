@@ -1,0 +1,104 @@
+{
+  "version": "v0.20 candidate",
+  "release_gate": "FAIL: both admission models below independent binary proxy accuracy thresholds; full-brief adjudication absent",
+  "scopeguard": "not integrated",
+  "default": "unchanged v0.19 clause adapter; admission opt-in only",
+  "dataset": {
+    "name": "ReqExp RFI",
+    "source": "https://zenodo.org/records/4630687",
+    "md5": "ad37e0db5856370c1c270bfac611bd2a",
+    "sample_sha256": "3fc2d28879a0a7d6e7ca6e0bad3fad57f81db539b56b151ae1f7b1990437f5bf",
+    "rows": 40,
+    "positive": 20,
+    "negative": 20,
+    "overlap_previous_pilot_normalized": 0,
+    "note": "Filtered deterministic disjoint sentence sample from same corpus, not independently adjudicated full briefs. First sample aborted on duplicate check before any inference."
+  },
+  "models": {
+    "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "live_metrics": {
+    "baseline": {
+      "tp": 19,
+      "fp": 13,
+      "tn": 7,
+      "fn": 1,
+      "precision": 0.59375,
+      "recall": 0.95,
+      "errors": 0,
+      "median_ms": 407,
+      "p95_ms": 492
+    },
+    "qwen3.5:0.8b": {
+      "tp": 7,
+      "fp": 4,
+      "tn": 16,
+      "fn": 13,
+      "precision": 0.6363636363636364,
+      "recall": 0.35,
+      "errors": 0,
+      "reviewed_records": 47,
+      "rejected_records": 1,
+      "downgraded_records": 35,
+      "actual_review_calls": 32,
+      "median_review_ms": 395,
+      "p95_review_ms": 503
+    },
+    "qwen2.5:3b-instruct": {
+      "tp": 18,
+      "fp": 2,
+      "tn": 18,
+      "fn": 2,
+      "precision": 0.9,
+      "recall": 0.9,
+      "errors": 0,
+      "reviewed_records": 47,
+      "rejected_records": 15,
+      "downgraded_records": 3,
+      "actual_review_calls": 32,
+      "median_review_ms": 277,
+      "p95_review_ms": 1205
+    }
+  },
+  "exact_span_outputs": {
+    "baseline": 40,
+    "qwen3.5:0.8b": 40,
+    "qwen2.5:3b-instruct": 40
+  },
+  "runtime_seconds": 55.42,
+  "forbidden_confirmations": "unmeasurable from binary labels; no zero-forbidden claim",
+  "full_brief_adjudication": {
+    "received": 0,
+    "status": "blocked pending permission-cleared sources and independent reviewer submissions",
+    "tool": "verification/v020/review-intake.cjs"
+  },
+  "tests": {
+    "unit_passed": 83,
+    "unit_total": 83,
+    "main_browser_regression": "passed with mocked API and clipboard",
+    "native_v020": "not rerun",
+    "other_browser_suites": "not rerun"
+  },
+  "hashes": {
+    "index.html": "fe046f461412e3990aea05bd77b6549ceb336237a8342422d847828e2c515afb",
+    "app.js": "6f03eb7c7bcd2a047a09aae8dd5b6d18d0a576c0a56c157d50b4c65f110e2ed6",
+    "Unfog.html": "cd68bf39ff8f2358fff823b61bb06695a1d2632ec8ffcc3cbcc2096a6c4cef68",
+    "engine.js": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+    "modules/briefcompiler.js": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e",
+    "modules/qwen-clause.cjs": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+    "modules/qwen-semantic.cjs": "d0b20368b7a7faf850769b12e4799a70b746339ba9d98b2f016d31c65b91e320",
+    "modules/qwen-admission.cjs": "12fc67d68165cc6c28ccc1e2e4a0e025035a100b3943520166c657281f717a90",
+    "server.js": "dc6c7368f42d2174e32a9fa2667dbbffc1f2fb345c09612e550749d45647edb2"
+  },
+  "raw_results": {
+    "location": "Windows Downloads/Unfog-live-validation/v020/RFI-v020-results.json",
+    "sha256": "87e13d796dfc4462138255483d6d8739fe872e052bcc7124a2c2b678ffbb0919",
+    "benchmark_sha256": "aa485a1b5f0567aab95257c5ed9f5c2923041b3654bff7f0cff84563c792f36c"
+  },
+  "limitations": [
+    "Baseline failures still use existing rule fallback, outside admission gate.",
+    "Same-model verifier errors may correlate; 3B verifier distinct weights, not human adjudication.",
+    "Only tested frozen adapter on standalone RFI statements; no full independent acceptance, native v0.20 verification pending."
+  ]
+}

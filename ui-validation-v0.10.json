@@ -1,0 +1,50 @@
+{
+  "version": "0.10",
+  "scope": "frontend only",
+  "unit_tests": {
+    "passed": 33,
+    "failed": 0
+  },
+  "browser_suites": {
+    "browser_test.py": "passed",
+    "canvas_polish_test.py": "passed",
+    "canvas_presentation_test.py": "passed",
+    "editor_ui_test.py": "passed",
+    "focus_map_test.py": "passed",
+    "ui_test.py": "passed",
+    "workspace_review_test.py": "passed"
+  },
+  "responsive_widths_px": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "backend_files": {
+    "engine.js": {
+      "unchanged": true,
+      "sha256": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf"
+    },
+    "server.js": {
+      "unchanged": true,
+      "sha256": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f"
+    },
+    "modules/qwen.js": {
+      "unchanged": true,
+      "sha256": "e485db0843937ba4b93c03e1046f4de0193862dab27e8e4b3851523936492714"
+    },
+    "modules/briefcompiler.js": {
+      "unchanged": true,
+      "sha256": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e"
+    }
+  },
+  "limitations": [
+    "Model and clipboard boundaries mocked in browser tests; no new live inference",
+    "Graph relationships are suggested review links, not verified dependencies",
+    "Layout history and notes are session-only; history capped at 60 changes",
+    "Automatic layout is category-based grid, not dependency-optimized; manual moves can overlap",
+    "Revision comparison is section-based, not character-level; duplicate section headings matched by occurrence",
+    "No physical touchscreen tests, deployment, GitHub push or Windows transfer"
+  ]
+}

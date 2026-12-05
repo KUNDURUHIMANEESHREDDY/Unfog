@@ -1,0 +1,188 @@
+{
+  "frozen_version": "0.15",
+  "source_zip_sha256": "6a9edf2f5cead29cb90bc812e2c920844fdc06ff0c61ae08c4aa25de60b62f70",
+  "adapter_sha256": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+  "unit_tests": {
+    "passed": 33,
+    "total": 33,
+    "rerun": true
+  },
+  "accessibility": {
+    "scope": "Chromium accessibility tree; control names only; observations may repeat controls across views",
+    "named": 398,
+    "total": 398,
+    "views": {
+      "landing": {
+        "named_controls": 25,
+        "total_controls": 25,
+        "unnamed": []
+      },
+      "onboarding": {
+        "named_controls": 3,
+        "total_controls": 3,
+        "unnamed": []
+      },
+      "review": {
+        "named_controls": 53,
+        "total_controls": 53,
+        "unnamed": []
+      },
+      "document": {
+        "named_controls": 61,
+        "total_controls": 61,
+        "unnamed": []
+      },
+      "revision_desk": {
+        "named_controls": 78,
+        "total_controls": 78,
+        "unnamed": []
+      },
+      "history": {
+        "named_controls": 82,
+        "total_controls": 82,
+        "unnamed": []
+      },
+      "canvas": {
+        "named_controls": 58,
+        "total_controls": 58,
+        "unnamed": []
+      },
+      "library": {
+        "named_controls": 22,
+        "total_controls": 22,
+        "unnamed": []
+      },
+      "settings": {
+        "named_controls": 16,
+        "total_controls": 16,
+        "unnamed": []
+      }
+    },
+    "full_WCAG": "not assessed"
+  },
+  "native_navigation": {
+    "status": "blocked",
+    "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+    "native_persistence": "not verified",
+    "physical_devices": "not tested",
+    "deployed_performance": "not tested"
+  },
+  "briefcompiler_live": {
+    "model": "qwen3.5:0.8b",
+    "model_digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "device": "Windows laptop",
+    "scope": "12 synthetic complex fixtures; direct adapter harness, field/phrase proxy, not full browser",
+    "completed": 12,
+    "tp": 24,
+    "expected": 35,
+    "fp": 14,
+    "fn": 11,
+    "predicted": 38,
+    "precision": 0.631578947368421,
+    "recall": 0.6857142857142857,
+    "f1": 0.6575342465753424,
+    "forbidden": 6,
+    "cases": [
+      {
+        "id": "C01",
+        "tp": 1,
+        "expected": 4,
+        "fp": 0,
+        "fn": 3,
+        "forbidden": 0
+      },
+      {
+        "id": "C02",
+        "tp": 3,
+        "expected": 3,
+        "fp": 1,
+        "fn": 0,
+        "forbidden": 1
+      },
+      {
+        "id": "C03",
+        "tp": 1,
+        "expected": 1,
+        "fp": 3,
+        "fn": 0,
+        "forbidden": 1
+      },
+      {
+        "id": "C04",
+        "tp": 1,
+        "expected": 2,
+        "fp": 2,
+        "fn": 1,
+        "forbidden": 1
+      },
+      {
+        "id": "C05",
+        "tp": 3,
+        "expected": 5,
+        "fp": 2,
+        "fn": 2,
+        "forbidden": 0
+      },
+      {
+        "id": "C06",
+        "tp": 2,
+        "expected": 3,
+        "fp": 1,
+        "fn": 1,
+        "forbidden": 0
+      },
+      {
+        "id": "C07",
+        "tp": 1,
+        "expected": 2,
+        "fp": 1,
+        "fn": 1,
+        "forbidden": 0
+      },
+      {
+        "id": "C08",
+        "tp": 2,
+        "expected": 2,
+        "fp": 1,
+        "fn": 0,
+        "forbidden": 1
+      },
+      {
+        "id": "C09",
+        "tp": 3,
+        "expected": 3,
+        "fp": 0,
+        "fn": 0,
+        "forbidden": 0
+      },
+      {
+        "id": "C10",
+        "tp": 1,
+        "expected": 2,
+        "fp": 3,
+        "fn": 1,
+        "forbidden": 2
+      },
+      {
+        "id": "C11",
+        "tp": 2,
+        "expected": 3,
+        "fp": 0,
+        "fn": 1,
+        "forbidden": 0
+      },
+      {
+        "id": "C12",
+        "tp": 4,
+        "expected": 5,
+        "fp": 0,
+        "fn": 1,
+        "forbidden": 0
+      }
+    ],
+    "raw_windows_report": "C:\\Users\\himan\\Downloads\\Unfog-live-validation\\complex-freeze-results.json"
+  },
+  "scopeguard": "unchanged; gated by frontend and extraction validation",
+  "github_push": false,
+  "deployment": false
+}

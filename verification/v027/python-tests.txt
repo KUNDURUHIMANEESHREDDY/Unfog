@@ -1,0 +1,14 @@
+test_document_families (test_training.ResearchChecks.test_document_families) ... ok
+test_duplicate_filter (test_training.ResearchChecks.test_duplicate_filter) ... ok
+test_family_leakage (test_training.ResearchChecks.test_family_leakage) ... ok
+test_insufficient_gold (test_training.ResearchChecks.test_insufficient_gold) ... ok
+test_no_auto_approval_of_forbidden (test_training.ResearchChecks.test_no_auto_approval_of_forbidden) ... ok
+test_prepare_only_synthetic_fixture (test_training.ResearchChecks.test_prepare_only_synthetic_fixture) ... ok
+test_threshold_selection (test_training.ResearchChecks.test_threshold_selection) ... ok
+test_unverified_review (test_training.ResearchChecks.test_unverified_review) ... ok
+test_utf16 (test_training.ResearchChecks.test_utf16) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK

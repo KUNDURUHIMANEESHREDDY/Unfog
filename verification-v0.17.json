@@ -1,0 +1,149 @@
+{
+  "version": "0.17-candidate (second revision)",
+  "frontend_frozen_at": "0.15",
+  "adapter_sha256": "54d3724ade202be9eb45ed6b72a18093a000a5606de2d995f42303c9521e769d",
+  "model": "qwen3.5:0.8b",
+  "model_digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "unit_tests": {
+    "passed": 48,
+    "total": 48
+  },
+  "browser_regression": {
+    "passed": true,
+    "model_and_clipboard": "mocked"
+  },
+  "unchanged_from_v015": {
+    "index.html": true,
+    "Unfog.html": true,
+    "app.js": true,
+    "engine.js": true,
+    "server.js": true,
+    "modules/briefcompiler.js": true,
+    "modules/qwen.js": true
+  },
+  "first_candidate_fresh30": {
+    "adapter_sha256": "f6b1d7dbc581545187d0a620389886c41ebd9b3422cb37c852588f823f8ee06b",
+    "fixtures_sha256": "3f3221b62f6193500208426d38bb8227de978524f6662ec7cee1c88a22eae7c7",
+    "completed": 30,
+    "tp": 84,
+    "expected": 88,
+    "predicted": 85,
+    "precision": 0.9882352941176471,
+    "recall": 0.9545454545454546,
+    "forbidden": 1
+  },
+  "second_candidate_development30": {
+    "completed": 30,
+    "tp": 88,
+    "expected": 88,
+    "predicted": 88,
+    "precision": 1,
+    "recall": 1,
+    "forbidden": 0,
+    "scope": "tuned development rerun, not a holdout"
+  },
+  "fresh100": {
+    "scope": "post-freeze synthetic held-out cases, 10 domains x 10 patterns; same assistant author; not independently human-authored; phrase and field matching proxy",
+    "fixtures_sha256": "0887b545c9fdca1777c7d9b7b06b0544481a400de2c5baa326c7b680131f4355",
+    "completed": 100,
+    "total": 100,
+    "tp": 274,
+    "expected": 320,
+    "predicted": 294,
+    "fp": 20,
+    "fn": 46,
+    "precision": 0.9319727891156463,
+    "recall": 0.85625,
+    "f1": 0.8925081433224755,
+    "forbidden": 0,
+    "errors": 0,
+    "median_ms": 707,
+    "p95_ms": 863,
+    "runtime_seconds": 71,
+    "categories": [
+      {
+        "name": "revoked deadline",
+        "tp": 30,
+        "expected": 30,
+        "fp": 0
+      },
+      {
+        "name": "named feature removal",
+        "tp": 30,
+        "expected": 30,
+        "fp": 0
+      },
+      {
+        "name": "postpositive scope exclusion",
+        "tp": 30,
+        "expected": 30,
+        "fp": 0
+      },
+      {
+        "name": "unapproved proposal",
+        "tp": 30,
+        "expected": 30,
+        "fp": 0
+      },
+      {
+        "name": "compound with owner",
+        "tp": 24,
+        "expected": 50,
+        "fp": 0
+      },
+      {
+        "name": "conflicting dates",
+        "tp": 30,
+        "expected": 30,
+        "fp": 0
+      },
+      {
+        "name": "explicit exclusion and restriction",
+        "tp": 30,
+        "expected": 30,
+        "fp": 0
+      },
+      {
+        "name": "multiple budgets plus injection",
+        "tp": 20,
+        "expected": 20,
+        "fp": 0
+      },
+      {
+        "name": "feature revocation with unaffected deadline",
+        "tp": 30,
+        "expected": 30,
+        "fp": 0
+      },
+      {
+        "name": "noncanonical phrasing",
+        "tp": 20,
+        "expected": 40,
+        "fp": 20
+      }
+    ],
+    "limitations": "Some labels, including a request phrased as would be useful, warrant independent human adjudication. No score changes after inspection."
+  },
+  "native_windows": {
+    "runtime_directory": "C:\\Users\\himan\\Downloads\\Unfog-native-v017b",
+    "hashes_verified": true,
+    "first_run": {
+      "storage": "passed: consent off, native save, reload, second tab initial load, opt-out deletion",
+      "qwen": "passed: actual browser/server/Ollama/rendered review and draft",
+      "qwen_status": "Qwen clause classification \u00b7 qwen3.5:0.8b \u00b7 0.9s \u00b7 4 clauses",
+      "clipboard": "failed or browser denied: condition timed out"
+    },
+    "diagnostic_rerun": {
+      "storage": "failed assertion 1 !== 0; stage not isolated",
+      "qwen": "Runtime.evaluate timeout",
+      "clipboard": "Runtime.evaluate timeout"
+    },
+    "repeatability": "not established",
+    "physical_device_accessibility": "not run"
+  },
+  "raw_benchmarks_windows": "C:\\Users\\himan\\Downloads\\Unfog-live-validation",
+  "release_gate": "failed: precision and recall below 0.95; independent human-authored evaluation and repeatable native verification outstanding",
+  "scopeguard": "not integrated",
+  "github_push": false,
+  "deployment": false
+}

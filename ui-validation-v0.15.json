@@ -1,0 +1,224 @@
+{
+  "version": "0.15",
+  "status": "frontend freeze candidate; targeted checks passed, not full certification",
+  "unit_tests": {
+    "passed": 33,
+    "total": 33
+  },
+  "browser_suites": {
+    "appearance_analytics_test": {
+      "exit_code": 0,
+      "output": "PASS: theme toggle and system preference, review-first and stacked layout, pointer resize, keyboard resize, analytics metrics, session inbox/read/clear, simulated opt-in preference restoration/deletion, 15 responsive modal checks"
+    },
+    "browser_test": {
+      "exit_code": 0,
+      "output": "PASS: browser workflow, mocked clipboard payload, checklist, editing, export, revalidation, untrusted markup, mobile overflow, reset, mocked Qwen path and fallback; no JS errors"
+    },
+    "canvas_polish_test": {
+      "exit_code": 0,
+      "output": "PASS: record expansion, source link, draggable and keyboard-movable nodes, edge/minimap tracking, filter persistence, reset, minimap navigation, seven formatting controls, safe formatted preview, directional presentation/reduced motion, 5 widths, draft preservation"
+    },
+    "canvas_presentation_test": {
+      "exit_code": 0,
+      "output": "PASS: zoom buttons, fit, drag pan, keyboard pan/zoom, Ctrl-wheel, node/source selection, outline edit/preview/focus navigation, presentation content/keyboard/escape, five widths, draft preservation"
+    },
+    "editor_ui_test": {
+      "exit_code": 0,
+      "output": "PASS: interactive metric cards, distribution and readiness values, formatting tools (5), draft state/count, safe preview, edit roundtrip, 5 responsive widths, reduced motion, no JS errors"
+    },
+    "focus_map_test": {
+      "exit_code": 0,
+      "output": "PASS: scope map record totals, category selection, source highlights, open/confirmed filters, missing evidence, focus modal, edit/preview preservation, Escape/focus restoration, mocked clipboard, 5 widths per view, reduced motion, reset and reanalysis"
+    },
+    "library_organization_test": {
+      "exit_code": 0,
+      "output": "PASS: folders, favorites, scoped search, custom template edit/dedup, evidence separation, activity search, settings, real backup download/import, collision handling, simulated persistence/opt-out, 20 responsive view checks"
+    },
+    "library_test": {
+      "exit_code": 0,
+      "output": "PASS: search revisions, filters, onboarding, six templates, outline evidence isolation, real JSON download, additive import, malformed evidence/metrics rejection, five responsive widths; simulated storage; origin navigation unavailable"
+    },
+    "project_history_test": {
+      "exit_code": 0,
+      "output": "PASS: project isolation, inline diff safety, checkpoint comparison and restore, note/layout restoration, storage opt-in, reload recovery, opt-out deletion, corrupt-storage rejection, responsive widths"
+    },
+    "ui_test": {
+      "exit_code": 0,
+      "output": "PASS: filters, exact source highlighting and clearing, keyboard tabs, progress steps, mode counter, 5 responsive widths, reset, no JS errors"
+    },
+    "workspace_review_test": {
+      "exit_code": 0,
+      "output": "PASS: grid snapping, layout history, keyboard undo/redo, collision-free auto arrange, filter persistence, palette search and focus modal, editorial comparison, mark invalidation, local notes and summary, markup safety, responsive widths, reset"
+    },
+    "frontend_freeze_test": {
+      "exit_code": 0,
+      "output": "PASS: isolated practice, focus return, skip link, keyboard Escape, responsive and contrast checks"
+    }
+  },
+  "backend_hashes": {
+    "engine.js": {
+      "sha256": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+      "unchanged": true
+    },
+    "server.js": {
+      "sha256": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f",
+      "unchanged": true
+    },
+    "modules/briefcompiler.js": {
+      "sha256": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e",
+      "unchanged": true
+    },
+    "modules/qwen.js": {
+      "sha256": "e485db0843937ba4b93c03e1046f4de0193862dab27e8e4b3851523936492714",
+      "unchanged": true
+    },
+    "modules/qwen-clause.cjs": {
+      "sha256": "b6c450c3fb263f9c78dc2a07d65401247143a9d4e47b4da8a5472e7dc02bad36",
+      "unchanged": true
+    }
+  },
+  "audit": {
+    "responsive_checks": 20,
+    "contrast_checks": [
+      {
+        "selector": ".landing15 h1",
+        "ratio": 14.384174560910097,
+        "minimum": 3,
+        "theme": "light"
+      },
+      {
+        "selector": ".landing15 h1 em",
+        "ratio": 6.301468950341251,
+        "minimum": 3,
+        "theme": "light"
+      },
+      {
+        "selector": ".landing-copy>p",
+        "ratio": 4.955308452679717,
+        "minimum": 4.5,
+        "theme": "light"
+      },
+      {
+        "selector": ".demo-source p",
+        "ratio": 14.384174560910097,
+        "minimum": 4.5,
+        "theme": "light"
+      },
+      {
+        "selector": ".demo-line div>span",
+        "ratio": 4.955308452679717,
+        "minimum": 4.5,
+        "theme": "light"
+      },
+      {
+        "selector": ".demo-icon.ok",
+        "ratio": 7.141717376305391,
+        "minimum": 4.5,
+        "theme": "light"
+      },
+      {
+        "selector": ".demo-icon.open",
+        "ratio": 7.041938639709786,
+        "minimum": 4.5,
+        "theme": "light"
+      },
+      {
+        "selector": ".demo-icon.missing",
+        "ratio": 6.320036930660938,
+        "minimum": 4.5,
+        "theme": "light"
+      },
+      {
+        "selector": "#landingStart",
+        "ratio": 12.221176952467216,
+        "minimum": 4.5,
+        "theme": "light"
+      },
+      {
+        "selector": ".landing15 h1",
+        "ratio": 12.15478121503482,
+        "minimum": 3,
+        "theme": "dark"
+      },
+      {
+        "selector": ".landing15 h1 em",
+        "ratio": 9.280566527772544,
+        "minimum": 3,
+        "theme": "dark"
+      },
+      {
+        "selector": ".landing-copy>p",
+        "ratio": 7.271511568327013,
+        "minimum": 4.5,
+        "theme": "dark"
+      },
+      {
+        "selector": ".demo-source p",
+        "ratio": 12.15478121503482,
+        "minimum": 4.5,
+        "theme": "dark"
+      },
+      {
+        "selector": ".demo-line div>span",
+        "ratio": 7.271511568327013,
+        "minimum": 4.5,
+        "theme": "dark"
+      },
+      {
+        "selector": ".demo-icon.ok",
+        "ratio": 7.555345932031592,
+        "minimum": 4.5,
+        "theme": "dark"
+      },
+      {
+        "selector": ".demo-icon.open",
+        "ratio": 9.009973564859457,
+        "minimum": 4.5,
+        "theme": "dark"
+      },
+      {
+        "selector": ".demo-icon.missing",
+        "ratio": 6.423614552786862,
+        "minimum": 4.5,
+        "theme": "dark"
+      },
+      {
+        "selector": "#landingStart",
+        "ratio": 9.482484902868958,
+        "minimum": 4.5,
+        "theme": "dark"
+      }
+    ],
+    "inline_load_ms": [
+      99.9,
+      104.88,
+      98.78,
+      95.82,
+      96.4
+    ],
+    "offline_analysis_ms": [
+      129.0,
+      106.18,
+      109.72,
+      100.76,
+      103.53
+    ],
+    "html_bytes": 214434,
+    "gzip_bytes": 56597,
+    "dom_elements": 602,
+    "contrast_passed": 18,
+    "inline_load_median_ms": 98.78,
+    "offline_analysis_median_ms": 106.18
+  },
+  "baseline_html_bytes": 202227,
+  "html_size_change_pct": 6.04,
+  "server_http_status": 200,
+  "native_storage": "blocked by browser policy (ERR_BLOCKED_BY_ADMINISTRATOR on localhost); legacy tests use simulated storage",
+  "measurement_scope": "Five Chromium set_content runs, offline example analysis includes browser interaction/wait. Not Lighthouse, network load, Core Web Vitals, production traffic or Qwen latency. Targeted contrast on nine new foreground/background pairs in two themes; not full WCAG assessment.",
+  "limitations": [
+    "Live Qwen and clipboard boundaries mocked by browser regressions; live Qwen not rerun.",
+    "Native storage and cross-tab testing pending.",
+    "Full screen-reader, axe/Lighthouse and physical device checks pending.",
+    "No GitHub push or deployment."
+  ]
+}

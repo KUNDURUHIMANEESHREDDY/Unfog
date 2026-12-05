@@ -1,0 +1,72 @@
+{
+  "version": "0.29",
+  "status": "measured research; acceptance failed",
+  "scope": "binary statement detection, not approval-status or full-brief extraction",
+  "train": {
+    "rows": 1337,
+    "positive": 697,
+    "documents": 11,
+    "families": 8
+  },
+  "validation": {
+    "rows": 291,
+    "positive": 159,
+    "documents": 2
+  },
+  "holdout": {
+    "rows": 243,
+    "positive": 128,
+    "documents": 2
+  },
+  "split_sha256": "d128c42e6c3519f2e6673dc3469e118b36028de1c8f2876de4bd1d807101de23",
+  "pretest_sha256": "f341e807ae8065335b4ca701bdf16c5c68acfdf9c8a9e4dcd81b309b4e5c79c8",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "script_sha256": "894bde9011fb6dc2ff8dab93a2413fa4500e8b2b68462258eea288c724488484",
+  "models": {
+    "frozen": {
+      "tp": 111,
+      "fp": 61,
+      "tn": 54,
+      "fn": 17,
+      "precision": 0.6453488372093024,
+      "recall": 0.8671875,
+      "f1": 0.74,
+      "validation_f1": 0.8433048433048433,
+      "trainable_encoder_parameters": 0,
+      "mean_forward_ms": 28.61080164608967,
+      "encoder_sha256": "1377e9af0ca0b016a9f2aa584d6fc71ab3ea6804fae21ef9fb1416e2944057ac",
+      "head_sha256": "67750e290915715e85d05f7ece8e0f1944169939f89e5ac63153a099538716fb"
+    },
+    "partial": {
+      "tp": 105,
+      "fp": 46,
+      "tn": 69,
+      "fn": 23,
+      "precision": 0.695364238410596,
+      "recall": 0.8203125,
+      "f1": 0.7526881720430108,
+      "validation_f1": 0.8613569321533924,
+      "trainable_encoder_parameters": 1774464,
+      "mean_forward_ms": 28.135393004115045,
+      "encoder_sha256": "2b1e23b4d28078c4509b1b8fb172c606ab07e3fcdeb7d96a62cefdf22394599d",
+      "head_sha256": "1126de8af01f8e67531d6974c2211a6c172ed904a02a2555ff5bf2f7d10e4d1e"
+    }
+  },
+  "selected_on_validation": "partial",
+  "independent_approval_briefs": 0,
+  "approval_training": "blocked",
+  "scopeguard": "locked",
+  "node_tests": {
+    "passed": 140,
+    "failed": 0
+  },
+  "new_python_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "elapsed_seconds": 207.187,
+  "remote_evidence": "Downloads/Unfog-live-validation/v029/research-run-1",
+  "native_browser_rerun": false,
+  "runtime_changes": false,
+  "notes": "Summary transcribed from completed Windows process output; raw report and weights remain on Windows. Same split for two variants; only two new holdout families; no human approval annotations."
+}

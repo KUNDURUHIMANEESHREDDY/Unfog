@@ -1,0 +1,91 @@
+{
+  "version": "0.23-candidate",
+  "status": "experimental, stage accuracy gate failed; combined live benchmark unverified",
+  "implemented": [
+    "five isolated flat-schema stages with exact evidence and deadlines",
+    "unchanged deterministic admission and recovery gate",
+    "opt-in server selection",
+    "staged full-brief runner"
+  ],
+  "tests": {
+    "unit_passed": 118,
+    "unit_total": 118,
+    "new": 12,
+    "main_browser": "passed (mocked API and clipboard)",
+    "native_windows_full_app": "not rerun",
+    "unchanged_files": {
+      "index.html": true,
+      "app.js": true,
+      "engine.js": true,
+      "Unfog.html": true,
+      "modules/briefcompiler.js": true,
+      "modules/qwen-clause.cjs": true,
+      "modules/qwen-admission.cjs": true,
+      "modules/qwen-structured.cjs": true,
+      "modules/qwen-semantic.cjs": true
+    }
+  },
+  "live_diagnostic": {
+    "scope": "12 self-authored development statements, three groups, identical evidence to both classifiers; not independent labels",
+    "model": "qwen2.5:3b-instruct",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "adapter_sha256": "2d1bc9ad7d493bc50c841d0c6dac263e0ce791488610988432cec7397d5f53df",
+    "total_per_axis": 12,
+    "nested": {
+      "obligation": 1,
+      "commitment": 4,
+      "relevance": 4,
+      "actor": 3,
+      "field": 2
+    },
+    "staged": {
+      "obligation": 8,
+      "commitment": 4,
+      "relevance": 9,
+      "actor": 7,
+      "field": 8
+    },
+    "nested_total": 14,
+    "staged_total": 36,
+    "nested_none_field": 12,
+    "staged_none_field": 6,
+    "nested_unclear_commitment": 8,
+    "staged_background_commitment": 8,
+    "errors": 0,
+    "runtime_seconds": 37.38,
+    "raw_laptop_path": "Downloads\\Unfog-live-validation\\v023\\stage-diagnostic-results.json"
+  },
+  "combined_live": {
+    "status": "remote write and start requests pending; no observed sample execution or result",
+    "planned_fresh_binary_statements": 20,
+    "planned_prior_misses": 11,
+    "successful_recovery": null,
+    "write_call_id": "ed68a911-b855-4967-b7bc-ae4e4c373926",
+    "start_call_id": "e1f06feb-2a68-4d56-8f22-902728f459e7"
+  },
+  "external_screening": [
+    {
+      "url": "https://zenodo.org/records/15793300",
+      "finding": "coded explainability needs, not full approval-status labels"
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.17770884",
+      "finding": "replication package identified in multi-LLM elicitation paper; not established as qualifying 100 independently adjudicated briefs"
+    }
+  ],
+  "release_gate": {
+    "independent_full_briefs": 0,
+    "required": 100,
+    "precision": null,
+    "recall": null,
+    "forbidden": null,
+    "scopeguard_unlocked": false
+  },
+  "decisions": [
+    "retain previous default and experimental flags",
+    "do not relax existing gate",
+    "no synthetic independent gold",
+    "no GitHub push or deployment",
+    "no cosmetic edits"
+  ]
+}

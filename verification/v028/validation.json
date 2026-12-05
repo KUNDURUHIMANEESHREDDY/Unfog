@@ -1,0 +1,166 @@
+{
+  "version": "0.28",
+  "scope": "Binary requirement statement research; not approval or release acceptance",
+  "status": "measured_research_failed_release_gate",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "encoder_frozen": true,
+  "parameters": 22713216,
+  "checkpoint_sha256": {
+    "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+  },
+  "script_sha256": "c578f7f0aba065615ab648a5cadf336c2e879e9a6c70186d75931e8cbacc84a2",
+  "train": {
+    "n": 1198,
+    "positive": 622,
+    "documents": 10,
+    "families": 7,
+    "added_documents": 2
+  },
+  "validation": {
+    "n": 291,
+    "positive": 159,
+    "documents": 2
+  },
+  "holdout": {
+    "n": 254,
+    "positive": 147,
+    "documents": 2,
+    "families": [
+      "ctc-network.pdf",
+      "libra.doc"
+    ]
+  },
+  "split_sha256": "c0927b18514b912e00f6fbd526ac125ceaf5daa06eb0c3836b09f4f63fb8030c",
+  "pretest_sha256": "48c998f1851183067cbcacc858a02791283f380f34a448ee88e53911458d9cef",
+  "cross_split_normalized_duplicates": 0,
+  "near_duplicates_removed": 0,
+  "hard_negatives": 202,
+  "weight": 3,
+  "selected_on_validation": "standard",
+  "models": {
+    "standard": {
+      "validation": {
+        "tp": 151,
+        "fp": 39,
+        "tn": 93,
+        "fn": 8,
+        "n": 291,
+        "precision": 0.7947368421052632,
+        "recall": 0.949685534591195,
+        "f1": 0.8653295128939829
+      },
+      "holdout": {
+        "tp": 114,
+        "fp": 48,
+        "tn": 59,
+        "fn": 33,
+        "n": 254,
+        "precision": 0.7037037037037037,
+        "recall": 0.7755102040816326,
+        "f1": 0.7378640776699029
+      },
+      "threshold": 0.5,
+      "artifact_sha256": "509f38149f11d7358ad717055ce30d5136c6a2be78963dec53156b941ea3b72e"
+    },
+    "hard_negative": {
+      "validation": {
+        "tp": 146,
+        "fp": 38,
+        "tn": 94,
+        "fn": 13,
+        "n": 291,
+        "precision": 0.7934782608695652,
+        "recall": 0.9182389937106918,
+        "f1": 0.8513119533527697
+      },
+      "holdout": {
+        "tp": 109,
+        "fp": 49,
+        "tn": 58,
+        "fn": 38,
+        "n": 254,
+        "precision": 0.689873417721519,
+        "recall": 0.7414965986394558,
+        "f1": 0.7147540983606557
+      },
+      "threshold": 0.4,
+      "artifact_sha256": "b5ea3664c5ffe1c4fadda6b65c673abecaa7a22292d4215f9b15327c1546d2a0"
+    },
+    "lexical_control": {
+      "validation": {
+        "tp": 150,
+        "fp": 64,
+        "tn": 68,
+        "fn": 9,
+        "n": 291,
+        "precision": 0.7009345794392523,
+        "recall": 0.9433962264150944,
+        "f1": 0.8042895442359249
+      },
+      "holdout": {
+        "tp": 126,
+        "fp": 68,
+        "tn": 39,
+        "fn": 21,
+        "n": 254,
+        "precision": 0.6494845360824743,
+        "recall": 0.8571428571428571,
+        "f1": 0.7390029325513197
+      },
+      "threshold": 0.4,
+      "serialized": false
+    }
+  },
+  "per_document_standard": {
+    "ctc-network.pdf": {
+      "tp": 59,
+      "fp": 17,
+      "tn": 19,
+      "fn": 10,
+      "n": 105,
+      "precision": 0.7763157894736842,
+      "recall": 0.855072463768116,
+      "f1": 0.8137931034482758
+    },
+    "libra.doc": {
+      "tp": 55,
+      "fp": 31,
+      "tn": 40,
+      "fn": 23,
+      "n": 149,
+      "precision": 0.6395348837209303,
+      "recall": 0.7051282051282052,
+      "f1": 0.6707317073170732
+    }
+  },
+  "holdout_embedding_ms_per_statement": 20.19130393700727,
+  "research_elapsed_seconds": 32.063,
+  "tests": {
+    "javascript_passed": 140,
+    "new_python_passed": 5,
+    "red_missing_module_observed": true,
+    "browser_native_rerun": false
+  },
+  "runtime_unchanged": true,
+  "independent_approval_acceptance_briefs_obtained": 0,
+  "approval_status_model_trained": false,
+  "forbidden_confirmations": "unverified",
+  "scopeguard_locked": true,
+  "github_push": false,
+  "deployment": false,
+  "limitations": [
+    "Only two held-out document families.",
+    "Added training documents are from the same published corpus.",
+    "Frozen encoder, trained heads only.",
+    "Binary labels not approved project scope.",
+    "Human adjudication unavailable.",
+    "No runtime performance or native browser rerun."
+  ],
+  "remote_artifacts": "Downloads/Unfog-live-validation/v028/research-run-1"
+}

@@ -1,0 +1,16 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {makeAnnotation,addAnnotation,complete,exportPacket,validateSourceBatch}=require('../verification/v030/reviewer-core.cjs');
+const {prepare,adjudicatorPacket,assemble}=require('../verification/v020/review-intake.cjs');
+const {createHash}=require('node:crypto');
+const source='Build a diary. 😀 Maybe add charts.';
+const manifest={cases:[{id:'demo',source,provenance:'synthetic test only',family:'test',split:'train',permissionCleared:true,independentlyAuthored:true}]};
+const packet=()=>prepare(manifest,{min:1});
+test('select exact UTF-16 evidence, including non-BMP characters',()=>{const i=source.indexOf('😀');assert.equal(makeAnnotation(source,i,i+2,'unclear','Features').evidence,'😀');assert.throws(()=>makeAnnotation(source,i,i+1,'unclear','Features'),/surrogate/);});
+test('reject unknown field and blank forbidden reason',()=>{assert.throws(()=>makeAnnotation(source,0,5,'confirmed','Unknown'),/field/);assert.throws(()=>makeAnnotation(source,0,5,'forbidden',''),/reason/);});
+test('reject duplicate and confirmed-forbidden overlap',()=>{const c=packet().cases[0];const r=makeAnnotation(source,0,14,'confirmed','Deliverable');addAnnotation(c,r);assert.throws(()=>addAnnotation(c,r),/Duplicate/);assert.throws(()=>addAnnotation(c,makeAnnotation(source,2,8,'forbidden','excluded')),/overlap/);});
+test('completion invalidated by edits and export refuses unfinished cases',()=>{const p=packet();p.reviewer='r1';complete(p.cases[0],true);addAnnotation(p.cases[0],makeAnnotation(source,0,14,'confirmed','Deliverable'));assert.equal(p.cases[0].completed,false);assert.throws(()=>exportPacket(p),/Incomplete/);});
+test('review and adjudication output accepted by existing intake',()=>{function mark(p,id){p.reviewer=id;const c=p.cases[0];addAnnotation(c,makeAnnotation(source,0,14,'confirmed','Deliverable'));if('reason'in c)c.reason='Synthetic test decision';complete(c,true);return exportPacket(p);}const a=mark(packet(),'r1'),b=mark(packet(),'r2');const c=mark(adjudicatorPacket(manifest,a,b,{min:1}),'r3');assert.equal(assemble(manifest,a,b,c,{min:1}).cases[0].records[0].evidence,'Build a diary.');});
+test('source intake rejects normalized duplicates and family leakage',()=>{const c=manifest.cases[0];assert.throws(()=>validateSourceBatch({cases:[c,{...c,id:'b',source:'  '+source.toUpperCase()+'  '}]}),/Duplicate/);assert.throws(()=>validateSourceBatch({cases:[c,{...c,id:'b',source:'Different project',split:'acceptance'}]}),/Family/);});
+test('source intake never invents permission or source hashes',()=>{const c=manifest.cases[0];assert.throws(()=>validateSourceBatch({cases:[{...c,permissionCleared:false}]}),/permission/);assert.equal(validateSourceBatch(manifest).cases[0].source,source);});
+test('textarea normalization preserves original CRLF and UTF-16 offsets',()=>{const {sourceView}=require('../verification/v030/reviewer-core.cjs');const text='A\r\n😀\rB';const {view,offsets}=sourceView(text);assert.equal(view,'A\n😀\nB');assert.equal(text.slice(offsets[1],offsets[4]),'\r\n😀');});

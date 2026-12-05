@@ -1,0 +1,85 @@
+{
+  "version": "0.18 candidate",
+  "prior": "0.17 candidate",
+  "frontend_visual_freeze": "0.15; non-cosmetic clipboard and storage correctness fixes only",
+  "hashes": {
+    "modules/qwen-clause.cjs": "ba4dfb54ce317ddaca72546a75fe5df808791561ac5f586aed78cf1bc2f6c087",
+    "app.js": "6f03eb7c7bcd2a047a09aae8dd5b6d18d0a576c0a56c157d50b4c65f110e2ed6",
+    "index.html": "fe046f461412e3990aea05bd77b6549ceb336237a8342422d847828e2c515afb",
+    "Unfog.html": "cd68bf39ff8f2358fff823b61bb06695a1d2632ec8ffcc3cbcc2096a6c4cef68",
+    "engine.js": "15c8a4181c54f2d9d2746975ffaaa3ef0dd4fe0d004f674405b983456658e4bf",
+    "server.js": "1e4daffaa168c1131bda6c8d2a10b57250d23d044fd75e2922ffcfe9b8a7a34f",
+    "modules/briefcompiler.js": "366772f2bfb2e35a89b67fef11c95388ab39898306804ec4c1b7e1c8e39f9d1e"
+  },
+  "model": {
+    "name": "qwen3.5:0.8b",
+    "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"
+  },
+  "unit_tests": {
+    "passed": 56,
+    "total": 56
+  },
+  "browser_suites": {
+    "passed": 12,
+    "total": 12,
+    "environment": "Chromium; mocked boundaries where required; see logs"
+  },
+  "native_windows": {
+    "trials": 3,
+    "storage_passed": 3,
+    "live_qwen_passed": 3,
+    "clipboard_passed": 3,
+    "isolated_profiles": true,
+    "headless_edge": true,
+    "checks": [
+      "consent default off",
+      "exact draft restoration after reload",
+      "read-only second tab does not rewrite storage",
+      "stale tab paused on cross-tab change",
+      "opt-out deletes application keys and stale tab does not resurrect workspace",
+      "real browser-server-Ollama-render workflow",
+      "native clipboard payload verified; platform line endings normalized"
+    ],
+    "runtime_seconds": 20.16,
+    "path": "C:\\Users\\himan\\Downloads\\Unfog-native-v018",
+    "raw_report": "native-v018-results.json"
+  },
+  "development_regression": {
+    "cases": 100,
+    "completed": 100,
+    "expected": 320,
+    "tp": 304,
+    "fp": 0,
+    "fn": 16,
+    "predicted": 304,
+    "precision": 1.0,
+    "recall": 0.95,
+    "forbidden_confirmations": 0,
+    "runtime_seconds": 56.71,
+    "qualification": "same cases as v0.17 holdout; used for development; not independent"
+  },
+  "independent_external_positive_test": {
+    "source": "https://github.com/mahdikabootari/Software-Requirements",
+    "dataset": "FNFC",
+    "dataset_rows": 7060,
+    "dataset_sha256": "1f5076ef70e9de21d32c1ff354152fa43509fa79efa249cb27f407d30d9f2439",
+    "sample_sha256": "9928ede580459f901a5be06e3595e0dfa38d8a02f257a7abfced5c6f79438b7d",
+    "cases": 100,
+    "completed": 100,
+    "detected_positive": 89,
+    "coverage": 0.89,
+    "exact_spans_all": true,
+    "runtime_seconds": 41.49,
+    "qualification": "independently labeled functional-requirement statements; positive-only statement detection; filtered sample; no matching gold atomic spans, decision status, or forbidden-confirmation labels. Does not establish precision or release acceptance."
+  },
+  "limitations": [
+    "Atomic segmentation uses bounded lexical and structural heuristics; conditional clauses and ambiguous pairs are deliberately kept intact. Not arbitrary semantic decomposition.",
+    "Model classification remains imperfect; independent positive detection 89%.",
+    "Independently authored, adjudicated full client briefs with exact gold requirements and status labels not obtained.",
+    "Native tests are headless Windows Edge, not all browsers or physical devices. Clipboard equivalence normalizes CRLF.",
+    "No full WCAG certification, production deployment, or GitHub push."
+  ],
+  "release_gate": "FAIL: independently labeled full-scope precision/recall and forbidden-confirmation gate unverified; external detection coverage below 95%.",
+  "scopeguard": "not integrated",
+  "remote_benchmarks": "C:\\Users\\himan\\Downloads\\Unfog-live-validation"
+}

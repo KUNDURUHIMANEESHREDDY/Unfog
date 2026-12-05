@@ -1,0 +1,113 @@
+{
+  "version": "v0.21 candidate",
+  "status": "acceptance gate failed; fallback fix retained; revised prompt rejected",
+  "scopeguard": "not integrated",
+  "diagnosis": [
+    {
+      "id": 7,
+      "label": "requirement",
+      "cause": "strategic importance of supplier proposal; unclear verdict; not necessarily committed product scope",
+      "recovered": false
+    },
+    {
+      "id": 8,
+      "label": "nonrequirement",
+      "cause": "RFI response validity procedure admitted as requirement",
+      "recovered": false
+    },
+    {
+      "id": 9,
+      "label": "requirement",
+      "cause": "supplier evaluation criteria; no baseline confirmed candidate, verifier cannot recover",
+      "recovered": false
+    },
+    {
+      "id": 40,
+      "label": "nonrequirement",
+      "cause": "RFI bidder communications admitted as project scope",
+      "recovered": true
+    }
+  ],
+  "dataset": {
+    "name": "ReqExp RFI",
+    "url": "https://zenodo.org/records/4630687",
+    "sample_sha256": "b3577e9aedbba8de0e060626b6eb88915df9dd359962bf7eeb5e9b8397d168ee",
+    "positive": 7,
+    "negative": 7,
+    "normalized_overlap_previous_pilots": 0,
+    "limitations": "Filtered final balanced remainder, same corpus, binary labels only, not independently adjudicated full briefs. Small sample, document overlap and pretraining exposure unknown."
+  },
+  "models": {
+    "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "heldout": {
+    "baseline": {
+      "tp": 7,
+      "tn": 0,
+      "fp": 7,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1
+    },
+    "original_admission": {
+      "tp": 6,
+      "tn": 5,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    "revised_admission": {
+      "tp": 3,
+      "tn": 5,
+      "fp": 2,
+      "fn": 4,
+      "precision": 0.6,
+      "recall": 0.42857142857142855
+    },
+    "completed": 14,
+    "errors": 0,
+    "exact_source_span_each_stage": 14
+  },
+  "development": {
+    "cases": 4,
+    "original_correct": 0,
+    "revised_correct": 1,
+    "not_holdout": true
+  },
+  "remote_raw_results": {
+    "folder": "Downloads/Unfog-live-validation/v021",
+    "results_sha256": "354d7a5ea12436c4f8f20581367411eac9617c13a638a873152f48ec53de9b6a",
+    "runner_sha256": "27bb6fc33084c519e42190f9f2a638dd035dfb3456b0e859659da7133b2edf26"
+  },
+  "hashes": {
+    "modules/qwen-admission.cjs": "12fc67d68165cc6c28ccc1e2e4a0e025035a100b3943520166c657281f717a90",
+    "modules/qwen-admission-v021-experiment.cjs": "94543c36fc625a96169451660adbb99b7062c9f4cb021f31499249eda27b2cac",
+    "modules/qwen-clause.cjs": "e46266c4b2bcc2a36f2882d6b0b80c38d56556e6f9e178c8a4d1d328c051bafc",
+    "index.html": "fe046f461412e3990aea05bd77b6549ceb336237a8342422d847828e2c515afb",
+    "app.js": "a3e67897a78630b17b80af822c4c1aac2d3298d57d2e5c947f0c0556a62f646e",
+    "engine.js": "3adf2b5be9f282fb2dd0e894a093433f1dd478a4882b7ce211d5e2a1a8485b75",
+    "server.js": "4481d94ff0b5e4a6fd63fff339cb2d70257d72fbd12cf8a62c7d539e215b02b1"
+  },
+  "verification": {
+    "unit_tests_passed": 89,
+    "unit_tests_failed": 0,
+    "browser_main": "passed (inlined page, mocked API and clipboard)",
+    "native_windows_app": "not rerun",
+    "index_html_byte_identical": true,
+    "original_admission_byte_identical": true,
+    "cosmetic_changes": 0,
+    "fallback": "review-only; zero confirmed, checklist, readiness; enabled verifier failure returns 503",
+    "explicit_offline_rules": "unchanged; labeled baseline, not verified"
+  },
+  "full_brief_adjudication": {
+    "received": 0,
+    "required": 100,
+    "precision": null,
+    "recall": null,
+    "forbidden_confirmations": null,
+    "gate": "blocked pending genuine independent human annotations; existing v020 intake protocol retained"
+  },
+  "release": "local candidate only; no GitHub push or deployment"
+}

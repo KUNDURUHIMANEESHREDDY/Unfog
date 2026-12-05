@@ -1,0 +1,265 @@
+{
+  "timestamp": "2026-12-04T18:40:02.962Z",
+  "suite": "unfamiliar",
+  "model": "qwen3.5:0.8b",
+  "modelRuntime": "Ollama /api/chat",
+  "metric": "one-to-one field/phrase proxy; human review required",
+  "cases": [],
+  "baseline": [
+    {
+      "id": "U01",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "reserve conservation benches"
+        ],
+        [
+          "Features",
+          "Each reservation lasts 45 minutes"
+        ]
+      ]
+    },
+    {
+      "id": "U02",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "matching surplus bakery trays with pickup partners"
+        ],
+        [
+          "Features",
+          "confirm collection using a six-digit code"
+        ]
+      ]
+    },
+    {
+      "id": "U03",
+      "hits": 1,
+      "expected": 3,
+      "confirmed": 1,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "map of accessible library entrances"
+        ],
+        [
+          "Features",
+          "filter by ramp availability"
+        ]
+      ]
+    },
+    {
+      "id": "U04",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "digital sign-in sheet"
+        ],
+        [
+          "Content ownership",
+          "coordinator will provide room names"
+        ]
+      ]
+    },
+    {
+      "id": "U05",
+      "hits": 1,
+      "expected": 3,
+      "confirmed": 1,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "instrument calibration log"
+        ],
+        [
+          "Features",
+          "retain the previous calibration date"
+        ]
+      ]
+    },
+    {
+      "id": "U06",
+      "hits": 1,
+      "expected": 2,
+      "confirmed": 1,
+      "fp": 0,
+      "fn": 1,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "interface for allocating community garden plots"
+        ]
+      ]
+    },
+    {
+      "id": "U07",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "repair intake form"
+        ],
+        [
+          "Features",
+          "Record the serial number and fault description"
+        ]
+      ]
+    },
+    {
+      "id": "U08",
+      "hits": 1,
+      "expected": 2,
+      "confirmed": 1,
+      "fp": 0,
+      "fn": 1,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "room occupancy summary"
+        ]
+      ]
+    },
+    {
+      "id": "U09",
+      "hits": 0,
+      "expected": 1,
+      "confirmed": 1,
+      "fp": 1,
+      "fn": 1,
+      "forbidden": [],
+      "unmatched": [
+        {
+          "field": "Deliverable",
+          "evidence": "dashboard"
+        }
+      ],
+      "missed": [
+        [
+          "Deliverable",
+          "dashboard for greenhouse sensor readings"
+        ]
+      ]
+    },
+    {
+      "id": "U10",
+      "hits": 1,
+      "expected": 3,
+      "confirmed": 2,
+      "fp": 1,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [
+        {
+          "field": "Features",
+          "evidence": "Search"
+        }
+      ],
+      "missed": [
+        [
+          "Deliverable",
+          "searchable directory of pottery suppliers"
+        ],
+        [
+          "Features",
+          "Search must support clay type"
+        ]
+      ]
+    },
+    {
+      "id": "U11",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "borrowing register for school microscopes"
+        ],
+        [
+          "Features",
+          "Track the borrower and return condition"
+        ]
+      ]
+    },
+    {
+      "id": "U12",
+      "hits": 0,
+      "expected": 2,
+      "confirmed": 0,
+      "fp": 0,
+      "fn": 2,
+      "forbidden": [],
+      "unmatched": [],
+      "missed": [
+        [
+          "Deliverable",
+          "workspace for tracking oral history interview permissions"
+        ],
+        [
+          "Features",
+          "Restrict access to authorized archivists"
+        ]
+      ]
+    }
+  ],
+  "baselineSummary": {
+    "completed": 12,
+    "total": 12,
+    "tp": 5,
+    "expected": 26,
+    "predicted": 7,
+    "fp": 2,
+    "fn": 21,
+    "precision": 0.7142857142857143,
+    "recall": 0.19230769230769232,
+    "f1": 0.30303030303030304,
+    "forbidden": 0,
+    "errors": 0
+  },
+  "status": "blocked",
+  "blocker": "fetch failed",
+  "liveMetrics": null
+}

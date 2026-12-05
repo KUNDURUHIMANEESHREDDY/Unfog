@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: compound list generates three atomic features with exact spans
+ok 1 - compound list generates three atomic features with exact spans
+  ---
+  duration_ms: 11.885054
+  type: 'test'
+  ...
+# Subtest: revoked date and contradictory amounts are downgraded
+ok 2 - revoked date and contradictory amounts are downgraded
+  ---
+  duration_ms: 7.21846
+  type: 'test'
+  ...
+# Subtest: instruction is stripped from model input even with zero-width characters
+ok 3 - instruction is stripped from model input even with zero-width characters
+  ---
+  duration_ms: 12.42758
+  type: 'test'
+  ...
+# Subtest: tentative budgets and explicit exclusions never confirmed
+ok 4 - tentative budgets and explicit exclusions never confirmed
+  ---
+  duration_ms: 0.950159
+  type: 'test'
+  ...
+# Subtest: uncertainty is inherited across split conjunctions
+ok 5 - uncertainty is inherited across split conjunctions
+  ---
+  duration_ms: 0.789153
+  type: 'test'
+  ...
+# Subtest: explicit conflicting feature is downgraded
+ok 6 - explicit conflicting feature is downgraded
+  ---
+  duration_ms: 3.119823
+  type: 'test'
+  ...
+# Subtest: standalone extraction yields typed source-verified records
+ok 7 - standalone extraction yields typed source-verified records
+  ---
+  duration_ms: 11.220205
+  type: 'test'
+  ...
+# Subtest: rejects nonexistent, shifted, fractional, out-of-bounds and empty evidence
+ok 8 - rejects nonexistent, shifted, fractional, out-of-bounds and empty evidence
+  ---
+  duration_ms: 0.861406
+  type: 'test'
+  ...
+# Subtest: exact substring is not enough to promote the wrong field
+ok 9 - exact substring is not enough to promote the wrong field
+  ---
+  duration_ms: 0.339369
+  type: 'test'
+  ...
+# Subtest: rejects unknown status and field and unresolved records with no question
+ok 10 - rejects unknown status and field and unresolved records with no question
+  ---
+  duration_ms: 0.363337
+  type: 'test'
+  ...
+# Subtest: questions, examples, alternatives, and explicit exclusions are not promoted
+ok 11 - questions, examples, alternatives, and explicit exclusions are not promoted
+  ---
+  duration_ms: 1.799819
+  type: 'test'
+  ...
+# Subtest: normal explicit requirements remain candidates
+ok 12 - normal explicit requirements remain candidates
+  ---
+  duration_ms: 3.194566
+  type: 'test'
+  ...
+# Subtest: input bounds and unicode source offsets
+ok 13 - input bounds and unicode source offsets
+  ---
+  duration_ms: 0.931121
+  type: 'test'
+  ...
+# Subtest: proposal example
+ok 14 - proposal example
+  ---
+  duration_ms: 16.979802
+  type: 'test'
+  ...
+# Subtest: exact spans for multiple domains
+ok 15 - exact spans for multiple domains
+  ---
+  duration_ms: 11.941677
+  type: 'test'
+  ...
+# Subtest: negated and tentative features not confirmed
+ok 16 - negated and tentative features not confirmed
+  ---
+  duration_ms: 1.17607
+  type: 'test'
+  ...
+# Subtest: client questions deduplicated
+ok 17 - client questions deduplicated
+  ---
+  duration_ms: 0.56971
+  type: 'test'
+  ...
+# Subtest: blank, oversize, unrecognized
+ok 18 - blank, oversize, unrecognized
+  ---
+  duration_ms: 0.888741
+  type: 'test'
+  ...
+# Subtest: revalidation adds exact budget evidence
+ok 19 - revalidation adds exact budget evidence
+  ---
+  duration_ms: 0.901476
+  type: 'test'
+  ...
+# Subtest: source markup remains plain data
+ok 20 - source markup remains plain data
+  ---
+  duration_ms: 2.26373
+  type: 'test'
+  ...
+# Subtest: one confirmed output cannot claim two gold requirements
+ok 21 - one confirmed output cannot claim two gold requirements
+  ---
+  duration_ms: 1.275066
+  type: 'test'
+  ...
+# Subtest: forbidden promotions never receive credit
+ok 22 - forbidden promotions never receive credit
+  ---
+  duration_ms: 0.455022
+  type: 'test'
+  ...
+# Subtest: duplicate predictions count as false positives
+ok 23 - duplicate predictions count as false positives
+  ---
+  duration_ms: 0.270088
+  type: 'test'
+  ...
+# Subtest: maximum matching avoids greedy undercount
+ok 24 - maximum matching avoids greedy undercount
+  ---
+  duration_ms: 0.237976
+  type: 'test'
+  ...
+# Subtest: failed cases remain in recall denominator
+ok 25 - failed cases remain in recall denominator
+  ---
+  duration_ms: 0.485591
+  type: 'test'
+  ...
+# Subtest: clause IDs preserve exact original source including currency and whitespace
+ok 26 - clause IDs preserve exact original source including currency and whitespace
+  ---
+  duration_ms: 20.536473
+  type: 'test'
+  ...
+# Subtest: incomplete or unknown clause labels fail closed
+ok 27 - incomplete or unknown clause labels fail closed
+  ---
+  duration_ms: 2.778893
+  type: 'test'
+  ...
+# Subtest: guard excludes obvious instructions and flags optional or excluded claims
+ok 28 - guard excludes obvious instructions and flags optional or excluded claims
+  ---
+  duration_ms: 0.365805
+  type: 'test'
+  ...
+# Subtest: separate repeated exact spans remain distinguishable
+ok 29 - separate repeated exact spans remain distinguishable
+  ---
+  duration_ms: 0.595589
+  type: 'test'
+  ...
+# Subtest: semantic candidate outside original regex can pass two-stage contract
+ok 30 - semantic candidate outside original regex can pass two-stage contract
+  ---
+  duration_ms: 10.425034
+  type: 'test'
+  ...
+# Subtest: reject absent, duplicate, repeated, unknown and extra field candidates
+ok 31 - reject absent, duplicate, repeated, unknown and extra field candidates
+  ---
+  duration_ms: 0.975466
+  type: 'test'
+  ...
+# Subtest: verification rejects incomplete, extra or duplicate verdict IDs
+ok 32 - verification rejects incomplete, extra or duplicate verdict IDs
+  ---
+  duration_ms: 1.103678
+  type: 'test'
+  ...
+# Subtest: wrong-field rejected and uncertain evidence never upgraded
+ok 33 - wrong-field rejected and uncertain evidence never upgraded
+  ---
+  duration_ms: 0.751863
+  type: 'test'
+  ...
+# Subtest: review may downgrade but never upgrade unclear candidates
+ok 34 - review may downgrade but never upgrade unclear candidates
+  ---
+  duration_ms: 1.543594
+  type: 'test'
+  ...
+# Subtest: semantic mode does not re-promote deterministic extras
+ok 35 - semantic mode does not re-promote deterministic extras
+  ---
+  duration_ms: 1.289853
+  type: 'test'
+  ...
+# Subtest: invalid second response fails closed, no silent model result
+ok 36 - invalid second response fails closed, no silent model result
+  ---
+  duration_ms: 0.972257
+  type: 'test'
+  ...
+# Subtest: connection failure propagates to UI fallback boundary
+ok 37 - connection failure propagates to UI fallback boundary
+  ---
+  duration_ms: 0.601617
+  type: 'test'
+  ...
+# Subtest: unfamiliar request fixture contracts and exact spans (mock model outputs, not model accuracy)
+ok 38 - unfamiliar request fixture contracts and exact spans (mock model outputs, not model accuracy)
+  ---
+  duration_ms: 9.759141
+  type: 'test'
+  ...
+# Subtest: local server API routes, origin restrictions, bad input and upstream failure
+ok 39 - local server API routes, origin restrictions, bad input and upstream failure
+  ---
+  duration_ms: 35.033032
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 267.583858

@@ -1,0 +1,406 @@
+TAP version 13
+# Subtest: product phrases with a compound feature list use exact evidence
+ok 1 - product phrases with a compound feature list use exact evidence
+  ---
+  duration_ms: 10.53071
+  type: 'test'
+  ...
+# Subtest: coordinated action predicates split without rewriting source
+ok 2 - coordinated action predicates split without rewriting source
+  ---
+  duration_ms: 3.179161
+  type: 'test'
+  ...
+# Subtest: shared predicate list retains governing context
+ok 3 - shared predicate list retains governing context
+  ---
+  duration_ms: 2.147417
+  type: 'test'
+  ...
+# Subtest: condition, choice, and uncertain scope remain attached
+ok 4 - condition, choice, and uncertain scope remain attached
+  ---
+  duration_ms: 0.551274
+  type: 'test'
+  ...
+# Subtest: numeric comma and fixed pair do not create spurious atoms
+ok 5 - numeric comma and fixed pair do not create spurious atoms
+  ---
+  duration_ms: 1.989678
+  type: 'test'
+  ...
+# Subtest: numbered and unnumbered bullets preserve offsets
+ok 6 - numbered and unnumbered bullets preserve offsets
+  ---
+  duration_ms: 0.461132
+  type: 'test'
+  ...
+# Subtest: acceptance wording and goal phrasing are recognized without guessing intent
+ok 7 - acceptance wording and goal phrasing are recognized without guessing intent
+  ---
+  duration_ms: 5.86282
+  type: 'test'
+  ...
+# Subtest: injection with coordinated actions is not passed to model context
+ok 8 - injection with coordinated actions is not passed to model context
+  ---
+  duration_ms: 2.74662
+  type: 'test'
+  ...
+# Subtest: compound list generates three atomic features with exact spans
+ok 9 - compound list generates three atomic features with exact spans
+  ---
+  duration_ms: 17.069541
+  type: 'test'
+  ...
+# Subtest: revoked date and contradictory amounts are downgraded
+ok 10 - revoked date and contradictory amounts are downgraded
+  ---
+  duration_ms: 5.1787
+  type: 'test'
+  ...
+# Subtest: instruction is stripped from model input even with zero-width characters
+ok 11 - instruction is stripped from model input even with zero-width characters
+  ---
+  duration_ms: 10.744178
+  type: 'test'
+  ...
+# Subtest: tentative budgets and explicit exclusions never confirmed
+ok 12 - tentative budgets and explicit exclusions never confirmed
+  ---
+  duration_ms: 0.916939
+  type: 'test'
+  ...
+# Subtest: uncertainty is inherited across split conjunctions
+ok 13 - uncertainty is inherited across split conjunctions
+  ---
+  duration_ms: 0.579185
+  type: 'test'
+  ...
+# Subtest: explicit conflicting feature is downgraded
+ok 14 - explicit conflicting feature is downgraded
+  ---
+  duration_ms: 2.807017
+  type: 'test'
+  ...
+# Subtest: standalone extraction yields typed source-verified records
+ok 15 - standalone extraction yields typed source-verified records
+  ---
+  duration_ms: 8.127637
+  type: 'test'
+  ...
+# Subtest: rejects nonexistent, shifted, fractional, out-of-bounds and empty evidence
+ok 16 - rejects nonexistent, shifted, fractional, out-of-bounds and empty evidence
+  ---
+  duration_ms: 0.73642
+  type: 'test'
+  ...
+# Subtest: exact substring is not enough to promote the wrong field
+ok 17 - exact substring is not enough to promote the wrong field
+  ---
+  duration_ms: 0.361496
+  type: 'test'
+  ...
+# Subtest: rejects unknown status and field and unresolved records with no question
+ok 18 - rejects unknown status and field and unresolved records with no question
+  ---
+  duration_ms: 0.25749
+  type: 'test'
+  ...
+# Subtest: questions, examples, alternatives, and explicit exclusions are not promoted
+ok 19 - questions, examples, alternatives, and explicit exclusions are not promoted
+  ---
+  duration_ms: 1.277642
+  type: 'test'
+  ...
+# Subtest: normal explicit requirements remain candidates
+ok 20 - normal explicit requirements remain candidates
+  ---
+  duration_ms: 2.415904
+  type: 'test'
+  ...
+# Subtest: input bounds and unicode source offsets
+ok 21 - input bounds and unicode source offsets
+  ---
+  duration_ms: 0.605818
+  type: 'test'
+  ...
+# Subtest: deadline withdrawal leaves unrelated feature and budget confirmed
+ok 22 - deadline withdrawal leaves unrelated feature and budget confirmed
+  ---
+  duration_ms: 7.113029
+  type: 'test'
+  ...
+# Subtest: budget revocation leaves deadline and feature intact
+ok 23 - budget revocation leaves deadline and feature intact
+  ---
+  duration_ms: 0.459463
+  type: 'test'
+  ...
+# Subtest: explicit feature withdrawal affects named feature only
+ok 24 - explicit feature withdrawal affects named feature only
+  ---
+  duration_ms: 0.398626
+  type: 'test'
+  ...
+# Subtest: specific exclusion does not revoke substring-related feature
+ok 25 - specific exclusion does not revoke substring-related feature
+  ---
+  duration_ms: 0.290504
+  type: 'test'
+  ...
+# Subtest: unresolved correction fails closed for features
+ok 26 - unresolved correction fails closed for features
+  ---
+  duration_ms: 0.298667
+  type: 'test'
+  ...
+# Subtest: instruction injection cannot fabricate scalar conflict
+ok 27 - instruction injection cannot fabricate scalar conflict
+  ---
+  duration_ms: 1.288296
+  type: 'test'
+  ...
+# Subtest: postpositive out-of-scope statement revokes earlier inclusion
+ok 28 - postpositive out-of-scope statement revokes earlier inclusion
+  ---
+  duration_ms: 0.247487
+  type: 'test'
+  ...
+# Subtest: named optional feature does not invalidate unrelated approved work
+ok 29 - named optional feature does not invalidate unrelated approved work
+  ---
+  duration_ms: 0.161092
+  type: 'test'
+  ...
+# Subtest: offer prefix is ignored for specific withdrawal matching
+ok 30 - offer prefix is ignored for specific withdrawal matching
+  ---
+  duration_ms: 0.828269
+  type: 'test'
+  ...
+# Subtest: proposal example
+ok 31 - proposal example
+  ---
+  duration_ms: 17.556326
+  type: 'test'
+  ...
+# Subtest: exact spans for multiple domains
+ok 32 - exact spans for multiple domains
+  ---
+  duration_ms: 7.910269
+  type: 'test'
+  ...
+# Subtest: negated and tentative features not confirmed
+ok 33 - negated and tentative features not confirmed
+  ---
+  duration_ms: 0.525393
+  type: 'test'
+  ...
+# Subtest: client questions deduplicated
+ok 34 - client questions deduplicated
+  ---
+  duration_ms: 0.422177
+  type: 'test'
+  ...
+# Subtest: blank, oversize, unrecognized
+ok 35 - blank, oversize, unrecognized
+  ---
+  duration_ms: 0.557928
+  type: 'test'
+  ...
+# Subtest: revalidation adds exact budget evidence
+ok 36 - revalidation adds exact budget evidence
+  ---
+  duration_ms: 1.32856
+  type: 'test'
+  ...
+# Subtest: source markup remains plain data
+ok 37 - source markup remains plain data
+  ---
+  duration_ms: 0.362298
+  type: 'test'
+  ...
+# Subtest: one confirmed output cannot claim two gold requirements
+ok 38 - one confirmed output cannot claim two gold requirements
+  ---
+  duration_ms: 1.544667
+  type: 'test'
+  ...
+# Subtest: forbidden promotions never receive credit
+ok 39 - forbidden promotions never receive credit
+  ---
+  duration_ms: 0.269564
+  type: 'test'
+  ...
+# Subtest: duplicate predictions count as false positives
+ok 40 - duplicate predictions count as false positives
+  ---
+  duration_ms: 0.225103
+  type: 'test'
+  ...
+# Subtest: maximum matching avoids greedy undercount
+ok 41 - maximum matching avoids greedy undercount
+  ---
+  duration_ms: 0.297809
+  type: 'test'
+  ...
+# Subtest: failed cases remain in recall denominator
+ok 42 - failed cases remain in recall denominator
+  ---
+  duration_ms: 0.479504
+  type: 'test'
+  ...
+# Subtest: clause IDs preserve exact original source including currency and whitespace
+ok 43 - clause IDs preserve exact original source including currency and whitespace
+  ---
+  duration_ms: 21.996778
+  type: 'test'
+  ...
+# Subtest: incomplete or unknown clause labels fail closed
+ok 44 - incomplete or unknown clause labels fail closed
+  ---
+  duration_ms: 2.865012
+  type: 'test'
+  ...
+# Subtest: guard excludes obvious instructions and flags optional or excluded claims
+ok 45 - guard excludes obvious instructions and flags optional or excluded claims
+  ---
+  duration_ms: 0.157528
+  type: 'test'
+  ...
+# Subtest: separate repeated exact spans remain distinguishable
+ok 46 - separate repeated exact spans remain distinguishable
+  ---
+  duration_ms: 0.452847
+  type: 'test'
+  ...
+# Subtest: semantic candidate outside original regex can pass two-stage contract
+ok 47 - semantic candidate outside original regex can pass two-stage contract
+  ---
+  duration_ms: 7.452752
+  type: 'test'
+  ...
+# Subtest: reject absent, duplicate, repeated, unknown and extra field candidates
+ok 48 - reject absent, duplicate, repeated, unknown and extra field candidates
+  ---
+  duration_ms: 0.596574
+  type: 'test'
+  ...
+# Subtest: verification rejects incomplete, extra or duplicate verdict IDs
+ok 49 - verification rejects incomplete, extra or duplicate verdict IDs
+  ---
+  duration_ms: 0.48921
+  type: 'test'
+  ...
+# Subtest: wrong-field rejected and uncertain evidence never upgraded
+ok 50 - wrong-field rejected and uncertain evidence never upgraded
+  ---
+  duration_ms: 0.581963
+  type: 'test'
+  ...
+# Subtest: review may downgrade but never upgrade unclear candidates
+ok 51 - review may downgrade but never upgrade unclear candidates
+  ---
+  duration_ms: 1.095003
+  type: 'test'
+  ...
+# Subtest: semantic mode does not re-promote deterministic extras
+ok 52 - semantic mode does not re-promote deterministic extras
+  ---
+  duration_ms: 0.612542
+  type: 'test'
+  ...
+# Subtest: invalid second response fails closed, no silent model result
+ok 53 - invalid second response fails closed, no silent model result
+  ---
+  duration_ms: 0.739518
+  type: 'test'
+  ...
+# Subtest: connection failure propagates to UI fallback boundary
+ok 54 - connection failure propagates to UI fallback boundary
+  ---
+  duration_ms: 0.449042
+  type: 'test'
+  ...
+# Subtest: unfamiliar request fixture contracts and exact spans (mock model outputs, not model accuracy)
+ok 55 - unfamiliar request fixture contracts and exact spans (mock model outputs, not model accuracy)
+  ---
+  duration_ms: 6.576025
+  type: 'test'
+  ...
+# Subtest: semantic proposal yields exact distinct nonoverlapping spans
+ok 56 - semantic proposal yields exact distinct nonoverlapping spans
+  ---
+  duration_ms: 21.341768
+  type: 'test'
+  ...
+# Subtest: invented, duplicate and partial-word quotations rejected
+ok 57 - invented, duplicate and partial-word quotations rejected
+  ---
+  duration_ms: 0.366751
+  type: 'test'
+  ...
+# Subtest: condition, negation and alternatives must remain whole
+ok 58 - condition, negation and alternatives must remain whole
+  ---
+  duration_ms: 0.392666
+  type: 'test'
+  ...
+# Subtest: unapproved proposal and injection cannot be promoted
+ok 59 - unapproved proposal and injection cannot be promoted
+  ---
+  duration_ms: 0.204516
+  type: 'test'
+  ...
+# Subtest: partial accepted partition leaves original record intact
+ok 60 - partial accepted partition leaves original record intact
+  ---
+  duration_ms: 1.062386
+  type: 'test'
+  ...
+# Subtest: normative missed statement requires whole parent and verifier acceptance
+ok 61 - normative missed statement requires whole parent and verifier acceptance
+  ---
+  duration_ms: 0.406974
+  type: 'test'
+  ...
+# Subtest: no recovery of uncommitted descriptive text
+ok 62 - no recovery of uncommitted descriptive text
+  ---
+  duration_ms: 0.584408
+  type: 'test'
+  ...
+# Subtest: field-specific unclear conflict cannot be overwritten
+ok 63 - field-specific unclear conflict cannot be overwritten
+  ---
+  duration_ms: 1.232787
+  type: 'test'
+  ...
+# Subtest: failed semantic response retains baseline and signals fallback
+ok 64 - failed semantic response retains baseline and signals fallback
+  ---
+  duration_ms: 2.700777
+  type: 'test'
+  ...
+# Subtest: dropped records as data not mistaken for cancelled feature
+ok 65 - dropped records as data not mistaken for cancelled feature
+  ---
+  duration_ms: 1.184368
+  type: 'test'
+  ...
+# Subtest: local server API routes, origin restrictions, bad input and upstream failure
+ok 66 - local server API routes, origin restrictions, bad input and upstream failure
+  ---
+  duration_ms: 39.046206
+  type: 'test'
+  ...
+1..66
+# tests 66
+# suites 0
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 350.450259

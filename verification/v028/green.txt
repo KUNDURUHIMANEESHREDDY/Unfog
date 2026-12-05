@@ -1,0 +1,10 @@
+test_conflicting_duplicates (test_research.ResearchTests.test_conflicting_duplicates) ... ok
+test_family_leak (test_research.ResearchTests.test_family_leak) ... ok
+test_invalid_scores (test_research.ResearchTests.test_invalid_scores) ... ok
+test_text_leak (test_research.ResearchTests.test_text_leak) ... ok
+test_weights (test_research.ResearchTests.test_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
