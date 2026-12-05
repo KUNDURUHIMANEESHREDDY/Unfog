@@ -8,7 +8,7 @@ const {createStagedAdapter}=require('./modules/qwen-staged.cjs');
 const {createBinaryAdapter}=require('./modules/qwen-binary.cjs');
 const {createFocusedAdapter}=require('./modules/qwen-focused.cjs');
 const createAdapter=()=>{const baseline=process.env.UNFOG_EXPERIMENTAL_SEMANTIC==='1'?createSemanticAdapter():createClauseAdapter();if(process.env.UNFOG_EXPERIMENTAL_FOCUSED==='1')return createFocusedAdapter({baseline});if(process.env.UNFOG_EXPERIMENTAL_BINARY==='1')return createBinaryAdapter({baseline});if(process.env.UNFOG_EXPERIMENTAL_STAGED==='1')return createStagedAdapter({baseline});if(process.env.UNFOG_EXPERIMENTAL_STRUCTURED==='1')return createStructuredAdapter({baseline});return process.env.UNFOG_EXPERIMENTAL_ADMISSION==='1'?createAdmissionAdapter({baseline}):baseline;};const Unfog=require('./engine');
-const routes={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/engine.js':'engine.js','/modules/briefcompiler.js':'modules/briefcompiler.js','/modules/clienttwin.cjs':'modules/clienttwin.cjs'};
+const routes={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/engine.js':'engine.js','/modules/briefcompiler.js':'modules/briefcompiler.js','/modules/clienttwin.cjs':'modules/clienttwin.cjs','/modules/ambiguitylab.cjs':'modules/ambiguitylab.cjs'};
 function createServer({adapter=createAdapter(),port=8000}={}){
  let busy=false;const permittedHosts=new Set([`localhost:${port}`,`127.0.0.1:${port}`]);
  return http.createServer(async(req,res)=>{

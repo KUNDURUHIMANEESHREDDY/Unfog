@@ -6,7 +6,7 @@ Unfog helps freelancers and software teams clarify deliverables, requirements an
 
 [Live demo](https://unfog-briefready.onrender.com) | [Local AI setup](verification/mvp/README.md) | [Deployment](docs/deployment/README.md) | [Validation](verification/mvp/release-validation.json) | [Round 2 materials](docs/submission/README.md) | [MVP report (PDF)](docs/submission/Unfog_Round_2_MVP_Report.pdf)
 
-> **MVP:** Public rule-based preview is live. Local AI runs Qwen through Ollama. Extracted requirements are candidates for human review, not client approval. ClientTwin is available in the local workspace as a deterministic, read-only advisory panel. AmbiguityLab and ScopeDNA are planned; ScopeGuard remains locked.
+> **MVP:** Public rule-based preview is live. Local AI runs Qwen through Ollama. Extracted requirements are candidates for human review, not client approval. ClientTwin is available in the local workspace as a deterministic, read-only advisory panel. AmbiguityLab is also available locally for evidence-linked potential conflicts and assumptions. ScopeDNA is planned; ScopeGuard remains locked.
 
 ## Features
 
@@ -16,6 +16,7 @@ Unfog helps freelancers and software teams clarify deliverables, requirements an
 - Edit, copy and export a Markdown brief.
 - Append client clarifications and reanalyse.
 - Compare hypothetical interpretations in the local ClientTwin panel, inspect evidence and copy clarification questions without changing scope.
+- Review potential conflicts and assumptions in AmbiguityLab, highlight paired evidence and copy clarification questions without changing scope.
 - Work without login; session-only storage by default, optional local persistence.
 
 ## Quick start
@@ -71,10 +72,12 @@ The local AI path is optional; public visitors use rules. Failed local model ver
 | server.js, modules/qwen-clause.cjs | Loopback API and default AI adapter |
 | Unfog.html | Standalone offline edition |
 | modules/clienttwin.cjs | Local deterministic advisory engine |
+| modules/ambiguitylab.cjs | Local read-only ambiguity analysis |
 | modules/ | Default and opt-in research adapters |
 | tests/ | Regression and browser checks |
 | verification/mvp/ | Reproducible MVP build, tests and release evidence |
 | verification/clienttwin/ | ClientTwin tests and lifecycle evidence |
+| verification/ambiguitylab/ | AmbiguityLab tests and lifecycle evidence |
 | verification/v018/ ... v030/ | Versioned research and reviewer tooling |
 | docs/ | Deployment, submission and validation documentation |
 | research/ | Independent human-data acquisition toolkit |
@@ -101,6 +104,8 @@ For browser and local AI verification, install Python Playwright and use Microso
 
 Latest local ClientTwin candidate: 174 automated tests, five repeated browser cases (six live Qwen analyses), eight lifecycle checks, and nine static-preview regression checks. See [ClientTwin verification](verification/clienttwin/README.md). The live public deployment remains the earlier rules-only MVP.
 
+Latest local AmbiguityLab candidate: 192 automated tests; five repeated browser cases (six upstream Qwen analyses), eight lifecycle checks and nine static-preview checks. See [AmbiguityLab verification](verification/ambiguitylab/README.md). Findings are bounded advisory heuristics, not verified contradictions.
+
 Bounded development regressions, **not independent approval accuracy**. Hosted AI and separate-machine verification remain outstanding. No broad business-impact or production-readiness claim.
 
 ## Privacy, security and research limits
@@ -112,7 +117,7 @@ ScopeGuard remains locked pending at least 100 independently adjudicated full br
 ## Roadmap
 
 1. Independently validated evidence-locked approval compiler.
-2. Broader ClientTwin validation and AmbiguityLab for clarification.
+2. Broader semantic validation of ClientTwin and AmbiguityLab.
 3. ScopeDNA and ScopeGuard for reviewed baseline changes, conflicts and dependencies.
 
 ## Project and submission

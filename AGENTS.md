@@ -77,3 +77,12 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ## ClientTwin lifecycle follow-up
 - Eight native lifecycle checks passed, including opt-in storage, cross-tab protection, explicit erasure and real unavailable-model fallback/recovery. Test and report: verification/clienttwin/test-lifecycle.py and lifecycle-validation.json. Initial harness tag was invalid; corrected without production changes. Frozen fixture LF is pinned via .gitattributes. Keep public static preview and standalone unchanged, and ScopeGuard locked.
+
+## AmbiguityLab isolated candidate
+- Read-only deterministic advisory engine at modules/ambiguitylab.cjs; exact evidence and clarification questions, bounded patterns for explicit alternatives, scalar and feature conflicts, vague expectations and assumptions, unresolved payment provider. Never treat findings as approved scope or formal conflict proof. 18 module tests and 192 combined tests passed; five authored live cases, six upstream Qwen calls, eight expected initial findings. See verification/ambiguitylab/validation.json. No UI integration, push or deployment. ScopeGuard remains locked.
+
+## AmbiguityLab local workspace integration
+- Local-only deterministic advisory tab shares the existing compiler result, source viewer and actual-answer flow. Multiple exact nonoverlapping spans can be highlighted together. No scope mutation or additional inference for advisory generation; static four-asset build excludes both advisory scripts. Five repeated browser cases, six upstream Qwen calls, eight expected findings, 192 automated tests, nine static browser checks and five ClientTwin browser regressions passed. Evidence: verification/ambiguitylab/browser-validation.json. No push/deployment; project lifecycle and failure recovery for AmbiguityLab pending. ScopeGuard remains locked.
+
+## AmbiguityLab lifecycle follow-up
+- Eight native lifecycle checks passed, including stale paired evidence prevention, project switching, opt-in storage, cross-tab protection, explicit erasure and real unavailable-model fallback/recovery. Test and evidence: verification/ambiguitylab/test-lifecycle.py and lifecycle-validation.json. Prior browser-verified runtime fingerprints unchanged. Public static preview and standalone unchanged; ScopeGuard remains locked.

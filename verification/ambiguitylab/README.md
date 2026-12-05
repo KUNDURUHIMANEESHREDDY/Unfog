@@ -1,0 +1,20 @@
+# AmbiguityLab isolated advisory engine
+
+Use inspect(brief, {limit: 16}) from modules/ambiguitylab.cjs. Input is a current BriefCompiler analysis with exact source and records. Output is immutable, advisory-only findings with exact UTF-16 evidence spans, overlapping record IDs, bounded display limit (1-32) and clarification questions. No network, storage or mutation of confirmed requirements, checklist or draft. Review-only input yields unavailable. Invalid evidence fails closed.
+
+Supported scope: explicit either-or choices, potential conflicts between explicitly phrased ISO dates or same-currency amounts, exact feature inclusion/exclusion, standalone vague quality/timing statements, explicit assumptions, and unresolved payment-provider prerequisites. Currency comparison uses integer minor units. Chronology cues conservatively suppress stale conflicts; not a chronology resolver. Only a bounded set of wording patterns and providers is recognized. Findings are possible issues, not proven contradictions. Missing prerequisite evidence links the feature statement and unresolved compiler decision. This is not ScopeGuard, a general entailment engine or independent human validation.
+
+Run:
+    node --test tests/ambiguitylab.test.js
+    node verification/ambiguitylab/live-pilot.cjs local-data/verification/ambiguitylab-new-run
+
+The live pilot uses local Ollama with qwen3.5:0.8b upstream and deterministic AmbiguityLab. Five authored cases, six real inference calls, eight expected initial findings, one provider clarification. 18/18 module tests; 192/192 combined tests. Two behavioral edge failures reproduced and corrected (withdrawn feature and tentative provider). See validation.json. Raw results are local-only. No UI integration, push or deployment. ScopeGuard gate remains locked.
+
+## Local workspace integration
+The dedicated local-only tab renders advisory conflict cards, unverified assumptions, alternative interpretations and source-linked questions. Highlight every relevant passage together or jump individually; original text remains unchanged. Copy questions and enter actual client answers through existing workflow. Advisory recalculates on render, never writes confirmed scope. The static build excludes the new script; standalone and deployed preview remain unchanged. Run python verification/ambiguitylab/test-browser.py local-data/verification/ambiguitylab-new-browser-run with Windows Edge, Playwright and the pinned local Qwen model. Fixture checksum and LF line endings are preserved. Five repeated browser cases, six real model calls, eight expected initial findings, one provider clarification; 192 automated tests, nine static browser checks and five ClientTwin regression workflows passed. See browser-validation.json. Initial red test failed at missing tab. No independent acceptance, lifecycle verification for AmbiguityLab, push or deployment yet.
+
+## Independent local rerun (2026-12-05)
+Existing local integration preserved. Identical runtime, test, fixture and model fingerprints verified against browser-validation.json. Fresh run: 5/5 browser cases, six actual upstream calls, eight initial findings, no browser errors; 192 automated tests and nine static-preview browser checks passed. See browser-recheck-20261205.json. No push or deployment; lifecycle and failure recovery remain pending.
+
+## Lifecycle verification
+Run python verification/ambiguitylab/test-lifecycle.py local-data/verification/ambiguitylab-lifecycle-new with Windows Edge, Playwright and local Ollama. Eight checks passed, including project isolation, opt-in restore, cross-tab protection, explicit erasure and real unavailable-model fallback/recovery. Paired highlights clear on project changes, detached source buttons cannot affect the current result, and reset clears findings and marks. No additional inference on switching or restoration. See lifecycle-validation.json. Existing runtime and previous browser-test fingerprints match; no runtime fix required. Public deployment and independent acceptance remain unchanged.

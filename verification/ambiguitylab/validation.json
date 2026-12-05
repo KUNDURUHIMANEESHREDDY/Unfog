@@ -1,0 +1,58 @@
+{
+  "scope": "Five assistant-authored development briefs. Real upstream Qwen; deterministic advisory analysis. Not independent acceptance.",
+  "fixtureSha256": "20c435a224edc8a7178b85398b61cb9709162e719ec187e14e0814ae4fa7dac1",
+  "moduleSha256": "e1240563d6958023c49c0c52d21248b6d9c759ba834204e5d2fa35114df686fc",
+  "adapterSha256": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "successfulUpstreamAnalyses": 6,
+    "findings": 8,
+    "maxInspectionMs": 6.977300000000469,
+    "clarificationPassed": true
+  },
+  "rawReportSha256": "5aae9b598fd59884421ee3d7f0d4ee24e9bd349a5ac93e2385abd487f2e4ef31",
+  "targetedTests": 18,
+  "combinedTests": 192,
+  "initialRed": "Missing new module",
+  "behavioralRed": "2 edge tests failed: withdrawn feature and tentative payment provider",
+  "behavioralGreen": "18/18",
+  "cases": [
+    {
+      "id": "AL01",
+      "passed": true,
+      "modelMs": 10124,
+      "inspectionMs": 6.977300000000469
+    },
+    {
+      "id": "AL02",
+      "passed": true,
+      "modelMs": 497,
+      "inspectionMs": 2.4667000000008557
+    },
+    {
+      "id": "AL03",
+      "passed": true,
+      "modelMs": 511,
+      "inspectionMs": 0.98989999999867
+    },
+    {
+      "id": "AL04",
+      "passed": true,
+      "modelMs": 410,
+      "inspectionMs": 1.0288000000000466,
+      "clarificationPassed": true
+    },
+    {
+      "id": "AL05",
+      "passed": true,
+      "modelMs": 611,
+      "inspectionMs": 0.14220000000022992
+    }
+  ],
+  "uiIntegrated": false,
+  "publicDeploymentChanged": false,
+  "independentAcceptance": false
+}

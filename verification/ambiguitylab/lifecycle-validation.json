@@ -1,0 +1,65 @@
+{
+  "scope": "Native Edge, real local Ollama; authored lifecycle scenarios",
+  "checks": [
+    {
+      "name": "Session-only reload clears advisory and source",
+      "passed": true
+    },
+    {
+      "name": "Project switching isolates advisory and requires no inference",
+      "passed": true
+    },
+    {
+      "name": "Opt-in reload restores two projects and recomputes advisory",
+      "passed": true
+    },
+    {
+      "name": "Cross-tab write pauses persistence without corrupting advisory",
+      "passed": true
+    },
+    {
+      "name": "Opt-out erases persisted workspace and reload clears advisory",
+      "passed": true
+    },
+    {
+      "name": "Real unavailable model removes stale advisory and confirms nothing",
+      "passed": true
+    },
+    {
+      "name": "Real model recovery regenerates advisory and reset clears it",
+      "passed": true
+    },
+    {
+      "name": "Zero browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "summary": {
+    "passed": 8,
+    "total": 8,
+    "apiRequests": 6,
+    "pageErrors": []
+  },
+  "rawReportSha256": "3e0d4ab9246add5a4d831cc21c34bf13134de914b26c8b17b3bda44dd0847d41",
+  "testSha256": "bd390e3c6aba882e8b4b7ac84d5714739a8e6af36c4b48602be91f91623edec7",
+  "runtimeAndTestSha256": {
+    "app.js": "bc6acc203310c7a13f3793255c1c404f476f7106b67098ddd63966862a769f82",
+    "index.html": "29ddea75bac96697840f51ea80bf2a4505005b80bb76b5ed37612a9db35e38d1",
+    "server.js": "249da63cc2d523fcb3186276d3ee074ac89a39b4a767ac08293fd2d7be50690a",
+    "modules/ambiguitylab.cjs": "2967271f33693729d9e8b8626ea5bdd353b9aa509a0514c92a041039cf978e05",
+    "modules/clienttwin.cjs": "5b1ce18b8c1c1408bc3995397e5aa96ec026ce9f3d0e31f2e73b662f280bdbf5",
+    "modules/qwen-clause.cjs": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+    "verification/mvp/build-static-demo.cjs": "4011bbf3996339af791023382145470c059b8d5601903db11706566e666890f0",
+    "verification/ambiguitylab/test-browser.py": "bf6740f7aff78cec2c18b978d7af2ad791ff82b6d6d6192eb4569a7ba05bfe00",
+    "verification/ambiguitylab/fixtures.json": "20c435a224edc8a7178b85398b61cb9709162e719ec187e14e0814ae4fa7dac1"
+  },
+  "staleEvidenceChecks": [
+    "paired highlights cleared on switching",
+    "detached prior-project highlight button cannot change current source",
+    "failed analysis clears previous highlights and findings",
+    "reset clears highlights"
+  ],
+  "independentAcceptance": false,
+  "publicDeploymentChanged": false
+}

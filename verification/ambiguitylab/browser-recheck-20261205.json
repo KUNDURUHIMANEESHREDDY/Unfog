@@ -1,0 +1,70 @@
+{
+  "scope": "Repeated authored briefs; real upstream Qwen; deterministic AmbiguityLab; not independent acceptance",
+  "fixtureSha256": "20c435a224edc8a7178b85398b61cb9709162e719ec187e14e0814ae4fa7dac1",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "cases": [
+    {
+      "id": "AL01",
+      "passed": true,
+      "modelMs": 9447,
+      "findings": 2,
+      "pageErrors": []
+    },
+    {
+      "id": "AL02",
+      "passed": true,
+      "modelMs": 590,
+      "pairedHighlight": true,
+      "findings": 2,
+      "pageErrors": []
+    },
+    {
+      "id": "AL03",
+      "passed": true,
+      "modelMs": 518,
+      "pairedHighlight": true,
+      "findings": 2,
+      "pageErrors": []
+    },
+    {
+      "id": "AL04",
+      "passed": true,
+      "modelMs": 482,
+      "findings": 2,
+      "clarificationMs": 506,
+      "clarificationPassed": true,
+      "pageErrors": []
+    },
+    {
+      "id": "AL05",
+      "passed": true,
+      "modelMs": 619,
+      "findings": 0,
+      "pageErrors": []
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "successfulAnalyses": 6,
+    "findings": 8
+  },
+  "rawReportSha256": "d467986279a5e51284d22a293774d9ad4284e069456d713bcb05c9d31d04e307",
+  "runtimeAndTestSha256": {
+    "app.js": "bc6acc203310c7a13f3793255c1c404f476f7106b67098ddd63966862a769f82",
+    "index.html": "29ddea75bac96697840f51ea80bf2a4505005b80bb76b5ed37612a9db35e38d1",
+    "server.js": "249da63cc2d523fcb3186276d3ee074ac89a39b4a767ac08293fd2d7be50690a",
+    "modules/ambiguitylab.cjs": "2967271f33693729d9e8b8626ea5bdd353b9aa509a0514c92a041039cf978e05",
+    "modules/clienttwin.cjs": "5b1ce18b8c1c1408bc3995397e5aa96ec026ce9f3d0e31f2e73b662f280bdbf5",
+    "modules/qwen-clause.cjs": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+    "verification/mvp/build-static-demo.cjs": "4011bbf3996339af791023382145470c059b8d5601903db11706566e666890f0",
+    "verification/ambiguitylab/test-browser.py": "bf6740f7aff78cec2c18b978d7af2ad791ff82b6d6d6192eb4569a7ba05bfe00",
+    "verification/ambiguitylab/fixtures.json": "20c435a224edc8a7178b85398b61cb9709162e719ec187e14e0814ae4fa7dac1"
+  },
+  "automatedTests": 192,
+  "staticBrowserChecks": 9,
+  "publicDeploymentChanged": false,
+  "standaloneChanged": false,
+  "independentAcceptance": false,
+  "limitations": "Repeated authored cases only; lifecycle and failure recovery not verified for AmbiguityLab in this run. No new engine or UI code written; existing integration preserved."
+}
