@@ -1,0 +1,133 @@
+[
+  {
+    "id": "SD01",
+    "domain": "Repair workshop",
+    "before": "Build a repair booking website. Include notifications.",
+    "after": "Include notifications. Build a repair booking website.",
+    "review": [
+      [
+        "Deliverable",
+        "Build a repair booking website."
+      ],
+      [
+        "Features",
+        "Include notifications."
+      ]
+    ],
+    "expected": {
+      "unchanged": 2,
+      "additions": 0,
+      "removals": 0,
+      "modifications": 0,
+      "unresolved": 0,
+      "dependencies": 0
+    }
+  },
+  {
+    "id": "SD02",
+    "domain": "Local craft shop",
+    "before": "Build a craft store website. Include search.",
+    "after": "Build a craft store website. Include search. Include online payments.",
+    "review": [
+      [
+        "Deliverable",
+        "Build a craft store website."
+      ],
+      [
+        "Features",
+        "Include search."
+      ]
+    ],
+    "expected": {
+      "unchanged": 2,
+      "additions": 1,
+      "removals": 0,
+      "modifications": 0,
+      "unresolved": 0,
+      "dependencies": 0
+    },
+    "addition": "Include online payments."
+  },
+  {
+    "id": "SD03",
+    "domain": "Museum catalogue",
+    "before": "Build a museum catalogue website. Include notifications.",
+    "after": "Build a museum catalogue website.",
+    "review": [
+      [
+        "Deliverable",
+        "Build a museum catalogue website."
+      ],
+      [
+        "Features",
+        "Include notifications."
+      ]
+    ],
+    "expected": {
+      "unchanged": 1,
+      "additions": 0,
+      "removals": 1,
+      "modifications": 0,
+      "unresolved": 0,
+      "dependencies": 0
+    },
+    "removal": "Include notifications."
+  },
+  {
+    "id": "SD04",
+    "domain": "Workshop inventory",
+    "before": "Build an inventory dashboard. Budget is INR 18000.",
+    "after": "Build an inventory dashboard. Budget is INR 24000.",
+    "review": [
+      [
+        "Deliverable",
+        "Build an inventory dashboard."
+      ],
+      [
+        "Budget",
+        "INR 18000"
+      ]
+    ],
+    "expected": {
+      "unchanged": 1,
+      "additions": 0,
+      "removals": 0,
+      "modifications": 1,
+      "unresolved": 0,
+      "dependencies": 0
+    },
+    "modification": "INR 24000"
+  },
+  {
+    "id": "SD05",
+    "domain": "Member booking portal",
+    "before": "Build a booking website. Include login. Include checkout.",
+    "after": "Build a booking website. Include login. Include checkout. checkout depends on login.",
+    "review": [
+      [
+        "Deliverable",
+        "Build a booking website."
+      ],
+      [
+        "Features",
+        "Include login."
+      ],
+      [
+        "Features",
+        "Include checkout."
+      ]
+    ],
+    "expected": {
+      "unchanged": 3,
+      "additions": 0,
+      "removals": 0,
+      "modifications": 0,
+      "unresolved": 0,
+      "dependencies": 1
+    },
+    "dependency": [
+      "Include checkout.",
+      "Include login."
+    ]
+  }
+]

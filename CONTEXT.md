@@ -9,3 +9,8 @@
 
 - **Ambiguity finding:** A source-linked question about alternative meanings, potentially conflicting requirements, vague expectations, or unverified assumptions; not a verified contradiction or approval.
 - **Unresolved prerequisite:** An implementation decision needed for a requested feature but not yet established by client clarification.
+
+- **Requirement identity:** A project-local identifier retained across reviewed versions of the same requirement.
+- **Proposed scope change:** An addition, removal or modification awaiting explicit review against a baseline.
+- **Complete revision:** A replacement request explicitly designated as the full intended scope, not a partial clarification.
+- **Dependency candidate:** A source-supported relationship between requirements awaiting review.

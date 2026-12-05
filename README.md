@@ -6,7 +6,7 @@ Unfog helps freelancers and software teams clarify deliverables, requirements an
 
 [Live demo](https://unfog-briefready.onrender.com) | [Local AI setup](verification/mvp/README.md) | [Deployment](docs/deployment/README.md) | [Validation](verification/mvp/release-validation.json) | [Round 2 materials](docs/submission/README.md) | [MVP report (PDF)](docs/submission/Unfog_Round_2_MVP_Report.pdf)
 
-> **MVP:** Public rule-based preview is live. Local AI runs Qwen through Ollama. Extracted requirements are candidates for human review, not client approval. ClientTwin is available in the local workspace as a deterministic, read-only advisory panel. AmbiguityLab is also available locally for evidence-linked potential conflicts and assumptions. ScopeDNA is planned; ScopeGuard remains locked.
+> **MVP:** Public rule-based preview is live. Local AI runs Qwen through Ollama. Extracted requirements are candidates for human review, not client approval. ClientTwin is available in the local workspace as a deterministic, read-only advisory panel. AmbiguityLab is also available locally for evidence-linked potential conflicts and assumptions. ScopeDNA tracks reviewed baseline revisions locally, with opt-in history storage and explicit identity mapping; ScopeGuard remains locked.
 
 ## Features
 
@@ -17,6 +17,7 @@ Unfog helps freelancers and software teams clarify deliverables, requirements an
 - Append client clarifications and reanalyse.
 - Compare hypothetical interpretations in the local ClientTwin panel, inspect evidence and copy clarification questions without changing scope.
 - Review potential conflicts and assumptions in AmbiguityLab, highlight paired evidence and copy clarification questions without changing scope.
+- Compare reviewed scope baselines, map rewritten requirements and inspect revision history in ScopeDNA.
 - Work without login; session-only storage by default, optional local persistence.
 
 ## Quick start
@@ -73,11 +74,13 @@ The local AI path is optional; public visitors use rules. Failed local model ver
 | Unfog.html | Standalone offline edition |
 | modules/clienttwin.cjs | Local deterministic advisory engine |
 | modules/ambiguitylab.cjs | Local read-only ambiguity analysis |
+| modules/scopedna.cjs, modules/scopedna-view.js | Reviewed identity, revisions and local comparison view |
 | modules/ | Default and opt-in research adapters |
 | tests/ | Regression and browser checks |
 | verification/mvp/ | Reproducible MVP build, tests and release evidence |
 | verification/clienttwin/ | ClientTwin tests and lifecycle evidence |
 | verification/ambiguitylab/ | AmbiguityLab tests and lifecycle evidence |
+| verification/scopedna/ | ScopeDNA tests and lifecycle evidence |
 | verification/v018/ ... v030/ | Versioned research and reviewer tooling |
 | docs/ | Deployment, submission and validation documentation |
 | research/ | Independent human-data acquisition toolkit |
@@ -106,6 +109,8 @@ Latest local ClientTwin candidate: 174 automated tests, five repeated browser ca
 
 Latest local AmbiguityLab candidate: 192 automated tests; five repeated browser cases (six upstream Qwen analyses), eight lifecycle checks and nine static-preview checks. See [AmbiguityLab verification](verification/ambiguitylab/README.md). Findings are bounded advisory heuristics, not verified contradictions.
 
+Latest local ScopeDNA candidate: 211 automated tests, five repeated revision pairs (ten real Qwen analyses), 11 lifecycle checks, five cases each for ClientTwin and AmbiguityLab regression, and nine static-preview checks. See [ScopeDNA verification](verification/scopedna/README.md). Histories follow opt-in unencrypted storage, are omitted from backup export, and reviewer names are self-declared.
+
 Bounded development regressions, **not independent approval accuracy**. Hosted AI and separate-machine verification remain outstanding. No broad business-impact or production-readiness claim.
 
 ## Privacy, security and research limits
@@ -118,7 +123,7 @@ ScopeGuard remains locked pending at least 100 independently adjudicated full br
 
 1. Independently validated evidence-locked approval compiler.
 2. Broader semantic validation of ClientTwin and AmbiguityLab.
-3. ScopeDNA and ScopeGuard for reviewed baseline changes, conflicts and dependencies.
+3. Broader ScopeDNA validation; ScopeGuard remains gated by independent human adjudication.
 
 ## Project and submission
 

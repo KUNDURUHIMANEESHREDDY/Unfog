@@ -1,0 +1,95 @@
+{
+  "scope": "Five assistant-authored revision pairs, explicit simulated test reviews; real upstream Qwen and deterministic ScopeDNA; not human acceptance",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "fixtureSha256": "cedef2d3d42e6349c299921ec44ab55e3055927c13965da90c9e2aa1a596fca8",
+  "moduleSha256": "f9e8de06dc13d0c758d433d682960742f6d219e98f41936ccc6d9409819fe49b",
+  "adapterSha256": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "successfulUpstreamAnalyses": 10,
+    "maxComparisonMs": 1.9470000000001164
+  },
+  "baseCommit": "83625c9cb7353bae2d9b1ea77267378ae826c0da",
+  "firstReportSha256": "186c891a5f4a7378100a004c0c8c96700258680da95dc657a76e96f0e2611483",
+  "finalReportSha256": "d8e8e3eaf8ad78d75d672794cdbfe620ab8a724f66b039debc9fd8ee76e87cd7",
+  "initialFixtureSha256": "a16ca643fdbcac79009f5ccef909f39f05f83768303afd0890ef93bbb298890f",
+  "fixtureChange": "SD05 expected counts strengthened to reject duplicate feature additions; same five before/after source pairs and review selections",
+  "targetedTests": 17,
+  "combinedTests": 209,
+  "behavioralRed": [
+    "Competing scalar alongside unchanged scalar appeared as addition",
+    "Explicit dependency duplicated as feature addition"
+  ],
+  "cases": [
+    {
+      "id": "SD01",
+      "passed": true,
+      "counts": {
+        "unchanged": 2,
+        "additions": 0,
+        "removals": 0,
+        "modifications": 0,
+        "unresolved": 0,
+        "dependencies": 0
+      },
+      "comparisonMs": 1.9470000000001164
+    },
+    {
+      "id": "SD02",
+      "passed": true,
+      "counts": {
+        "unchanged": 2,
+        "additions": 1,
+        "removals": 0,
+        "modifications": 0,
+        "unresolved": 0,
+        "dependencies": 0
+      },
+      "comparisonMs": 0.2622999999998683
+    },
+    {
+      "id": "SD03",
+      "passed": true,
+      "counts": {
+        "unchanged": 1,
+        "additions": 0,
+        "removals": 1,
+        "modifications": 0,
+        "unresolved": 0,
+        "dependencies": 0
+      },
+      "comparisonMs": 0.5138999999999214
+    },
+    {
+      "id": "SD04",
+      "passed": true,
+      "counts": {
+        "unchanged": 1,
+        "additions": 0,
+        "removals": 0,
+        "modifications": 1,
+        "unresolved": 0,
+        "dependencies": 0
+      },
+      "comparisonMs": 0.5143000000002758
+    },
+    {
+      "id": "SD05",
+      "passed": true,
+      "counts": {
+        "unchanged": 3,
+        "additions": 0,
+        "removals": 0,
+        "modifications": 0,
+        "unresolved": 0,
+        "dependencies": 1
+      },
+      "comparisonMs": 0.6273000000001048
+    }
+  ],
+  "uiIntegrated": false,
+  "independentAcceptance": false,
+  "publicDeploymentChanged": false
+}

@@ -1,0 +1,131 @@
+{
+  "scope": "Authored revision pairs; simulated explicit reviewer selections, real Edge and upstream Qwen",
+  "fixtureSha256": "cedef2d3d42e6349c299921ec44ab55e3055927c13965da90c9e2aa1a596fca8",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "cases": [
+    {
+      "id": "SD01",
+      "passed": true,
+      "beforeMs": 2007,
+      "afterMs": 464,
+      "counts": {
+        "unchanged": 2,
+        "additions": 0,
+        "removals": 0,
+        "modifications": 0,
+        "unresolved": 0,
+        "dependencies": 0
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "SD02",
+      "passed": true,
+      "beforeMs": 425,
+      "afterMs": 516,
+      "counts": {
+        "unchanged": 2,
+        "additions": 1,
+        "removals": 0,
+        "modifications": 0,
+        "unresolved": 0,
+        "dependencies": 0
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "SD03",
+      "passed": true,
+      "beforeMs": 462,
+      "afterMs": 537,
+      "counts": {
+        "unchanged": 1,
+        "additions": 0,
+        "removals": 1,
+        "modifications": 0,
+        "unresolved": 0,
+        "dependencies": 0
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "SD04",
+      "passed": true,
+      "beforeMs": 472,
+      "afterMs": 470,
+      "counts": {
+        "unchanged": 1,
+        "additions": 0,
+        "removals": 0,
+        "modifications": 1,
+        "unresolved": 0,
+        "dependencies": 0
+      },
+      "explicitAdvance": true,
+      "pageErrors": []
+    },
+    {
+      "id": "SD05",
+      "passed": true,
+      "beforeMs": 631,
+      "afterMs": 611,
+      "counts": {
+        "unchanged": 3,
+        "additions": 0,
+        "removals": 0,
+        "modifications": 0,
+        "unresolved": 0,
+        "dependencies": 1
+      },
+      "pageErrors": []
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "successfulAnalyses": 10
+  },
+  "rawReportSha256": "9cd31ae16fdd5c77ee36911c79db6a2da46e1e3f9988fee17a5909ed515462d7",
+  "redReportSha256": "83b83570b9c0740bd6a1a7739754f023c7c57a344ee76c4663bd06ba7c6bbf5e",
+  "redSummary": {
+    "passed": 0,
+    "total": 1,
+    "successfulAnalyses": 1
+  },
+  "redFailure": "Missing ScopeDNA tab after real upstream Qwen analysis",
+  "apiTestRed": "404 instead of required 403 same-origin restriction before adding ScopeDNA route",
+  "runtimeAndTestSha256": {
+    "app.js": "41cc75acd62978fdd7645bbe0e46ff49ea348fb85a796e7c9c5e911155d36a7c",
+    "index.html": "9c612b105a48e2992a46d3b74b653ca1b11b9b58490a3ec56184c115a4f3fdb7",
+    "server.js": "4f2b262975745cfd2401f49fbbfaa8e90019b04d379af266a3825ed6cf14820f",
+    "modules/scopedna.cjs": "f9e8de06dc13d0c758d433d682960742f6d219e98f41936ccc6d9409819fe49b",
+    "modules/scopedna-view.js": "c4c82fc2aa169fd66652457a943a910d79ddc0f426548181e0f270b75e49874e",
+    "modules/qwen-clause.cjs": "96d99ea89952481db689ccc7c94909d4d1ccee7ed1f931e07556ff0e3cce4d34",
+    "tests/server.test.js": "25031cde6c96b289e21e3cc0976312a877d0fbfd394dd9180ce8e78a57a4c96e",
+    "tests/scopedna.test.js": "642761861e42dde8a1979d74f54f1104ae2a7e7b04049ab74a4ed4f5573fe3d5",
+    "verification/mvp/build-static-demo.cjs": "a25ad0efe5f1a713a1d9d73f7cf640684efadc2234233398e0606a492b37bff6",
+    "verification/scopedna/test-browser.py": "c7bdf1b83be32e7c84b4daf31c1583c437fd6a470d9ef48611ac07b53d9de040",
+    "verification/scopedna/fixtures.json": "cedef2d3d42e6349c299921ec44ab55e3055927c13965da90c9e2aa1a596fca8"
+  },
+  "automatedTests": 210,
+  "staticBrowserChecks": 9,
+  "clientTwinRegression": {
+    "passed": 5,
+    "total": 5,
+    "successfulAnalyses": 6
+  },
+  "ambiguityLabRegression": {
+    "passed": 5,
+    "total": 5,
+    "successfulAnalyses": 6,
+    "findings": 8
+  },
+  "regressionReportSha256": {
+    "clientTwin": "f81442999106f46f4f5fec454dd1989d178aa4ab896adcb2d10c7a376676d311",
+    "ambiguityLab": "858d089999310eebba67b7602dc28a7bac53cd8cf00dce793e7799b327959b32"
+  },
+  "publicDeploymentChanged": false,
+  "standaloneChanged": false,
+  "independentAcceptance": false,
+  "limitations": "Authored pairs and simulated reviewer selections only. Baselines session-only, not stored or exported. Reviewer metadata is not authentication. Explicit edited-feature identity mapping is engine-only; unresolved comparisons cannot advance in UI. No lifecycle, failure-recovery or separate-device acceptance for ScopeDNA yet."
+}

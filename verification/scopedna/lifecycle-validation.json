@@ -1,0 +1,103 @@
+{
+  "scope": "Native Edge, real local Ollama; authored lifecycle scenarios",
+  "checks": [
+    {
+      "name": "Session-only baseline disappears on reload",
+      "passed": true
+    },
+    {
+      "name": "Explicit mapping retains identity and revision history",
+      "passed": true
+    },
+    {
+      "name": "Project switching isolates baselines with no extra inference",
+      "passed": true
+    },
+    {
+      "name": "Opt-in storage restores verified project histories",
+      "passed": true
+    },
+    {
+      "name": "Source edits and detached controls invalidate stale comparisons",
+      "passed": true
+    },
+    {
+      "name": "Programmatic example replacement invalidates review",
+      "passed": true
+    },
+    {
+      "name": "Corrupt persisted history fails closed and valid history restores",
+      "passed": true
+    },
+    {
+      "name": "Cross-tab conflict pauses writes without changing baseline",
+      "passed": true
+    },
+    {
+      "name": "Actual unavailable model preserves baseline and blocks comparison",
+      "passed": true
+    },
+    {
+      "name": "Model recovery and opt-out erasure",
+      "passed": true
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "summary": {
+    "passed": 11,
+    "total": 11,
+    "apiRequests": 6,
+    "pageErrors": []
+  },
+  "automatedTests": 211,
+  "staticBrowserChecks": 9,
+  "regressions": {
+    "scopedna": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 10
+    },
+    "clientTwin": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 6
+    },
+    "ambiguityLab": {
+      "passed": 5,
+      "total": 5,
+      "successfulAnalyses": 6,
+      "findings": 8
+    }
+  },
+  "reportSha256": {
+    "lifecycle": "e9781a0d622b9041fcaa817508444d3f1a26de1488b6ff6c10d95d743984ff6a",
+    "scopedna": "90ff56cf77721589b5b93715697c5f70d3cc089f4e9add58e021f51d3bc4ab96",
+    "clientTwin": "1a237bd5bd8ac4c6cc85afb47de358311cd3bf455e2887c43d2cf79be84f42ce",
+    "ambiguityLab": "b39d8d2ef1740a44f2ba87b3c4d1303781f610057ea69d4355aa3d0aa12da392"
+  },
+  "runtimeAndTestSha256": {
+    "app.js": "d930c7d17ee0d6ae98bb9424ee2c94d11f0553d2811cc09d4a19af09c095f566",
+    "index.html": "9c612b105a48e2992a46d3b74b653ca1b11b9b58490a3ec56184c115a4f3fdb7",
+    "server.js": "45319c2163e3d4d0a597ff72784245002f9ebd5a3f28305d5b04e6110a7f70d4",
+    "modules/scopedna.cjs": "4fc78e9f3a8441d573b676b15a752dca047ba84e4498fa8759f4d16e1efb19f7",
+    "modules/scopedna-view.js": "dd3be366ec346533df88e0fc0c93123b45f851cff7acbbb0ccb4fdefa17d8d39",
+    "tests/server.test.js": "7144acc81a68a99259c6f13ae651646f73502c8e7c7c140460fb943f01e8f236",
+    "tests/scopedna.test.js": "c9f508d5000a56ebe212b6ea0b8e2e4119c34995c54bb5165484bc2868b97ab2",
+    "verification/scopedna/test-lifecycle.py": "2083e26ab482d997bb337d826e27eea7b7e313d11a6446fd2a3985c473336966",
+    "verification/scopedna/test-browser.py": "c7bdf1b83be32e7c84b4daf31c1583c437fd6a470d9ef48611ac07b53d9de040",
+    "verification/scopedna/fixtures.json": "cedef2d3d42e6349c299921ec44ab55e3055927c13965da90c9e2aa1a596fca8",
+    "verification/mvp/build-static-demo.cjs": "a25ad0efe5f1a713a1d9d73f7cf640684efadc2234233398e0606a492b37bff6"
+  },
+  "observedRed": [
+    "Missing history validation interface",
+    "Missing explicit identity mapping control",
+    "Programmatic example replacement left stale comparison visible"
+  ],
+  "publicDeploymentChanged": false,
+  "independentAcceptance": false,
+  "limitations": "Local unencrypted opt-in workspace storage. Maximum 20 revisions and 400000 serialized characters per history within existing 2M workspace cap. Baselines omitted from exported backups and cleared on imported copies; reset deletes history. Reviewer identity self-declared; fingerprint is integrity check, not signature. Authored test scenarios, no independent client acceptance."
+}
