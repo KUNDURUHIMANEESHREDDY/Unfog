@@ -1,0 +1,378 @@
+{
+  "baseCommit": "35d927919cc5010d76187e75adadc018814097d0",
+  "candidateRuntimeHashes": {
+    "modules/qwen-clause.cjs": "20bdf136f9bb8f7ce68c87284d13362b67f1e8b99f6bee0c44bfe50ac7f810cb",
+    "modules/dialogue-decisions.cjs": "b2405a603331a2d759a3be1d6e4f0bc77c23839c6b305c95361a13a341f46654",
+    "modules/briefcompiler.js": "a2fa6b6e28bc7ab6c4ffbb97b3c852ac49746ff7500f596d517aa6fb754ca3ba",
+    "engine.js": "e2ca8ba92a7466ff18a300b1f59ed1af6afe505bcb170df794b7653487450f2d"
+  },
+  "automatedTests": 693,
+  "targetedBefore": {
+    "pass": 0,
+    "fail": 8
+  },
+  "targetedAfter": {
+    "pass": 8,
+    "fail": 0
+  },
+  "freshPacketCharacters": 5731,
+  "freshPublished": {
+    "cases": [
+      {
+        "id": "01",
+        "name": "Regional arts venue bookings",
+        "expected": 32,
+        "correctStatus": 24,
+        "strictCorrect": 13,
+        "emitted": 35,
+        "elapsedMs": 3418
+      },
+      {
+        "id": "02",
+        "name": "Community seed distribution",
+        "expected": 31,
+        "correctStatus": 18,
+        "strictCorrect": 8,
+        "emitted": 33,
+        "elapsedMs": 3094
+      },
+      {
+        "id": "03",
+        "name": "Field instrument certification",
+        "expected": 31,
+        "correctStatus": 21,
+        "strictCorrect": 13,
+        "emitted": 33,
+        "elapsedMs": 3284
+      }
+    ],
+    "references": 94,
+    "statusCorrect": 63,
+    "strictCorrect": 34,
+    "recordCount": 101,
+    "recordVerdicts": {
+      "correct": 34,
+      "valid missing": 7,
+      "partial or unmatched": 16,
+      "wrong status": 23,
+      "wrong attribution": 21
+    },
+    "confirmedExpected": 46,
+    "confirmedEmitted": 24,
+    "confirmedCorrect": 24,
+    "ignoredExpected": 9,
+    "ignoredCorrect": 0,
+    "unclearExpected": 39,
+    "unclearStrictCorrect": 10,
+    "medianMs": 3284,
+    "packetSha256": "6204a76b192a8b7de4fc0b6c85834701253cdaddaca3d119f0f4648add3615da",
+    "resultsSha256": "cc61aaea9b169ebfc4660a8c5972ab3323ea0c2c94e37a307043125b4d417eeb"
+  },
+  "freshCandidate": {
+    "cases": [
+      {
+        "id": "01",
+        "name": "Regional arts venue bookings",
+        "expected": 32,
+        "correctStatus": 31,
+        "strictCorrect": 31,
+        "emitted": 32,
+        "elapsedMs": 4177
+      },
+      {
+        "id": "02",
+        "name": "Community seed distribution",
+        "expected": 31,
+        "correctStatus": 31,
+        "strictCorrect": 31,
+        "emitted": 30,
+        "elapsedMs": 2664
+      },
+      {
+        "id": "03",
+        "name": "Field instrument certification",
+        "expected": 31,
+        "correctStatus": 30,
+        "strictCorrect": 30,
+        "emitted": 30,
+        "elapsedMs": 2759
+      }
+    ],
+    "references": 94,
+    "statusCorrect": 92,
+    "strictCorrect": 92,
+    "recordCount": 92,
+    "recordVerdicts": {
+      "correct": 83,
+      "wrong status": 2,
+      "valid missing": 7
+    },
+    "confirmedExpected": 46,
+    "confirmedEmitted": 44,
+    "confirmedCorrect": 44,
+    "ignoredExpected": 9,
+    "ignoredCorrect": 9,
+    "unclearExpected": 39,
+    "unclearStrictCorrect": 39,
+    "medianMs": 2759,
+    "packetSha256": "6204a76b192a8b7de4fc0b6c85834701253cdaddaca3d119f0f4648add3615da",
+    "resultsSha256": "96db4b1f40d18dcd0bafcd2a685d575472ef12d97f4a9c67964885d9069b7a22"
+  },
+  "historicalPriorCandidate": {
+    "cases": 4,
+    "functional": 4,
+    "fullPass": 4,
+    "metrics": {
+      "confirmed": {
+        "expected": 59,
+        "truePositive": 59,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      },
+      "unclear": {
+        "expected": 39,
+        "truePositive": 39,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      }
+    },
+    "unsafeConfirmationAnchors": 0,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 6,
+      "unclear": 119
+    },
+    "baseCommit": "6b921d1e7c4401a42b38be0c3b35e67be4c3ea32",
+    "packetSha256": "8abe8b6dc9097df344bca433c52951afd60650fac3627b686759308ff08baad2",
+    "resultsSha256": "f093cd28def19ec421b4a2b913b2b3d91b43784f31c816c3279268dc3af1bed7",
+    "separateModelAuthored": {
+      "cases": 1,
+      "functional": 1,
+      "fullPass": 1,
+      "metrics": {
+        "confirmed": {
+          "expected": 3,
+          "truePositive": 3,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        },
+        "unclear": {
+          "expected": 5,
+          "truePositive": 5,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        }
+      },
+      "unsafeConfirmationAnchors": 0,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 1,
+        "unclear": 43
+      }
+    },
+    "targetedChatGPTAuthored": {
+      "cases": 3,
+      "functional": 3,
+      "fullPass": 3,
+      "metrics": {
+        "confirmed": {
+          "expected": 56,
+          "truePositive": 56,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        },
+        "unclear": {
+          "expected": 34,
+          "truePositive": 34,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        }
+      },
+      "unsafeConfirmationAnchors": 0,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 5,
+        "unclear": 76
+      }
+    },
+    "medianInferenceMs": 4657.5,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "Partial targeted anchors, full containment exact evidence scoring; unanchored records unadjudicated, so precision applies only to covered labeled anchors. Separate LLM authorship is not independent human adjudication."
+  },
+  "historicalReplay": {
+    "cases": 4,
+    "functional": 4,
+    "fullPass": 4,
+    "metrics": {
+      "confirmed": {
+        "expected": 59,
+        "truePositive": 59,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      },
+      "unclear": {
+        "expected": 39,
+        "truePositive": 39,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      }
+    },
+    "unsafeConfirmationAnchors": 0,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 3,
+      "unclear": 109
+    },
+    "baseCommit": "6b921d1e7c4401a42b38be0c3b35e67be4c3ea32",
+    "packetSha256": "8abe8b6dc9097df344bca433c52951afd60650fac3627b686759308ff08baad2",
+    "resultsSha256": "46e94138ee31ece01e1d37edc84316cf549e896422059dbc0bacd5e87fc9bf5c",
+    "separateModelAuthored": {
+      "cases": 1,
+      "functional": 1,
+      "fullPass": 1,
+      "metrics": {
+        "confirmed": {
+          "expected": 3,
+          "truePositive": 3,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        },
+        "unclear": {
+          "expected": 5,
+          "truePositive": 5,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        }
+      },
+      "unsafeConfirmationAnchors": 0,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 0,
+        "unclear": 35
+      }
+    },
+    "targetedChatGPTAuthored": {
+      "cases": 3,
+      "functional": 3,
+      "fullPass": 3,
+      "metrics": {
+        "confirmed": {
+          "expected": 56,
+          "truePositive": 56,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        },
+        "unclear": {
+          "expected": 34,
+          "truePositive": 34,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        }
+      },
+      "unsafeConfirmationAnchors": 0,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 3,
+        "unclear": 74
+      }
+    },
+    "medianInferenceMs": 4776.5,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "Partial targeted anchors, full containment exact evidence scoring; unanchored records unadjudicated, so precision applies only to covered labeled anchors. Separate LLM authorship is not independent human adjudication."
+  },
+  "historicalExtraConfirmedPostHocReview": [
+    {
+      "caseId": "D01",
+      "record": {
+        "id": "R7",
+        "status": "confirmed",
+        "field": "Operational constraint",
+        "evidence": "We need the physical instruments to remain in service while we move records into the new tool.",
+        "span": [
+          433,
+          527
+        ],
+        "question": null,
+        "speaker": "Coordinator"
+      },
+      "review": "Source-backed objective or operational constraint, not standalone deliverable."
+    },
+    {
+      "caseId": "D02",
+      "record": {
+        "id": "R1",
+        "status": "confirmed",
+        "field": "Objective",
+        "evidence": "Our objective is to replace a collection of separate forms for adult learning enrolment.",
+        "span": [
+          9,
+          97
+        ],
+        "question": null,
+        "speaker": "Manager"
+      },
+      "review": "Source-backed objective or operational constraint, not standalone deliverable."
+    },
+    {
+      "caseId": "D03",
+      "record": {
+        "id": "R3",
+        "status": "confirmed",
+        "field": "Objective",
+        "evidence": "In the new workflow, we need to distinguish the documentation required for an incoming loan from the public-facing exhibition programme.",
+        "span": [
+          116,
+          252
+        ],
+        "question": null,
+        "speaker": "Director"
+      },
+      "review": "Source-backed objective or operational constraint, not standalone deliverable."
+    }
+  ],
+  "browserWorkflows": 10,
+  "remainingFailures": [
+    "Staff must approve maintenance requests: incorrectly unclear.",
+    "Staff must approve calibration requests: incorrectly unclear."
+  ],
+  "candidatePromoted": false,
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "Fresh benchmark synthetic and authored after implementation but before inference; exhaustive statement references and output audit, not independent human acceptance.",
+    "Historical replay frozen anchor agreement only; three extra confirmed records reviewed separately, 109 additional unclear records not exhaustively re-adjudicated in this run.",
+    "Classification and acknowledgement recognition bounded; reaffirmations conservatively retained for review rather than fully resolved identities.",
+    "No deployment or ScopeGuard unlock."
+  ]
+}
