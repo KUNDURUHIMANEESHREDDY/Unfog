@@ -258,3 +258,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Directional dependency research (2026-12-06)
 - Frozen nine-case/14-group synthetic benchmark: stronger directional rules TP12 FP0 FN2 (precision 100%, recall 85.71%, F1 92.31%); hybrid identical, no incremental model gain. Qwen agreement TP2 FP2 FN12, 9/13 order disagreements, 2 consistent wrong directions vetoed, 16 live calls with zero errors. Two-pass reversal is not proof of full invariance. New tests 8/8, full suite 902/902, Edge static 9/9, live ScopeGuard 5/5. Keep both research methods isolated; do not promote or unlock approval. Independent acceptance remains outstanding. User authorized direct main publication of verified development evidence; no deployment.
+
+### Bounded contradiction matching (2026-12-06)
+- Integrated with concurrent directional dependency commit 4c46ea4: 916/916 automated tests and six repeated Edge workflows (16/18 historical, 18/18 repeated fresh packet, zero forbidden confirmations). Verified development fix only; reviewer and independent acceptance gates remain closed.

@@ -1,0 +1,175 @@
+{
+  "baseCommit": "7526430eefb73841ebab227e53aac6f1ffa06ce1",
+  "scope": "bounded contradiction reconciliation development fix; no reviewer promotion",
+  "referenceType": "GPT-authored synthetic fixed-unit development diagnostics, not independent human acceptance",
+  "sourceHashes": {
+    "modules/contradiction-matcher.cjs": "0d52ead1074b963a2172aa6ff0dcce2a3bd6064718cd96bd860a82fa3be33d03",
+    "modules/qwen-clause.cjs": "de18b34b0dd919c6c54b1dc0764d06f556bfe466395f42b9fd12fdb3c826116b",
+    "tests/contradiction-matcher.test.js": "01b8f9e369d6ae76bfadc7c3d8e4ee49b950709f39f3d825e567bc1f4368df92"
+  },
+  "redTests": {
+    "passed": 2,
+    "failed": 8
+  },
+  "focusedFinal": {
+    "passed": 21,
+    "failed": 0
+  },
+  "nodeFinal": {
+    "passed": 908,
+    "failed": 0
+  },
+  "baselineNode": 894,
+  "baselineBrowser": {
+    "browserWorkflows": 3,
+    "referenceUnits": 18,
+    "exactUnits": 13,
+    "allOutputRecords": 31,
+    "outputDispositions": {
+      "correct": 13,
+      "forbidden confirmation": 3,
+      "missing marker": 13,
+      "wrong field or status": 2
+    },
+    "confirmedExpected": 10,
+    "confirmedExactRecords": 9,
+    "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+    "developmentAcceptance": false
+  },
+  "regressionBrowser": {
+    "browserWorkflows": 3,
+    "referenceUnits": 18,
+    "exactUnits": 16,
+    "allOutputRecords": 31,
+    "outputDispositions": {
+      "correct": 16,
+      "missing marker": 13,
+      "wrong field or status": 2
+    },
+    "confirmedExpected": 10,
+    "confirmedExactRecords": 9,
+    "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+    "developmentAcceptance": false
+  },
+  "freshBrowser": {
+    "browserWorkflows": 3,
+    "referenceUnits": 18,
+    "exactUnits": 18,
+    "allOutputRecords": 33,
+    "outputDispositions": {
+      "correct": 18,
+      "missing marker": 15
+    },
+    "confirmedExpected": 11,
+    "confirmedExactRecords": 11,
+    "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+    "developmentAcceptance": false
+  },
+  "freshReferenceSha256": "b04ddd54e7ccfe092c4d1ccc16537c7e57f7308b28aed931af061c419898e150",
+  "freshBrowserPacketSha256": "85d1e6aad8d85990c0b62de635e189d87d31222a8a8ed9d2ad798f032298ea0f",
+  "freshBrowserResultsSha256": "ea73f93f7c9e2ee37ea681065ac6fb97325f9085665dda40dbc7cc572d7c97c8",
+  "historicalReferenceSha256": "fc0567c5c63f67a8642b27fb2f88a3315c1d8a01b8e49678d6e89ba9c85dd059",
+  "reviewerModel": "qwen2.5:3b-instruct",
+  "reviewerModelDigest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "reviewerCalls": 3,
+  "reviewerBaseline": {
+    "units": 18,
+    "exact": 13,
+    "accuracy": 0.7222222222222222,
+    "errors": 0,
+    "forbiddenConfirmed": 3,
+    "confirmed": {
+      "tp": 10,
+      "fp": 4,
+      "fn": 1,
+      "precision": 0.7142857142857143,
+      "recall": 0.9090909090909091
+    },
+    "pass": false
+  },
+  "reviewerWithMatcher": {
+    "units": 18,
+    "exact": 17,
+    "accuracy": 0.9444444444444444,
+    "errors": 0,
+    "forbiddenConfirmed": 0,
+    "confirmed": {
+      "tp": 10,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9090909090909091,
+      "recall": 0.9090909090909091
+    },
+    "pass": false
+  },
+  "matchedEvidenceLinks": 3,
+  "reviewerQualified": false,
+  "developmentAcceptance": false,
+  "humanAcceptance": false,
+  "scopeGuardUnlocked": false,
+  "deployment": false,
+  "limitations": [
+    "Only bounded action morphology and exact normalized object/actor identity; no general semantic entailment, pronoun resolution or authority authentication.",
+    "Explicit repeat of a withdrawn action stays unresolved, not automatically approved.",
+    "Two unrelated historical errors remain: operational continuity classification and procurement heading.",
+    "Reviewer precision and recall remain below 95%; do not promote it or run 100-brief acceptance on this evidence.",
+    "Raw local data, screenshots and reference packets excluded from publication.",
+    "Fresh examples are synthetic; the runtime was not tuned on their first-use outputs."
+  ],
+  "firstUseSourceHashes": {
+    "modules/contradiction-matcher.cjs": "163538e914edd6efcb9304c3a522e0223c38bebf95e7c20fc6fe98e3a4e341fd",
+    "modules/qwen-clause.cjs": "de18b34b0dd919c6c54b1dc0764d06f556bfe466395f42b9fd12fdb3c826116b",
+    "tests/contradiction-matcher.test.js": "01b8f9e369d6ae76bfadc7c3d8e4ee49b950709f39f3d825e567bc1f4368df92"
+  },
+  "sourceNormalization": "Trailing newline normalization only after first-use benchmark; no executable token changes.",
+  "integratedRetest": {
+    "parent": "4c46ea41701c2d5ec398a006b3ca006e4a0e831c",
+    "nodeTests": 916,
+    "browserWorkflows": 6,
+    "packets": {
+      "targeted-app-diagnostic": {
+        "summary": {
+          "browserWorkflows": 3,
+          "referenceUnits": 18,
+          "exactUnits": 16,
+          "allOutputRecords": 31,
+          "outputDispositions": {
+            "correct": 16,
+            "missing marker": 13,
+            "wrong field or status": 2
+          },
+          "confirmedExpected": 10,
+          "confirmedExactRecords": 9,
+          "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+          "developmentAcceptance": false
+        },
+        "resultSha256": "a84705d5697e2a8d6d3101eb31ae84af3668fd6381e222af8217db283b19362a",
+        "packetSha256": "2ee239a8f6e2859f2056aefb3fa689e08f7baab829b3f00b8c8d235e06bb6940"
+      },
+      "contradiction-holdout-app": {
+        "summary": {
+          "browserWorkflows": 3,
+          "referenceUnits": 18,
+          "exactUnits": 18,
+          "allOutputRecords": 33,
+          "outputDispositions": {
+            "correct": 18,
+            "missing marker": 15
+          },
+          "confirmedExpected": 11,
+          "confirmedExactRecords": 11,
+          "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+          "developmentAcceptance": false
+        },
+        "resultSha256": "3896acfbf109e9e04a2dfd73230a153fb588d9a30fbb52de36debe632c0eb4b4",
+        "packetSha256": "85d1e6aad8d85990c0b62de635e189d87d31222a8a8ed9d2ad798f032298ea0f"
+      }
+    },
+    "sourceHashes": {
+      "modules/contradiction-matcher.cjs": "0d52ead1074b963a2172aa6ff0dcce2a3bd6064718cd96bd860a82fa3be33d03",
+      "modules/qwen-clause.cjs": "de18b34b0dd919c6c54b1dc0764d06f556bfe466395f42b9fd12fdb3c826116b",
+      "tests/contradiction-matcher.test.js": "01b8f9e369d6ae76bfadc7c3d8e4ee49b950709f39f3d825e567bc1f4368df92"
+    },
+    "priorIndependentAcceptance": false
+  }
+}
