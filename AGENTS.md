@@ -261,3 +261,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Nested semantic dependency research (2026-12-06)
 - Isolated deterministic parser preserves explicit nested conditions and exact contradiction evidence, with bounded reference resolution. Frozen new synthetic 24-case packet: prior TP8 FP7 FN8, new TP16 FP0 FN0, exact conflict TP4 FP0 FN0; final historical 14/14 (initial 13/14 regression repaired). Targeted 17/17, suite 919/919; actual unchanged static browser 9/9, ScopeGuard 5/5. See verification/model-dependencies/README.md for immutable hashes, reproduction commands and independent-review protocol. No model or scheduler integration; no independently adjudicated dependency benchmark or release acceptance. User authorized main publication of research only.
+
+### Bounded contradiction matching (2026-12-06)
+- Integrated with concurrent directional dependency commit 4c46ea4: 916/916 automated tests and six repeated Edge workflows (16/18 historical, 18/18 repeated fresh packet, zero forbidden confirmations). Verified development fix only; reviewer and independent acceptance gates remain closed.
