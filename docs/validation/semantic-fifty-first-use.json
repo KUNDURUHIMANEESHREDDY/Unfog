@@ -1,0 +1,86 @@
+{
+  "scope": "Development-only LLM-reviewed evaluation; not independent semantic acceptance",
+  "baseCommit": "50f33c931eaa79407648aefac4b946145f54ff1d",
+  "runtimeCandidateTree": "0ba1eb9a3c4fe80ddcb65b91974e868f970f1783",
+  "runtimeHashes": {
+    "engine.js": "00fd40ca487dd00a3523225540a7680d640725ef5443ac49ba8e5209bcf59d80",
+    "modules/briefcompiler.js": "5a7e1a9bb461cdf130887e52f9f0b5380e483dbfcbbc62774c7542792528c2b8",
+    "modules/qwen-clause.cjs": "8461a956e6980d7aa6256e6b786e9e8d8f16c9c620569869f678d6d55e530557",
+    "app.js": "117b7e27cdfdcbda070480f6e6a1c3660082ad9a7ec17eac271f2ae9600c01a6",
+    "server.js": "33642abc58fbd6747b8c4056e4b36e83bbba370032527f4edef5ec17d22f0f26"
+  },
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "automatedTests": 333,
+  "addedRegressionTests": 9,
+  "knownFailureRetests": 7,
+  "liveReplay": {
+    "evidence_records": 730,
+    "before_confirmed": 401,
+    "after_confirmed": 401,
+    "before_unclear": 329,
+    "after_unclear": 329,
+    "before_missing": 665,
+    "after_missing": 665,
+    "before_checklist": 391,
+    "after_checklist": 391,
+    "success": 102,
+    "changed_cases": 0,
+    "cases_flagged_before": 8,
+    "cases_flagged_after": 8,
+    "before_zero_confirmed": 7,
+    "after_zero_confirmed": 7
+  },
+  "latency": {
+    "previous_p50": 576.0,
+    "new_p50": 557.0,
+    "previous_p95": 1636,
+    "new_p95": 1798
+  },
+  "browserFunctionalCases": 67,
+  "establishedWorkflowPasses": 10,
+  "screenshots": 72,
+  "exports": 5,
+  "firstUse": {
+    "cases": 50,
+    "fullyMatchedCases": 45,
+    "forbiddenOverlapPairs": 2,
+    "metrics": {
+      "meaning": {
+        "referenceMatched": 187,
+        "predictionMatched": 187,
+        "referenceTotal": 190,
+        "predictionTotal": 189,
+        "precision": 0.9894179894179894,
+        "recall": 0.9842105263157894
+      },
+      "fieldAware": {
+        "referenceMatched": 187,
+        "predictionMatched": 187,
+        "referenceTotal": 190,
+        "predictionTotal": 189,
+        "precision": 0.9894179894179894,
+        "recall": 0.9842105263157894
+      },
+      "exact": {
+        "referenceMatched": 182,
+        "predictionMatched": 182,
+        "referenceTotal": 190,
+        "predictionTotal": 189,
+        "precision": 0.9629629629629629,
+        "recall": 0.9578947368421052
+      }
+    },
+    "packetSha256": "9f5c6efeb30989602fb33cad23eaeeffdd31c3e505ba6e2de34b0ab6345e6f54",
+    "resultsSha256": "c701ce27bc87a9949d1fb193a90feb75888ad5269b09934b32f6cb206be87431",
+    "reviewSha256": "f5b9a5f6192545b16af3cdecd16e45b33f290651fdb1b961724dcc05ac7fc5cf",
+    "runtimeTunedAfterFirstUse": false
+  },
+  "priorFrozenReferenceUnchanged": true,
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "50 AI-authored scenarios in ten families; LLM reviewed references and matches, not independent customer briefs.",
+    "Three required behaviors absent: cancellation-triggered slot release, coach editing permission, teacher saving permission. Two incumbent activities incorrectly confirmed.",
+    "Zero-forbidden gate failed; independent acceptance and deployment remain blocked. Eight heuristic-flagged procurement notices remain.",
+    "Unclear-record semantic accuracy not measured."
+  ]
+}
