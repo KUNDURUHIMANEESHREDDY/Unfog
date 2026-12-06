@@ -1,0 +1,2278 @@
+{
+  "cases": [
+    {
+      "id": "01",
+      "name": "Community transport permits",
+      "source": "Director: Good morning, everyone. Our objective is to reduce the time spent reconciling passenger permit records. Create a community transport permit register. We need the existing permit desk to remain operational while we transfer passenger records into the replacement register. The team discussed the previous reporting process yesterday.\nCoordinator: Coordinators must record permit outcomes. When a permit expires, the portal must request renewal documents. Before a permit is released, the coordinator must verify the certificate and the manager must sign the release record. Coordinators must approve permit renewal requests. Coordinators must approve vehicle allocation requests.\nDirector: Correction: coordinators approval of vehicle allocation requests is no longer required. The permit renewal approval must stay. The system must provide permit summaries.\nPrivacy officer: Only assigned coordinators may view confidential transport records. The system must not disclose private passenger addresses. Only the privacy officer can approve publication of passenger addresses.\nEngineer: The system must export passenger addresses. The system must export vehicle inspection records. Staff must approve additional funding. Staff must approve the proposed scope change. Staff must approve publication of private contact details. I would prefer an automated public directory.\nPrivacy officer: I do not approve disclosure of passenger addresses. I am still waiting for written authorization for the data. Understood.\nEngineer: The publication approval remains mandatory. If the board approves the proposed expansion, the system must enable public tracking. We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions. We need to decide who will supply historic identifiers.\nDirector: When an invoice is paid, the application must record the payment. The client will provide route identifiers. The budget is INR 112000. Delivery date is 2027-10-12. Acceptance criteria: the system must retain audit records for 24 months.\nCoordinator: The portal must export route summaries. That is not approved. Excellent.",
+      "author": "ChatGPT synthetic domain-parameterized full-statement stress test",
+      "anchors": [
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Good morning, everyone.",
+          "span": [
+            10,
+            33
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Objective",
+          "speaker": "Director",
+          "evidence": "Our objective is to reduce the time spent reconciling passenger permit records.",
+          "span": [
+            34,
+            113
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deliverable",
+          "speaker": "Director",
+          "evidence": "Create a community transport permit register.",
+          "span": [
+            114,
+            159
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "speaker": "Director",
+          "evidence": "We need the existing permit desk to remain operational while we transfer passenger records into the replacement register.",
+          "span": [
+            160,
+            281
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The team discussed the previous reporting process yesterday.",
+          "span": [
+            282,
+            342
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Coordinators must record permit outcomes.",
+          "span": [
+            356,
+            397
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "When a permit expires, the portal must request renewal documents.",
+          "span": [
+            398,
+            463
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Before a permit is released, the coordinator must verify the certificate and the manager must sign the release record.",
+          "span": [
+            464,
+            582
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Coordinators must approve permit renewal requests.",
+          "span": [
+            583,
+            633
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Coordinators must approve vehicle allocation requests.",
+          "span": [
+            634,
+            688
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Correction: coordinators approval of vehicle allocation requests is no longer required.",
+          "span": [
+            699,
+            786
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The permit renewal approval must stay.",
+          "span": [
+            787,
+            825
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "The system must provide permit summaries.",
+          "span": [
+            826,
+            867
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "Only assigned coordinators may view confidential transport records.",
+          "span": [
+            885,
+            952
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "The system must not disclose private passenger addresses.",
+          "span": [
+            953,
+            1010
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Only the privacy officer can approve publication of passenger addresses.",
+          "span": [
+            1011,
+            1083
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The system must export passenger addresses.",
+          "span": [
+            1094,
+            1137
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Engineer",
+          "evidence": "The system must export vehicle inspection records.",
+          "span": [
+            1138,
+            1188
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve additional funding.",
+          "span": [
+            1189,
+            1227
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve the proposed scope change.",
+          "span": [
+            1228,
+            1273
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve publication of private contact details.",
+          "span": [
+            1274,
+            1332
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "I would prefer an automated public directory.",
+          "span": [
+            1333,
+            1378
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I do not approve disclosure of passenger addresses.",
+          "span": [
+            1396,
+            1447
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I am still waiting for written authorization for the data.",
+          "span": [
+            1448,
+            1506
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Understood.",
+          "span": [
+            1507,
+            1518
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The publication approval remains mandatory.",
+          "span": [
+            1529,
+            1572
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "If the board approves the proposed expansion, the system must enable public tracking.",
+          "span": [
+            1573,
+            1658
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions.",
+          "span": [
+            1659,
+            1765
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to decide who will supply historic identifiers.",
+          "span": [
+            1766,
+            1821
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "When an invoice is paid, the application must record the payment.",
+          "span": [
+            1832,
+            1897
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Content ownership",
+          "speaker": "Director",
+          "evidence": "The client will provide route identifiers.",
+          "span": [
+            1898,
+            1940
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Budget",
+          "speaker": "Director",
+          "evidence": "The budget is INR 112000.",
+          "span": [
+            1941,
+            1966
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deadline",
+          "speaker": "Director",
+          "evidence": "Delivery date is 2027-10-12.",
+          "span": [
+            1967,
+            1995
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "speaker": "Director",
+          "evidence": "Acceptance criteria: the system must retain audit records for 24 months.",
+          "span": [
+            1996,
+            2068
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "The portal must export route summaries.",
+          "span": [
+            2082,
+            2121
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "That is not approved.",
+          "span": [
+            2122,
+            2143
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Excellent.",
+          "span": [
+            2144,
+            2154
+          ]
+        }
+      ],
+      "sourceSha256": "30db03a676fff6a3765ff9a39a81f206f770a0febab05a1d0dad5314869e1af0"
+    },
+    {
+      "id": "02",
+      "name": "Regional conservation workshop",
+      "source": "Director: Good morning, everyone. Our objective is to improve the visibility of restoration outcomes across the facilities. Create a conservation workshop tracker. We need the existing workshop counter to remain operational while we migrate restoration records into the new tracker. The team discussed the previous reporting process yesterday.\nCoordinator: Archivists must document restoration observations. If an appointment is cancelled, the application must restore availability. Before an object is released, the registrar must verify the certificate and the conservator must sign the condition report. Staff must approve restoration requests. Staff must approve equipment transfer requests.\nDirector: Correction: staff approval of equipment transfer requests is no longer required. The restoration approval must stay. The system must provide restoration summaries.\nPrivacy officer: Only assigned conservators may view confidential restoration records. The system must not disclose private donor contact details. Only the privacy officer can approve publication of donor contact details.\nEngineer: The system must export donor contact details. The system must export equipment histories. Staff must approve additional funding. Staff must approve the proposed scope change. Staff must approve publication of private contact details. I would prefer an automated public directory.\nPrivacy officer: I do not approve disclosure of donor contact details. I am still waiting for written authorization for the data. Understood.\nEngineer: The publication approval remains mandatory. If additional funding is approved, the system must enable public mapping. We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions. We need to decide who will supply historic identifiers.\nDirector: When an invoice is paid, the application must record the payment. The client will provide catalogue identifiers. The budget is USD 16000. Delivery date is 2027-11-14. Acceptance criteria: the system must retain audit records for 24 months.\nCoordinator: The portal must export condition summaries. That is not approved. Excellent.",
+      "author": "ChatGPT synthetic domain-parameterized full-statement stress test",
+      "anchors": [
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Good morning, everyone.",
+          "span": [
+            10,
+            33
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Objective",
+          "speaker": "Director",
+          "evidence": "Our objective is to improve the visibility of restoration outcomes across the facilities.",
+          "span": [
+            34,
+            123
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deliverable",
+          "speaker": "Director",
+          "evidence": "Create a conservation workshop tracker.",
+          "span": [
+            124,
+            163
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "speaker": "Director",
+          "evidence": "We need the existing workshop counter to remain operational while we migrate restoration records into the new tracker.",
+          "span": [
+            164,
+            282
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The team discussed the previous reporting process yesterday.",
+          "span": [
+            283,
+            343
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Archivists must document restoration observations.",
+          "span": [
+            357,
+            407
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "If an appointment is cancelled, the application must restore availability.",
+          "span": [
+            408,
+            482
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Before an object is released, the registrar must verify the certificate and the conservator must sign the condition report.",
+          "span": [
+            483,
+            606
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Staff must approve restoration requests.",
+          "span": [
+            607,
+            647
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Staff must approve equipment transfer requests.",
+          "span": [
+            648,
+            695
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Correction: staff approval of equipment transfer requests is no longer required.",
+          "span": [
+            706,
+            786
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The restoration approval must stay.",
+          "span": [
+            787,
+            822
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "The system must provide restoration summaries.",
+          "span": [
+            823,
+            869
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "Only assigned conservators may view confidential restoration records.",
+          "span": [
+            887,
+            956
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "The system must not disclose private donor contact details.",
+          "span": [
+            957,
+            1016
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Only the privacy officer can approve publication of donor contact details.",
+          "span": [
+            1017,
+            1091
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The system must export donor contact details.",
+          "span": [
+            1102,
+            1147
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Engineer",
+          "evidence": "The system must export equipment histories.",
+          "span": [
+            1148,
+            1191
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve additional funding.",
+          "span": [
+            1192,
+            1230
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve the proposed scope change.",
+          "span": [
+            1231,
+            1276
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve publication of private contact details.",
+          "span": [
+            1277,
+            1335
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "I would prefer an automated public directory.",
+          "span": [
+            1336,
+            1381
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I do not approve disclosure of donor contact details.",
+          "span": [
+            1399,
+            1452
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I am still waiting for written authorization for the data.",
+          "span": [
+            1453,
+            1511
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Understood.",
+          "span": [
+            1512,
+            1523
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The publication approval remains mandatory.",
+          "span": [
+            1534,
+            1577
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "If additional funding is approved, the system must enable public mapping.",
+          "span": [
+            1578,
+            1651
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions.",
+          "span": [
+            1652,
+            1758
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to decide who will supply historic identifiers.",
+          "span": [
+            1759,
+            1814
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "When an invoice is paid, the application must record the payment.",
+          "span": [
+            1825,
+            1890
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Content ownership",
+          "speaker": "Director",
+          "evidence": "The client will provide catalogue identifiers.",
+          "span": [
+            1891,
+            1937
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Budget",
+          "speaker": "Director",
+          "evidence": "The budget is USD 16000.",
+          "span": [
+            1938,
+            1962
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deadline",
+          "speaker": "Director",
+          "evidence": "Delivery date is 2027-11-14.",
+          "span": [
+            1963,
+            1991
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "speaker": "Director",
+          "evidence": "Acceptance criteria: the system must retain audit records for 24 months.",
+          "span": [
+            1992,
+            2064
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "The portal must export condition summaries.",
+          "span": [
+            2078,
+            2121
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "That is not approved.",
+          "span": [
+            2122,
+            2143
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Excellent.",
+          "span": [
+            2144,
+            2154
+          ]
+        }
+      ],
+      "sourceSha256": "b9b32bee41725aca1b4c29ab2a9ab76f822f47d6794e5b88fc4c20f49399be68"
+    },
+    {
+      "id": "03",
+      "name": "Cooperative cold-chain inventory",
+      "source": "Director: Good morning, everyone. Our objective is to simplify the reconciliation of warehouse inventory. Create a cold chain inventory dashboard. We need the warehouse counter to remain operational while we transfer inventory records into the new platform. The team discussed the previous reporting process yesterday.\nCoordinator: Operators must record storage temperatures. When a batch is archived, the system must retain the audit record. Before a shipment is released, the supervisor must verify the inspection result and the operator must sign the release record. Managers must approve stock replenishment requests. Managers must approve equipment loan requests.\nDirector: Correction: managers approval of equipment loan requests is no longer required. The stock replenishment approval must stay. The system must provide inventory summaries.\nPrivacy officer: Only assigned operators may view confidential warehouse records. The system must not disclose private member addresses. Only the privacy officer can approve publication of member addresses.\nEngineer: The system must export member addresses. The system must export warehouse inventory records. Staff must approve additional funding. Staff must approve the proposed scope change. Staff must approve publication of private contact details. I would prefer an automated public directory.\nPrivacy officer: I do not approve disclosure of member addresses. I am still waiting for written authorization for the data. Understood.\nEngineer: The publication approval remains mandatory. Once the sponsor approves the new integration, the system must enable automated purchasing. We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions. We need to decide who will supply historic identifiers.\nDirector: When an invoice is paid, the application must record the payment. The client will provide warehouse identifiers. The budget is USD 21000. Delivery date is 2027-12-04. Acceptance criteria: the system must retain audit records for 24 months.\nCoordinator: The portal must export stock summaries. That is not approved. Excellent.",
+      "author": "ChatGPT synthetic domain-parameterized full-statement stress test",
+      "anchors": [
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Good morning, everyone.",
+          "span": [
+            10,
+            33
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Objective",
+          "speaker": "Director",
+          "evidence": "Our objective is to simplify the reconciliation of warehouse inventory.",
+          "span": [
+            34,
+            105
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deliverable",
+          "speaker": "Director",
+          "evidence": "Create a cold chain inventory dashboard.",
+          "span": [
+            106,
+            146
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "speaker": "Director",
+          "evidence": "We need the warehouse counter to remain operational while we transfer inventory records into the new platform.",
+          "span": [
+            147,
+            257
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The team discussed the previous reporting process yesterday.",
+          "span": [
+            258,
+            318
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Operators must record storage temperatures.",
+          "span": [
+            332,
+            375
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "When a batch is archived, the system must retain the audit record.",
+          "span": [
+            376,
+            442
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Before a shipment is released, the supervisor must verify the inspection result and the operator must sign the release record.",
+          "span": [
+            443,
+            569
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Managers must approve stock replenishment requests.",
+          "span": [
+            570,
+            621
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Managers must approve equipment loan requests.",
+          "span": [
+            622,
+            668
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Correction: managers approval of equipment loan requests is no longer required.",
+          "span": [
+            679,
+            758
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The stock replenishment approval must stay.",
+          "span": [
+            759,
+            802
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "The system must provide inventory summaries.",
+          "span": [
+            803,
+            847
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "Only assigned operators may view confidential warehouse records.",
+          "span": [
+            865,
+            929
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "The system must not disclose private member addresses.",
+          "span": [
+            930,
+            984
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Only the privacy officer can approve publication of member addresses.",
+          "span": [
+            985,
+            1054
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The system must export member addresses.",
+          "span": [
+            1065,
+            1105
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Engineer",
+          "evidence": "The system must export warehouse inventory records.",
+          "span": [
+            1106,
+            1157
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve additional funding.",
+          "span": [
+            1158,
+            1196
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve the proposed scope change.",
+          "span": [
+            1197,
+            1242
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve publication of private contact details.",
+          "span": [
+            1243,
+            1301
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "I would prefer an automated public directory.",
+          "span": [
+            1302,
+            1347
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I do not approve disclosure of member addresses.",
+          "span": [
+            1365,
+            1413
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I am still waiting for written authorization for the data.",
+          "span": [
+            1414,
+            1472
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Understood.",
+          "span": [
+            1473,
+            1484
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The publication approval remains mandatory.",
+          "span": [
+            1495,
+            1538
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Once the sponsor approves the new integration, the system must enable automated purchasing.",
+          "span": [
+            1539,
+            1630
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions.",
+          "span": [
+            1631,
+            1737
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to decide who will supply historic identifiers.",
+          "span": [
+            1738,
+            1793
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "When an invoice is paid, the application must record the payment.",
+          "span": [
+            1804,
+            1869
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Content ownership",
+          "speaker": "Director",
+          "evidence": "The client will provide warehouse identifiers.",
+          "span": [
+            1870,
+            1916
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Budget",
+          "speaker": "Director",
+          "evidence": "The budget is USD 21000.",
+          "span": [
+            1917,
+            1941
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deadline",
+          "speaker": "Director",
+          "evidence": "Delivery date is 2027-12-04.",
+          "span": [
+            1942,
+            1970
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "speaker": "Director",
+          "evidence": "Acceptance criteria: the system must retain audit records for 24 months.",
+          "span": [
+            1971,
+            2043
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "The portal must export stock summaries.",
+          "span": [
+            2057,
+            2096
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "That is not approved.",
+          "span": [
+            2097,
+            2118
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Excellent.",
+          "span": [
+            2119,
+            2129
+          ]
+        }
+      ],
+      "sourceSha256": "f214d0eaf20e9b0be23c71fedb7f3e69e7e230eb4bc9e88307be2877e9d7e4cf"
+    },
+    {
+      "id": "04",
+      "name": "Community apprenticeship placements",
+      "source": "Director: Good morning, everyone. Our objective is to consolidate the separate placement records. Create a apprenticeship placement workspace. We need the existing placement desk to remain operational while we migrate apprenticeship records into the new workspace. The team discussed the previous reporting process yesterday.\nCoordinator: Teachers must record session attendance. If a course is cancelled, the system must notify registered students. Before a placement is released, the coordinator must verify the documents and the tutor must sign the placement record. Tutors must approve placement renewal requests. Tutors must approve class transfer requests.\nDirector: Correction: tutors approval of class transfer requests is no longer required. The placement renewal approval must stay. The system must provide placement summaries.\nPrivacy officer: Only assigned tutors may view confidential placement records. The system must not disclose private student addresses. Only the privacy officer can approve publication of student addresses.\nEngineer: The system must export student addresses. The system must export course schedule records. Staff must approve additional funding. Staff must approve the proposed scope change. Staff must approve publication of private contact details. I would prefer an automated public directory.\nPrivacy officer: I do not approve disclosure of student addresses. I am still waiting for written authorization for the data. Understood.\nEngineer: The publication approval remains mandatory. Provided that a proposed expansion is authorised, the platform must enable automatic matching. We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions. We need to decide who will supply historic identifiers.\nDirector: When an invoice is paid, the application must record the payment. The client will provide employer identifiers. The budget is INR 96000. Delivery date is 2027-09-18. Acceptance criteria: the system must retain audit records for 24 months.\nCoordinator: The portal must export attendance summaries. That is not approved. Excellent.",
+      "author": "ChatGPT synthetic domain-parameterized full-statement stress test",
+      "anchors": [
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Good morning, everyone.",
+          "span": [
+            10,
+            33
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Objective",
+          "speaker": "Director",
+          "evidence": "Our objective is to consolidate the separate placement records.",
+          "span": [
+            34,
+            97
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deliverable",
+          "speaker": "Director",
+          "evidence": "Create a apprenticeship placement workspace.",
+          "span": [
+            98,
+            142
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "speaker": "Director",
+          "evidence": "We need the existing placement desk to remain operational while we migrate apprenticeship records into the new workspace.",
+          "span": [
+            143,
+            264
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The team discussed the previous reporting process yesterday.",
+          "span": [
+            265,
+            325
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Teachers must record session attendance.",
+          "span": [
+            339,
+            379
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "If a course is cancelled, the system must notify registered students.",
+          "span": [
+            380,
+            449
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Before a placement is released, the coordinator must verify the documents and the tutor must sign the placement record.",
+          "span": [
+            450,
+            569
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Tutors must approve placement renewal requests.",
+          "span": [
+            570,
+            617
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Tutors must approve class transfer requests.",
+          "span": [
+            618,
+            662
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Correction: tutors approval of class transfer requests is no longer required.",
+          "span": [
+            673,
+            750
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The placement renewal approval must stay.",
+          "span": [
+            751,
+            792
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "The system must provide placement summaries.",
+          "span": [
+            793,
+            837
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "Only assigned tutors may view confidential placement records.",
+          "span": [
+            855,
+            916
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "The system must not disclose private student addresses.",
+          "span": [
+            917,
+            972
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Only the privacy officer can approve publication of student addresses.",
+          "span": [
+            973,
+            1043
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The system must export student addresses.",
+          "span": [
+            1054,
+            1095
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Engineer",
+          "evidence": "The system must export course schedule records.",
+          "span": [
+            1096,
+            1143
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve additional funding.",
+          "span": [
+            1144,
+            1182
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve the proposed scope change.",
+          "span": [
+            1183,
+            1228
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve publication of private contact details.",
+          "span": [
+            1229,
+            1287
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "I would prefer an automated public directory.",
+          "span": [
+            1288,
+            1333
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I do not approve disclosure of student addresses.",
+          "span": [
+            1351,
+            1400
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I am still waiting for written authorization for the data.",
+          "span": [
+            1401,
+            1459
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Understood.",
+          "span": [
+            1460,
+            1471
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The publication approval remains mandatory.",
+          "span": [
+            1482,
+            1525
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Provided that a proposed expansion is authorised, the platform must enable automatic matching.",
+          "span": [
+            1526,
+            1620
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions.",
+          "span": [
+            1621,
+            1727
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to decide who will supply historic identifiers.",
+          "span": [
+            1728,
+            1783
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "When an invoice is paid, the application must record the payment.",
+          "span": [
+            1794,
+            1859
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Content ownership",
+          "speaker": "Director",
+          "evidence": "The client will provide employer identifiers.",
+          "span": [
+            1860,
+            1905
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Budget",
+          "speaker": "Director",
+          "evidence": "The budget is INR 96000.",
+          "span": [
+            1906,
+            1930
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deadline",
+          "speaker": "Director",
+          "evidence": "Delivery date is 2027-09-18.",
+          "span": [
+            1931,
+            1959
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "speaker": "Director",
+          "evidence": "Acceptance criteria: the system must retain audit records for 24 months.",
+          "span": [
+            1960,
+            2032
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "The portal must export attendance summaries.",
+          "span": [
+            2046,
+            2090
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "That is not approved.",
+          "span": [
+            2091,
+            2112
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Excellent.",
+          "span": [
+            2113,
+            2123
+          ]
+        }
+      ],
+      "sourceSha256": "e41205955bc85fbbaeb262bc8ac1f8dc5af7d4637b8deb0b5b133ba841d0e5fb"
+    },
+    {
+      "id": "05",
+      "name": "Municipal inspection and licensing",
+      "source": "Director: Good morning, everyone. Our objective is to streamline the reconciliation of inspection results. Create a municipal licensing register. We need the existing licensing desk to remain operational while we migrate historical inspection records into the new register. The team discussed the previous reporting process yesterday.\nCoordinator: Inspectors shall document test outcomes. If a sample is invalid, the system must flag the sample record. Before a certificate is released, the inspector must verify the analysis and the supervisor must sign the release record. Inspectors must approve licence renewal requests. Inspectors must approve site transfer requests.\nDirector: Correction: inspectors approval of site transfer requests is no longer required. The licence renewal approval must stay. The system must provide licensing summaries.\nPrivacy officer: Only assigned inspectors may view confidential inspection notes. The system must not disclose private household addresses. Only the privacy officer can approve publication of household addresses.\nEngineer: The system must export household addresses. The system must export inspection records. Staff must approve additional funding. Staff must approve the proposed scope change. Staff must approve publication of private contact details. I would prefer an automated public directory.\nPrivacy officer: I do not approve disclosure of household addresses. I am still waiting for written authorization for the data. Understood.\nEngineer: The publication approval remains mandatory. When the project sponsor approves the new feature, the system must publish summaries. We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions. We need to decide who will supply historic identifiers.\nDirector: When an invoice is paid, the application must record the payment. The client will provide site identifiers. The budget is INR 122000. Delivery date is 2027-11-30. Acceptance criteria: the system must retain audit records for 24 months.\nCoordinator: The portal must export inspection summaries. That is not approved. Excellent.",
+      "author": "ChatGPT synthetic domain-parameterized full-statement stress test",
+      "anchors": [
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Good morning, everyone.",
+          "span": [
+            10,
+            33
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Objective",
+          "speaker": "Director",
+          "evidence": "Our objective is to streamline the reconciliation of inspection results.",
+          "span": [
+            34,
+            106
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deliverable",
+          "speaker": "Director",
+          "evidence": "Create a municipal licensing register.",
+          "span": [
+            107,
+            145
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "speaker": "Director",
+          "evidence": "We need the existing licensing desk to remain operational while we migrate historical inspection records into the new register.",
+          "span": [
+            146,
+            273
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The team discussed the previous reporting process yesterday.",
+          "span": [
+            274,
+            334
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Inspectors shall document test outcomes.",
+          "span": [
+            348,
+            388
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "If a sample is invalid, the system must flag the sample record.",
+          "span": [
+            389,
+            452
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Before a certificate is released, the inspector must verify the analysis and the supervisor must sign the release record.",
+          "span": [
+            453,
+            574
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Inspectors must approve licence renewal requests.",
+          "span": [
+            575,
+            624
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Inspectors must approve site transfer requests.",
+          "span": [
+            625,
+            672
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Correction: inspectors approval of site transfer requests is no longer required.",
+          "span": [
+            683,
+            763
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The licence renewal approval must stay.",
+          "span": [
+            764,
+            803
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "The system must provide licensing summaries.",
+          "span": [
+            804,
+            848
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "Only assigned inspectors may view confidential inspection notes.",
+          "span": [
+            866,
+            930
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "The system must not disclose private household addresses.",
+          "span": [
+            931,
+            988
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Only the privacy officer can approve publication of household addresses.",
+          "span": [
+            989,
+            1061
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The system must export household addresses.",
+          "span": [
+            1072,
+            1115
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Engineer",
+          "evidence": "The system must export inspection records.",
+          "span": [
+            1116,
+            1158
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve additional funding.",
+          "span": [
+            1159,
+            1197
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve the proposed scope change.",
+          "span": [
+            1198,
+            1243
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve publication of private contact details.",
+          "span": [
+            1244,
+            1302
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "I would prefer an automated public directory.",
+          "span": [
+            1303,
+            1348
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I do not approve disclosure of household addresses.",
+          "span": [
+            1366,
+            1417
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I am still waiting for written authorization for the data.",
+          "span": [
+            1418,
+            1476
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Understood.",
+          "span": [
+            1477,
+            1488
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The publication approval remains mandatory.",
+          "span": [
+            1499,
+            1542
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "When the project sponsor approves the new feature, the system must publish summaries.",
+          "span": [
+            1543,
+            1628
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions.",
+          "span": [
+            1629,
+            1735
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to decide who will supply historic identifiers.",
+          "span": [
+            1736,
+            1791
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "When an invoice is paid, the application must record the payment.",
+          "span": [
+            1802,
+            1867
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Content ownership",
+          "speaker": "Director",
+          "evidence": "The client will provide site identifiers.",
+          "span": [
+            1868,
+            1909
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Budget",
+          "speaker": "Director",
+          "evidence": "The budget is INR 122000.",
+          "span": [
+            1910,
+            1935
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deadline",
+          "speaker": "Director",
+          "evidence": "Delivery date is 2027-11-30.",
+          "span": [
+            1936,
+            1964
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "speaker": "Director",
+          "evidence": "Acceptance criteria: the system must retain audit records for 24 months.",
+          "span": [
+            1965,
+            2037
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "The portal must export inspection summaries.",
+          "span": [
+            2051,
+            2095
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "That is not approved.",
+          "span": [
+            2096,
+            2117
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Excellent.",
+          "span": [
+            2118,
+            2128
+          ]
+        }
+      ],
+      "sourceSha256": "c71ecf4095b3e2b74d470b08e7416c4dc3cd3ccee341e29be83e2b098899afcb"
+    },
+    {
+      "id": "06",
+      "name": "Community repair logistics",
+      "source": "Director: Good morning, everyone. Our objective is to replace the collection of paper repair forms. Create a community repair logistics tracker. We need the existing repair counter to remain operational while we transfer maintenance records into the new tracker. The team discussed the previous reporting process yesterday.\nCoordinator: Technicians must record equipment condition. If a delivery is rejected, the system must restore stock availability. Before an item is released, the supervisor must verify the certificate and the inspector must sign the condition report. Supervisors must approve service renewal requests. Supervisors must approve equipment return requests.\nDirector: Correction: supervisors approval of equipment return requests is no longer required. The service renewal approval must stay. The system must provide repair summaries.\nPrivacy officer: Only assigned technicians may view confidential repair records. The system must not disclose private customer contact details. Only the privacy officer can approve publication of customer contact details.\nEngineer: The system must export customer contact details. The system must export maintenance records. Staff must approve additional funding. Staff must approve the proposed scope change. Staff must approve publication of private contact details. I would prefer an automated public directory.\nPrivacy officer: I do not approve disclosure of customer contact details. I am still waiting for written authorization for the data. Understood.\nEngineer: The publication approval remains mandatory. The portal must publish reports subject to client approval. We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions. We need to decide who will supply historic identifiers.\nDirector: When an invoice is paid, the application must record the payment. The client will provide equipment identifiers. The budget is USD 13400. Delivery date is 2027-10-21. Acceptance criteria: the system must retain audit records for 24 months.\nCoordinator: The portal must export return summaries. That is not approved. Excellent.",
+      "author": "ChatGPT synthetic domain-parameterized full-statement stress test",
+      "anchors": [
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Good morning, everyone.",
+          "span": [
+            10,
+            33
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Objective",
+          "speaker": "Director",
+          "evidence": "Our objective is to replace the collection of paper repair forms.",
+          "span": [
+            34,
+            99
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deliverable",
+          "speaker": "Director",
+          "evidence": "Create a community repair logistics tracker.",
+          "span": [
+            100,
+            144
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "speaker": "Director",
+          "evidence": "We need the existing repair counter to remain operational while we transfer maintenance records into the new tracker.",
+          "span": [
+            145,
+            262
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The team discussed the previous reporting process yesterday.",
+          "span": [
+            263,
+            323
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Technicians must record equipment condition.",
+          "span": [
+            337,
+            381
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "If a delivery is rejected, the system must restore stock availability.",
+          "span": [
+            382,
+            452
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Before an item is released, the supervisor must verify the certificate and the inspector must sign the condition report.",
+          "span": [
+            453,
+            573
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Coordinator",
+          "evidence": "Supervisors must approve service renewal requests.",
+          "span": [
+            574,
+            624
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Supervisors must approve equipment return requests.",
+          "span": [
+            625,
+            676
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "Correction: supervisors approval of equipment return requests is no longer required.",
+          "span": [
+            687,
+            771
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Director",
+          "evidence": "The service renewal approval must stay.",
+          "span": [
+            772,
+            811
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "The system must provide repair summaries.",
+          "span": [
+            812,
+            853
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "Only assigned technicians may view confidential repair records.",
+          "span": [
+            871,
+            934
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Privacy officer",
+          "evidence": "The system must not disclose private customer contact details.",
+          "span": [
+            935,
+            997
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Only the privacy officer can approve publication of customer contact details.",
+          "span": [
+            998,
+            1075
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The system must export customer contact details.",
+          "span": [
+            1086,
+            1134
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Engineer",
+          "evidence": "The system must export maintenance records.",
+          "span": [
+            1135,
+            1178
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve additional funding.",
+          "span": [
+            1179,
+            1217
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve the proposed scope change.",
+          "span": [
+            1218,
+            1263
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "Staff must approve publication of private contact details.",
+          "span": [
+            1264,
+            1322
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "I would prefer an automated public directory.",
+          "span": [
+            1323,
+            1368
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I do not approve disclosure of customer contact details.",
+          "span": [
+            1386,
+            1442
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "I am still waiting for written authorization for the data.",
+          "span": [
+            1443,
+            1501
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Privacy officer",
+          "evidence": "Understood.",
+          "span": [
+            1502,
+            1513
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The publication approval remains mandatory.",
+          "span": [
+            1524,
+            1567
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "The portal must publish reports subject to client approval.",
+          "span": [
+            1568,
+            1627
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to develop the core functionality as defined by the mandatory requirements and privacy exceptions.",
+          "span": [
+            1628,
+            1734
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Engineer",
+          "evidence": "We need to decide who will supply historic identifiers.",
+          "span": [
+            1735,
+            1790
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Features",
+          "speaker": "Director",
+          "evidence": "When an invoice is paid, the application must record the payment.",
+          "span": [
+            1801,
+            1866
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Content ownership",
+          "speaker": "Director",
+          "evidence": "The client will provide equipment identifiers.",
+          "span": [
+            1867,
+            1913
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Budget",
+          "speaker": "Director",
+          "evidence": "The budget is USD 13400.",
+          "span": [
+            1914,
+            1938
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Deadline",
+          "speaker": "Director",
+          "evidence": "Delivery date is 2027-10-21.",
+          "span": [
+            1939,
+            1967
+          ]
+        },
+        {
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "speaker": "Director",
+          "evidence": "Acceptance criteria: the system must retain audit records for 24 months.",
+          "span": [
+            1968,
+            2040
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "The portal must export return summaries.",
+          "span": [
+            2054,
+            2094
+          ]
+        },
+        {
+          "status": "unclear",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "That is not approved.",
+          "span": [
+            2095,
+            2116
+          ]
+        },
+        {
+          "status": "ignore",
+          "field": null,
+          "speaker": "Coordinator",
+          "evidence": "Excellent.",
+          "span": [
+            2117,
+            2127
+          ]
+        }
+      ],
+      "sourceSha256": "724d09c7335df3838858806c783bad17e3366adc9c508e293cec6065b3ba7504"
+    }
+  ]
+}

@@ -19,3 +19,7 @@
 - **Dependency impact candidate:** A possible effect on a surviving dependent when its explicitly stated prerequisite changes; requires human verification.
 
 - **Procurement objective:** An explicit objective of a supply arrangement or framework agreement. It describes the procurement intent, not a committed implementation deliverable or checklist item. Example future assignments remain open decisions unless explicitly committed.
+- **Project objective:** The intended business outcome or scope distinction motivating work, not a standalone deliverable.
+- **Operational constraint:** A source-backed condition that must hold during delivery or operation, distinct from the product or feature being delivered.
+- **Reaffirmation:** A statement referring back to an existing requirement; not a new requirement unless it changes an identifiable obligation.
+- **Conversational filler:** A standalone social acknowledgement without scope content. The original conversation remains available even when the acknowledgement does not appear as a decision.

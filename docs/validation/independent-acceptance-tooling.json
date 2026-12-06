@@ -1,0 +1,119 @@
+{
+  "baseCommit": "aeac6eb094d497745a61f029c13499d695a5b46d",
+  "independentBriefsAvailableInCheckedRepository": 0,
+  "independentBriefsRequired": 100,
+  "acceptanceBenchmarkExecuted": false,
+  "acceptanceAdmitted": false,
+  "automatedTests": 775,
+  "newToolingTests": 10,
+  "offlineNativeEdgeReviewer": {
+    "roles": 3,
+    "caseReviews": 6,
+    "annotations": 30,
+    "forbiddenAnnotations": 6,
+    "exports": 3,
+    "externalHttpRequests": 0,
+    "javascriptErrors": 0,
+    "testOnlyAutomation": true
+  },
+  "productionEntryPointRejects": {
+    "undersizedBundle": true,
+    "wrongFrozenHash": true
+  },
+  "directSyntheticRuntimeMetrics": {
+    "cases": 2,
+    "errors": 0,
+    "forbidden": 0,
+    "counts": {
+      "confirmed": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "unclear": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "structuralGate": false,
+    "requiresExternalHumanVerification": true,
+    "results": [
+      {
+        "id": "permit-test",
+        "sourceHash": "8c30c2d6ead14c73de717e160f9068977c34a81af84b6dffbf0326da1aadddef",
+        "failed": false,
+        "forbidden": 0,
+        "missed": 0
+      },
+      {
+        "id": "inspection-test",
+        "sourceHash": "d33f4ab3688c0aea25141cf23c6e18f7f6dbca23e513b3e7d3b45c2b1444d81c",
+        "failed": false,
+        "forbidden": 0,
+        "missed": 0
+      }
+    ]
+  },
+  "browserOriginalCRLF": {
+    "cases": 2,
+    "exactSourcePassed": 0,
+    "markdownExportsPassed": 2,
+    "diagnosis": "Textarea normalizes CRLF to LF; original source offsets cannot be compared to normalized UI source without an explicit mapping."
+  },
+  "browserSeparateNormalizedLFFixture": {
+    "cases": 2,
+    "errors": 0,
+    "forbidden": 0,
+    "counts": {
+      "confirmed": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "unclear": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "structuralGate": false,
+    "requiresExternalHumanVerification": true,
+    "results": [
+      {
+        "id": "permit-test",
+        "sourceHash": "d22c185fc1e2b996a8fd60f2f8993e9314c50984185c799b500fd2898e0b3b39",
+        "failed": false,
+        "forbidden": 0,
+        "missed": 0
+      },
+      {
+        "id": "inspection-test",
+        "sourceHash": "2dffc6b3e43a89b3aa19332e2e2602ffc012028a53a9107d0d15cb85cf3c980f",
+        "failed": false,
+        "forbidden": 0,
+        "missed": 0
+      }
+    ]
+  },
+  "toolingHashes": {
+    "verification/v031/run-default-acceptance.cjs": "7fa1d02e39408b1c62675d3c62def3d5a2b1e22e578f983770b9c4613b21f241",
+    "verification/v031/test-reviewer-native.py": "584c1db802a8fb610125d71311f3823c06374e30f93a633f6f7eed66e7592acd",
+    "verification/v030/reviewer-core.cjs": "c54ab19958a4ca67647769cd535cb31d435eeb25b18af2ee86babf3b06fbe80b",
+    "verification/v030/reviewer.html": "0d72f39ae2395d485cc78a85d1e2010e002bb6980db300dd3b22308d49939291"
+  },
+  "limits": [
+    "No actual independent human reviewer submissions found in checked repository locations. Human consent, authorship, independence, and separation from development sources require external verification.",
+    "Synthetic automated role exports test mechanics only; not human adjudications. No 100-brief evaluation executed.",
+    "Main application CRLF integrity failure is unresolved. Direct runner evaluates immutable input source, not the browser-normalized source.",
+    "No runtime change, deployment, production release or ScopeGuard unlock."
+  ]
+}

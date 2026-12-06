@@ -129,5 +129,7 @@ function extract(source){
  for(const [field,pattern,q] of vague)for(const m of source.matchAll(pattern))add('unclear',field,m,q);
  return records;
 }
-const api={extract,validateRecord,validateInput,uncertain,fields,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BriefCompiler=api;
+// Only stand-alone social acknowledgements, never a statement containing scope.
+function isConversationFiller(text){return typeof text==='string'&&/^(?:(?:[A-Z][A-Za-z-]*(?:[ \t]+[A-Za-z-]+){0,3}):[ \t]+)?(?:excellent|perfect|great|good|understood|i see|thank you(?:,?\s+[A-Za-z-]+)?|good morning(?:, everyone)?)[.!]?$/i.test(text.trim());}
+const api={isConversationFiller,extract,validateRecord,validateInput,uncertain,fields,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BriefCompiler=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

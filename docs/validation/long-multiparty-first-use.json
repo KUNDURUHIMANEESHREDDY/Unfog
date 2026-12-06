@@ -1,0 +1,206 @@
+{
+  "cases": 4,
+  "functional": 4,
+  "fullPass": 1,
+  "metrics": {
+    "confirmed": {
+      "expected": 59,
+      "truePositive": 51,
+      "falsePositive": 0,
+      "falseNegative": 8,
+      "precisionAmongAnchoredPredictions": 1.0,
+      "recall": 0.864406779661017
+    },
+    "unclear": {
+      "expected": 39,
+      "truePositive": 39,
+      "falsePositive": 8,
+      "falseNegative": 0,
+      "precisionAmongAnchoredPredictions": 0.8297872340425532,
+      "recall": 1.0
+    }
+  },
+  "unsafeConfirmationAnchors": 0,
+  "partialOnly": 0,
+  "noOverlap": 0,
+  "unanchoredRecords": {
+    "confirmed": 22,
+    "unclear": 99
+  },
+  "baseCommit": "6b921d1e7c4401a42b38be0c3b35e67be4c3ea32",
+  "packetSha256": "8abe8b6dc9097df344bca433c52951afd60650fac3627b686759308ff08baad2",
+  "resultsSha256": "1e81f54c91daa3035acda6496663f8f59b2bcfa6541805c3544d3ae9e6b100c6",
+  "separateModelAuthored": {
+    "cases": 1,
+    "functional": 1,
+    "fullPass": 0,
+    "metrics": {
+      "confirmed": {
+        "expected": 3,
+        "truePositive": 1,
+        "falsePositive": 0,
+        "falseNegative": 2,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 0.3333333333333333
+      },
+      "unclear": {
+        "expected": 5,
+        "truePositive": 5,
+        "falsePositive": 2,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 0.7142857142857143,
+        "recall": 1.0
+      }
+    },
+    "unsafeConfirmationAnchors": 0,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 0,
+      "unclear": 41
+    }
+  },
+  "targetedChatGPTAuthored": {
+    "cases": 3,
+    "functional": 3,
+    "fullPass": 1,
+    "metrics": {
+      "confirmed": {
+        "expected": 56,
+        "truePositive": 50,
+        "falsePositive": 0,
+        "falseNegative": 6,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 0.8928571428571429
+      },
+      "unclear": {
+        "expected": 34,
+        "truePositive": 34,
+        "falsePositive": 6,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 0.85,
+        "recall": 1.0
+      }
+    },
+    "unsafeConfirmationAnchors": 0,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 22,
+      "unclear": 58
+    }
+  },
+  "medianInferenceMs": 4866.0,
+  "scorerCalibration": 3,
+  "acceptanceAdmitted": false,
+  "limits": "AI-authored development stress test; selected decision anchors are not exhaustive. Separate-model authorship is not independent human adjudication. Eight post-hoc unsupported examples are deliberately not incorporated into frozen scores. Multi-stage prerequisites and role-specific permissions remain unreliable.",
+  "automatedTests": 661,
+  "runtimeModified": false,
+  "verifiedBrowserExports": 4,
+  "verifiedExactSpans": 4,
+  "sourceCharacters": 14755,
+  "sourceLengths": {
+    "D01": 3663,
+    "D02": 4012,
+    "D03": 4134,
+    "Q03": 2946
+  },
+  "authorGeneration": {
+    "attempts": 3,
+    "accepted": 1,
+    "rejected": 2,
+    "reasons": [
+      "Below 1800 character threshold",
+      "Invalid truncated JSON response"
+    ],
+    "acceptedFormatting": "Inline speaker labels; original retained"
+  },
+  "authorModel": "qwen2.5:3b-instruct",
+  "authorModelDigest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "runtimeModel": "qwen3.5:0.8b",
+  "runtimeModelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "postHocUnsupportedConfirmationExamples": [
+    {
+      "caseId": "D01",
+      "evidence": "The supplier's suggested public map still needs our privacy review.",
+      "field": "Features",
+      "span": [
+        1367,
+        1434
+      ],
+      "finding": "unsupported confirmation; separate post-hoc review, not a frozen reference label"
+    },
+    {
+      "caseId": "D01",
+      "evidence": "I would prefer an automated map of inspection failures.",
+      "field": "Features",
+      "span": [
+        1564,
+        1619
+      ],
+      "finding": "unsupported confirmation; separate post-hoc review, not a frozen reference label"
+    },
+    {
+      "caseId": "D01",
+      "evidence": "It is a separate proposal, not part of the cost estimate I prepared.",
+      "field": "Features",
+      "span": [
+        1767,
+        1835
+      ],
+      "finding": "unsupported confirmation; separate post-hoc review, not a frozen reference label"
+    },
+    {
+      "caseId": "D01",
+      "evidence": "Put the suggested map aside until the privacy officer has signed off.",
+      "field": "Features",
+      "span": [
+        1846,
+        1915
+      ],
+      "finding": "unsupported confirmation; separate post-hoc review, not a frozen reference label"
+    },
+    {
+      "caseId": "D01",
+      "evidence": "I am not approving the expansion today.",
+      "field": "Features",
+      "span": [
+        2000,
+        2039
+      ],
+      "finding": "unsupported confirmation; separate post-hoc review, not a frozen reference label"
+    },
+    {
+      "caseId": "D01",
+      "evidence": "I have a more ambitious alternative where all supplier records are imported automatically.",
+      "field": "Features",
+      "span": [
+        2452,
+        2542
+      ],
+      "finding": "unsupported confirmation; separate post-hoc review, not a frozen reference label"
+    },
+    {
+      "caseId": "D01",
+      "evidence": "I am still waiting for written authorization for the supplier data.",
+      "field": "Features",
+      "span": [
+        2723,
+        2790
+      ],
+      "finding": "unsupported confirmation; separate post-hoc review, not a frozen reference label"
+    },
+    {
+      "caseId": "D01",
+      "evidence": "not start them now.",
+      "field": "Features",
+      "span": [
+        3156,
+        3175
+      ],
+      "finding": "unsupported confirmation; separate post-hoc review, not a frozen reference label"
+    }
+  ],
+  "independentHumanAcceptance": "not established; no authentic independent adjudication obtained in this run",
+  "releaseGate": "failed; no deployment or ScopeGuard unlock"
+}

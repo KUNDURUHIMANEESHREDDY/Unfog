@@ -1,0 +1,87 @@
+{
+  "scope": "Pre-merge V7 development evidence only; not acceptance of integrated main",
+  "testedTree": "c257e8d08e582af0953d472f9191ac4c230a0b8c",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "apiExecutions": 202,
+  "apiErrors": 0,
+  "synthetic": {
+    "cases": 100,
+    "metrics": {
+      "confirmed": {
+        "tp": 939,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9989361702127659,
+        "f1": 0.9994678020223523
+      },
+      "unclear": {
+        "tp": 320,
+        "fp": 31,
+        "fn": 10,
+        "precision": 0.9116809116809117,
+        "recall": 0.9696969696969697,
+        "f1": 0.9397944199706314
+      },
+      "unclearField": {
+        "tp": 250,
+        "fp": 101,
+        "fn": 80,
+        "precision": 0.7122507122507122,
+        "recall": 0.7575757575757576,
+        "f1": 0.7342143906020557
+      },
+      "unclearReviewed": {
+        "tp": 330,
+        "fp": 11,
+        "fn": 0,
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1": 0.9836065573770492
+      }
+    },
+    "forbiddenOverlapPairs": 0,
+    "forbiddenCases": 0,
+    "confirmedHeadings": 0,
+    "completeCases": 80,
+    "exactEvidenceSpans": 1290,
+    "wrongStatusPairs": 1
+  },
+  "syntheticLatencyMs": {
+    "p50": 391.0,
+    "p95": 594
+  },
+  "typedScalarMatches": 60,
+  "procurementCases": 102,
+  "procurementSemanticReview": "incomplete; 19 changed notices versus V6",
+  "browser": {
+    "attempts": 25,
+    "functional": 12,
+    "passed": 12,
+    "limitation": "Old harness rejected deterministic-only status; corrected complete browser retest not yet executed."
+  },
+  "pairedPerformance": {
+    "v6": {
+      "executions": 18,
+      "medianMs": 1753.1997000000006,
+      "modelBatches": 42,
+      "modelClassified": 258,
+      "fragments": 258
+    },
+    "v7": {
+      "executions": 18,
+      "medianMs": 8.847499999999854,
+      "modelBatches": 8,
+      "modelClassified": 26,
+      "fragments": 266
+    }
+  },
+  "integratedAutomatedTests": 815,
+  "releaseAccepted": false,
+  "deploymentPerformed": false,
+  "limitations": [
+    "V7 omitted one confirmed synthetic reference relative to V6.",
+    "Full semantic parity not established; pre-merge scores do not certify integrated runtime.",
+    "No independent production acceptance."
+  ]
+}

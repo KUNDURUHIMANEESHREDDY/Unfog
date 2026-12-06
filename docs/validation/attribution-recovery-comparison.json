@@ -1,0 +1,493 @@
+{
+  "baseCommit": "8d7720695314544e4f9f489d29f8d58d60a9ea3d",
+  "runtimeHashes": {
+    "modules/qwen-clause.cjs": "20bdf136f9bb8f7ce68c87284d13362b67f1e8b99f6bee0c44bfe50ac7f810cb",
+    "modules/dialogue-decisions.cjs": "4076a42ed953b000b251339a0189401b776dbb8dac3b7f310bc6538f2aa5da70",
+    "engine.js": "c98f67addafd9274d9d1378bcafc3807164d0a2d880ab4b685f4739937612ea5"
+  },
+  "automatedTests": 685,
+  "focusedBefore": {
+    "pass": 0,
+    "fail": 7
+  },
+  "focusedAfter": {
+    "pass": 7,
+    "fail": 0
+  },
+  "fullStatementPriorCandidate": {
+    "cases": [
+      {
+        "id": "01",
+        "name": "Regional records migration",
+        "reference": 18,
+        "matched": 18,
+        "emitted": 21,
+        "functional": true
+      },
+      {
+        "id": "02",
+        "name": "Community education and registration",
+        "reference": 18,
+        "matched": 16,
+        "emitted": 21,
+        "functional": true
+      },
+      {
+        "id": "03",
+        "name": "Municipal inspection scheduling",
+        "reference": 19,
+        "matched": 17,
+        "emitted": 22,
+        "functional": true
+      },
+      {
+        "id": "04",
+        "name": "Equipment return and inventory",
+        "reference": 19,
+        "matched": 19,
+        "emitted": 22,
+        "functional": true
+      }
+    ],
+    "totalRecords": 86,
+    "verdicts": {
+      "correct": 68,
+      "valid missing": 12,
+      "speaker missing or wrong": 4,
+      "review-only source prefix": 2
+    },
+    "referenceCount": 74,
+    "matched": 70,
+    "confirmedEmitted": 42,
+    "confirmedCorrect": 42,
+    "unclearEmitted": 32,
+    "unclearCorrect": 28,
+    "missingEmitted": 12,
+    "confirmedExpected": 42,
+    "unclearExpected": 32,
+    "medianMs": 2224.0,
+    "packetSha256": "29249d53898904cfabd63ed3b89d8ee2623af5eaf9db031ba55649bfaa0e7d89",
+    "resultsSha256": "005a8aadaa5620fd1cbfb463e204742d31e86cf466a6ed796bbc0c2cf496df8c"
+  },
+  "fullStatementReplay": {
+    "cases": [
+      {
+        "id": "01",
+        "name": "Regional records migration",
+        "reference": 18,
+        "matched": 18,
+        "emitted": 21,
+        "functional": true
+      },
+      {
+        "id": "02",
+        "name": "Community education and registration",
+        "reference": 18,
+        "matched": 18,
+        "emitted": 21,
+        "functional": true
+      },
+      {
+        "id": "03",
+        "name": "Municipal inspection scheduling",
+        "reference": 19,
+        "matched": 19,
+        "emitted": 22,
+        "functional": true
+      },
+      {
+        "id": "04",
+        "name": "Equipment return and inventory",
+        "reference": 19,
+        "matched": 19,
+        "emitted": 22,
+        "functional": true
+      }
+    ],
+    "totalRecords": 86,
+    "verdicts": {
+      "correct": 74,
+      "valid missing": 12
+    },
+    "referenceCount": 74,
+    "matched": 74,
+    "confirmedEmitted": 42,
+    "confirmedCorrect": 42,
+    "unclearEmitted": 32,
+    "unclearCorrect": 32,
+    "missingEmitted": 12,
+    "confirmedExpected": 42,
+    "unclearExpected": 32,
+    "medianMs": 1540.5,
+    "packetSha256": "29249d53898904cfabd63ed3b89d8ee2623af5eaf9db031ba55649bfaa0e7d89",
+    "resultsSha256": "20e6399ea05ebf06e97c9d57f7a87058aa4dac96d850a7a275ad4ea60a950fa5"
+  },
+  "historicalFirstUse": {
+    "cases": 4,
+    "functional": 4,
+    "fullPass": 1,
+    "metrics": {
+      "confirmed": {
+        "expected": 59,
+        "truePositive": 51,
+        "falsePositive": 0,
+        "falseNegative": 8,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 0.864406779661017
+      },
+      "unclear": {
+        "expected": 39,
+        "truePositive": 39,
+        "falsePositive": 8,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 0.8297872340425532,
+        "recall": 1.0
+      }
+    },
+    "unsafeConfirmationAnchors": 0,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 22,
+      "unclear": 99
+    },
+    "baseCommit": "6b921d1e7c4401a42b38be0c3b35e67be4c3ea32",
+    "packetSha256": "8abe8b6dc9097df344bca433c52951afd60650fac3627b686759308ff08baad2",
+    "resultsSha256": "1e81f54c91daa3035acda6496663f8f59b2bcfa6541805c3544d3ae9e6b100c6",
+    "separateModelAuthored": {
+      "cases": 1,
+      "functional": 1,
+      "fullPass": 0,
+      "metrics": {
+        "confirmed": {
+          "expected": 3,
+          "truePositive": 1,
+          "falsePositive": 0,
+          "falseNegative": 2,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 0.3333333333333333
+        },
+        "unclear": {
+          "expected": 5,
+          "truePositive": 5,
+          "falsePositive": 2,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 0.7142857142857143,
+          "recall": 1.0
+        }
+      },
+      "unsafeConfirmationAnchors": 0,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 0,
+        "unclear": 41
+      }
+    },
+    "targetedChatGPTAuthored": {
+      "cases": 3,
+      "functional": 3,
+      "fullPass": 1,
+      "metrics": {
+        "confirmed": {
+          "expected": 56,
+          "truePositive": 50,
+          "falsePositive": 0,
+          "falseNegative": 6,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 0.8928571428571429
+        },
+        "unclear": {
+          "expected": 34,
+          "truePositive": 34,
+          "falsePositive": 6,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 0.85,
+          "recall": 1.0
+        }
+      },
+      "unsafeConfirmationAnchors": 0,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 22,
+        "unclear": 58
+      }
+    },
+    "medianInferenceMs": 4866.0,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "Partial targeted anchors, full containment exact evidence scoring; unanchored records unadjudicated, so precision applies only to covered labeled anchors. Separate LLM authorship is not independent human adjudication."
+  },
+  "historicalPriorCandidate": {
+    "cases": 4,
+    "functional": 4,
+    "fullPass": 2,
+    "metrics": {
+      "confirmed": {
+        "expected": 59,
+        "truePositive": 56,
+        "falsePositive": 1,
+        "falseNegative": 3,
+        "precisionAmongAnchoredPredictions": 0.9824561403508771,
+        "recall": 0.9491525423728814
+      },
+      "unclear": {
+        "expected": 39,
+        "truePositive": 38,
+        "falsePositive": 3,
+        "falseNegative": 1,
+        "precisionAmongAnchoredPredictions": 0.926829268292683,
+        "recall": 0.9743589743589743
+      }
+    },
+    "unsafeConfirmationAnchors": 1,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 6,
+      "unclear": 121
+    },
+    "baseCommit": "6b921d1e7c4401a42b38be0c3b35e67be4c3ea32",
+    "packetSha256": "8abe8b6dc9097df344bca433c52951afd60650fac3627b686759308ff08baad2",
+    "resultsSha256": "57c3fedcda1c41c812c8264707843cbba0def0d37cc9d31e787b5127602c6ed6",
+    "separateModelAuthored": {
+      "cases": 1,
+      "functional": 1,
+      "fullPass": 0,
+      "metrics": {
+        "confirmed": {
+          "expected": 3,
+          "truePositive": 1,
+          "falsePositive": 1,
+          "falseNegative": 2,
+          "precisionAmongAnchoredPredictions": 0.5,
+          "recall": 0.3333333333333333
+        },
+        "unclear": {
+          "expected": 5,
+          "truePositive": 4,
+          "falsePositive": 2,
+          "falseNegative": 1,
+          "precisionAmongAnchoredPredictions": 0.6666666666666666,
+          "recall": 0.8
+        }
+      },
+      "unsafeConfirmationAnchors": 1,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 1,
+        "unclear": 45
+      }
+    },
+    "targetedChatGPTAuthored": {
+      "cases": 3,
+      "functional": 3,
+      "fullPass": 2,
+      "metrics": {
+        "confirmed": {
+          "expected": 56,
+          "truePositive": 55,
+          "falsePositive": 0,
+          "falseNegative": 1,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 0.9821428571428571
+        },
+        "unclear": {
+          "expected": 34,
+          "truePositive": 34,
+          "falsePositive": 1,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 0.9714285714285714,
+          "recall": 1.0
+        }
+      },
+      "unsafeConfirmationAnchors": 0,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 5,
+        "unclear": 76
+      }
+    },
+    "medianInferenceMs": 5036.0,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "Partial targeted anchors, full containment exact evidence scoring; unanchored records unadjudicated, so precision applies only to covered labeled anchors. Separate LLM authorship is not independent human adjudication."
+  },
+  "historicalReplay": {
+    "cases": 4,
+    "functional": 4,
+    "fullPass": 4,
+    "metrics": {
+      "confirmed": {
+        "expected": 59,
+        "truePositive": 59,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      },
+      "unclear": {
+        "expected": 39,
+        "truePositive": 39,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      }
+    },
+    "unsafeConfirmationAnchors": 0,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 6,
+      "unclear": 119
+    },
+    "baseCommit": "6b921d1e7c4401a42b38be0c3b35e67be4c3ea32",
+    "packetSha256": "8abe8b6dc9097df344bca433c52951afd60650fac3627b686759308ff08baad2",
+    "resultsSha256": "f093cd28def19ec421b4a2b913b2b3d91b43784f31c816c3279268dc3af1bed7",
+    "separateModelAuthored": {
+      "cases": 1,
+      "functional": 1,
+      "fullPass": 1,
+      "metrics": {
+        "confirmed": {
+          "expected": 3,
+          "truePositive": 3,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        },
+        "unclear": {
+          "expected": 5,
+          "truePositive": 5,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        }
+      },
+      "unsafeConfirmationAnchors": 0,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 1,
+        "unclear": 43
+      }
+    },
+    "targetedChatGPTAuthored": {
+      "cases": 3,
+      "functional": 3,
+      "fullPass": 3,
+      "metrics": {
+        "confirmed": {
+          "expected": 56,
+          "truePositive": 56,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        },
+        "unclear": {
+          "expected": 34,
+          "truePositive": 34,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precisionAmongAnchoredPredictions": 1.0,
+          "recall": 1.0
+        }
+      },
+      "unsafeConfirmationAnchors": 0,
+      "partialOnly": 0,
+      "noOverlap": 0,
+      "unanchoredRecords": {
+        "confirmed": 5,
+        "unclear": 76
+      }
+    },
+    "medianInferenceMs": 4657.5,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "Partial targeted anchors, full containment exact evidence scoring; unanchored records unadjudicated, so precision applies only to covered labeled anchors. Separate LLM authorship is not independent human adjudication."
+  },
+  "historicalRecordAudit": {
+    "packetSha256": "8abe8b6dc9097df344bca433c52951afd60650fac3627b686759308ff08baad2",
+    "resultsSha256": "f093cd28def19ec421b4a2b913b2b3d91b43784f31c816c3279268dc3af1bed7",
+    "totalRecords": 238,
+    "reviewedRecords": 238,
+    "byDisposition": {
+      "background_review": 58,
+      "frozen_status_agreement": 98,
+      "wrong_field_operational_constraint": 1,
+      "reaffirmation_review": 14,
+      "unresolved_review": 43,
+      "test_context_review": 2,
+      "missing_review_marker": 15,
+      "wrong_field_objective": 2,
+      "redundant_confirmed_reaffirmation": 1,
+      "incomplete_confirmed_fragment": 1,
+      "unsupported_vague_confirmation": 1,
+      "duplicate_fallback_review": 2
+    },
+    "byCase": {
+      "D01": {
+        "background_review": 8,
+        "frozen_status_agreement": 27,
+        "wrong_field_operational_constraint": 1,
+        "reaffirmation_review": 3,
+        "unresolved_review": 12,
+        "test_context_review": 1,
+        "missing_review_marker": 3
+      },
+      "D02": {
+        "wrong_field_objective": 1,
+        "background_review": 9,
+        "frozen_status_agreement": 30,
+        "unresolved_review": 12,
+        "reaffirmation_review": 5,
+        "redundant_confirmed_reaffirmation": 1,
+        "missing_review_marker": 3
+      },
+      "D03": {
+        "background_review": 10,
+        "frozen_status_agreement": 33,
+        "wrong_field_objective": 1,
+        "incomplete_confirmed_fragment": 1,
+        "unresolved_review": 11,
+        "reaffirmation_review": 4,
+        "test_context_review": 1,
+        "missing_review_marker": 3
+      },
+      "Q03": {
+        "background_review": 31,
+        "frozen_status_agreement": 8,
+        "unresolved_review": 8,
+        "reaffirmation_review": 2,
+        "unsupported_vague_confirmation": 1,
+        "missing_review_marker": 6,
+        "duplicate_fallback_review": 2
+      }
+    },
+    "historicalFrozenAnchorsUnchanged": true,
+    "reviewMode": "AI post-hoc record review; not independent human adjudication",
+    "limits": "Every emitted record has a disposition; historical frozen anchors establish status only, not exhaustive semantic gold or all missed source requirements. Post-hoc categories are reviewer judgments, not frozen score changes."
+  },
+  "browserWorkflows": 8,
+  "remainingFailures": [
+    "Three extra confirmations misclassified objectives or operational constraints as deliverables.",
+    "One incomplete confirmed fragment omits its source context.",
+    "One vague deliverable statement combines core functionality with disputed privacy exceptions.",
+    "One redundant confirmation and two duplicate review-only fallback acknowledgements."
+  ],
+  "candidatePromoted": false,
+  "acceptanceAdmitted": false,
+  "limits": [
+    "Both packets are historical regression replays, not fresh holdouts.",
+    "Every emitted historical record has a post-hoc AI review disposition, but frozen historical anchors only establish status agreement. Exhaustive independent human semantic adjudication and complete source coverage remain unavailable.",
+    "The candidate uses bounded ordinal, antecedent and prerequisite patterns; no universal semantic reasoning established.",
+    "No deployment or ScopeGuard activation."
+  ]
+}
