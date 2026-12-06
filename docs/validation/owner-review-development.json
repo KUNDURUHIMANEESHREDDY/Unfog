@@ -1,0 +1,12 @@
+{
+  "real_blank_cases": 11,
+  "manual_reviewer_id": false,
+  "save_resume_export": true,
+  "incomplete_rejected": true,
+  "foreign_packet_rejected": true,
+  "network_requests": 0,
+  "page_errors": 0,
+  "annotations": "synthetic test only",
+  "independent_acceptance": false,
+  "automated_tests": 279
+}

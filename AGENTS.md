@@ -132,3 +132,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 ## Frozen development review follow-up
 - The canonical offline reviewer supports Objective labels. The development-only checkpoint adapter validates source hashes, revision/model identity and exact UTF-16 evidence, retaining inference failures and excluding only explicit missing-information records. Keep reviewer packets and predictions private and separate; never use tuned notices as acceptance holdout data.
 - Verified 278 automated tests and the canonical Edge review page with eleven real blank notices, 102 frozen source-backed candidates, and synthetic-only save/resume/export. No genuine independent submissions received. Precision and recall remain unmeasured; see docs/validation/frozen-development-review.json.
+
+## Owner development review
+- The user prefers solo owner adjudication with separate model evaluation, without a manually assigned reviewer ID. Use verification/development/owner-reviewer.html. It marks exports as owner-assisted development feedback and never independent acceptance. Keep the independent reviewer and its identity requirements separate. Owner exports are rejected by independent intake. Verified 279 tests and actual Edge loading of 11 notices, synthetic annotation/save/resume/export and rejection of foreign packets.
