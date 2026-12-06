@@ -1,0 +1,125 @@
+{
+  "scope": "Published integrated development main, no independent acceptance",
+  "testedCommit": "8025bc29da16e024fc1ce2e5c2f17957f9b5534e",
+  "testedTree": "0fb694113c9cb0a964cded7483c97dd6223c3b55",
+  "runtimeHashes": {
+    "modules/qwen-clause.cjs": "e7ce94b51393588d06b55b2bc32e321ecb208d2ecf36fa6869a5ca151bfea07f",
+    "modules/document-intent.cjs": "95562a6e5a72fb6c5056a4bf163c6fdb817b3542bc2aa270ff80d41dfd4c0648",
+    "modules/dialogue-decisions.cjs": "44096f3e719ac7e6fba7f35e0a8e65450cece0b97a762f242a774f59b307d0eb",
+    "modules/briefcompiler.js": "4e381643e03180ea5c0d1fdd8e98d9a773333a5866a47cc000d1481308c772bb",
+    "engine.js": "23c7a546b9133e49ebadd6c37bf1280c0a61e5b6e6bd52b280f315fc2a3cc7fd",
+    "server.js": "0a268fe185bdd70fa51000c6b17690ba72c5f189c620a6895ae3c88c210fff5e"
+  },
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "automatedTests": 815,
+  "apiExecutions": 202,
+  "apiErrors": 0,
+  "browserExecutions": 31,
+  "targetedBrowserPredicates": 25,
+  "browserApiParity": {
+    "matched": 23,
+    "total": 23
+  },
+  "screenshots": 31,
+  "markdownExports": 6,
+  "dialogue": {
+    "cases": 6,
+    "completeCases": 6,
+    "matched": 222,
+    "anchors": 222,
+    "specifiedFieldMatched": 96,
+    "specifiedFieldTotal": 96,
+    "forbiddenConfirmations": 0,
+    "unmatchedConfirmed": 0,
+    "method": "Null reference field means unspecified. Exact status, evidence, span, speaker required; field required only when specified; ignore anchor requires no overlapping record. Initial strict-null scorer retained in raw results."
+  },
+  "routingCounts": {
+    "modelCalls": 202,
+    "modelClassified": 674,
+    "deterministicResolved": 1900,
+    "zeroCallRequests": 15
+  },
+  "synthetic": {
+    "cases": 100,
+    "metrics": {
+      "confirmed": {
+        "tp": 939,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9989361702127659,
+        "f1": 0.9994678020223523
+      },
+      "unclear": {
+        "tp": 320,
+        "fp": 31,
+        "fn": 10,
+        "precision": 0.9116809116809117,
+        "recall": 0.9696969696969697,
+        "f1": 0.9397944199706314
+      },
+      "unclearField": {
+        "tp": 250,
+        "fp": 101,
+        "fn": 80,
+        "precision": 0.7122507122507122,
+        "recall": 0.7575757575757576,
+        "f1": 0.7342143906020557
+      },
+      "unclearReviewed": {
+        "tp": 330,
+        "fp": 11,
+        "fn": 0,
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1": 0.9836065573770492
+      }
+    },
+    "forbiddenOverlapPairs": 0,
+    "forbiddenCases": 0,
+    "confirmedHeadings": 0,
+    "completeCases": 80,
+    "exactEvidenceSpans": 1290,
+    "wrongStatusPairs": 1
+  },
+  "syntheticLatencyMs": {
+    "p50": 359.0,
+    "p95": 594
+  },
+  "typedDecisionMatches": 60,
+  "procurement": {
+    "completed": 102,
+    "errors": 0,
+    "missing": 0,
+    "changed": 19,
+    "changedConfirmed": 17,
+    "oldConfirmed": 367,
+    "newConfirmed": 399,
+    "oldUnclear": 353,
+    "newUnclear": 329,
+    "exactEvidenceSpans": 728,
+    "removed": 8,
+    "added": 40,
+    "p50": 453.0,
+    "p95": 1796
+  },
+  "changesVersusV7": [],
+  "reportHashes": {
+    "hundred-score-report.json": "a16caf7e73a8f10b87a05895857f2244107b2b736724cdcddfb60898bce53429",
+    "procurement-comparison.json": "f289370d669fc41b27b8a152ba434a403acb35d940f5951dcda14947287221e7",
+    "browser/results.json": "a2b83d9501293efd5b67cef4c15e85a0d1b104962186f21340676593e91b6ef2",
+    "dialogue-retest/results.json": "4b806366575f4f34e4ac6a36ff9924f60848dde669e31546eec17e346da31938",
+    "dialogue-score.json": "128329c7a57ad83371706547ab4aa40068e85a173d4ec656eb91adda48beba15"
+  },
+  "acceptanceAdmitted": false,
+  "independentBriefsAvailable": 0,
+  "deploymentPerformed": false,
+  "limitations": [
+    "Synthetic and historical dialogue packets are development data, not independent acceptance.",
+    "One confirmed ceramic-09 new-portal import duty missed. Unclear field alignment and full exact case agreement incomplete.",
+    "Procurement corpus contains remaining false confirmations of amendments and bid eligibility; 19 changed notices versus V6 not exhaustively semantically approved.",
+    "Initial dialogue harness missed editor tab; corrected retest used same runtime and packet. Original strict-null score treats unspecified field as mismatch; explicit field-optional scoring is separate.",
+    "Known CRLF textarea normalization issue not fixed or revalidated in this run.",
+    "No deployment or release gate unlock."
+  ]
+}
