@@ -1,7 +1,7 @@
 /* Offline human-review utilities. No model, network, storage, or automatic labels. */
 (function(root){
 'use strict';
-const FIELDS=Object.freeze(['Deliverable','Features','Deadline','Budget','Audience','Content ownership','Acceptance criteria','Design expectations','Delivery timing','Performance expectations','Scope uncertainty','Catalogue scope','Payment provider','Deployment and maintenance','Unclassified statement']);
+const FIELDS=Object.freeze(['Objective','Deliverable','Features','Deadline','Budget','Audience','Content ownership','Acceptance criteria','Design expectations','Delivery timing','Performance expectations','Scope uncertainty','Catalogue scope','Payment provider','Deployment and maintenance','Unclassified statement']);
 const nonempty=s=>typeof s==='string'&&s.trim().length>0;
 const norm=s=>s.normalize('NFKC').trim().toLowerCase().replace(/\s+/gu,' ');
 const overlap=(a,b)=>a[0]<b[1]&&b[0]<a[1];

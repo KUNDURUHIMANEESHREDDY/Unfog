@@ -128,3 +128,7 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 ## Standing Git publication authorization
 - User authorizes direct pushes to `origin/main` after each completed Unfog engineering run. Before committing, inspect the diff, preserve existing work, run relevant tests and security checks, and verify the remote branch. Push only reviewed, verified changes; never force-push, overwrite remote work, publish secrets or restricted review material. If validation fails, report the blocker rather than publishing unsafe or failing changes.
 - This supersedes earlier no-push restrictions for future Unfog runs only. It does not authorize deployment, public visibility changes, bypassing release gates, unlocking ScopeGuard, or representing development results as independent semantic acceptance.
+
+## Frozen development review follow-up
+- The canonical offline reviewer supports Objective labels. The development-only checkpoint adapter validates source hashes, revision/model identity and exact UTF-16 evidence, retaining inference failures and excluding only explicit missing-information records. Keep reviewer packets and predictions private and separate; never use tuned notices as acceptance holdout data.
+- Verified 278 automated tests and the canonical Edge review page with eleven real blank notices, 102 frozen source-backed candidates, and synthetic-only save/resume/export. No genuine independent submissions received. Precision and recall remain unmeasured; see docs/validation/frozen-development-review.json.
