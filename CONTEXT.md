@@ -37,3 +37,6 @@
 - **Dependency paraphrase:** Source wording expressing the same prerequisite direction without the canonical depends-on phrasing; supported interpretation retains original evidence.
 - **Requirement alias:** An explicitly stated alternate name for a named requirement, not an inferred equivalence from similar wording.
 - **Relationship conflict:** Competing evidence for and against the same dependency; preserve both statements for review before activation.
+
+- **Dependency expression:** An explicitly grouped conjunction or alternative of prerequisite conditions; each leaf carries its own required, included or approved condition.
+- **Contradictory dependency claim:** Positive and negative statements that assert and deny the same prerequisite relationship; both require review rather than automatic activation.
