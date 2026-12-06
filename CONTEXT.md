@@ -44,3 +44,6 @@
 - **Entailed denial:** A negative prerequisite claim whose denied expression follows from the combined positive prerequisite assertions. Both claims require review.
 - **Overlapping denial:** A negative claim shares a prerequisite with positive assertions without necessarily contradicting the entire expression; preserve the uncertainty for review.
 - **Hypothetical condition satisfaction:** A condition evaluated against supplied hypothetical facts, distinct from a real eligibility decision or authenticated approval.
+
+- **Blinded reviewer packet:** A copy of an immutable source conversation prepared for one reviewer, without the other reviewer's annotations or candidate predictions.
+- **Frozen adjudicated pilot bundle:** The manifest, two completed independent review submissions and third adjudicator's comparison and final labels, preserved as exact bytes before scoring. Structural validity is distinct from verified human provenance.
