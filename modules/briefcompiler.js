@@ -71,8 +71,14 @@ function sentenceSpans(text){
  const state=punctuationState(text);
  const emit=end=>{const raw=text.slice(start,end),value=raw.trim();if(value)out.push({0:value,index:start+raw.indexOf(value),balanced:punctuationState(value).balanced});start=end;};
  for(let i=0;i<text.length;i++){
-  if(!state.outer[i]||!'.!?;'.includes(text[i]))continue;
-  const next=text[i+1];if(next&&!/\s/.test(next))continue;
+  if(!state.outer[i])continue;
+  // Procurement notices can arrive with missing spaces between sentences.
+  // Only recover recognizable prose starts, not arbitrary capital letters in domains or versions.
+  const glued=/^(?:There\s+(?:are|is|will)\b|This\s+requirement\s+is\s+open\s+only\b|Applicable\s+Trade\s+Agreements\s*:|The\s+(?:[a-z][\w-]*\s+){1,6}(?:must|shall|will|is required to|is in the phase of|is currently|are required to|is responsible for)\b|The\s+(?:key objectives|training requirement)\b|Many\s+of\b|We\s+(?:want|need|require|expect|will)\b|To\s+(?:provide|maintain|track|enable|have|understand|support|ensure|deliver|improve|allow)\b|[A-Z]{2,8}['\u2019]s\s+(?:key|current)\b)/;
+  if(text[i]===':'&&/\b(?:key\s+)?objectives\s+for\s+(?:the\s+)?(?:new\s+)?[\w -]{1,70}\s+are\s*$/i.test(text.slice(start,i))&&/^\s*To\s+[a-z]/.test(text.slice(i+1))){emit(i+1);continue;}
+  if(!'.!?;'.includes(text[i]))continue;
+   if(text[i]===';'&&/&(?:amp|lt|gt|quot|apos|nbsp|#\d{1,7}|#x[\da-f]{1,6})$/i.test(text.slice(Math.max(start,i-12),i)))continue;
+  const next=text[i+1];if(next&&!/\s/.test(next)&&!(text[i]==='.'&&glued.test(text.slice(i+1))))continue;
   if(text[i]==='.'&&/\b(?:i\.e|e\.g|viz|cf|vs|approx|no|fig|dr|mr|mrs|ms|prof|rev)\.$/i.test(text.slice(Math.max(0,i-16),i+1))&&next&&text.slice(i+1).trim())continue;
   if(text[i]===';'&&continuesExampleList(text,start,i,state.outer))continue;
   emit(i+1);

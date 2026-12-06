@@ -142,3 +142,7 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ## LLM diagnostic candidate (not promoted)
 - Local candidate fixes five targeted extraction defects and passes 290 tests, 102/102 live API cases, 724 exact source spans, and 28 actual browser replays/workflows. Confirmed exact agreement against the fixed eleven-case AI reference improved 40 to 43 matches and forbidden overlaps fell 3 to 0; unclear exact-match precision declined. Wider replay introduced new contextual/conditional confirmations in CA-R034, CA-R038 and CA-R050. Do not promote this runtime until these regressions are resolved and replayed. Only sanitized candidate evidence is published on main; preserve local staged runtime and tests. See docs/validation/llm-diagnostic-candidate.json.
+
+## Procurement regression closure
+- The preceding candidate is now eligible for development publication: all five targeted regressions pass, 299 tests, 102/102 live cases with 716 exact source spans, 33 actual browser workflows, and identical frozen eleven-case LLM agreement (43 exact confirmed matches, zero forbidden overlaps). See docs/validation/procurement-regression-closure.json.
+- Use bounded, source-preserving segmentation and keep contingent assignments and bidder administration out of confirmed product scope. The remaining mixed administrative/legitimate spans and under-extraction require source-grounded review; production acceptance and ScopeGuard unlock remain blocked. No deployment.
