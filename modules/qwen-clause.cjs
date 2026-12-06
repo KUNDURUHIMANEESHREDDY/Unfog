@@ -1,6 +1,6 @@
 'use strict';
 const {scopeWithdrawal,isUnverifiedAssumption,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans}=require('./briefcompiler.js');
-const {explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService}=require('./document-intent.cjs');
+const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService}=require('./document-intent.cjs');
 const dialogueDecisions=require('./dialogue-decisions.cjs');
 const contradictions=require('./contradiction-matcher.cjs');
 const MODEL='qwen3.5:0.8b';
@@ -175,6 +175,7 @@ function clauses(source){
   const hard=guard(t);if(hard==='Ignore'){emit(t,offset,'Ignore');return;}
   if(inherited==='Unclear'){emit(t,offset,'Unclear',context);return;}
   if(uncertaintyField(t)&&/\b(?:TBD|conflicting|no longer approved|not yet approved|not approved)\b/i.test(t)){emit(t,offset,'Unclear',context);return;}
+  if(!hard&&operationalContinuity(t)){emit(t,offset,'Operational constraint',context);return;}
   const attributed=turns.some(x=>offset>=x.start&&offset+t.length<=x.end);
   if(attributed&&!hard&&/^(?:we|i|our team)\s+(?:need to|must|have to)\s+(?:decide|determine|resolve|clarify|find out)\b/i.test(t)){emit(t,offset,'Unclear',context);return;}
   if(attributed&&!hard&&dialogueDecisions.decisionKind(t)){emit(t,offset,dialogueDecisions.decisionKind(t),context);return;}
