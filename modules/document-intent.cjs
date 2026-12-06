@@ -25,6 +25,10 @@ function requestedService(t){
 function tentativeService(t){
  return /\b(?:may|might|could)\s+(?:be\s+)?(?:seeking|seek|require|request|procure)\b[^.!?]{0,250}\b(?:services|software|system|solution)\b/i.test(t);
 }
+// Explicit standalone continuity is an operating constraint, not new functionality.
+function operationalContinuity(t){
+ return /^(?:the\s+)?(?:existing\s+|current\s+)?(?:[a-z-]+\s+){0,4}(?:desk|counter|registry|register|service|portal|system|facility|clinic|library|workshop)\s+(?:must|shall)\s+(?:remain|stay)\s+(?:open|available|operational|online|in service)\s+(?:during|throughout)\s+(?:the\s+)?(?:[a-z-]+\s+){0,3}(?:migration|transition|deployment|handover|data transfer|upgrade|maintenance)[.!]?$/i.test(t)&&!/\b(?:optional|proposed|hypothetical|example|maybe|might|could|whether|pending|subject to|unless|if|not|never|or|and|withdrawn|funding|budget|approval|scope|proposal)\b/i.test(t);
+}
 function explicitIntent(t,{structured=false,required=false,preceding=''}={}){
  if(tentativeService(t))return [frame(t,'Unclear')];
  // A requested purchase is distinct from an optional extension of its contract.
@@ -109,4 +113,4 @@ function uncertaintyField(t){
  if(/^(?:(?:deadline|delivery date)\s*:|(?:the\s+)?(?:delivery date|deadline)\s+(?:is|was|remains|has been)\b|(?:the\s+)?client reports conflicting delivery dates\b)/i.test(s))return 'Deadline';
  return null;
 }
-module.exports={explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService};
+module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService};

@@ -1,0 +1,154 @@
+{
+  "baseCommit": "4958166409d2dde9690db80144567595e0767821",
+  "scope": "bounded operational continuity and procurement heading correction",
+  "referenceType": "GPT-authored fixed-unit development diagnostics; not independently authored or adjudicated",
+  "historicalReferenceSha256": "fc0567c5c63f67a8642b27fb2f88a3315c1d8a01b8e49678d6e89ba9c85dd059",
+  "freshReferenceSha256": "aedd829b3091be39f50bbcf146645f711cbdb710d2012d39fbb5218580cf6dc1",
+  "baseline": {
+    "summary": {
+      "browserWorkflows": 3,
+      "referenceUnits": 18,
+      "exactUnits": 16,
+      "allOutputRecords": 31,
+      "outputDispositions": {
+        "correct": 16,
+        "missing marker": 13,
+        "wrong field or status": 2
+      },
+      "confirmedExpected": 10,
+      "confirmedExactRecords": 9,
+      "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+      "developmentAcceptance": false
+    },
+    "packetSha256": "2ee239a8f6e2859f2056aefb3fa689e08f7baab829b3f00b8c8d235e06bb6940",
+    "browserResultsSha256": "a7187f14ab1cff7760048876cf8a29294862621aee547a0e979d7972ec51a39f",
+    "auditSha256": "64fa4bae2d0db8f0176241431df95b7938900257086752d11ebd5dc0b3bd0d76",
+    "latencyMs": [
+      9872,
+      590,
+      604
+    ]
+  },
+  "firstUseFresh": {
+    "summary": {
+      "browserWorkflows": 4,
+      "referenceUnits": 28,
+      "exactUnits": 28,
+      "allOutputRecords": 44,
+      "outputDispositions": {
+        "correct": 25,
+        "missing marker": 19
+      },
+      "confirmedExpected": 16,
+      "confirmedExactRecords": 16,
+      "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+      "developmentAcceptance": false
+    },
+    "packetSha256": "009820506b9532bd7f6cb3d6d7f4340e385fefe4a961ab87395e14c6834949d8",
+    "browserResultsSha256": "c6558019933c64786d0eeb7f546ae307d395b53f84a49f60c4abab0d246c8146",
+    "auditSha256": "a56b57c94ff7f97f6a4cdd8c46217d153ae05041ca10b64452d90b78b9b5468d",
+    "latencyMs": [
+      1125,
+      501,
+      9,
+      691
+    ]
+  },
+  "firstUseSourceHashes": {
+    "modules/briefcompiler.js": "d82a6c6c3fd7cb40f8a130af4a4e42f09d5b9994c82c71dab06a7fd9a8f8c00e",
+    "modules/document-intent.cjs": "94efb757986919ed936ffa1f2453542ac2ccc7e18efe7518d37803131f3d7b25",
+    "modules/qwen-clause.cjs": "109f14744840ddaabbafb340a3d721eac494428f65777fd29c4595625f54bff8"
+  },
+  "finalReplay": {
+    "summary": {
+      "browserWorkflows": 3,
+      "referenceUnits": 18,
+      "exactUnits": 18,
+      "allOutputRecords": 30,
+      "outputDispositions": {
+        "correct": 17,
+        "missing marker": 13
+      },
+      "confirmedExpected": 10,
+      "confirmedExactRecords": 10,
+      "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+      "developmentAcceptance": false
+    },
+    "packetSha256": "2ee239a8f6e2859f2056aefb3fa689e08f7baab829b3f00b8c8d235e06bb6940",
+    "browserResultsSha256": "d73266afbb2236f312d600b68eecb8e6380128e81e4f9aa0a8976701ffed036e",
+    "auditSha256": "dab010a787a1a98efbadad4aa18c0ceae862e15c06a1c463408ef465bbb5c07b",
+    "latencyMs": [
+      16530,
+      19934,
+      330
+    ]
+  },
+  "finalFreshReplay": {
+    "summary": {
+      "browserWorkflows": 4,
+      "referenceUnits": 28,
+      "exactUnits": 28,
+      "allOutputRecords": 44,
+      "outputDispositions": {
+        "correct": 25,
+        "missing marker": 19
+      },
+      "confirmedExpected": 16,
+      "confirmedExactRecords": 16,
+      "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+      "developmentAcceptance": false
+    },
+    "packetSha256": "009820506b9532bd7f6cb3d6d7f4340e385fefe4a961ab87395e14c6834949d8",
+    "browserResultsSha256": "a69dd88fe688ed4717c74185dc020b8846a4386197c57e2239f7b696a3ae891b",
+    "auditSha256": "a56b57c94ff7f97f6a4cdd8c46217d153ae05041ca10b64452d90b78b9b5468d",
+    "latencyMs": [
+      552,
+      478,
+      10,
+      755
+    ]
+  },
+  "sourceHashes": {
+    "modules/briefcompiler.js": "a2b2338800f748e64f643d5514c1b8d10e010e95994fb11fefa18d1c02ad873c",
+    "modules/document-intent.cjs": "94efb757986919ed936ffa1f2453542ac2ccc7e18efe7518d37803131f3d7b25",
+    "modules/qwen-clause.cjs": "109f14744840ddaabbafb340a3d721eac494428f65777fd29c4595625f54bff8",
+    "tests/continuity-heading.test.js": "53c96ee8e308c756ea95d37f2b5c3da959b324ac6291155e37c320279c5bb5d5"
+  },
+  "initialFocused": {
+    "passed": 5,
+    "failed": 16
+  },
+  "initialFixed": {
+    "passed": 21,
+    "failed": 0
+  },
+  "additionalImperativeTestRed": 1,
+  "finalFocused": {
+    "passed": 44,
+    "failed": 0
+  },
+  "finalNode": {
+    "passed": 975,
+    "failed": 0
+  },
+  "reviewer": {
+    "model": "qwen2.5:3b-instruct",
+    "executed": false,
+    "minimumFreeMemoryKiB": 2500000,
+    "freeMemoryAtGuardKiB": 1809528,
+    "freeMemoryAtRecheckKiB": 910136,
+    "qualification": false
+  },
+  "independentAcceptance": false,
+  "developmentAcceptance": false,
+  "scopeGuardUnlocked": false,
+  "deployment": false,
+  "limitations": [
+    "Continuity and title grammar are bounded, not general semantic understanding.",
+    "First-use packet passed before imperative/title hardening; subsequent replay is regression evidence, not a new untouched holdout.",
+    "No new reviewer metrics; prior reviewer gate remains unpassed.",
+    "No independent human adjudication obtained; existing source template empty and collection protocol remains required.",
+    "Final replay includes model loading and resource contention; latency is not a production performance benchmark.",
+    "Raw review packets, screenshots and model outputs remain local."
+  ]
+}
