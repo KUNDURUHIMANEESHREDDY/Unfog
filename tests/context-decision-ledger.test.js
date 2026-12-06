@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {createClauseAdapter}=require('../modules/qwen-clause.cjs');
+const {analyze}=require('../engine');
+async function run(s,label='Features'){const a=createClauseAdapter({fetchImpl:async(_,o)=>({ok:true,json:async()=>({message:{content:JSON.stringify(Object.fromEntries(JSON.parse(o.body).format.required.map(k=>[k,label])))}})})});const r=analyze(s,(await a.extract(s)).records);assert(r.records.every(x=>!x.span||s.slice(...x.span)===x.evidence));return r;}
+const has=(r,e)=>assert(r.confirmed.some(x=>x.evidence===e),e);
+const no=(r,e)=>assert(!r.confirmed.some(x=>x.evidence.includes(e)),e);
+for(const s of ['I am not approving the additional dashboard today.','I am still waiting for written authorization for the data.','It is a separate proposal, not part of the estimate.','I would prefer an automated report.','Put the proposed directory aside until the board has signed off.'])test('nonapproval regardless of positive label: '+s,async()=>no(await run('Sponsor: '+s),s));
+test('restricted permissions with abstaining model',async()=>{const r=await run('Security lead: Only assigned auditors may view confidential case records.','Ignore');has(r,'Only assigned auditors may view confidential case records.');});
+test('multi-stage prerequisites intact',async()=>{const s='Coordinator: Before an item is released, the registrar must verify the certificate and the inspector must sign the condition report.';has(await run(s,'Ignore'),s.slice(13));});
+test('inline speaker turns preserve attribution',async()=>{const r=await run('Alice: Create a case register. Bob: Staff must record inspection outcomes. Alice: The system must provide summaries.','Ignore');has(r,'Staff must record inspection outcomes.');assert.equal(r.confirmed.find(x=>x.evidence==='Staff must record inspection outcomes.').speaker,'Bob');});
+test('explicit delegation and refusal overrides a proposal despite engineering endorsement',async()=>{const r=await run('Sponsor: Only the privacy officer can approve publication of contact records.\nEngineer: The portal must publish contact records.\nPrivacy officer: I do not approve publication of contact records.');no(r,'The portal must publish contact records.');no(r,'I do not approve');});
+test('unambiguous immediate reference to a refusal does not revoke unrelated feature',async()=>{const r=await run('Sponsor: The system must provide repair reports.\nEngineer: The system must publish donor records.\nSponsor: That is not approved.');has(r,'The system must provide repair reports.');no(r,'The system must publish donor records.');});
+test('reference endorsement is not independent feature or proof of authority',async()=>{const r=await run('Developer: I propose a public directory.\nEngineer: That sounds good to me.\nSponsor: We have not approved it.');assert.equal(r.confirmed.length,0);});
