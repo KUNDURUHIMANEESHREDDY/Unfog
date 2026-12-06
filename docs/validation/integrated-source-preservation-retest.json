@@ -1,0 +1,59 @@
+{
+  "testedRemoteCommit": "be2854bd3ad763f6f2dfc1867d71ef510bd334ca",
+  "previousBackendTestedCommit": "8025bc29da16e024fc1ce2e5c2f17957f9b5534e",
+  "backendHashesUnchanged": true,
+  "automatedTests": 815,
+  "nativeBrowserSuitePassed": true,
+  "originalCrLfFixtures": 2,
+  "exactRecords": 10,
+  "forbiddenConfirmations": 0,
+  "matchingDraftExports": 2,
+  "checks": [
+    "PASS original CRLF paste and API evidence",
+    "PASS replacement by visually identical LF source",
+    "PASS mixed line endings, UTF-8 import and UTF-16 highlighting",
+    "PASS invalid UTF-8 rejected without mutation",
+    "PASS native selected edit preserves untouched line endings",
+    "PASS clarification append and Markdown export",
+    "PASS consented storage/reload preserves exact source",
+    "PASS project isolation and switch restoration",
+    "PASS reset clears original-source state",
+    "PASS repeated-line-break deletion preserves the other break",
+    "PASS original two CRLF fixtures: 2/2 exact input, 10/10 exact records, zero forbidden confirmations, 2/2 draft exports",
+    "PASS CRLF review-only fallback preserves exact source and zero confirmations",
+    "PASS CRLF offline rules path preserves exact source",
+    "PASS source preservation suite (synthetic development fixtures; no independent acceptance)"
+  ],
+  "logSha256": "88ae117154765df9d561514022c5049c2babf980e610ec95a695c771a113d640",
+  "sourceFiles": {
+    "app.js": {
+      "testedWorktreeSha256": "a8294b6c0cd40bf94421faa646a1e3f06899093cbd25f29cb3202c11753a1640",
+      "remoteBlobSha256": "6588fe8c9c30331441f15dee5bd6d66cd412e15cf1e49cfe7450c77218d4cc28",
+      "priorReportedSha256": "6588fe8c9c30331441f15dee5bd6d66cd412e15cf1e49cfe7450c77218d4cc28"
+    },
+    "index.html": {
+      "testedWorktreeSha256": "0b0e75263f0a9df92cf74977af9926a0aa6d1ca69080743decb13952c53b75df",
+      "remoteBlobSha256": "05c7a4b1f0b4a99d57932219e5ff26b210315434acd4f1c9ef91723f8c0e19ea",
+      "priorReportedSha256": "0b0e75263f0a9df92cf74977af9926a0aa6d1ca69080743decb13952c53b75df"
+    },
+    "tests/source-preservation-browser.py": {
+      "testedWorktreeSha256": "5701a9f52d6283073c1ef912528cdca895b929264bfac05639c6559de1dcb8a5",
+      "remoteBlobSha256": "c134c562ed0a5e335938d9c749c2c872545d53c1d0fa9c8d5a370943325aace4",
+      "priorReportedSha256": "c134c562ed0a5e335938d9c749c2c872545d53c1d0fa9c8d5a370943325aace4"
+    },
+    "tests/fixtures/source-preservation-crlf.json": {
+      "testedWorktreeSha256": "3b0f6c1fb13a3276c91637d21c317ad1d791e0c0858712f0b840f2942ab2a1d0",
+      "remoteBlobSha256": "1ca1f557c59006a30c3883a34325ec3f249cbd74d63c393dd627fc2750d486cd",
+      "priorReportedSha256": "3b0f6c1fb13a3276c91637d21c317ad1d791e0c0858712f0b840f2942ab2a1d0"
+    }
+  },
+  "checkoutNote": "Git checkout line-ending differences verified against remote blobs. Actual worktree hashes retained; fixture inputs were not normalized.",
+  "limitations": [
+    "Clipboard test supplies explicit CRLF via browser ClipboardEvent; OS clipboard may already normalize content. Import original UTF-8 file for reliable exact source input.",
+    "Tests prove specified native edit operations, not all possible IME, undo, drag/drop or browser editing histories. Markdown export follows editable draft text, not byte-for-byte source file; immutable analysis source and workspace request preserve exact tested text.",
+    "New remote default runtime uses selective inference; browser Qwen-mode path was exercised, but deterministic classifications may skip model calls.",
+    "Synthetic regression fixtures are not independent human adjudication. No actual eligible human corpus located; no release or ScopeGuard activation."
+  ],
+  "acceptanceAdmitted": false,
+  "deploymentPerformed": false
+}

@@ -1,0 +1,67 @@
+{
+  "originalBase": "7b94dd2ebe2e501e1aacb3d719584541e40f3e72",
+  "integratedBase": "8025bc29da16e024fc1ce2e5c2f17957f9b5534e",
+  "automatedTestsOriginalCandidate": 775,
+  "automatedTestsIntegrated": 814,
+  "browserAnalysisWorkflows": 12,
+  "previousCRLFExactSource": {
+    "pass": 0,
+    "total": 2
+  },
+  "correctedCRLFExactSource": {
+    "pass": 2,
+    "total": 2
+  },
+  "originalCRLFExactRecords": {
+    "pass": 10,
+    "total": 10,
+    "forbiddenConfirmations": 0
+  },
+  "draftExportsOriginalFixtures": 2,
+  "browserChecks": [
+    "CRLF clipboard event payload",
+    "visually identical LF replacement",
+    "mixed CRLF/LF/CR and supplementary Unicode import",
+    "invalid UTF-8 rejection without mutation",
+    "native selected edit",
+    "repeated line break backward deletion",
+    "clarification append and Markdown export",
+    "consented workspace reload",
+    "project isolation and switch restoration",
+    "reset",
+    "review-only fallback",
+    "offline rules path"
+  ],
+  "nativeReviewer": {
+    "roles": 3,
+    "caseReviews": 6,
+    "annotations": 30,
+    "forbiddenSpans": 6,
+    "exports": 3,
+    "externalRequests": 0,
+    "javascriptErrors": 0,
+    "testOnlyRuntimeExactRecords": 10
+  },
+  "legacyBrowserWindowsAdapted": true,
+  "independentBriefsLocated": 0,
+  "independentBriefsRequired": 100,
+  "acceptanceAdmitted": false,
+  "runtimeSemanticChangesByThisRun": false,
+  "sourceFiles": {
+    "app.js": "6588fe8c9c30331441f15dee5bd6d66cd412e15cf1e49cfe7450c77218d4cc28",
+    "index.html": "0b0e75263f0a9df92cf74977af9926a0aa6d1ca69080743decb13952c53b75df",
+    "tests/source-preservation-browser.py": "c134c562ed0a5e335938d9c749c2c872545d53c1d0fa9c8d5a370943325aace4",
+    "tests/fixtures/source-preservation-crlf.json": "3b0f6c1fb13a3276c91637d21c317ad1d791e0c0858712f0b840f2942ab2a1d0"
+  },
+  "commands": [
+    "node --test tests/*.test.js",
+    "python tests/source-preservation-browser.py",
+    "python verification/v031/test-reviewer-native.py"
+  ],
+  "limits": [
+    "Clipboard test supplies explicit CRLF via browser ClipboardEvent; OS clipboard may already normalize content. Import original UTF-8 file for reliable exact source input.",
+    "Tests prove specified native edit operations, not all possible IME, undo, drag/drop or browser editing histories. Markdown export follows editable draft text, not byte-for-byte source file; immutable analysis source and workspace request preserve exact tested text.",
+    "New remote default runtime uses selective inference; browser Qwen-mode path was exercised, but deterministic classifications may skip model calls.",
+    "Synthetic regression fixtures are not independent human adjudication. No actual eligible human corpus located; no release or ScopeGuard activation."
+  ]
+}
