@@ -1,0 +1,29 @@
+{
+  "scope": "Merged development runtime verification, not independent semantic acceptance",
+  "parents": [
+    "308ca2cb60f5531992308dc3901ea9683af95dc8",
+    "94e4b3f112f6014855c067ddab316bbd747fc7c1"
+  ],
+  "testedTree": "21fae12820ea57d9c505baaae6f1112c17329d91",
+  "runtimeHashes": {
+    "modules/qwen-clause.cjs": "725a17b8a4abfa01be526b212ca6f02fc219a2ec58c0ccf4f5e84b8cb1c3bbb7",
+    "modules/briefcompiler.js": "5a7e1a9bb461cdf130887e52f9f0b5380e483dbfcbbc62774c7542792528c2b8",
+    "engine.js": "00fd40ca487dd00a3523225540a7680d640725ef5443ac49ba8e5209bcf59d80",
+    "server.js": "33642abc58fbd6747b8c4056e4b36e83bbba370032527f4edef5ec17d22f0f26"
+  },
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "automatedTests": 337,
+  "knownFailureRetests": 7,
+  "incomingWithdrawalBrowserRetests": 10,
+  "liveReplayCases": 102,
+  "inferenceErrors": 0,
+  "exactEvidenceSpans": 730,
+  "changedCases": [],
+  "priorFirstUseReport": "docs/validation/semantic-fifty-first-use.json",
+  "firstUseReportPreserved": true,
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "Frozen fifty-case scores describe the pre-merge candidate; the integrated runtime passed separate regression checks, not a new untouched first-use evaluation.",
+    "Two forbidden overlaps and three omissions remain in the frozen fifty-case result. No deployment or independent acceptance."
+  ]
+}
