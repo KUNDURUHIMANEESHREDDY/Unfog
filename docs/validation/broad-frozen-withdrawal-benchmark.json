@@ -1,0 +1,102 @@
+{
+  "testedCommit": "94e4b3f112f6014855c067ddab316bbd747fc7c1",
+  "comparisonCommit": "50f33c931eaa79407648aefac4b946145f54ff1d",
+  "scope": "Frozen AI-authored development challenge; not independent acceptance",
+  "runtimeSha256": "4de5d4b237ff11c7068029bfa1b9568e13f815b01cda18fca963c949d9b6a623",
+  "artifactsSha256": {
+    "frozen-packet.json": "e692f8ac3ba604841e25c245326fce99aabed3357519b34636607a3ad637be21",
+    "frozen-results.json": "b15985b831b5989f39b0fa2abe760251aa2e61e206d0ee330fd88485391ba81e",
+    "frozen-review.json": "76a5d5ecd4cbd96eda754724ce165e1c94dd75e0fff26be0174ad05d8e8adffd",
+    "frozen-score.json": "db04810bd8f6f69132486d41cae52772f46f2533c801597cfac0dfc9350bc255",
+    "parent-results.json": "82ddd97b2e70ab29e927383d34da65f375a19473b3a848efdda245ab6535176d",
+    "parent-comparison.json": "ca38b1fd5456b36c968f21fc74018a3aab6efce1ff3775ea895f89ddef4f236d",
+    "separate-llm-adjudication.json": "d39902ebcea149dd29190ef42c67b3d0cabd87817a10fe4cd22efcd53bbe7168",
+    "browser-broad.py": "198ae5caa1eb3c6d71b89577c8e03db32902fc510aa8e4fa63816acfb0c2ef0f",
+    "replay-parent.cjs": "6b790ab19a2749a3e272f4521120b2d1cb59a586ab98ec584ed600235eb7bab8"
+  },
+  "automatedTests": 327,
+  "model": "qwen3.5:0.8b",
+  "browserFunctional": 24,
+  "exactEvidenceAndExportChecks": 24,
+  "firstUse": {
+    "cases": 24,
+    "fullyMatched": 20,
+    "forbiddenOverlapPairs": 3,
+    "metrics": {
+      "meaning": {
+        "referenceMatched": 98,
+        "predictionMatched": 98,
+        "referenceTotal": 99,
+        "predictionTotal": 101,
+        "precision": 0.9702970297029703,
+        "recall": 0.98989898989899
+      },
+      "fieldAware": {
+        "referenceMatched": 98,
+        "predictionMatched": 98,
+        "referenceTotal": 99,
+        "predictionTotal": 101,
+        "precision": 0.9702970297029703,
+        "recall": 0.98989898989899
+      },
+      "exact": {
+        "referenceMatched": 98,
+        "predictionMatched": 98,
+        "referenceTotal": 99,
+        "predictionTotal": 101,
+        "precision": 0.9702970297029703,
+        "recall": 0.98989898989899
+      }
+    }
+  },
+  "comparison": {
+    "parent": {
+      "tp": 98,
+      "fp": 14,
+      "fn": 1
+    },
+    "candidate": {
+      "tp": 98,
+      "fp": 3,
+      "fn": 1
+    },
+    "changedCases": 11,
+    "removedUnmatchedPredictions": 11,
+    "addedPredictions": 0,
+    "note": "Parent used live adapter and engine directly; candidate used live browser through the local server. Identical frozen sources, no model mocks."
+  },
+  "latencyMs": {
+    "min": 484,
+    "median": 530.5,
+    "max": 815
+  },
+  "separateJudge": {
+    "model": "qwen2.5:3b-instruct",
+    "disputedCases": 4,
+    "status": "executed but unreliable; returned source-contradicting rationales; not admitted into score"
+  },
+  "reviewFindings": {
+    "runtimeErrors": [
+      "Approval-dependent map publication incorrectly confirmed",
+      "Tentative GPS tracking incorrectly confirmed",
+      "Explicit 12-month retention acceptance criterion omitted"
+    ],
+    "referenceDefect": "One mandatory privacy restriction was incorrectly placed in the frozen exclusion list. Original score preserved.",
+    "exploratoryCorrectedReferenceSensitivity": {
+      "tp": 99,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.9801980198019802,
+      "recall": 0.99,
+      "forbiddenOverlaps": 2,
+      "fullyMatchedCases": 21
+    }
+  },
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "AI-authored English scenarios and labels, targeted toward known failure classes, not independent customer briefs.",
+    "Meaning matches were exact source matches; no split/merge adjudication needed in this set. Only confirmed-record agreement measured.",
+    "Separate local 3B judge failed reliability checks. Independent semantic acceptance remains unestablished.",
+    "Broader historical procurement replay not repeated; no deployment or ScopeGuard unlock."
+  ]
+}
