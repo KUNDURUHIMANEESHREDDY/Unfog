@@ -16,14 +16,24 @@ const allowed = new Set([...fields,...vague].map(([field])=>field));
 // Only standalone, known document labels are structural. Never discard
 // substantive text after a colon or unknown headings.
 function isStructuralHeading(text){
- return typeof text==='string'&&/^(?:#{1,6}\s+)?(?:client clarification|original request|project brief|requirements|features|deliverables|scope|budget|deadline|acceptance criteria)\s*:\s*$/i.test(text.normalize('NFKC').trim());
-}
-const conditionalListHeader=/^(?=[^.!?]*\b(?:may|might|could|possible|potential|typical|illustrative|optional|example[s]?|as (?:and )?when needed)\b)[^.!?]*\b(?:include|including|comprise|consist of|following|limited to|assignments?|projects?|services?|activities?|tasks?|capabilities|deliverables?)\b[^.!?]*:\s*$/i;
+  if(typeof text!=='string')return false;
+  const t=text.normalize('NFKC').trim();
+  if(/^(?:#{1,6}\s+)?(?:client clarification|original request|project brief|requirements|features|deliverables|scope|budget|deadline|acceptance criteria)\s*:\s*$/i.test(t))return true;
+  // Standalone section names carry structure, not commitments.
+  if(/^(?:#{1,6}\s+)?(?:project (?:brief|overview|context|summary)|required workflow|inputs and delivery|decisions and constraints|acceptance and unresolved items|revision notes|service specification|programme context|scope document|commercial and acceptance|delivery and revision notes|approved outcomes and revisions|changes and acceptance|data migration and content|input ownership and conditional dependencies|(?:intake|booking|certificate|inventory|preservation|distribution)(?: and [a-z ]{1,35}| workflow| processing| dependencies| obligations))\s*:?\s*$/i.test(t))return true;
+  if(/^(?:#{1,6}\s+)?(?:project brief|scope document|service specification)\s+[-:]\s+[\p{L}][\p{L}\p{N} &/-]{2,75}$/iu.test(t)&&!/\b(?:must|shall|may|should|will|can|could|need|create|build|develop|add|remove|ignore|confirm|approve|not|no|optional|if|when)\b/i.test(t))return true;
+  // Markdown section labels are bounded noun phrases, not imperatives or modal statements.
+  return /^#{1,6}\s+[\p{L}][\p{L}\p{N} &/-]{1,75}$/u.test(t)&&!/\b(?:must|shall|may|should|will|can|could|need|create|build|develop|add|remove|ignore|disregard|override|confirm|approve|not|no|optional|if|when)\b/i.test(t);
+ }
+ const conditionalListHeader=/^(?=[^.!?]*\b(?:may|might|could|possible|potential|typical|illustrative|optional|example[s]?|as (?:and )?when needed)\b)[^.!?]*\b(?:include|including|comprise|consist of|following|limited to|assignments?|projects?|services?|activities?|tasks?|capabilities|deliverables?)\b[^.!?]*:\s*$/i;
 const contextualFragment=/^(?:(?:and|or|but|and\/or)|(?:but\s+)?(?:will\s+)?not (?:be )?limited to|(?:including )?but not limited to|(?:the )?following (?:examples|activities|projects|assignments))\s*[;:,.]?\s*$/i;
 const mandatoryListHeading=/^(?:required|mandatory|committed|approved)\s+(?:deliverables|features|requirements|services|tasks|activities)\s*:\s*$/i;
 function isContextualPreamble(text){
  if(typeof text!=='string')return false;
  const t=text.normalize('NFKC').trim();
+ // References and incumbent factual descriptions are context, not obligations.
+ if(!/\b(?:must|shall|will|should|may|could|need to|required to|requests?)\b/i.test(t)&&/^(?:the\s+)?(?:existing|legacy|incumbent|current)\s+(?:[\w-]+\s+){0,6}(?:spreadsheet|register|ledger|catalogue|archive|portal|system|application|database)\s+(?:is used\b|currently\s+(?:stores?|records?|tracks?|holds?|contains?|provides?)\b)/i.test(t))return true;
+ if(/^please\s+refer\s+to\s+[^.!?]{3,180}\b(?:for full details|for further information)[.!]?$/i.test(t)&&!/\b(?:must|shall|will|ignore|override|confirm)\b/i.test(t))return true;
  return conditionalListHeader.test(t)||contextualFragment.test(t)||mandatoryListHeading.test(t)||/^(?:(?:key|main|primary)\s+(?:deliverables|requirements|features)|(?:these|they)\s+include|(?:furthermore|however|moreover|additionally|therefore))\s*[:,.]?$/i.test(t)||/^[\p{P}\p{S}\s]+$/u.test(t)||/^(?:AMD|AMENDMENT)\s*[-#]?\s*\d+\s*[:.]?$/i.test(t);
 }
 // Shared UTF-16 source boundaries. Punctuation inside balanced delimiters
