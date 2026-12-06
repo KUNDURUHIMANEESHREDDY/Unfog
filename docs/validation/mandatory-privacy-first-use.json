@@ -1,0 +1,45 @@
+{
+  "baseCommit": "001b0dcf698ffe7b4c406996670dca4752b3cdb3",
+  "runtimeSha256": "76a2b2a78ca02abac24293b45fa5e71513789e57bbed672eab4ece94130b4b87",
+  "packetSha256": "36bcd069ded219ee2c48d13a4a9a286a32ea63874460fceff0dc63f00701ea94",
+  "resultsSha256": "75fa9961c74beb75715110e22776e1bb2eccb79c26b582304f97c38f794999a8",
+  "functional": 16,
+  "completePass": 16,
+  "references": 68,
+  "predictions": 68,
+  "exactMatches": 68,
+  "fieldMatches": 68,
+  "precision": 1.0,
+  "recall": 1.0,
+  "fieldPrecision": 1.0,
+  "fieldRecall": 1.0,
+  "forbiddenOverlaps": 0,
+  "medianInferenceMs": 622.0,
+  "automatedTests": 355,
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "AI-authored development references; no independent reviewer submissions.",
+    "Exact evidence and field agreement, not full semantic adjudication.",
+    "Prior 100-case holdout not executed or modified."
+  ],
+  "scope": "Bounded synthetic development verification, not independent acceptance",
+  "focusedBefore": {
+    "pass": 4,
+    "fail": 4
+  },
+  "focusedAfter": {
+    "pass": 8,
+    "fail": 0
+  },
+  "combinedFocusedAfter": 12,
+  "intermediateFailures": [
+    "Initial helper referenced a clause-local qualifier outside its scope; corrected before verification.",
+    "Early recovery collapsed a shared-predicate list; restricted recovery to unsegmented statements and verified existing regression."
+  ],
+  "browserRuntime": "Windows Edge, Node loopback application, local Qwen 3.5 0.8B",
+  "verifiedExports": 16,
+  "verifiedExactSpans": 16,
+  "exclusionSpans": 22,
+  "previousCandidateIntegrated": "Unpublished tentative-decision and retention-criterion fixes from prior candidate were preserved on concurrent main changes.",
+  "independentAcceptance": false
+}

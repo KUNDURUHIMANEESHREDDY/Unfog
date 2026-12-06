@@ -20,7 +20,8 @@ const acceptanceCue=/\b(?:definition of done|acceptance criteria|success criteri
 const observableCheck=/\b(?:pass(?:es)?|match(?:es)?|equal(?:s)?|import(?:ed|s)?|export(?:ed|s)?|validat(?:e|es|ed|ion)|reject(?:ed|s)?|verif(?:y|ied|ication)|display(?:s|ed)?|return(?:s|ed)?|render(?:s|ed)?|support(?:s)?|respond(?:s)?|load(?:s)?|complete(?:s|d)?|conform(?:s)?|comply|complies)\b|\b\d+(?:\.\d+)?\s*(?:%|ms\b|seconds?\b|minutes?\b|users?\b|records?\b|rows?\b|requests?\b|errors?\b|MB\b|GB\b)/i;
 // Counted, testable outcomes need not use the existing import/export vocabulary.
 const countedOutcome=/\b\d+\b[^.!?]{0,160}\b(?:play(?:s|ed)?|(?:are|is|be)\s+found|print(?:s|ed)?|(?:are|is|be)\s+(?:retained|saved|recorded|recovered))\b/i;
-function acceptanceField(text){return acceptanceCue.test(text)&&(observableCheck.test(text.replace(acceptanceCue,''))||countedOutcome.test(text.replace(acceptanceCue,''))||/\bmust pass\s+(?:all\s+)?\w+/i.test(text))?'Acceptance criteria':'Unclear';}
+const retentionOutcome=/\b(?:must|shall)\s+(?:retain|store|preserve|keep)\b[^.!?]{1,150}\bfor\s+(?:at least\s+)?\d+\s+(?:days?|weeks?|months?|years?)\b/i;
+function acceptanceField(text){return acceptanceCue.test(text)&&(observableCheck.test(text.replace(acceptanceCue,''))||countedOutcome.test(text.replace(acceptanceCue,''))||retentionOutcome.test(text.replace(acceptanceCue,''))||/\bmust pass\s+(?:all\s+)?\w+/i.test(text))?'Acceptance criteria':'Unclear';}
 // Approval of a specific action is source-backed evidence, not a reviewer authorization.
 const approvedDeliverable=/^(?:the\s+)?(?:client|customer|project sponsor)\s+(?:has\s+)?(?:explicitly\s+)?approved\s+(?:the\s+|a\s+)?(?:specific\s+|following\s+|new\s+)?deliverable\s*:\s*([\s\S]*)$/i;
 function approvedDeliverableField(text){
@@ -54,6 +55,7 @@ const contingentWork=/^\s*should\s+(?:the\s+)?(?:needs?|staffing needs?|requirem
 const conditionalScopeChange=/\bmay\s+be\s+(?:added|included|introduced|implemented|enabled|offered|extended|expanded)\b[^.!?]{0,200}\bif\s+(?:(?:separately|later|subsequently|explicitly)\s+)?approved\b/i;
 // Work arrangements are explicit source facts, but are not implementation features.
 // Approval of project scope is distinct from a runtime workflow condition.
+const tentativeDecision=/\b(?:depends? on (?:separate |later |prior )?approval|(?:is|are) being considered)\b/i;
 const externalApproval=/\b(?:if|unless|provided that)\s+(?:(?:the|additional|extra|separate|later)\s+){0,3}(?:funding|budget|grant|proposal|scope change|additional scope)\s+(?:is|becomes|has been|can be|will be)\s+(?:approved|available|authorized|secured|agreed)\b|\b(?:if|unless|provided that)\s+(?:the\s+)?(?:client|customer|sponsor|committee|board|project sponsor|funding authority)\s+(?:approves|authorizes|agrees to|signs off on)\s+(?:the\s+|additional\s+|extra\s+|new\s+){0,3}(?:funding|budget|grant|proposal|scope|change|addition)\b/i;
 const workArrangement=/^(?:all work will be completed virtually from\b|a government[- ]issued device will be shipped to the contractor\b|the work will be task[- ]based and driven by\b)/i;
 const historicalAward=/\bunder contract\s+(?:No\.?\s*)?[\w-]+\s+for a contract value estimated\b/i;
@@ -95,6 +97,15 @@ function definiteProduct(t){
 const onDemandObjective=/^(?:the\s+)?(?:objective|purpose|goal)\s+of\s+(?:this|the)\s+procurement\s+is\s+to\s+(?:establish|create|set up)\s+an?\s+on[- ]demand\s+vehicle\b/i;
 function isProcurementObjective(t){return procurementObjective.test(t)||onDemandObjective.test(t);}
 const explicitDuty=/^the\s+(?:[\w-]+(?:['\u2019]s)?\s+){1,5}(?:will\s+(?:also\s+)?be\s+required\s+to|is\s+required\s+to|are\s+required\s+to)\s+(?:assist|support|review|inspect|document|maintain|configure|install|deliver|provide|record|have\s+expert\s+knowledge)\s+[\p{L}\p{N}]/iu;
+const mandatoryRecordDuty=/^(?:the\s+)?(?:technicians|inspectors|operators|staff|researchers|surveyors|reviewers|archivists|coordinators|administrators|volunteers|members|users|teachers|students|customers|employees)\s+(?:must|shall)\s+(?:record|document|log|register|capture|verify|track|maintain|inspect)\s+[\p{L}\p{N}][^.!?]{1,180}[.!]?$/iu;
+const mandatoryPrivacyDuty=/^(?:the\s+)?(?:system|application|app|portal|platform|software|service|dashboard|website)\s+(?:must|shall)\s+not\s+(?:disclose|expose|publish|share|reveal|display|export|release|leak)\s+[\p{L}\p{N}][^.!?]{1,180}[.!]?$/iu;
+function boundedMandatoryDuty(t,qualifier){
+ if(guard(t)||qualifier.test(t)||/[,;:]/.test(t))return false;
+ if(mandatoryRecordDuty.test(t))return !dutyRisk.test(t);
+ if(!mandatoryPrivacyDuty.test(t))return false;
+ const object=t.replace(/^(?:the\s+)?(?:system|application|app|portal|platform|software|service|dashboard|website)\s+(?:must|shall)\s+not\s+/i,'');
+ return !dutyRisk.test(object)&&!/\b(?:but|except|however|until|when|while|unless|subject to|depending on|provided that)\b/i.test(object)&&/\b(?:private|personal|confidential|sensitive|contact details|addresses|credentials|passwords|identifiers)\b/i.test(object);
+}
 const directContractorDuty=/^the\s+(?:contractor|supplier|provider)\s+(?:must|shall)\s+(?:configure|inspect|maintain|install|document|review)\s+[\p{L}\p{N}]/iu;
 const dutyRisk=/\b(?:if|unless|subject to|pending|whether|or|not|never|no|without|example|hypothetical|proposed|tentative|withdrawn|cancelled|considering)\b/i;
 // A role explicitly requested under a framework is a service deliverable; individual tasks are still contingent.
@@ -103,7 +114,7 @@ function roleRequest(t){
  if(!m||dutyRisk.test(m[1])||injection.test(t)||/\b(?:may|might|could|maybe|optional|if|unless|subject to|pending|not|never|example|hypothetical)\b/i.test(t))return null;
  return {role:m[1],tail:m[2],tailStart:t.indexOf(m[2],m[1].length)};
 }
-function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||uncertain.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
+function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||tentativeDecision.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||uncertain.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
 // Source-preserving segmentation. Keep qualifiers and subordinate conditions attached.
 function clauses(source){
  if(typeof source!=='string'||!source.trim()||source.length>12000)throw Error('Invalid source');
@@ -138,6 +149,7 @@ function clauses(source){
   if(audience){emit(audience[1],offset,'Deliverable',context);emit(audience[2],offset+t.indexOf(audience[2],audience[1].length),'Audience',t);return;}
   const role=roleRequest(t);
   if(role){emit(role.role,offset,'Deliverable',t);emit(role.tail,offset+role.tailStart,'Unclear',t);return;}
+  if(!hard&&boundedMandatoryDuty(t,qualifier)){emit(t,offset,'Features',context);return;}
   if(!hard&&(explicitDuty.test(t)||directContractorDuty.test(t))&&!dutyRisk.test(t)&&!qualifier.test(t)){emit(t,offset,'Features',context);return;}
   const named=!hard&&definiteProduct(t);
   if(named){emit(named.text,offset+named.start,'Deliverable',t);return;}
