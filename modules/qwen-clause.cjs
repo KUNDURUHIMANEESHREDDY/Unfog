@@ -58,6 +58,7 @@ const solicitationMetadata=/^(?:requirement details\s*)?tendering procedure\s*:/
 const incumbentSystem=/^This\s+([A-Z]{2,10})\s+is\s+a\s+system\b[^.!?]{0,240}\b(?:already\s+)?implemented\s+(?:in|on)\b/;
 const productProvision=/^(?:the\s+)?(?:system|portal|application|app|platform|software|dashboard|website|solution)\s+(?:will|must|shall)\s+provide\s+\S/i;
 const bidContext=/\b(?:in no circumstance will such an invitation|this requirement is open only to|this procurement is not subject to|(?:this|the) contract does not include a security requirement|the basis of selection shall be|bidders are to refer to (?:the )?request for proposal|intention to award a single contract|number of contracts to be awarded|(?:applicable )?trade agreements\s*:(?=\s|[A-Za-z])|there will be no set-aside\b|bidders\s+must\s+submit\s+a\s+bid\b|specialized resources required by[^.!?]*\bare as follows\b|qualificationany interested bidder\b)/i;
+const legacyOperation=/^(?:the\s+)?(?:existing|legacy|incumbent|current)\s+(?:[\w-]+\s+){0,3}(?:application|system|portal|platform|service|software|tool)\s+currently\s+(?:sends?|stores?|records?|tracks?|generates?|exports?|imports?|processes?|displays?|supports?|provides?|handles?|maintains?|runs?)\b/i;
 const currentActivity=/^(?:the\s+organization\s+is\s+in\s+the\s+phase\s+of|this\s+[A-Z]{2,10}\s+is\s+a\s+system\b[^.!?]{0,240}\b(?:already\s+)?implemented\s+(?:in|on)\b|within\s+the\s+[^.!?]{1,100}\b(?:branch|division|department)\b[^.!?]{1,160}\b(?:directorate|division|department)\b[^.!?]{0,100}\bprovides\b|(?:the\s+)?[^.!?]{1,70}\s+currently\s+provides\b|(?:the\s+)?(?:[\w-]+\s+){0,5}(?:association|cooperative|library|museum|studio|society|organization|organisation|institution|centre|center)\s+provides\s+(?:[\w-]+\s+){0,5}(?:classes|workshops|demonstrations|advice|tours)\b|[^.!?]{1,150}\s+is\s+an\s+evolving\s+and\s+comprehensive subject\b[^.!?]*\bprerequisite knowledge|their role requires them to have\b|the training requirement of [^.!?]{1,100}\s+is highly specialised\b)/i;
 const incumbentDescription=/^(?:[^.!?]{1,65}['\u2019]s\s+current\s+[^.!?]{1,60}\s+is\b|[^.!?]{1,100}\s+is\s+referred to throughout the organization\b|[^.!?]{1,100}\s+is\s+currently accessed\b|many of our users expect functionality similar to\b)/i;
 const alternativeBid=/\b(?:proponents?|bidders?|tenderers?)\s+may\s+submit\s+(?:a\s+)?proposal\s+for\b[^.!?]*\bor\b/i;
@@ -84,7 +85,7 @@ function roleRequest(t){
  if(!m||dutyRisk.test(m[1])||injection.test(t)||/\b(?:may|might|could|maybe|optional|if|unless|subject to|pending|not|never|example|hypothetical)\b/i.test(t))return null;
  return {role:m[1],tail:m[2],tailStart:t.indexOf(m[2],m[1].length)};
 }
-function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||uncertain.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
+function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||uncertain.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
 // Source-preserving segmentation. Keep qualifiers and subordinate conditions attached.
 function clauses(source){
  if(typeof source!=='string'||!source.trim()||source.length>12000)throw Error('Invalid source');
@@ -264,6 +265,20 @@ function reconcile(source,records){
   if(!adverse)continue;
   const target=subject(negative?negative[1]:t);
   const matched=featureGroups.filter(r=>{const terms=subject(r.evidence);return terms.length>0&&terms.every(x=>target.includes(x));});
+  // Explicit correction targets may omit a generic product actor or use approval as a noun.
+  const explicitCorrection=t.match(/^correction\s*:\s*(.+?)\s+(?:is|are|was|were)\s+(?:no longer (?:required|needed|approved)|not approved|withdrawn|cancelled|canceled|out of scope)[.!;]?$/i);
+  if(explicitCorrection){
+   const normalizeAction=v=>norm(v).toLowerCase().replace(/\bapproval\s+of\b/g,'approve').replace(/\bapproval\b/g,'approve').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+   const named=normalizeAction(explicitCorrection[1]);
+   for(const r of featureGroups){
+    const original=normalizeAction(r.evidence);
+    const action=original.replace(/^(?:the )?(?:system|application|app|portal|platform|software|service) (?:must|shall|will) /,'');
+    const actorAction=original.replace(/\b(?:must|shall|will)\s+/,'');
+    if(named===action||named===actorAction||(/\bapproval\s*$/i.test(explicitCorrection[1])&&actorAction.startsWith(named+' '))){
+     if(!matched.includes(r))matched.push(r);
+    }
+   }
+  }
   if(matched.length)for(const r of matched)downgrade(r,'Confirm this specific requirement after the correction or conflict.');
   else if(!negative&&!Object.values(scalar).some(c=>c.test(t))&&!/\b(?:the|that|new|previous|original) date\b/i.test(t)&&target.length===0){
    // An unresolved correction may refer to any feature. Do not guess its target.

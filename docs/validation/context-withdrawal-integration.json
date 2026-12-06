@@ -1,0 +1,126 @@
+{
+  "baseCommit": "50f33c931eaa79407648aefac4b946145f54ff1d",
+  "scope": "AI-authored predicate-scored development regressions; not independent acceptance",
+  "runtimeSha256": "72a91fb9e086cc07042e62b3e17597f699cee7a0590a43de9bf81969beec4ec5",
+  "fixtureSha256": {
+    "complex-challenges.json": "716c2e8d004efe4f125f47a36f22e9fd9381c1b5de3d56f34a761fc337a07e48",
+    "new-context-challenges.json": "97301b507ce56ecbb4223ac64021aaeb0084561b896fc90955c360286bd25067",
+    "complex-browser-proof.py": "30dbb448d7930777093e66e1a2d1802bc6a1e5ff95155d2f6d47660d177721a2",
+    "new-context-proof.py": "e3eea5271f21be36aa182719de7b736aee6530bac2bf48901a3434476a165c5e"
+  },
+  "focusedRed": {
+    "passed": 0,
+    "failed": 4
+  },
+  "automatedSuite": {
+    "passed": 327,
+    "failed": 0
+  },
+  "browserRuntime": "Windows Microsoft Edge, local Node and Ollama Qwen 3.5 0.8B",
+  "originalBaseline": {
+    "commit": "fc3914282211b8aa960e415630325339f0436c59",
+    "passed": 3,
+    "total": 6
+  },
+  "integratedReplay": [
+    {
+      "case": "Water utility inspection",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 798,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    },
+    {
+      "case": "University equipment booking",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 767,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    },
+    {
+      "case": "Food cooperative inventory",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 1012,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    },
+    {
+      "case": "Public transit tender",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 761,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    },
+    {
+      "case": "Accessibility review portal",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 555,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    },
+    {
+      "case": "Museum grant reporting",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 551,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    }
+  ],
+  "integratedAdditionalCases": [
+    {
+      "case": "Regional archive migration",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 953,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    },
+    {
+      "case": "Equipment service desk",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 483,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    },
+    {
+      "case": "Community garden coordination",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 761,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    },
+    {
+      "case": "Regional arts venue",
+      "http": 200,
+      "model": "qwen3.5:0.8b",
+      "elapsed_ms": 580,
+      "exact_spans": true,
+      "export_matches": true,
+      "passed": true
+    }
+  ],
+  "independentAcceptance": false,
+  "limitations": [
+    "Additional cases were previously executed on the earlier candidate; all ten are replays on this integrated revision.",
+    "Checks use authored required/forbidden phrases, exact source spans, and draft export equality, not exhaustive semantic adjudication.",
+    "The prior broader semantic-equivalence benchmark was not rerun on this revision.",
+    "No deployment, ScopeGuard unlock or production certification."
+  ]
+}
