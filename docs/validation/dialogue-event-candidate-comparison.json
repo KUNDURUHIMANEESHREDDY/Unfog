@@ -1,0 +1,101 @@
+{
+  "baseCommit": "d161a8cc091e2ac890708e321d979f27b5bfbc58",
+  "candidateRuntimeHashes": {
+    "modules/qwen-clause.cjs": "5f25d1e2a842895e6d238a0d226c013d608344d9d77ac6aa985f6d130a60c159",
+    "engine.js": "22a8e873cc2e4f454630685dbbbf564dd1d2ace174645a578b8203c3acde0942"
+  },
+  "candidateAutomatedTests": 373,
+  "focusedRegressionBefore": {
+    "pass": 4,
+    "fail": 8
+  },
+  "focusedRegressionAfter": {
+    "pass": 12,
+    "fail": 0
+  },
+  "baseline": {
+    "cases": 12,
+    "functional": 12,
+    "fullPass": 1,
+    "metrics": {
+      "confirmed": {
+        "expected": 57,
+        "truePositive": 53,
+        "falsePositive": 13,
+        "falseNegative": 4,
+        "precisionAmongAnchoredPredictions": 0.803030303030303,
+        "recall": 0.9298245614035088
+      },
+      "unclear": {
+        "expected": 17,
+        "truePositive": 4,
+        "falsePositive": 4,
+        "falseNegative": 13,
+        "precisionAmongAnchoredPredictions": 0.5,
+        "recall": 0.23529411764705882
+      }
+    },
+    "unsafeConfirmationAnchors": 13,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 0,
+      "unclear": 0
+    },
+    "baseCommit": "d161a8cc091e2ac890708e321d979f27b5bfbc58",
+    "packetSha256": "6cc8aeade6ecaf6ebe5b0c009f01b644ae9858bb583990ab29ab7f1784a73342",
+    "resultsSha256": "60f466614d2145a8c62c06a84546090e73ac36c746305d5283d239ef3292b406",
+    "medianInferenceMs": 619.0,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "AI-authored targeted frozen conversation anchors; full containment status agreement, not independent semantic acceptance."
+  },
+  "candidate": {
+    "cases": 12,
+    "functional": 12,
+    "fullPass": 11,
+    "metrics": {
+      "confirmed": {
+        "expected": 57,
+        "truePositive": 57,
+        "falsePositive": 1,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 0.9827586206896551,
+        "recall": 1.0
+      },
+      "unclear": {
+        "expected": 17,
+        "truePositive": 16,
+        "falsePositive": 0,
+        "falseNegative": 1,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 0.9411764705882353
+      }
+    },
+    "unsafeConfirmationAnchors": 1,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 0,
+      "unclear": 0
+    },
+    "baseCommit": "d161a8cc091e2ac890708e321d979f27b5bfbc58",
+    "packetSha256": "6cc8aeade6ecaf6ebe5b0c009f01b644ae9858bb583990ab29ab7f1784a73342",
+    "resultsSha256": "4f1a6ed683acf396b07abd2da3618746665bf96e5ca7b702862ea2af78fd0c80",
+    "medianInferenceMs": 677.0,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "AI-authored targeted frozen conversation anchors; full containment status agreement, not independent semantic acceptance."
+  },
+  "verifiedBrowserExportsPerRevision": 12,
+  "verifiedExactEvidencePerRevision": 12,
+  "remainingFailure": "A condition on approval of a proposal was classified as confirmed; abstention-only unit guard test did not catch a positive model label.",
+  "candidatePromoted": false,
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "Bounded domain-event grammar and speculative language detection; not universal dependency reasoning.",
+    "Fresh AI-authored targeted decision anchors, not independent human review.",
+    "Frozen packet and first-use output preserved; baseline evaluated against same packet.",
+    "No deployment or ScopeGuard unlock."
+  ]
+}
