@@ -1,0 +1,60 @@
+{
+  "scope": "Bounded development regression; real local Edge, Node API and installed Ollama; not independent semantic acceptance",
+  "runtimeHashes": {
+    "engine.js": "146467adfd792187eebc9950580d1f1ac4629b346610e50a2921d33b5132d096",
+    "modules/briefcompiler.js": "2cf86d4289fec6b6d983240e7eaa31d26f807031db600e2af38b01a1a3c34f90",
+    "modules/qwen-clause.cjs": "129af87ec71b5906e810cc701bfa1f4bafe551d52b4ced19a9ec7250b78a673f",
+    "app.js": "117b7e27cdfdcbda070480f6e6a1c3660082ad9a7ec17eac271f2ae9600c01a6",
+    "server.js": "33642abc58fbd6747b8c4056e4b36e83bbba370032527f4edef5ec17d22f0f26"
+  },
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "automated_tests": 249,
+  "counts": {
+    "evidence_records": 858,
+    "before_confirmed": 452,
+    "after_confirmed": 429,
+    "before_unclear": 418,
+    "after_unclear": 429,
+    "before_missing": 666,
+    "after_missing": 667,
+    "before_checklist": 441,
+    "after_checklist": 418,
+    "success": 102,
+    "changed_cases": 16,
+    "cases_flagged_before": 19,
+    "cases_flagged_after": 12,
+    "before_zero_confirmed": 7,
+    "after_zero_confirmed": 8
+  },
+  "flags_before": {
+    "short_fragment_review": 31,
+    "modal_or_example_language": 12
+  },
+  "flags_after": {
+    "short_fragment_review": 25,
+    "modal_or_example_language": 6
+  },
+  "latency": {
+    "previous_p50": 671.5,
+    "new_p50": 559.5,
+    "previous_p95": 2562,
+    "new_p95": 2020
+  },
+  "browser_workflows": {
+    "functional_passed": 5,
+    "semantic_checks_passed": 5,
+    "total": 5
+  },
+  "approval_controls_passed": 5,
+  "real_notice_predicate_checks_passed": 8,
+  "screenshots": 15,
+  "exported_drafts": 5,
+  "prior_failed_revision": "CF-006 38 to 1 confirmations; final 33 with four known requirements retained and conditional migration unconfirmed",
+  "limitations": [
+    "12 flagged cases remain; CF-007 has zero confirmed candidates and requires contextual review.",
+    "Exact evidence and targeted checks are not exhaustive semantic ground truth.",
+    "Historical latency is uncontrolled.",
+    "Ollama loopback unavailable before final rerun; isolated service restored for verification, stopped after tests.",
+    "No deployment, no independent acceptance."
+  ]
+}

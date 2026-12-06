@@ -1,0 +1,31 @@
+{
+  "scope": "Bounded development verification; not independent acceptance",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "runtimeHashes": {
+    "engine.js": "146467adfd792187eebc9950580d1f1ac4629b346610e50a2921d33b5132d096",
+    "modules/briefcompiler.js": "2cf86d4289fec6b6d983240e7eaa31d26f807031db600e2af38b01a1a3c34f90",
+    "modules/qwen-clause.cjs": "ed2c462063cc62e830ad40135fac60ccb861c4939a72f404ed683d7fb85dd880",
+    "app.js": "117b7e27cdfdcbda070480f6e6a1c3660082ad9a7ec17eac271f2ae9600c01a6",
+    "server.js": "33642abc58fbd6747b8c4056e4b36e83bbba370032527f4edef5ec17d22f0f26"
+  },
+  "automated_tests": 253,
+  "cf007_browser_replays": 3,
+  "other_flagged_browser_replays": 12,
+  "flagged_changed": 0,
+  "exact_evidence": 142,
+  "diagnostic_case_counts": {
+    "preserve": 4,
+    "mixed": 1,
+    "review": 7
+  },
+  "human_approved_assisted_cases": 1,
+  "independent_adjudications": 0,
+  "confirmed_precision": null,
+  "confirmed_recall": null,
+  "limitations": [
+    "No final-revision full 102-case replay in this turn.",
+    "Recognized English procurement wording only; not general semantic validity.",
+    "Remaining contextual and segmentation issues are investigated but unresolved.",
+    "No independent adjudicated gold or deployment."
+  ]
+}

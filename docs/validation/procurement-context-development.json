@@ -1,0 +1,80 @@
+{
+  "scope": "Known AI-assisted human-approved development case and authored controls; not independent acceptance",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "baseline": "f1e0df0df1a14cb9d262645377d68e126e6a803f",
+  "new_tests": 8,
+  "combined_tests": 232,
+  "live_trials": [
+    {
+      "case": "approved-development-case",
+      "checks": {
+        "confirmed_count": true,
+        "conditional_count": true,
+        "exact": true,
+        "objective": true,
+        "conditional": true,
+        "checklist_empty": true
+      }
+    },
+    {
+      "case": "approved-development-case",
+      "checks": {
+        "confirmed_count": true,
+        "conditional_count": true,
+        "exact": true,
+        "objective": true,
+        "conditional": true,
+        "checklist_empty": true
+      }
+    },
+    {
+      "case": "approved-development-case",
+      "checks": {
+        "confirmed_count": true,
+        "conditional_count": true,
+        "exact": true,
+        "objective": true,
+        "conditional": true,
+        "checklist_empty": true
+      }
+    },
+    {
+      "case": "authored-conditional",
+      "checks": {
+        "confirmed_count": true,
+        "conditional_count": true,
+        "exact": true
+      }
+    },
+    {
+      "case": "authored-mandatory",
+      "checks": {
+        "confirmed_count": true,
+        "conditional_count": true,
+        "exact": true
+      }
+    },
+    {
+      "case": "authored-framework",
+      "checks": {
+        "confirmed_count": true,
+        "conditional_count": true,
+        "exact": true,
+        "objective": true,
+        "checklist_empty": true
+      }
+    }
+  ],
+  "prior_attempts": [
+    "initial live replay 0/3",
+    "second live replay 5/6; mandatory heading incorrectly confirmed",
+    "final live replay 6/6"
+  ],
+  "limitations": [
+    "Bounded English list and procurement objective patterns",
+    "No independent acceptance gold",
+    "No general semantic accuracy claim",
+    "No change to public deployment"
+  ]
+}

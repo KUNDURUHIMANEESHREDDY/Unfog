@@ -18,6 +18,70 @@ const allowed = new Set([...fields,...vague].map(([field])=>field));
 function isStructuralHeading(text){
  return typeof text==='string'&&/^(?:#{1,6}\s+)?(?:client clarification|original request|project brief|requirements|features|deliverables|scope|budget|deadline|acceptance criteria)\s*:\s*$/i.test(text.normalize('NFKC').trim());
 }
+const conditionalListHeader=/^(?=[^.!?]*\b(?:may|might|could|possible|potential|typical|illustrative|optional|example[s]?|as (?:and )?when needed)\b)[^.!?]*\b(?:include|including|comprise|consist of|following|limited to|assignments?|projects?|services?|activities?|tasks?|capabilities|deliverables?)\b[^.!?]*:\s*$/i;
+const contextualFragment=/^(?:(?:and|or|but|and\/or)|(?:but\s+)?(?:will\s+)?not (?:be )?limited to|(?:including )?but not limited to|(?:the )?following (?:examples|activities|projects|assignments))\s*[;:,.]?\s*$/i;
+const mandatoryListHeading=/^(?:required|mandatory|committed|approved)\s+(?:deliverables|features|requirements|services|tasks|activities)\s*:\s*$/i;
+function isContextualPreamble(text){
+ if(typeof text!=='string')return false;
+ const t=text.normalize('NFKC').trim();
+ return conditionalListHeader.test(t)||contextualFragment.test(t)||mandatoryListHeading.test(t)||/^(?:(?:key|main|primary)\s+(?:deliverables|requirements|features)|(?:these|they)\s+include|(?:furthermore|however|moreover|additionally|therefore))\s*[:,.]?$/i.test(t)||/^[\p{P}\p{S}\s]+$/u.test(t)||/^(?:AMD|AMENDMENT)\s*[-#]?\s*\d+\s*[:.]?$/i.test(t);
+}
+// Shared UTF-16 source boundaries. Punctuation inside balanced delimiters
+// is part of the governing statement, not an independent scope decision.
+function punctuationState(text){
+ const outer=new Uint8Array(text.length),stack=[];let quote=null,malformed=false;
+ const pairs={'(':')','[':']','{':'}'};
+ const word=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
+ for(let i=0;i<text.length;i++){
+  const c=text[i],prev=text[i-1],next=text[i+1];
+  if(quote){
+   if(c===quote&&!(c==="'"||c==='\u2019'?word(prev)&&word(next):false)&&prev!=='\\')quote=null;
+   continue;
+  }
+  if(c==='"'||c==='\u201c'||c==='\u2018'||(c==="'"&&!word(prev)&&word(next))){
+   quote=c==='\u201c'?'\u201d':c==='\u2018'?'\u2019':c;continue;
+  }
+  if(Object.hasOwn(pairs,c)){stack.push(pairs[c]);continue;}
+  if(')]}'.includes(c)){if(stack.pop()!==c)malformed=true;continue;}
+  if(!stack.length)outer[i]=1;
+ }
+ return {outer,balanced:!malformed&&!quote&&!stack.length};
+}
+// An explicit example marker can govern a semicolon-delimited noun list.
+// Do not let that marker absorb another obligation, modality or exclusion.
+function continuesExampleList(text,start,end,outer){
+ const left=text.slice(start,end);
+ if(![...left.matchAll(/\b(?:i\.e\.|e\.g\.)\s+/gi)].some(m=>outer[start+m.index]))return false;
+ const next=text.slice(end+1).trimStart();
+ const item=next.match(/^[\p{L}\p{N}][\p{L}\p{N}\s&/,+-]{0,100}(?=[.!?;]|$)/u)?.[0]?.trim();
+ if(!item||/[\r\n]/.test(item)||item.split(/\s+/).length>8)return false;
+ // Conservative boundary for declarative clauses: a determiner, pronoun or
+ // explicit actor is not sufficient evidence of a continuation noun item.
+ if(/^(?:(?:the|a|an|each|every|all|this|that|these|those|we|they|it|he|she|you|our|their|its)\s+|(?:staff|users?|operators?|customers?|employees?|administrators?|suppliers?|clients?|members?|technicians?|students?|teachers?)\s+)/i.test(item))return false;
+ if(/\b(?:records?|tracks?|exports?|imports?|access(?:es)?|receives?|delivers?|authenticates?|stores?|generates?|displays?|provides?|supports?|sends?|allows?|validates?|manages?|logs?|creates?|maintains?|updates?|process(?:es)?|checks?|accepts?|rejects?)\s+\S/i.test(item))return false;
+ // A bounded noun-list heuristic; leave potentially independent clauses alone.
+ if(/\b(?:must|shall|will|can|may|might|could|should|need|needs|required|optional|if|unless|when|until|subject|not|no|never|without|exclude|excluded|deadline|budget|due|is|are|was|were|has|have|had|does|do|did|to)\b/i.test(item))return false;
+ if(/^(?:and\s+)?(?:build|create|make|develop|design|prepare|implement|deliver|record|track|show|support|export|filter|publish|save|send|allow|retain|provide|display|search|sort|download|upload|edit|delete|manage|generate|notify|assign|review|print|offer|store|validate|list|update|accept|reject|calculate|archive|schedule|book|reserve|select|view|inspect|import|enable|disable|add|remove|restrict|log|integrate|configure|install|deploy|monitor|test|maintain|host|operate|repair|process|ensure|use|include|return|respond|run|check|submit|complete|replace|collect|capture|read|write|sync|synchronize|connect|backup|restore)\b/i.test(item))return false;
+ return true;
+}
+function sentenceSpans(text){
+ const out=[];let start=0;
+ // Line boundaries remain structural; callers can pass an explicitly joined
+ // continuation. Known abbreviations are protected only within a line.
+ const state=punctuationState(text);
+ const emit=end=>{const raw=text.slice(start,end),value=raw.trim();if(value)out.push({0:value,index:start+raw.indexOf(value),balanced:punctuationState(value).balanced});start=end;};
+ for(let i=0;i<text.length;i++){
+  if(!state.outer[i]||!'.!?;'.includes(text[i]))continue;
+  const next=text[i+1];if(next&&!/\s/.test(next))continue;
+  if(text[i]==='.'&&/\b(?:i\.e|e\.g|viz|cf|vs|approx|no|fig|dr|mr|mrs|ms|prof|rev)\.$/i.test(text.slice(Math.max(0,i-16),i+1))&&next&&text.slice(i+1).trim())continue;
+  if(text[i]===';'&&continuesExampleList(text,start,i,state.outer))continue;
+  emit(i+1);
+ }
+ emit(text.length);return out;
+}
+function sourceSentenceSpans(source){
+ return [...source.matchAll(/[^\r\n]+/g)].flatMap(line=>sentenceSpans(line[0]).map(m=>({...m,index:line.index+m.index})));
+}
 function validateInput(source){
  if(typeof source!=='string'||!source.trim())throw Error('Paste a client request first.');
  if(source.length>20000)throw Error('Please keep the request under 20,000 characters.');
@@ -49,5 +113,5 @@ function extract(source){
  for(const [field,pattern,q] of vague)for(const m of source.matchAll(pattern))add('unclear',field,m,q);
  return records;
 }
-const api={extract,validateRecord,validateInput,uncertain,fields,isStructuralHeading};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BriefCompiler=api;
+const api={extract,validateRecord,validateInput,uncertain,fields,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BriefCompiler=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

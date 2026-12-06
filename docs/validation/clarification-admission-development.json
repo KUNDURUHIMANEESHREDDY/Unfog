@@ -1,0 +1,100 @@
+{
+  "scope": "Bounded development validation; actual Edge, Node API and installed local Qwen. No independent semantic acceptance.",
+  "runtimeHashes": {
+    "engine.js": "146467adfd792187eebc9950580d1f1ac4629b346610e50a2921d33b5132d096",
+    "modules/briefcompiler.js": "ebc0196c028f6c6b8f660a4556e187c5ab6d82325c2fe08b759a1d50af74815e",
+    "modules/qwen-clause.cjs": "3711a652707eba21108b4319d6a96572a8cd425821c11127e41a1b5cf99d1a13",
+    "app.js": "117b7e27cdfdcbda070480f6e6a1c3660082ad9a7ec17eac271f2ae9600c01a6",
+    "server.js": "33642abc58fbd6747b8c4056e4b36e83bbba370032527f4edef5ec17d22f0f26"
+  },
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "automated_tests": 242,
+  "original_workflows": [
+    {
+      "case": "CA-006",
+      "functional": true,
+      "expected": 1,
+      "matched": 1,
+      "clarification_found": true,
+      "passed": true
+    },
+    {
+      "case": "CA-026",
+      "functional": true,
+      "expected": 1,
+      "matched": 1,
+      "clarification_found": true,
+      "passed": true
+    },
+    {
+      "case": "museum-archive",
+      "functional": true,
+      "expected": 7,
+      "matched": 7,
+      "clarification_found": true,
+      "passed": true
+    },
+    {
+      "case": "repair-bookings",
+      "functional": true,
+      "expected": 5,
+      "matched": 5,
+      "clarification_found": true,
+      "passed": true
+    },
+    {
+      "case": "community-library",
+      "functional": true,
+      "expected": 5,
+      "matched": 5,
+      "clarification_found": true,
+      "passed": true
+    }
+  ],
+  "additional_controls": [
+    {
+      "case": "positive",
+      "passed": true,
+      "new_confirmations": 1
+    },
+    {
+      "case": "excluded",
+      "passed": true,
+      "new_confirmations": 0
+    },
+    {
+      "case": "conditional",
+      "passed": true,
+      "new_confirmations": 0
+    },
+    {
+      "case": "incomplete",
+      "passed": true,
+      "new_confirmations": 0
+    },
+    {
+      "case": "alternative",
+      "passed": true,
+      "new_confirmations": 0
+    }
+  ],
+  "browser_screenshots": 15,
+  "exported_drafts": 5,
+  "triage": {
+    "cases": 19,
+    "flagged_records": 43,
+    "case_status_counts": {
+      "preserve": 3,
+      "review": 11,
+      "mixed": 2,
+      "fix_candidate": 3
+    }
+  },
+  "limitations": [
+    "The 102-case replay was executed on the preceding fragment-admission revision, not this exact clarification revision.",
+    "Approval handling is limited to recognized concrete action wording and is not reviewer authorization.",
+    "Remaining flagged cases include conditional language and coordinated phrase fragmentation.",
+    "No independent gold or deployment verification."
+  ]
+}

@@ -17,3 +17,5 @@
 
 - **Scope risk finding:** An advisory, evidence-linked question about a potential scope change, conflict, dependency impact or review gap; not an approval decision or verified business impact.
 - **Dependency impact candidate:** A possible effect on a surviving dependent when its explicitly stated prerequisite changes; requires human verification.
+
+- **Procurement objective:** An explicit objective of a supply arrangement or framework agreement. It describes the procurement intent, not a committed implementation deliverable or checklist item. Example future assignments remain open decisions unless explicitly committed.
