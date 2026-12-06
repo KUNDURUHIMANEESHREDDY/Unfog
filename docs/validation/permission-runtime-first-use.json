@@ -1,0 +1,74 @@
+{
+  "scope": "Development-only AI-authored and LLM-reviewed evidence, not independent acceptance",
+  "baseCommit": "a1b4f4b62e99aaf3aa513a2fbd63ee3dd80696e4",
+  "runtimeCandidateTree": "6f879f0bba53c317b9b7ab859d7fa3bd6890520c",
+  "runtimeHashes": {
+    "engine.js": "00fd40ca487dd00a3523225540a7680d640725ef5443ac49ba8e5209bcf59d80",
+    "modules/briefcompiler.js": "5a7e1a9bb461cdf130887e52f9f0b5380e483dbfcbbc62774c7542792528c2b8",
+    "modules/qwen-clause.cjs": "6aefa3d57b9bf2c8a2ec1f83da3862a3cc490a70b92e7164b60502f407d72375",
+    "app.js": "117b7e27cdfdcbda070480f6e6a1c3660082ad9a7ec17eac271f2ae9600c01a6",
+    "server.js": "33642abc58fbd6747b8c4056e4b36e83bbba370032527f4edef5ec17d22f0f26"
+  },
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "automatedTests": 344,
+  "addedRegressionTests": 7,
+  "redTests": 5,
+  "knownFailureRetests": 5,
+  "liveReplayCases": 102,
+  "inferenceErrors": 0,
+  "exactEvidenceSpans": 730,
+  "changedReplayCases": 0,
+  "wallLatencyMs": {
+    "p50": 610.0,
+    "p95": 1875
+  },
+  "browserFunctionalCases": 35,
+  "establishedWorkflowPasses": 10,
+  "screenshots": 40,
+  "exports": 5,
+  "firstUse": {
+    "cases": 20,
+    "fullyMatchedCases": 20,
+    "referenceConfirmed": 70,
+    "exclusions": 25,
+    "forbiddenOverlapPairs": 0,
+    "metrics": {
+      "meaning": {
+        "referenceMatched": 70,
+        "predictionMatched": 70,
+        "referenceTotal": 70,
+        "predictionTotal": 70,
+        "precision": 1,
+        "recall": 1
+      },
+      "fieldAware": {
+        "referenceMatched": 70,
+        "predictionMatched": 70,
+        "referenceTotal": 70,
+        "predictionTotal": 70,
+        "precision": 1,
+        "recall": 1
+      },
+      "exact": {
+        "referenceMatched": 70,
+        "predictionMatched": 70,
+        "referenceTotal": 70,
+        "predictionTotal": 70,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "packetSha256": "ded72c8d731c6a429a3aa44b3acef2a806ea25ad24ae8f1799ef4e7fa581ad26",
+    "resultsSha256": "271ee2f1f7f0d9dead1d41e31a169157fcdd7461287c87a87922d253aa452fd2",
+    "reviewSha256": "2c90afdc64d32ba75dc45a315aa7540ef510d74abc9685e0b080413bc8bba333",
+    "runtimeTunedAfterFirstUse": false
+  },
+  "priorFiftyCaseReportPreserved": true,
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "Twenty targeted AI-authored scenario variants; same LLM authored references and reviewed the output. Not independently collected customer briefs or exhaustive independent gold.",
+    "The correction is bounded English pattern recognition. Arbitrary cancellation triggers, permission actors and phrasing, and negative or ambiguous permission semantics remain unverified.",
+    "Prior 50-case first-use results preserved: 45/50 complete, two forbidden overlaps. Eight heuristic-flagged procurement notices persist and unclear-record semantic accuracy remains unmeasured.",
+    "No deployment or independent production acceptance."
+  ]
+}

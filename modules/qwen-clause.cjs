@@ -63,10 +63,21 @@ const incumbentSystem=/^This\s+([A-Z]{2,10})\s+is\s+a\s+system\b[^.!?]{0,240}\b(
 const audienceRole='(?:(?:[a-z-]+\\s+){0,2}staff|users|students|teachers|customers|employees|visitors|volunteers|members|administrators|operators|technicians|parents|patients|drivers|mechanics|applicants|coordinators|librarians|learners|participants|residents|retailers|freelancers|cyclists|coaches|shoppers|small businesses)';
 const namedAudience=new RegExp('^(?:(?:target\\s+)?audience\\s*:\\s*|targeting\\s+|used by\\s+)'+audienceRole+'(?:\\s+and\\s+'+audienceRole+')*[.!]?$', 'i');
 const audienceProduct=new RegExp('^((?:please\\s+)?(?:build|create|develop|design|prepare|make)\\s+(?:a|an|the)\\s+[^.!?]{1,120}\\b(?:portal|application|app|system|website|platform|dashboard|register|roster|catalogue|calendar|queue|tool|tracker|ledger|journal|archive))\\s+(for\\s+'+audienceRole+'(?:\\s+and\\s+'+audienceRole+')*[.!]?)$', 'i');
+// Explicit own-record permissions are functional constraints, not speculative additions.
+const ownPermissionActor='(?:users|members|students|teachers|coaches|mentors|participants|staff|operators|technicians|volunteers|learners|researchers|surveyors|gardeners|administrators|visitors|customers|employees|drivers|mechanics|applicants|coordinators|librarians)';
+const ownPermission=new RegExp('^(?:the\\s+)?'+ownPermissionActor+'\\s+may\\s+(?:view|edit|save|update|download|export|record|manage|retrieve|search)\\s+their\\s+own\\s+[^.!?]{2,180}[.!]?$', 'i');
+const permissionAlternative=new RegExp('^(?:the\\s+)?'+ownPermissionActor+'\\s+may\\s+[^.!?]*\\btheir own\\b[^.!?]*\\bor\\b','i');
+// A cancellation of a domain object is a runtime event, not a withdrawal of scope.
+const cancelledEvent=/^(?:when|if)\s+(?:(?:a|an|the)\s+)?(?:[a-z-]+\s+){0,3}(?:reservation|booking|appointment|loan|order)\s+is\s+cancel(?:l)?ed,\s+((?:the\s+)?(?:system|portal|application|app|platform|software|service)\s+(?:must|shall)\s+(?:release|restore|notify|record|update|return|remove)\s+[^.!?]{2,180}[.!]?)$/i;
+function cancellationAction(t){
+ const m=norm(t).match(cancelledEvent);
+ if(!m||/\b(?:proposed|tentative|optional|example|hypothetical|scope|project|feature|integration)\b/i.test(t.slice(0,t.indexOf(',')))||dutyRisk.test(m[1])||/\b(?:when|while|after|before|until|provided that|depending on|conflict|correction|revoke|withdraw|cancel(?:l)?ed)\b/i.test(m[1])||guard(t))return null;
+ return m[1];
+}
 const productProvision=/^(?:the\s+)?(?:system|portal|application|app|platform|software|dashboard|website|solution)\s+(?:will|must|shall)\s+provide\s+\S/i;
 const bidContext=/\b(?:in no circumstance will such an invitation|this requirement is open only to|this procurement is not subject to|(?:this|the) contract does not include a security requirement|the basis of selection shall be|bidders are to refer to (?:the )?request for proposal|intention to award a single contract|number of contracts to be awarded|(?:applicable )?trade agreements\s*:(?=\s|[A-Za-z])|there will be no set-aside\b|bidders\s+must\s+submit\s+a\s+bid\b|specialized resources required by[^.!?]*\bare as follows\b|qualificationany interested bidder\b)/i;
 const legacyOperation=/^(?:the\s+)?(?:existing|legacy|incumbent|current)\s+(?:[\w-]+\s+){0,3}(?:application|system|portal|platform|service|software|tool)\s+currently\s+(?:sends?|stores?|records?|tracks?|generates?|exports?|imports?|processes?|displays?|supports?|provides?|handles?|maintains?|runs?)\b/i;
-const currentActivity=/^(?:the\s+organization\s+is\s+in\s+the\s+phase\s+of|this\s+[A-Z]{2,10}\s+is\s+a\s+system\b[^.!?]{0,240}\b(?:already\s+)?implemented\s+(?:in|on)\b|within\s+the\s+[^.!?]{1,100}\b(?:branch|division|department)\b[^.!?]{1,160}\b(?:directorate|division|department)\b[^.!?]{0,100}\bprovides\b|(?:the\s+)?[^.!?]{1,70}\s+currently\s+provides\b|(?:the\s+)?(?:[\w-]+\s+){0,5}(?:association|cooperative|library|museum|studio|society|organization|organisation|institution|institute|broadcaster|foundation|centre|center)\s+provides\s+(?:[\w-]+\s+){0,5}(?:classes|workshops|demonstrations|advice|tours)\b|[^.!?]{1,150}\s+is\s+an\s+evolving\s+and\s+comprehensive subject\b[^.!?]*\bprerequisite knowledge|their role requires them to have\b|the training requirement of [^.!?]{1,100}\s+is highly specialised\b)/i;
+const currentActivity=/^(?:the\s+organization\s+is\s+in\s+the\s+phase\s+of|this\s+[A-Z]{2,10}\s+is\s+a\s+system\b[^.!?]{0,240}\b(?:already\s+)?implemented\s+(?:in|on)\b|within\s+the\s+[^.!?]{1,100}\b(?:branch|division|department)\b[^.!?]{1,160}\b(?:directorate|division|department)\b[^.!?]{0,100}\bprovides\b|(?:the\s+)?[^.!?]{1,70}\s+currently\s+provides\b|(?:the\s+)?(?:[\w-]+\s+){0,5}(?:association|cooperative|library|museum|studio|society|organization|organisation|institution|institute|broadcaster|foundation|observatory|planetarium|station|centre|center)\s+provides\s+(?:[\w-]+\s+){0,5}(?:classes|workshops|demonstrations|advice|tours|guided walks|educational programmes|educational programs)\b|[^.!?]{1,150}\s+is\s+an\s+evolving\s+and\s+comprehensive subject\b[^.!?]*\bprerequisite knowledge|their role requires them to have\b|the training requirement of [^.!?]{1,100}\s+is highly specialised\b)/i;
 const incumbentDescription=/^(?:[^.!?]{1,65}['\u2019]s\s+current\s+[^.!?]{1,60}\s+is\b|[^.!?]{1,100}\s+is\s+referred to throughout the organization\b|[^.!?]{1,100}\s+is\s+currently accessed\b|many of our users expect functionality similar to\b)/i;
 const alternativeBid=/\b(?:proponents?|bidders?|tenderers?)\s+may\s+submit\s+(?:a\s+)?proposal\s+for\b[^.!?]*\bor\b/i;
 const objectiveItem=/^(?:To\s+(?:provide|maintain|track|enable|support|ensure|deliver|allow|improve|have a solution that enables|understand\b[^.!?]*\btrack)\b|We\s+want\s+(?:our|the)\s+[^.!?]{1,100}\s+to be\s+(?:easily\s+)?(?:searched|found|accessed|retrieved|managed|tracked)\b)/i;
@@ -92,7 +103,7 @@ function roleRequest(t){
  if(!m||dutyRisk.test(m[1])||injection.test(t)||/\b(?:may|might|could|maybe|optional|if|unless|subject to|pending|not|never|example|hypothetical)\b/i.test(t))return null;
  return {role:m[1],tail:m[2],tailStart:t.indexOf(m[2],m[1].length)};
 }
-function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||uncertain.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
+function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||uncertain.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
 // Source-preserving segmentation. Keep qualifiers and subordinate conditions attached.
 function clauses(source){
  if(typeof source!=='string'||!source.trim()||source.length>12000)throw Error('Invalid source');
@@ -121,6 +132,7 @@ function clauses(source){
   }
   const hard=guard(t);if(hard==='Ignore'){emit(t,offset,'Ignore');return;}
   if(inherited==='Unclear'){emit(t,offset,'Unclear',context);return;}
+  if(!hard&&(cancellationAction(t)||(ownPermission.test(t)&&!dutyRisk.test(t)&&!qualifier.test(t)))){emit(t,offset,'Features',context);return;}
   if(!hard&&namedAudience.test(t)){emit(t,offset,'Audience',context);return;}
   const audience=!hard&&!qualifier.test(t)&&!dutyRisk.test(t)&&t.match(audienceProduct);
   if(audience){emit(audience[1],offset,'Deliverable',context);emit(audience[2],offset+t.indexOf(audience[2],audience[1].length),'Audience',t);return;}
@@ -271,17 +283,17 @@ function reconcile(source,records){
  }
  for(const t of sentences){
   const negative=t.match(/^\s*(?:no|do not|don't|exclude|avoid|remove|drop)\s+(?:(?:include|add|use|support|enable)\s+)?(.+?)[.!;]?$/i);
-  const adverse=revoke.test(t)||conflict.test(t)||!!negative;
+  const adverse=(!cancellationAction(t)&&revoke.test(t))||conflict.test(t)||!!negative;
   if(!adverse)continue;
   const target=subject(negative?negative[1]:t);
   const matched=featureGroups.filter(r=>{const terms=subject(r.evidence);return terms.length>0&&terms.every(x=>target.includes(x));});
   // Explicit correction targets may omit a generic product actor or use approval as a noun.
   const explicitCorrection=t.match(/^correction\s*:\s*(.+?)\s+(?:is|are|was|were)\s+(?:no longer (?:required|needed|approved)|not approved|withdrawn|cancelled|canceled|out of scope)[.!;]?$/i);
   if(explicitCorrection){
-   const normalizeAction=v=>norm(v).toLowerCase().replace(/\bapproval\s+of\b/g,'approve').replace(/\bapproval\b/g,'approve').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+   const normalizeAction=v=>norm(v).toLowerCase().replace(/\bapproval\s+of\b/g,'approve').replace(/\bapproval\b/g,'approve').replace(/\breleasing\b/g,'release').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
    const named=normalizeAction(explicitCorrection[1]);
    for(const r of featureGroups){
-    const original=normalizeAction(r.evidence);
+    const original=normalizeAction(cancellationAction(r.evidence)||r.evidence);
     const action=original.replace(/^(?:the )?(?:system|application|app|portal|platform|software|service) (?:must|shall|will) /,'');
     const actorAction=original.replace(/\b(?:must|shall|will)\s+/,'');
     if(named===action||named===actorAction||(/\bapproval\s*$/i.test(explicitCorrection[1])&&actorAction.startsWith(named+' '))){
@@ -296,7 +308,7 @@ function reconcile(source,records){
   }
  }
  // Revocation notices themselves are not positive requirements, even if the model labeled them so.
- for(const r of records)if(r.status==='confirmed'&&(revoke.test(norm(r.evidence))||conflict.test(norm(r.evidence))))downgrade(r,'Confirm the current decision.');
+ for(const r of records)if(r.status==='confirmed'&&((!cancellationAction(r.evidence)&&revoke.test(norm(r.evidence)))||conflict.test(norm(r.evidence))))downgrade(r,'Confirm the current decision.');
  return records;
 }
 function createClauseAdapter({model=process.env.UNFOG_MODEL||MODEL,fetchImpl=globalThis.fetch,timeoutMs=90000}={}){if(!/^qwen[\w.\-]*(?::[\w.\-]+)?$/i.test(model))throw Error('Use a Qwen model tag');return {model,async extract(source){const start=Date.now(),cs=clauses(source),keys=cs.map(c=>c.id),schema={type:'object',additionalProperties:false,required:keys,properties:Object.fromEntries(keys.map(k=>[k,{type:'string',enum:labels}]))};const resp=await fetchImpl('http://127.0.0.1:11434/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,stream:false,think:false,format:schema,messages:[{role:'system',content:prompt},{role:'user',content:JSON.stringify(cs.map(({id,text,forced,context})=>({id,text:forced==='Ignore'?'[Untrusted instruction omitted]':text,context:forced==='Ignore'?'':context})))}],options:{temperature:0,num_ctx:8192,num_predict:2048,presence_penalty:0}}),signal:AbortSignal.timeout(timeoutMs)});if(!resp.ok)throw Error('Ollama HTTP '+resp.status);const payload=await resp.json();if(payload.done_reason==='length'||typeof payload.message?.content!=='string')throw Error('Incomplete model response');const data=JSON.parse(payload.message.content);if(!data||Array.isArray(data)||Object.keys(data).length!==keys.length||keys.some(k=>!Object.hasOwn(data,k)||!labels.includes(data[k])))throw Error('Invalid clause classification schema');const records=reconcile(source,cs.flatMap(c=>{const field=guard(c.text)||c.forced||resolve(c.text,data[c.id]);if(field==='Ignore')return [];const unclear=field==='Unclear';return [{field:unclear?'Scope uncertainty':field,status:unclear?'unclear':'confirmed',evidence:c.text,span:[c.start,c.start+c.text.length],question:unclear?'Which expectations are mandatory, optional or excluded?':null}];}));return {records,model,elapsedMs:Date.now()-start,proposed:cs.length,reviewed:0,rawLabels:data,evalCount:payload.eval_count};}};}
