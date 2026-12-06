@@ -1,0 +1,124 @@
+{
+  "cases": 8,
+  "functional": 8,
+  "fullPass": 0,
+  "metrics": {
+    "confirmed": {
+      "expected": 54,
+      "truePositive": 22,
+      "falsePositive": 2,
+      "falseNegative": 32,
+      "precisionAmongAnchoredPredictions": 0.9166666666666666,
+      "recall": 0.4074074074074074
+    },
+    "unclear": {
+      "expected": 38,
+      "truePositive": 36,
+      "falsePositive": 32,
+      "falseNegative": 2,
+      "precisionAmongAnchoredPredictions": 0.5294117647058824,
+      "recall": 0.9473684210526315
+    }
+  },
+  "unsafeConfirmationAnchors": 2,
+  "partialOnly": 0,
+  "noOverlap": 0,
+  "unanchoredRecords": {
+    "confirmed": 4,
+    "unclear": 140
+  },
+  "baseCommit": "5255ae5641db9dac1329bbdc467b4b70d94944dc",
+  "packetSha256": "6e39759b1a51aab86f89c121494afdd2b74816b0c41b0ee15398ebb32c13e563",
+  "resultsSha256": "71bd95cabbbc449015f553e3585381dac74c770f96c7aa06679ed5ea529f4d93",
+  "separateModelAuthored": {
+    "cases": 4,
+    "functional": 4,
+    "fullPass": 0,
+    "metrics": {
+      "confirmed": {
+        "expected": 11,
+        "truePositive": 1,
+        "falsePositive": 1,
+        "falseNegative": 10,
+        "precisionAmongAnchoredPredictions": 0.5,
+        "recall": 0.09090909090909091
+      },
+      "unclear": {
+        "expected": 18,
+        "truePositive": 17,
+        "falsePositive": 10,
+        "falseNegative": 1,
+        "precisionAmongAnchoredPredictions": 0.6296296296296297,
+        "recall": 0.9444444444444444
+      }
+    },
+    "unsafeConfirmationAnchors": 1,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 4,
+      "unclear": 128
+    }
+  },
+  "targetedChatGPTAuthored": {
+    "cases": 4,
+    "functional": 4,
+    "fullPass": 0,
+    "metrics": {
+      "confirmed": {
+        "expected": 43,
+        "truePositive": 21,
+        "falsePositive": 1,
+        "falseNegative": 22,
+        "precisionAmongAnchoredPredictions": 0.9545454545454546,
+        "recall": 0.4883720930232558
+      },
+      "unclear": {
+        "expected": 20,
+        "truePositive": 19,
+        "falsePositive": 22,
+        "falseNegative": 1,
+        "precisionAmongAnchoredPredictions": 0.4634146341463415,
+        "recall": 0.95
+      }
+    },
+    "unsafeConfirmationAnchors": 1,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 0,
+      "unclear": 12
+    }
+  },
+  "medianInferenceMs": 1918.0,
+  "scorerCalibration": 3,
+  "acceptanceAdmitted": false,
+  "limits": "Partial targeted anchors, full containment exact evidence scoring; unanchored records unadjudicated, so precision applies only to covered labeled anchors. Separate LLM authorship is not independent human adjudication.",
+  "scope": "Frozen multi-party discussion development stress test; not independent acceptance",
+  "automatedTests": 355,
+  "runtimeModified": false,
+  "verifiedBrowserExports": 8,
+  "verifiedExactSpans": 8,
+  "sourceCharacters": 14548,
+  "authorModel": "qwen2.5:3b-instruct",
+  "authorModelDigest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "runtimeModel": "qwen3.5:0.8b",
+  "runtimeModelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "pairedDiagnostic": {
+    "pairs": 4,
+    "privacyWithoutPrefix": "confirmed Features",
+    "privacyWithPrefix": "unclear Unclassified statement",
+    "deliverableWithoutPrefix": "confirmed Deliverable",
+    "deliverableWithPrefix": "confirmed Features",
+    "recordingDuty": "confirmed both variants",
+    "unresolvedProposal": "unclear both variants"
+  },
+  "releaseGate": "failed; no deployment or ScopeGuard unlock",
+  "limitations": [
+    "Selected decision spans only; remaining records were not adjudicated.",
+    "Separate model authorship is not independent human review.",
+    "Anchor containment measures agreement with selected reference decisions, not complete semantic or field accuracy.",
+    "Discussion authors and labels were frozen before runtime inference; a repeated location anchor was resolved by its specific source position before freezing.",
+    "Paired diagnostic isolates speaker prefixes in two examples but does not establish a universal root cause."
+  ]
+}
