@@ -1,0 +1,107 @@
+{
+  "scope": "Development-only LLM-reviewed evaluation; not independent semantic acceptance",
+  "baseCommit": "fc3914282211b8aa960e415630325339f0436c59",
+  "runtimeCandidateTree": "d0343bab658438b39b1d05e5493923d2ff14e58b",
+  "runtimeHashes": {
+    "engine.js": "00fd40ca487dd00a3523225540a7680d640725ef5443ac49ba8e5209bcf59d80",
+    "modules/briefcompiler.js": "5a7e1a9bb461cdf130887e52f9f0b5380e483dbfcbbc62774c7542792528c2b8",
+    "modules/qwen-clause.cjs": "4bc503e9717e12592ec6babccf0425a264c594bd4bd9ea4f5fd67421037fbb07",
+    "app.js": "117b7e27cdfdcbda070480f6e6a1c3660082ad9a7ec17eac271f2ae9600c01a6",
+    "server.js": "33642abc58fbd6747b8c4056e4b36e83bbba370032527f4edef5ec17d22f0f26"
+  },
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "automatedTests": 324,
+  "addedRegressionTests": 12,
+  "knownFieldChecks": 4,
+  "liveReplay": {
+    "evidence_records": 730,
+    "before_confirmed": 408,
+    "after_confirmed": 401,
+    "before_unclear": 321,
+    "after_unclear": 329,
+    "before_missing": 665,
+    "after_missing": 665,
+    "before_checklist": 398,
+    "after_checklist": 391,
+    "success": 102,
+    "changed_cases": 4,
+    "cases_flagged_before": 8,
+    "cases_flagged_after": 8,
+    "before_zero_confirmed": 7,
+    "after_zero_confirmed": 7
+  },
+  "latency": {
+    "previous_p50": 516.5,
+    "new_p50": 576.0,
+    "previous_p95": 1657,
+    "new_p95": 1636
+  },
+  "browserFunctionalCases": 34,
+  "establishedWorkflowPasses": 10,
+  "screenshots": 39,
+  "exports": 5,
+  "firstUse": {
+    "cases": 20,
+    "fullyMatchedCases": 13,
+    "forbiddenOverlapPairs": 3,
+    "metrics": {
+      "meaning": {
+        "referenceMatched": 84,
+        "predictionMatched": 81,
+        "referenceTotal": 87,
+        "predictionTotal": 84,
+        "precision": 0.9642857142857143,
+        "recall": 0.9655172413793104
+      },
+      "fieldAware": {
+        "referenceMatched": 82,
+        "predictionMatched": 80,
+        "referenceTotal": 87,
+        "predictionTotal": 84,
+        "precision": 0.9523809523809523,
+        "recall": 0.9425287356321839
+      },
+      "exact": {
+        "referenceMatched": 10,
+        "predictionMatched": 10,
+        "referenceTotal": 87,
+        "predictionTotal": 84,
+        "precision": 0.11904761904761904,
+        "recall": 0.11494252873563218
+      }
+    },
+    "packetSha256": "19f81896540a4a22930fec473d30dc4560d5d72bbd3042e139baabb83663e982",
+    "resultsSha256": "d27553caca7c1366ae016e56e3dc4c78c71a7b68e81ee15eb2905501da658879",
+    "reviewSha256": "5810bb092a30d9ebf9a7f6bc21a87a00c6544d2f3a3849bec01e7ba447cfa8ac",
+    "runtimeTunedAfterFirstUse": false
+  },
+  "priorFrozenReference": {
+    "cases": 11,
+    "unchanged": true,
+    "metrics": {
+      "confirmed": {
+        "tp": 43,
+        "fp": 39,
+        "fn": 34,
+        "precision": 0.524390243902439,
+        "recall": 0.5584415584415584
+      },
+      "unclear": {
+        "tp": 5,
+        "fp": 23,
+        "fn": 9,
+        "precision": 0.17857142857142858,
+        "recall": 0.35714285714285715
+      }
+    },
+    "forbiddenOverlaps": 0
+  },
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "First-use cases and atomic reference labels were authored by ChatGPT; the same LLM reviewed equivalence. This is not independent human gold, exhaustive customer input, or a blind evaluator.",
+    "Meaning metrics count matched prediction records and reference units separately for grouped equivalence. Confirmed records only; no unclear-record semantic accuracy measured. Exact matching penalizes punctuation and grouping differences in these references.",
+    "Missed acceptance criteria: museum audio, rehearsal recordings and choir catalogue. Existing activity wrongly confirmed in archival film and radio archive. Conditional recipe sharing confirmed. Clinic audience combined into deliverable.",
+    "Explicit work arrangements are retained as review items because current schema lacks an appropriate work-arrangement field; procurement role counts and administration need fuller representation.",
+    "Bounded English heuristics remain; eight previously flagged real notices persist. No release gate or deployment."
+  ]
+}
