@@ -41,3 +41,28 @@ Candidate coverage is not candidate precision. Exact references and constrained 
 ### Main consolidation verification
 - Fresh Windows Node suite: 894/894 passed. Actual Edge/Node/Ollama browser replays: semantic dependencies 8/8, scheduler 9/9, static preview 9/9, historical ScopeGuard 5/5 (eight analyses), lifecycle 10/10 including real unavailable-model recovery. Zero page errors reported in passing browser runs. Existing frozen fixtures were replayed without expectation changes. These are development regressions, not independent acceptance.
 - Review limitations: the bounded classifier selects almost exclusively the first option, and a union of baseline plus model results is not safe conflict arbitration. The deterministic graph remains bounded; multiple unresolved references, rendering/validation of auxiliary evidence, and worst-case recomputation cost need additional audit. No claim of general semantic correctness or production readiness. No automated approval, no deployment.
+## Directional evidence and order-reversal experiment (2026-12-06)
+
+Status: research only; reject model promotion. New nine-case, 14-group synthetic development packet frozen before implementation. No independent human adjudication. The mixed AND/OR example is intentionally outside the simple-group target. Source packet: fixtures/directional-synthetic.json, SHA256 5D371DE1CB2EFA15EEB8CADFB5029E3EA1A352AC3294E087DC3F4027FEC2AFBD.
+
+Reproduce:
+node verification/model-dependencies/run-directional.cjs qwen3.5:0.8b 5d371de1cb2efa15eeb8cadfb5029e3ea1a352ac3294e087dc3f4027fec2afbd local-data/verification/directional-dependency/NEW_OUTPUT_DIR
+
+The first execution stopped at the hash check because the command contained a transposed hash character; the input bytes remained unchanged and the corrected command completed. Model digest: de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c. Local result SHA256: 6211C587D37B3B87CB26D6CE1E9235D626EC664E9D4A5A0E986AD080945C307B.
+
+| Method | TP | FP | FN | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Existing extractor | 0 | 0 | 14 | undefined | 0% | 0% |
+| First candidate | 8 | 5 | 6 | 61.54% | 57.14% | 59.26% |
+| All candidates (coverage diagnostic only) | 13 | 16 | 1 | 44.83% | 92.86% | 60.47% |
+| Directional rules | 12 | 0 | 2 | 100% | 85.71% | 92.31% |
+| Qwen original order | 7 | 6 | 7 | 53.85% | 50% | 51.85% |
+| Qwen reversed order | 6 | 7 | 8 | 46.15% | 42.86% | 44.44% |
+| Qwen agreement | 2 | 2 | 12 | 50% | 14.29% | 22.22% |
+| Directional rules + consensus | 12 | 0 | 2 | 100% | 85.71% | 92.31% |
+
+Per-case directional correct/reference: music-school 2/2; river-watch 3/3; seedling-swap 1/1; astronomy-club 1/2; community-bakery 2/2; textile-workshop 0/0 (no proposals); bird-rescue 1/1; heritage-map 1/2; makerspace 1/1. No candidate for contingent-on phrasing; held-up-until candidate lacked deterministic direction and the two model selections disagreed. All candidate evidence offsets validated against source; grounded hybrid score matched group score. No brief mutations; ScopeGuard advisory lock remained intact in actual assess calls.
+
+16 actual inference calls, zero errors. 13 comparable groups, nine disagreements (69.23%), two correct agreements, two incorrect agreements that conflicted with rules. Median paired-call time 873 ms; P95 11068 ms across eight model-using conversations. Two-pass reversal with relabelled positions detects observed order disagreement, not all possible permutations or intrinsic invariance. Rules override contradictory model choices; unresolved same-direction consensus remains review-only. No incremental model gain. Do not promote either experimental method based on this small synthetic benchmark. Candidate coverage, correct grouping, mixed conditions, denial/contradiction semantics and independent human labels remain limitations. No training or tuning on this measured holdout.
+
+Fresh Windows tests: initial 894/894; new behavioral red 1/8, green 8/8; total 902/902; actual Edge static 9/9; historical ScopeGuard browser 5/5 (eight successful analyses), zero page errors. No application runtime file changed or experimental module imported by it. Manual standards/spec review only (no independent subagent review available). The experimental adapter duplicates some earlier model request mechanics, and deterministic cue coverage is bounded; neither is release-ready.
