@@ -47,9 +47,11 @@ const qualification=/^(?:the\s+)?(?:suppliers?|bidders?|tenderers?|proponents?|c
 // Bounded narrative cues for organizational context, not supplier obligations.
 const organizationalBackground=/^(?:[^.!?]{1,120}\s+is\s+modernizing\s+and\s+standardizing\s+its\b|one of the ways (?:it|they) (?:is|are) doing this is by\b|[^.!?]{1,140}\s+program is leading this modernization\b|in collaboration with [^.!?]{1,280}\s+program is striving to ensure\b|exercises are essential for ensuring\b)/i;
 // Keep conditional staffing, administrative selection, and current-state narrative out of product confirmations.
-const contingentWork=/^\s*should\s+(?:the\s+)?(?:need|requirement|circumstances?|scope|funding|employment conditions?)\b[^.!?]*\b(?:change|arise|become|require)\b|\b(?:on\s+(?:an?\s+)?['\u2018\u2019"]?as[- ]needed['\u2018\u2019"]?\s+basis|as\s+identified\s+in\s+each\s+task authorization)\b/i;
-const bidContext=/\b(?:in no circumstance will such an invitation|this requirement is open only to|this procurement is not subject to|(?:this|the) contract does not include a security requirement|the basis of selection shall be|bidders are to refer to (?:the )?request for proposal|intention to award a single contract|number of contracts to be awarded|(?:applicable )?trade agreements\s*:(?=\s|[A-Za-z])|there will be no set-aside\b)/i;
-const currentActivity=/^(?:the\s+organization\s+is\s+in\s+the\s+phase\s+of|[^.!?]{1,150}\s+is\s+an\s+evolving\s+and\s+comprehensive subject\b[^.!?]*\bprerequisite knowledge|their role requires them to have\b|the training requirement of [^.!?]{1,100}\s+is highly specialised\b)/i;
+const contingentWork=/^\s*should\s+(?:the\s+)?(?:needs?|staffing needs?|requirements?|circumstances?|scope|funding|employment conditions?)\b[^.!?]*\b(?:change|arise|become|require)\b|\b(?:on\s+(?:an?\s+)?['\u2018\u2019"]?as[- ]needed['\u2018\u2019"]?\s+basis|as\s+identified\s+in\s+each\s+task authorization)\b/i;
+// A future scope addition requiring a separate approval is not a granted user permission.
+const conditionalScopeChange=/\bmay\s+be\s+(?:added|included|introduced|implemented|enabled|offered|extended|expanded)\b[^.!?]{0,200}\bif\s+(?:(?:separately|later|subsequently|explicitly)\s+)?approved\b/i;
+const bidContext=/\b(?:in no circumstance will such an invitation|this requirement is open only to|this procurement is not subject to|(?:this|the) contract does not include a security requirement|the basis of selection shall be|bidders are to refer to (?:the )?request for proposal|intention to award a single contract|number of contracts to be awarded|(?:applicable )?trade agreements\s*:(?=\s|[A-Za-z])|there will be no set-aside\b|bidders\s+must\s+submit\s+a\s+bid\b|specialized resources required by[^.!?]*\bare as follows\b|qualificationany interested bidder\b)/i;
+const currentActivity=/^(?:the\s+organization\s+is\s+in\s+the\s+phase\s+of|this\s+[A-Z]{2,10}\s+is\s+a\s+system\b[^.!?]{0,240}\b(?:already\s+)?implemented\s+(?:in|on)\b|within\s+the\s+[^.!?]{1,100}\b(?:branch|division|department)\b[^.!?]{1,160}\b(?:directorate|division|department)\b[^.!?]{0,100}\bprovides\b|(?:the\s+)?[^.!?]{1,70}\s+currently\s+provides\b|(?:the\s+)?(?:[\w-]+\s+){0,5}(?:association|cooperative|library|museum|studio|society|organization|organisation|institution|centre|center)\s+provides\s+(?:[\w-]+\s+){0,5}(?:classes|workshops|demonstrations|advice|tours)\b|[^.!?]{1,150}\s+is\s+an\s+evolving\s+and\s+comprehensive subject\b[^.!?]*\bprerequisite knowledge|their role requires them to have\b|the training requirement of [^.!?]{1,100}\s+is highly specialised\b)/i;
 const incumbentDescription=/^(?:[^.!?]{1,65}['\u2019]s\s+current\s+[^.!?]{1,60}\s+is\b|[^.!?]{1,100}\s+is\s+referred to throughout the organization\b|[^.!?]{1,100}\s+is\s+currently accessed\b|many of our users expect functionality similar to\b)/i;
 const alternativeBid=/\b(?:proponents?|bidders?|tenderers?)\s+may\s+submit\s+(?:a\s+)?proposal\s+for\b[^.!?]*\bor\b/i;
 const objectiveItem=/^(?:To\s+(?:provide|maintain|track|enable|support|ensure|deliver|allow|improve|have a solution that enables|understand\b[^.!?]*\btrack)\b|We\s+want\s+(?:our|the)\s+[^.!?]{1,100}\s+to be\s+(?:easily\s+)?(?:searched|found|accessed|retrieved|managed|tracked)\b)/i;
@@ -64,7 +66,18 @@ function definiteProduct(t){
  if(!/\b(?:system|portal|platform|application|website|software|solution|app)\b/i.test(m[2]))return null;
  return {text:t.slice(m[1].length),start:m[1].length};
 }
-function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||bidContext.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||uncertain.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
+const onDemandObjective=/^(?:the\s+)?(?:objective|purpose|goal)\s+of\s+(?:this|the)\s+procurement\s+is\s+to\s+(?:establish|create|set up)\s+an?\s+on[- ]demand\s+vehicle\b/i;
+function isProcurementObjective(t){return procurementObjective.test(t)||onDemandObjective.test(t);}
+const explicitDuty=/^the\s+(?:[\w-]+(?:['\u2019]s)?\s+){1,5}(?:will\s+(?:also\s+)?be\s+required\s+to|is\s+required\s+to|are\s+required\s+to)\s+(?:assist|support|review|inspect|document|maintain|configure|install|deliver|provide|record|have\s+expert\s+knowledge)\s+[\p{L}\p{N}]/iu;
+const directContractorDuty=/^the\s+(?:contractor|supplier|provider)\s+(?:must|shall)\s+(?:configure|inspect|maintain|install|document|review)\s+[\p{L}\p{N}]/iu;
+const dutyRisk=/\b(?:if|unless|subject to|pending|whether|or|not|never|no|without|example|hypothetical|proposed|tentative|withdrawn|cancelled|considering)\b/i;
+// A role explicitly requested under a framework is a service deliverable; individual tasks are still contingent.
+function roleRequest(t){
+ const m=t.match(/^((?:[A-Z]{2,10}|[Tt]he\s+[A-Za-z][A-Za-z -]{1,65})\s+requires\s+the\s+services\s+of\s+(?:a|an)\s+[\p{L}][\p{L}\p{N} /-]{2,90})\s+(to\s+[^.!?]{1,600}?,?\s+as identified in each Task Authorization\s*(?:\(TA\))?[.!]?)$/u);
+ if(!m||dutyRisk.test(m[1])||injection.test(t)||/\b(?:may|might|could|maybe|optional|if|unless|subject to|pending|not|never|example|hypothetical)\b/i.test(t))return null;
+ return {role:m[1],tail:m[2],tailStart:t.indexOf(m[2],m[1].length)};
+}
+function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||bidContext.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||uncertain.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
 // Source-preserving segmentation. Keep qualifiers and subordinate conditions attached.
 function clauses(source){
  if(typeof source!=='string'||!source.trim()||source.length>12000)throw Error('Invalid source');
@@ -83,6 +96,9 @@ function clauses(source){
   const t=s.trim(),offset=start+s.indexOf(t);if(!t)return;
   const hard=guard(t);if(hard==='Ignore'){emit(t,offset,'Ignore');return;}
   if(inherited==='Unclear'){emit(t,offset,'Unclear',context);return;}
+  const role=roleRequest(t);
+  if(role){emit(role.role,offset,'Deliverable',t);emit(role.tail,offset+role.tailStart,'Unclear',t);return;}
+  if(!hard&&(explicitDuty.test(t)||directContractorDuty.test(t))&&!dutyRisk.test(t)&&!qualifier.test(t)){emit(t,offset,'Features',context);return;}
   const named=!hard&&definiteProduct(t);
   if(named){emit(named.text,offset+named.start,'Deliverable',t);return;}
   const requested=procurementProductParts(t);
@@ -96,7 +112,7 @@ function clauses(source){
    // Keep the complete bullet and use existing guards and field resolution.
    emit(t,offset,resolve(t,'Features'),context);return;
   }
-  if(!hard&&procurementObjective.test(norm(t))){emit(t,offset,'Objective',context);return;}
+  if(!hard&&isProcurementObjective(norm(t))){emit(t,offset,'Objective',context);return;}
   if(!hard&&approvedDeliverableField(t)){emit(t,offset,approvedDeliverableField(t),context);return;}
   if(!hard&&acceptanceCue.test(norm(t))){emit(t,offset,acceptanceField(norm(t)),context);return;}
   // Do not sever uncertainty, alternatives, exclusions or dependent conditions.
@@ -167,6 +183,9 @@ function clauses(source){
     continue;
    }
    objectiveContext=null;
+   if(!bullet&&requiredListHeader.test(fragment)&&!guard(fragment)?.includes('Unclear')&&!injection.test(fragment)){
+    listContext=fragment;listMode='Required';emit(m[0],offset,'Ignore');continue;
+   }
    if(conditionalListHeader.test(fragment)&&!injection.test(fragment)){
     listContext=fragment;listMode='Unclear';emit(m[0],offset,'Ignore');continue;
    }
@@ -177,7 +196,7 @@ function clauses(source){
  if(!out.length||out.length>80)throw Error('Unsupported clause count');return out;
 }
 function explicit(text){const t=norm(text);if(acceptanceCue.test(t))return acceptanceField(t);if(/\b(?:deadline|deliver(?:y)? (?:by|date)|due by|completion date)\b/i.test(t)&&/\b(?:\d{4}-\d{2}-\d{2}|\d+\s+(?:days?|weeks?|months?))\b/i.test(t))return 'Deadline';if(/\b(?:budget|cost|approved|maximum|spend|ceiling)\b/i.test(t)&&/(?:\u20b9|\$|\b(?:INR|USD|EUR)\s*)\s*\d/i.test(t))return 'Budget';if(/\b(?:will (?:supply|provide)|supplies|provides)\b/i.test(t))return 'Content ownership';if(/\b(?:publish to|deploy to|host(?:ed)? on|hosting provider|maintenance plan)\b/i.test(t))return 'Deployment and maintenance';return null;}
-function resolve(text,label){const t=norm(text);const blocked=guard(t);if(blocked)return blocked;if(procurementObjective.test(t))return 'Objective';const approval=approvedDeliverableField(t);if(approval)return approval;const fixed=explicit(t);if(fixed)return fixed;if(/^(?:please\s+)?(?:build|create|make|develop|design|prepare|need|we need|we require|the requested deliverable is|the contract is for|the project is|our (?:goal|objective) is|the (?:goal|objective|intended outcome) is|a (?:small |simple |basic |lightweight )?(?:tool|workspace|roster|register|platform|system|dashboard|website|form|app|directory|portal|tracker|catalogue|journal|ledger|calendar)\b)\b/i.test(t)&&label!=='Ignore')return 'Deliverable';if(/\b(?:we|our team|the client) (?:want|wants|are asking for|is asking for|are looking for|is looking for)\b/i.test(t)&&label!=='Ignore')return 'Deliverable';if(/^(?:the\s+\w+\s+wants\s+(?:a|an)\b)/i.test(t)&&label!=='Ignore')return 'Deliverable';if(/^(?:we explicitly require|(?:users|students|staff|visitors|members|operators|parents|administrators|technicians|customers) (?:can|must|need to)\b)/i.test(t)&&label!=='Ignore')return 'Features';if(/^(?:actual approved behavior:\s*)?(?:record|track|save|show|support|filter|export|implement|retain|restrict|print|send|allow)\b/i.test(t)&&label!=='Ignore')return 'Features';if(label==='Acceptance criteria'&&/^(?:the\s+)?(?:system|application|app|portal|platform|software|service|supplier|contractor)\s+(?:must|shall|is required to)\s+(?:export|import|record|store|provide|display|generate|validate|send|support|allow|retain|restrict|show|track|save|filter|create|deliver)\b/i.test(t))return 'Features';return label==='Acceptance criteria'?acceptanceField(t):label;}
+function resolve(text,label){const t=norm(text);const blocked=guard(t);if(blocked)return blocked;if(isProcurementObjective(t))return 'Objective';const approval=approvedDeliverableField(t);if(approval)return approval;const fixed=explicit(t);if(fixed)return fixed;if(/^(?:please\s+)?(?:build|create|make|develop|design|prepare|need|we need|we require|the requested deliverable is|the contract is for|the project is|our (?:goal|objective) is|the (?:goal|objective|intended outcome) is|a (?:small |simple |basic |lightweight )?(?:tool|workspace|roster|register|platform|system|dashboard|website|form|app|directory|portal|tracker|catalogue|journal|ledger|calendar)\b)\b/i.test(t)&&label!=='Ignore')return 'Deliverable';if(/\b(?:we|our team|the client) (?:want|wants|are asking for|is asking for|are looking for|is looking for)\b/i.test(t)&&label!=='Ignore')return 'Deliverable';if(/^(?:the\s+\w+\s+wants\s+(?:a|an)\b)/i.test(t)&&label!=='Ignore')return 'Deliverable';if(/^(?:we explicitly require|(?:users|students|staff|visitors|members|operators|parents|administrators|technicians|customers) (?:can|must|need to)\b)/i.test(t)&&label!=='Ignore')return 'Features';if(/^(?:actual approved behavior:\s*)?(?:record|track|save|show|support|filter|export|implement|retain|restrict|print|send|allow)\b/i.test(t)&&label!=='Ignore')return 'Features';if(label==='Acceptance criteria'&&/^(?:the\s+)?(?:system|application|app|portal|platform|software|service|supplier|contractor)\s+(?:must|shall|is required to)\s+(?:export|import|record|store|provide|display|generate|validate|send|support|allow|retain|restrict|show|track|save|filter|create|deliver)\b/i.test(t))return 'Features';return label==='Acceptance criteria'?acceptanceField(t):label;}
 // Resolve only the records named by an adverse decision; ambiguous references fail closed.
 function reconcile(source,records){
  const revoke=/\b(?:correction|revok(?:e|ed)|withdrawn|cancelled|canceled|no longer approved|not approved|hasn't (?:been )?approved|has not (?:been )?approved|not signed off|has not been signed off|hasn't been signed off|will confirm a new|not been agreed|hasn't been agreed|no longer required|no longer needed|dropped(?=\s*(?:[.!?;]|$)|\s+from scope\b)|retracted|out of scope|excluded)\b/i;

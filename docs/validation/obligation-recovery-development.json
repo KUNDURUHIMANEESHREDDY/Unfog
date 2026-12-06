@@ -1,0 +1,112 @@
+{
+  "scope": "Verified development revision; not independent semantic acceptance",
+  "baseCommit": "d543debf42f31668085ffe1b67f87a8d61783766",
+  "candidateTree": "06e34dad978277f0ffef9b1826781ef6190dbb78",
+  "runtimeHashes": {
+    "engine.js": "00fd40ca487dd00a3523225540a7680d640725ef5443ac49ba8e5209bcf59d80",
+    "modules/briefcompiler.js": "5a7e1a9bb461cdf130887e52f9f0b5380e483dbfcbbc62774c7542792528c2b8",
+    "modules/qwen-clause.cjs": "4924bd9a231413bda37b7b70e965da985e90f7c0e5b116872e48a4042f15f6e5",
+    "app.js": "117b7e27cdfdcbda070480f6e6a1c3660082ad9a7ec17eac271f2ae9600c01a6",
+    "server.js": "33642abc58fbd6747b8c4056e4b36e83bbba370032527f4edef5ec17d22f0f26"
+  },
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "automatedTests": 312,
+  "addedRegressionTests": 13,
+  "liveReplay": {
+    "evidence_records": 729,
+    "before_confirmed": 402,
+    "after_confirmed": 408,
+    "before_unclear": 314,
+    "after_unclear": 321,
+    "before_missing": 665,
+    "after_missing": 665,
+    "before_checklist": 392,
+    "after_checklist": 398,
+    "success": 102,
+    "changed_cases": 11,
+    "cases_flagged_before": 8,
+    "cases_flagged_after": 8,
+    "before_zero_confirmed": 7,
+    "after_zero_confirmed": 7
+  },
+  "latency": {
+    "previous_p50": 633.5,
+    "new_p50": 516.5,
+    "previous_p95": 2099,
+    "new_p95": 1657
+  },
+  "priorInterruptedReplayCheckpointCount": 61,
+  "knownRealNoticeChecks": 5,
+  "originalChallenge": {
+    "cases": 8,
+    "baselinePassed": 1,
+    "firstCandidatePassed": 5,
+    "finalPassed": 8,
+    "requiredRecovered": 28,
+    "forbiddenChecks": 14,
+    "violations": 0,
+    "packetSha256": "9dc280df78f736943c190005e7a3767ee1d17990dcb97d5d36b6a94a94b2394a"
+  },
+  "secondChallenge": {
+    "cases": 6,
+    "firstUsePassed": 5,
+    "retestPassed": 6,
+    "requiredRecovered": 23,
+    "forbiddenChecks": 13,
+    "firstUseViolations": 1,
+    "retestViolations": 0,
+    "packetSha256": "42b6b42e324d6384c029b6f3bbca3050fd839c2f2fd65a5379f9e794a43d0086"
+  },
+  "browserWorkflows": 29,
+  "establishedWorkflowPasses": 10,
+  "screenshots": 34,
+  "exports": 5,
+  "referenceComparison": {
+    "scope": "Frozen previously reviewed development references; exact field/status/span agreement, not independent semantic accuracy",
+    "cases": 11,
+    "referenceSha256": "d9fccf0ad390581502a41f0204ec4c9ce83119ecfd8411a154a5c5389775bb55",
+    "before": {
+      "confirmed": {
+        "tp": 43,
+        "fp": 39,
+        "fn": 34,
+        "precision": 0.524390243902439,
+        "recall": 0.5584415584415584
+      },
+      "unclear": {
+        "tp": 5,
+        "fp": 23,
+        "fn": 9,
+        "precision": 0.17857142857142858,
+        "recall": 0.35714285714285715
+      }
+    },
+    "after": {
+      "confirmed": {
+        "tp": 43,
+        "fp": 39,
+        "fn": 34,
+        "precision": 0.524390243902439,
+        "recall": 0.5584415584415584
+      },
+      "unclear": {
+        "tp": 5,
+        "fp": 23,
+        "fn": 9,
+        "precision": 0.17857142857142858,
+        "recall": 0.35714285714285715
+      }
+    },
+    "forbiddenBefore": 0,
+    "forbiddenAfter": 0,
+    "acceptanceAdmitted": false
+  },
+  "independentAcceptance": false,
+  "limitations": [
+    "Fresh challenge sets are AI-authored and predicate-scored, not exhaustive independent customer labels. Second-set retest was tuned after first-use failure.",
+    "Frozen eleven-case exact-match agreement remains below the 95% acceptance target.",
+    "Eight heuristic-flagged notices remain; flags are not semantic gold.",
+    "CA-R033 still includes some inherited incumbent integration descriptions and task-based work context; CA-R034 work-location and device arrangements may be misclassified as features. Procurement metadata boundaries in CA-R037 and CA-R046 remain imperfect.",
+    "No deployment or production certification."
+  ]
+}
