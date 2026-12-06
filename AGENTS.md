@@ -264,3 +264,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Bounded contradiction matching (2026-12-06)
 - Integrated with concurrent directional dependency commit 4c46ea4: 916/916 automated tests and six repeated Edge workflows (16/18 historical, 18/18 repeated fresh packet, zero forbidden confirmations). Verified development fix only; reviewer and independent acceptance gates remain closed.
+
+### Dependency-expression evaluation research (2026-12-06)
+- Isolated three-state expression evaluator with bounded implication, overlap and qualifier review; hypothetical facts cannot satisfy approval leaves. Final 19/19 targeted tests, 54 truth-table checks, four-stage engine/ScopeGuard source revision, 33 unchanged frozen conversations with no fact-free condition satisfaction and all 4 known conflicts preserved; full suite 952/952. No scheduler integration. Independent-review-handoff.md supplies blank collection/annotation instructions; no independent submissions or acceptance obtained. Keep scope/approval gates locked and prioritize permission-cleared human collection before further research expansion.

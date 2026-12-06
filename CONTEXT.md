@@ -40,3 +40,7 @@
 
 - **Dependency expression:** An explicitly grouped conjunction or alternative of prerequisite conditions; each leaf carries its own required, included or approved condition.
 - **Contradictory dependency claim:** Positive and negative statements that assert and deny the same prerequisite relationship; both require review rather than automatic activation.
+
+- **Entailed denial:** A negative prerequisite claim whose denied expression follows from the combined positive prerequisite assertions. Both claims require review.
+- **Overlapping denial:** A negative claim shares a prerequisite with positive assertions without necessarily contradicting the entire expression; preserve the uncertainty for review.
+- **Hypothetical condition satisfaction:** A condition evaluated against supplied hypothetical facts, distinct from a real eligibility decision or authenticated approval.
