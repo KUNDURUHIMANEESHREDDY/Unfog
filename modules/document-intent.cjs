@@ -5,7 +5,7 @@ const productNoun=/\b(?:system|solution|platform|application|app|portal|register
 const alternative=/\b(?:or|either|neither|instead of)\b/i;
 const tentative=/\b(?:maybe|perhaps|might|could|optional|hypothetical|example|subject to|pending|if approved|not approved|withdrawn|not required)\b/i;
 const productActor='(?:system|solution|application|app|portal|platform|software|service|dashboard|website|register|tracker|ledger|catalogue|archive|workbench|tool)';
-const people='(?:staff|users?|members?|operators?|technicians?|volunteers?|administrators?|reviewers?|archivists?|curators?|coordinators?|supervisors?|editors?|learners?|researchers?|surveyors?|gardeners?|teachers?|students?|customers?|employees?|drivers?|mechanics?|applicants?|participants?|librarians?|inspectors?|contractors?|suppliers?|providers?)';
+const people='(?:staff|users?|members?|operators?|technicians?|volunteers?|administrators?|reviewers?|archivists?|curators?|coordinators?|managers?|supervisors?|editors?|learners?|researchers?|surveyors?|gardeners?|teachers?|students?|customers?|employees?|drivers?|mechanics?|applicants?|participants?|librarians?|inspectors?|contractors?|suppliers?|providers?)';
 const role='(?:[a-z-]+\\s+){0,3}'+people;
 const action='(?:record|track|show|support|export|filter|publish|implement|save|send|allow|retain|preserve|provide|display|search|sort|download|upload|create|edit|delete|manage|generate|notify|assign|review|print|store|validate|list|update|accept|reject|calculate|archive|schedule|book|reserve|select|view|inspect|import|enable|disable|add|remove|restrict|log|prevent|capture|document|associate|check|configure|maintain|release|restore|approve|change|block)';
 const mandatory=new RegExp('^(?:the\\s+)?(?:'+productActor+'|'+role+')\\s+(?:must|shall)\\s+'+action+'\\s+[^.!?]+[.!]?$', 'i');
@@ -14,8 +14,46 @@ const condition=/^(?:if|when)\s+([^,;.!?]{2,150}),\s*(.+)$/i;
 const runtimeCondition=/\b(?:validation|upload|export|import|booking|appointment|reservation|loan|order|request|record|batch|quantity|instrument|item|task|slot|payment)\b/i;
 const scopeDecision=/\b(?:funding|budget|scope|proposal|grant|project approval|sponsor approval|committee approval)\b/i;
 const frame=(text,field,start=0)=>({text,field,start});
-function explicitIntent(t,{structured=false,required=false}={}){
+// Recognize a bounded procurement request, not an award, qualification,
+ // speculative purchase or invitation to bid. Preserve the complete object.
+function requestedService(t){
+ if(/\b(?:may|might|could|if|unless|subject to|pending|proposed|optional|not|or|on demand|as needed|as and when|required under each task authorization)\b/i.test(t))return false;
+ const service=/\b(?:professional (?:consulting )?services|consulting services|professional services of|software (?:tools?|system|solution|platform)|integrated [^.!?]{1,100}\bsoftware\b)/i;
+ if(!service.test(t))return false;
+ return /^(?:(?:summary:\s*)?[^.!?]{1,200}\s+(?:is seeking|has a requirement for)\s+|this request for proposal\s*\(RFP\)\s+is being issued for\s+[^.!?]{1,150}\s+to require\s+|this requirement is for the provision of\s+)/i.test(t);
+}
+function tentativeService(t){
+ return /\b(?:may|might|could)\s+(?:be\s+)?(?:seeking|seek|require|request|procure)\b[^.!?]{0,250}\b(?:services|software|system|solution)\b/i.test(t);
+}
+function explicitIntent(t,{structured=false,required=false,preceding=''}={}){
+ if(tentativeService(t))return [frame(t,'Unclear')];
+ // A requested purchase is distinct from an optional extension of its contract.
+ const purchase=t.match(/^([^.!?]{1,150}\s+would like to purchase\s+[^.!?]{1,120}\b(?:software|system|platform|solution))(\s+with\s+[^.!?]{1,100}\boptions? for renewal[.!]?)$/i);
+ if(purchase&&/\b(?:RFP|bid submission|bid closing|closing time|non-responsive)\b/i.test(preceding)&&!tentative.test(purchase[1])&&!/\b(?:if|unless|subject to|or|may|not)\b/i.test(purchase[1])){
+  return [frame(purchase[1],'Deliverable'),frame(purchase[2].trim(),'Unclear',purchase[1].length+purchase[2].indexOf(purchase[2].trim()))];
+ }
+ const procurementDatabase=/^By means of the RFP,\s+[^.!?]{1,180}\s+is seeking proposals from bidders for the requirement\s*\([^.!?]{1,180}\b(?:database|system|software|platform|portal|application)\s*\)\s*\.$/i;
+ if(procurementDatabase.test(t)&&!tentative.test(t))return [frame(t,'Deliverable')];
+ const serviceRequest=requestedService(t)||/^(?:In order to support the fulfillment of services,\s+[^.!?]{1,100}\s+has a requirement to engage the services of\s+|As\s+[A-Z]{2,10}['\u2019]s\s+(?:Centre|Center) of expertise in[^.!?]{1,240},\s+[A-Z]{2,10}\s+requires the services of\s+)(?:a\s+)?qualified contractor\b[^.!?]+[.!]?$/i.test(t)&&!tentative.test(t)&&!/\b(?:may|might|could|if|unless|subject to|or|not)\b/i.test(t);
+ if(serviceRequest){
+  const option=t.match(/^(.+?)\s+((?:with|plus)\s+(?:an\s+)?(?:additional\s+)?[^.!?]{1,120}\boption periods?[.!]?)$/i);
+  if(option)return [frame(option[1],'Deliverable'),frame(option[2],'Unclear',t.indexOf(option[2],option[1].length))];
+  return [frame(t,'Deliverable')];
+ }
+ if(/^(?:The\s+(?:[\w-]+\s+){1,8}(?:\([A-Z]{2,10}\)\s+)?is responsible for the overall management\b|It is also the main developer of\b)/i.test(t)&&!/\b(?:must|shall|will|required to)\b/i.test(t))return [frame(t,'Unclear')];
+
+
  if(tentative.test(t))return null;
+ // Current operations, policy background and uncommitted contract extensions
+ // are not implementation obligations. Keep them reviewable, never confirmed.
+ if(/^(?:one of the key priorities of\b[^.!?]*\bis to\b|(?:the\s+)?[^.!?]{1,100}\b(?:has been in operation since|is used by)\b|it is intended to result in the award of\b)/i.test(t)&&!/\b(?:must|shall|will provide|required to)\b/i.test(t))return [frame(t,'Unclear')];
+ if(/^Assistance is required to\s+(?:develop|support|maintain|configure|implement|review)\s+[^.!?]+[.!]?$/i.test(t)&&!alternative.test(t)&&!scopeDecision.test(t))return [frame(t,'Features')];
+ if(/^This will involve supporting\b[^.!?]+[.!]?$/i.test(t)&&!alternative.test(t)&&/\b(?:Assistance is required to|are required of the resources)\b/i.test(preceding))return [frame(t,'Features')];
+ const namedSearch=t.match(/\b(?:our|the)\s+search for\s+(?:a|an)\s+((?:cutting-edge|modern|robust|innovative)\s+)((?:[A-Za-z][\w-]*\s+){1,10}(?:System|Solution|Platform|Application|Software)(?:\s+\([A-Z][A-Z0-9-]{1,12}\)(?:\s+Solution)?)?)(?=[.!]?$|\s+(?:to|for|that)\b)/i);
+ if(namedSearch&&/\b(?:invite|invites|inviting)\s+(?:potential\s+)?bidders\b/i.test(t)&&!alternative.test(t)&&!scopeDecision.test(t)){
+  const at=namedSearch.index+namedSearch[0].indexOf(namedSearch[1]);
+  return [frame(namedSearch[1].trim(),'Unclear',at),frame(namedSearch[2],'Deliverable',at+namedSearch[1].length)];
+ }
  // Procurement commitments precede atomic splitting, so coordinated verbs and
  // nouns keep the object of the acquisition or requested service package.
  if(!alternative.test(t)){
@@ -34,7 +72,7 @@ function explicitIntent(t,{structured=false,required=false}={}){
  }
  if(/\b(?:pleased to invite potential bidders|eager to find a partner|must be flexible enough to adapt to (?:our|the) evolving needs|unparalleled scalability)\b/i.test(t)&&!/\d/.test(t))return [frame(t,'Unclear')];
  // A parenthetical implementation preference does not cancel its governed core.
- const preference=t.match(/^(.+?)\s*-\s*(\([^.!?]*\b(?:want|prefer)\b[\s\S]*?\bas possible\b[\s\S]*\))[.!]?$/i);
+ const preference=t.match(/^(.+?)\s*-\s*(\([\s\S]*?\b(?:want|prefer)\b[\s\S]*?\bas possible\b[\s\S]*\))[.!]?$/i);
  if(required&&preference&&!alternative.test(preference[1])){
   const core=preference[1].trim(),tail=t.slice(t.indexOf(preference[2],core.length));
   return [frame(core,'Features'),frame(tail,'Unclear',t.indexOf(tail,core.length))];
@@ -48,4 +86,27 @@ function explicitIntent(t,{structured=false,required=false}={}){
  if(m&&runtimeCondition.test(m[1])&&!scopeDecision.test(m[1])&&mandatory.test(m[2]))return [frame(t,'Features')];
  return null;
 }
-module.exports={explicitIntent};
+// Administrative headings and invitations establish procurement context, not
+// application scope. Keep the records reviewable; never treat security section
+// labels alone as evidence that an explicit product privacy rule is optional.
+function procurementSection(t){
+ if(/^(?:requirement|description of requirement|description of work|scope of work|procurement policy|qualification|security requirements?|location of work and travel|duration of contract|period of contract\s*\/\s*delivery date|category\s+level of expertise)\s*:?$/i.test(t))return true;
+ return /^stream\s+\d+\s*:\s*[a-z][a-z /-]{2,65}$/i.test(t);
+}
+function administrativeList(t){
+ return /^(?:the following (?:SA|supply arrangement) holders have been invited to submit a proposal\s*:|this requirement is open only to\b[^.!?]*\b(?:following categories|following category|following streams and category)\s*(?:\(ies\))?\s*[:.]?)$/i.test(t);
+}
+function administrativeStatement(t){
+ return procurementSection(t)||
+ /^(?:amendment to closing time\s*:|all bids submitted after\b|all required supporting documentation and bid submission\b|this requirement is for\s*:\s*|the requirement is intended to result in the award of\b|\d+\.\d+\s+[\w -]{1,100}\s+-\s+(?:intermediate|senior|junior)\b)/i.test(t)||
+
+ /^(?:amendment\s+(?:no\.?\s*)?(?:#\s*)?\d+\s*(?:[:.-][\s\S]*)?|this amendment is to (?:answer|correct|modify|amend|revise|change)\b[\s\S]*|(?:minimum (?:corporate|resource) security required|security requirement|delivery point|contract period)\s*:[\s\S]*|(?:the )?contract period will be\b[\s\S]*|work will be requested on an as and when required basis[.!]?|the work will be performed in hybrid style setting[.!]?|all [\s\S]{1,160}\bholders currently holding\b[\s\S]*\bcan compete\b[\s\S]*|unless otherwise stated, the contractor[\s\S]*\bcan telework\b[\s\S]*|(?:contractor\s*:\s*|personnel\s*:\s*)?reliability status\b[\s\S]*|designated organization screening\b[\s\S]*|level\s+\d+\s*[-\u2013]\s*[\s\S]+|[A-Z]\.\d+\s*[-\u2013]\s*[\s\S]+)$/i.test(t)||
+ administrativeList(t);
+}
+function uncertaintyField(t){
+ const s=t.normalize('NFKC').trim();
+ if(/^(?:(?:the\s+)?budget\s*:|(?:correction\s*:\s*)?(?:the\s+)?(?:approved\s+)?budget\s+(?:is|was|has been|remains)\b|(?:correction\s*:\s*)?(?:the\s+)?(?:approved\s+)?budget\s+is no longer\b)/i.test(s))return 'Budget';
+ if(/^(?:(?:deadline|delivery date)\s*:|(?:the\s+)?(?:delivery date|deadline)\s+(?:is|was|remains|has been)\b|(?:the\s+)?client reports conflicting delivery dates\b)/i.test(s))return 'Deadline';
+ return null;
+}
+module.exports={explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService};

@@ -39,7 +39,7 @@ function createServer({adapter=createAdapter(),port=8000}={}){
     }catch{return json(400,{error:'Invalid ScopeDNA review or comparison'});}
    }
    if(!body||typeof body.source!=='string'||!body.source.trim()||body.source.length>12000)return json(400,{error:'Enter 1–12,000 characters for Qwen mode'});
-   const output=await adapter.extract(body.source);if(output.admission?.failed||output.semantic?.fallback)throw Error('Verification incomplete');return json(200,{mode:'qwen',model:output.model,elapsedMs:output.elapsedMs,proposed:output.proposed,reviewed:output.reviewed,result:{...Unfog.analyze(body.source,output.records),model:output.model}});
+   const output=await adapter.extract(body.source);if(output.admission?.failed||output.semantic?.fallback)throw Error('Verification incomplete');return json(200,{mode:'qwen',model:output.model,elapsedMs:output.elapsedMs,proposed:output.proposed,reviewed:output.reviewed,...(Number.isInteger(output.modelCalls)?{classification:{modelCalls:output.modelCalls,modelClassified:output.modelClassified,deterministicResolved:output.deterministicResolved}}:{}),result:{...Unfog.analyze(body.source,output.records),model:output.model}});
   }catch{return json(503,{error:'Qwen analysis unavailable or invalid; automatic recovery is review-only.'});}finally{busy=false;}
  });
 }

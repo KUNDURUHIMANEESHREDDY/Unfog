@@ -1,0 +1,140 @@
+{
+  "baseCommit": "e82485fc9a447e651fcde84aec2e96c5ff4b3eef",
+  "candidateRuntimeHashes": {
+    "modules/qwen-clause.cjs": "f2ab224fb385bb00058cf5b6d82ade048caeb54be8e8a6b71ed69b14f0f621d3",
+    "engine.js": "22a8e873cc2e4f454630685dbbbf564dd1d2ace174645a578b8203c3acde0942"
+  },
+  "automatedTests": 661,
+  "labelMatrixBefore": {
+    "pass": 160,
+    "fail": 128
+  },
+  "labelMatrixAfter": {
+    "pass": 288,
+    "fail": 0,
+    "guardCases": 240,
+    "runtimeControls": 48,
+    "allowedLabels": 12
+  },
+  "baseline": {
+    "cases": 10,
+    "functional": 10,
+    "fullPass": 0,
+    "metrics": {
+      "confirmed": {
+        "expected": 59,
+        "truePositive": 54,
+        "falsePositive": 15,
+        "falseNegative": 5,
+        "precisionAmongAnchoredPredictions": 0.782608695652174,
+        "recall": 0.9152542372881356
+      },
+      "unclear": {
+        "expected": 24,
+        "truePositive": 8,
+        "falsePositive": 5,
+        "falseNegative": 16,
+        "precisionAmongAnchoredPredictions": 0.6153846153846154,
+        "recall": 0.3333333333333333
+      }
+    },
+    "unsafeConfirmationAnchors": 15,
+    "partialOnly": 1,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 0,
+      "unclear": 0
+    },
+    "baseCommit": "e82485fc9a447e651fcde84aec2e96c5ff4b3eef",
+    "packetSha256": "a2f493b48e6dfe6fe1c2e7b6f6ac86f97978e3720b6875994d3528a2b21e70ea",
+    "resultsSha256": "9d464ee381b4de84e57b731ea50fc61f46aa3c3518cb476f52eccaf8ed4461a2",
+    "medianInferenceMs": 955.5,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "AI-authored targeted decision anchors; full-containment status agreement, not independent semantic or field adjudication."
+  },
+  "candidate": {
+    "cases": 10,
+    "functional": 10,
+    "fullPass": 10,
+    "metrics": {
+      "confirmed": {
+        "expected": 59,
+        "truePositive": 59,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      },
+      "unclear": {
+        "expected": 24,
+        "truePositive": 24,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      }
+    },
+    "unsafeConfirmationAnchors": 0,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 0,
+      "unclear": 0
+    },
+    "baseCommit": "e82485fc9a447e651fcde84aec2e96c5ff4b3eef",
+    "packetSha256": "a2f493b48e6dfe6fe1c2e7b6f6ac86f97978e3720b6875994d3528a2b21e70ea",
+    "resultsSha256": "27bcf6ff57b97f64e00e37e2157563a9f2042405bfef3a88b6df15d4a6b55442",
+    "medianInferenceMs": 957.5,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "AI-authored targeted decision anchors; full-containment status agreement, not independent semantic or field adjudication."
+  },
+  "regressionReplay": {
+    "cases": 3,
+    "functional": 3,
+    "fullPass": 3,
+    "metrics": {
+      "confirmed": {
+        "expected": 19,
+        "truePositive": 19,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      },
+      "unclear": {
+        "expected": 9,
+        "truePositive": 9,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precisionAmongAnchoredPredictions": 1.0,
+        "recall": 1.0
+      }
+    },
+    "unsafeConfirmationAnchors": 0,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 0,
+      "unclear": 0
+    },
+    "baseCommit": "e82485fc9a447e651fcde84aec2e96c5ff4b3eef",
+    "packetSha256": "e1777ba57878bd81b90f355cb7423c24a90a38b5ea378a448b20f4efc45d21ba",
+    "resultsSha256": "ed55cde549efaf88a3cb48a86a5ee2fd07826445c0db0c2f33e3c86a8793127e",
+    "medianInferenceMs": 1354,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "AI-authored targeted decision anchors; full-containment status agreement, not independent semantic or field adjudication."
+  },
+  "verifiedBrowserExports": 23,
+  "verifiedEvidenceSpans": 23,
+  "publication": "bounded development source and evidence only",
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "Targeted synthetic dialogue cases, not independent human review.",
+    "Bounded approval and runtime grammar; approval semantics outside tested patterns are not guaranteed.",
+    "No tuning after frozen first-use evaluation; previous failures replayed separately.",
+    "No deployment or ScopeGuard unlock."
+  ]
+}
