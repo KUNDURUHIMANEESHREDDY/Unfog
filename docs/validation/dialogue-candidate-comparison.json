@@ -1,0 +1,99 @@
+{
+  "baseCommit": "0a921c3b00994ff42380a2aa1cad5a7d18e21bfa",
+  "candidateRuntimeHashes": {
+    "modules/qwen-clause.cjs": "e45bfbd6ec4ee3bf7c3ff2897ac205c24c7efae07fa9826bb8fb262adfa8323a",
+    "engine.js": "22a8e873cc2e4f454630685dbbbf564dd1d2ace174645a578b8203c3acde0942"
+  },
+  "targetedRegressionBefore": 0,
+  "targetedRegressionAfter": 6,
+  "candidateAutomatedTests": 361,
+  "baseline": {
+    "cases": 8,
+    "functional": 8,
+    "fullPass": 1,
+    "metrics": {
+      "confirmed": {
+        "expected": 54,
+        "truePositive": 47,
+        "falsePositive": 11,
+        "falseNegative": 7,
+        "precisionAmongAnchoredPredictions": 0.8103448275862069,
+        "recall": 0.8703703703703703
+      },
+      "unclear": {
+        "expected": 29,
+        "truePositive": 18,
+        "falsePositive": 7,
+        "falseNegative": 11,
+        "precisionAmongAnchoredPredictions": 0.72,
+        "recall": 0.6206896551724138
+      }
+    },
+    "unsafeConfirmationAnchors": 11,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 1,
+      "unclear": 0
+    },
+    "baseCommit": "0a921c3b00994ff42380a2aa1cad5a7d18e21bfa",
+    "packetSha256": "4b2240c28f8f616df2cd003dd0480de589a895e7ca00b6a5dfbf99da76e5b304",
+    "resultsSha256": "8bd153436919deebf341573fafc47d0f2d68b91031112897ef766561d687b200",
+    "medianInferenceMs": 924.5,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "Frozen ChatGPT-authored targeted decision anchors, containment scoring; unanchored records unadjudicated. Not independent acceptance."
+  },
+  "candidate": {
+    "cases": 8,
+    "functional": 8,
+    "fullPass": 6,
+    "metrics": {
+      "confirmed": {
+        "expected": 54,
+        "truePositive": 53,
+        "falsePositive": 1,
+        "falseNegative": 1,
+        "precisionAmongAnchoredPredictions": 0.9814814814814815,
+        "recall": 0.9814814814814815
+      },
+      "unclear": {
+        "expected": 29,
+        "truePositive": 28,
+        "falsePositive": 1,
+        "falseNegative": 1,
+        "precisionAmongAnchoredPredictions": 0.9655172413793104,
+        "recall": 0.9655172413793104
+      }
+    },
+    "unsafeConfirmationAnchors": 1,
+    "partialOnly": 0,
+    "noOverlap": 0,
+    "unanchoredRecords": {
+      "confirmed": 1,
+      "unclear": 0
+    },
+    "baseCommit": "0a921c3b00994ff42380a2aa1cad5a7d18e21bfa",
+    "packetSha256": "4b2240c28f8f616df2cd003dd0480de589a895e7ca00b6a5dfbf99da76e5b304",
+    "resultsSha256": "ab47d90a740e344a8d46414035b5242e7507a191e75041d34d956e60cff53db3",
+    "medianInferenceMs": 845.0,
+    "scorerCalibration": 3,
+    "acceptanceAdmitted": false,
+    "limits": "Frozen ChatGPT-authored targeted decision anchors, containment scoring; unanchored records unadjudicated. Not independent acceptance."
+  },
+  "verifiedBrowserExportsPerRevision": 8,
+  "verifiedEvidenceSpansPerRevision": 8,
+  "remainingFailures": [
+    "Speculative public maps proposal confirmed",
+    "Cancelled course notification dependency downgraded"
+  ],
+  "candidatePromoted": false,
+  "acceptanceAdmitted": false,
+  "limitations": [
+    "Bounded recognized speaker tags; source attribution is not authentication or approval authority.",
+    "Dependency and privacy exceptions are preserved as supported whole statements, not a general graph or exception calculus.",
+    "First-use anchors were frozen before candidate inference; same packet subsequently run on published parent without tuning.",
+    "One unanchored confirmed record on each revision remains unadjudicated.",
+    "No runtime publication, no deployment, no ScopeGuard unlock."
+  ]
+}
