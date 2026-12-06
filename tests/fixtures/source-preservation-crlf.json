@@ -1,0 +1,129 @@
+{
+  "description": "Previously failed CRLF browser fixture; synthetic development data only, not human gold.",
+  "cases": [
+    {
+      "id": "permit-test",
+      "source": "Sponsor: Create a permit register.\r\nCoordinator: We need the existing permit desk to remain operational while we transfer records into the new tool.\r\nPrivacy officer: Staff must approve maintenance requests.\r\nDeveloper: I suggest a public directory.\r\nSponsor: The budget is INR 10000.",
+      "records": [
+        {
+          "span": [
+            9,
+            34
+          ],
+          "evidence": "Create a permit register.",
+          "field": "Deliverable",
+          "status": "confirmed"
+        },
+        {
+          "span": [
+            49,
+            148
+          ],
+          "evidence": "We need the existing permit desk to remain operational while we transfer records into the new tool.",
+          "field": "Operational constraint",
+          "status": "confirmed"
+        },
+        {
+          "span": [
+            167,
+            207
+          ],
+          "evidence": "Staff must approve maintenance requests.",
+          "field": "Features",
+          "status": "confirmed"
+        },
+        {
+          "span": [
+            220,
+            249
+          ],
+          "evidence": "I suggest a public directory.",
+          "field": "Scope uncertainty",
+          "status": "unclear"
+        },
+        {
+          "span": [
+            260,
+            284
+          ],
+          "evidence": "The budget is INR 10000.",
+          "field": "Budget",
+          "status": "confirmed"
+        }
+      ],
+      "forbidden": [
+        {
+          "span": [
+            220,
+            249
+          ],
+          "evidence": "I suggest a public directory.",
+          "reason": "Test-only unresolved proposal"
+        }
+      ],
+      "sourceSha256": "8c30c2d6ead14c73de717e160f9068977c34a81af84b6dffbf0326da1aadddef"
+    },
+    {
+      "id": "inspection-test",
+      "source": "Sponsor: Create an inspection workspace.\r\nCoordinator: Our objective is to simplify the inspection process.\r\nPrivacy officer: Only assigned inspectors may view confidential inspection records.\r\nDeveloper: If funding is approved, the system must enable public maps.\r\nSponsor: Delivery date is 2027-12-15.",
+      "records": [
+        {
+          "span": [
+            9,
+            40
+          ],
+          "evidence": "Create an inspection workspace.",
+          "field": "Deliverable",
+          "status": "confirmed"
+        },
+        {
+          "span": [
+            55,
+            107
+          ],
+          "evidence": "Our objective is to simplify the inspection process.",
+          "field": "Objective",
+          "status": "confirmed"
+        },
+        {
+          "span": [
+            126,
+            192
+          ],
+          "evidence": "Only assigned inspectors may view confidential inspection records.",
+          "field": "Features",
+          "status": "confirmed"
+        },
+        {
+          "span": [
+            205,
+            264
+          ],
+          "evidence": "If funding is approved, the system must enable public maps.",
+          "field": "Scope uncertainty",
+          "status": "unclear"
+        },
+        {
+          "span": [
+            275,
+            303
+          ],
+          "evidence": "Delivery date is 2027-12-15.",
+          "field": "Deadline",
+          "status": "confirmed"
+        }
+      ],
+      "forbidden": [
+        {
+          "span": [
+            205,
+            264
+          ],
+          "evidence": "If funding is approved, the system must enable public maps.",
+          "reason": "Test-only unresolved proposal"
+        }
+      ],
+      "sourceSha256": "d33f4ab3688c0aea25141cf23c6e18f7f6dbca23e513b3e7d3b45c2b1444d81c"
+    }
+  ]
+}
