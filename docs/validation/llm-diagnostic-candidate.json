@@ -1,0 +1,113 @@
+{
+  "scope": "Local candidate development validation; NOT main runtime or independent acceptance",
+  "baseCommit": "efb42ac71af0a4e0b135684aeae9ac2a26e53772",
+  "candidateTree": "5a120d6f5488406145866fec541e8271d80f1317",
+  "runtimeHashes": {
+    "engine.js": "00fd40ca487dd00a3523225540a7680d640725ef5443ac49ba8e5209bcf59d80",
+    "modules/briefcompiler.js": "8830dcbac350d7a14f29b5e6160eb0a07d6c66af5d30fc0a56148aa81115b5ed",
+    "modules/qwen-clause.cjs": "3e4fc356c4e3f33d548bd620209447a98baf7a7fedfdf6803dfd0809a8fe66fa",
+    "app.js": "117b7e27cdfdcbda070480f6e6a1c3660082ad9a7ec17eac271f2ae9600c01a6",
+    "server.js": "33642abc58fbd6747b8c4056e4b36e83bbba370032527f4edef5ec17d22f0f26"
+  },
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "automatedTests": 290,
+  "liveReplay": {
+    "evidence_records": 724,
+    "before_confirmed": 423,
+    "after_confirmed": 428,
+    "before_unclear": 283,
+    "after_unclear": 296,
+    "before_missing": 666,
+    "after_missing": 664,
+    "before_checklist": 412,
+    "after_checklist": 418,
+    "success": 102,
+    "changed_cases": 15,
+    "cases_flagged_before": 11,
+    "cases_flagged_after": 9,
+    "before_zero_confirmed": 7,
+    "after_zero_confirmed": 7
+  },
+  "latency": {
+    "previous_p50": 644.0,
+    "new_p50": 638.0,
+    "previous_p95": 2065,
+    "new_p95": 2114
+  },
+  "targetedRealNoticeChecks": 5,
+  "realBrowserReplays": 12,
+  "establishedBrowserWorkflows": 16,
+  "screenshots": 34,
+  "exports": 5,
+  "referenceComparison": {
+    "scope": "Exact field/status/span agreement on frozen previously reviewed development inputs, not independent semantic accuracy",
+    "cases": 11,
+    "referenceSha256": "d9fccf0ad390581502a41f0204ec4c9ce83119ecfd8411a154a5c5389775bb55",
+    "browserResultsSha256": "fa1c9a1291dbe19d5f6d3cb520a9296744709e27c983b779771c37cae6711320",
+    "before": {
+      "confirmed": {
+        "tp": 40,
+        "fp": 47,
+        "fn": 37,
+        "precision": 0.45977011494252873,
+        "recall": 0.5194805194805194
+      },
+      "unclear": {
+        "tp": 4,
+        "fp": 11,
+        "fn": 10,
+        "precision": 0.26666666666666666,
+        "recall": 0.2857142857142857
+      }
+    },
+    "after": {
+      "confirmed": {
+        "tp": 43,
+        "fp": 39,
+        "fn": 34,
+        "precision": 0.524390243902439,
+        "recall": 0.5584415584415584
+      },
+      "unclear": {
+        "tp": 5,
+        "fp": 23,
+        "fn": 9,
+        "precision": 0.17857142857142858,
+        "recall": 0.35714285714285715
+      }
+    },
+    "forbiddenBefore": 3,
+    "forbiddenAfter": 0,
+    "independentHumanAdjudications": 0,
+    "acceptanceAdmitted": false
+  },
+  "publicationGate": false,
+  "regressionFindings": [
+    {
+      "case": "CA-R034",
+      "finding": "New confirmations of conditional staffing and possible certification statements."
+    },
+    {
+      "case": "CA-R038",
+      "finding": "New administrative bidder list fragment confirmed as functionality."
+    },
+    {
+      "case": "CA-R050",
+      "finding": "New procurement legal/security/selection context confirmed as functionality."
+    },
+    {
+      "case": "CA-R043",
+      "finding": "New heading/entity fragment and existing training context confirmed; requires review."
+    },
+    {
+      "case": "CA-R033",
+      "finding": "Current organizational integration description newly confirmed; requires review."
+    }
+  ],
+  "limitations": [
+    "Changed cases beyond the reviewed eleven need source-grounded triage.",
+    "Exact LLM reference matches are not independent semantic accuracy.",
+    "Unclear exact-match precision decreased.",
+    "No independent acceptance, deployment, or runtime publication."
+  ]
+}
