@@ -1,0 +1,43 @@
+# Model dependency extraction experiment (2026-12-06)
+
+Status: rejected for promotion. Isolated local evaluation, not used by the application runtime.
+
+Run from the repository root:
+node --test tests/model-dependencies.test.js
+node --test 'tests/*.test.js'
+node verification/model-dependencies/run.cjs qwen3.5:0.8b bb84a8ada44e0cccc22044e217669bae123edc5f886e3c30379d9a521cdcf8ef local-data/verification/model-dependency-evaluation/<new-output-dir>
+
+The source packet is fixtures/generative-synthetic.json (original frozen local copy retained). It contains eight synthetic, assistant-authored conversations and 12 reference dependency groups, NOT independently adjudicated human labels. Freeze the input bytes; a changed packet must get a new SHA-256 and separate report. Exact group matches include direction, complete prerequisite set, mode (all/any), and condition; grounded scoring additionally requires the labelled evidence line. Missing/error cases remain visible. Proposal evidence validation checks schema, declared endpoints, source spans, relation cues, exclusions, grouping and approval cues; these are not proof of semantic correctness. No proposal can activate scope or approve a change.
+
+Qwen 3.5 0.8B: all 8 cases completed, 0 of 12 groups proposed/correct, recall 0%, precision undefined, F1 0. Deterministic baseline: TP 3, FP 0, FN 9, precision 100%, recall 25%, F1 40%. Qwen 0.8B p50 264 ms and p95 15346 ms (8 observations). SHA256 of qwen08/results.json: 8E0DBCA43883D26320A9DCB484829638B42E4FDD5BCAF0BFE5421FA82A4765EA.
+
+Qwen 2.5 3B: comparison stopped after repeated 45-second inference timeouts. Six recorded cases: four returned responses, two timeouts, two remaining cases without complete records. Eight incorrect raw candidates, eight rejected, zero accepted. On the four returned responses: TP 0, FP 8, FN 3; raw precision and recall 0%. No complete-corpus 3B estimate. Rejections include invented approval conditions and example/injection/negative evidence. The exact experimental Node process was stopped, not the shared Ollama service. SHA256 of qwen3b/results.json: 334448CC7C651BD9591B737FEDAF05D117093AE836308D9C4A9A12211E6EF36F. See partial-status.json.
+
+Independent acceptance remains blocked. Obtain permission-cleared real conversations that were not used during development; have at least two independent human reviewers label direction, groups, conditions and evidence without seeing each other's labels or model outputs. Adjudicate disagreements separately and freeze the resulting private dataset before running the candidate. Report group-level precision, recall, F1, evidence accuracy, forbidden-confirmation counts, timeout/error counts and latency separately. Do not substitute the synthetic fixtures or the eight validator tests for independent acceptance. Keep the verified deterministic scheduler and ScopeGuard lock unchanged.
+## Bounded classifier experiment (2026-12-06)
+
+Status: failed promotion gate; retained as isolated research. The original remote execution timed out before writing its runner. A fresh execution verified the unchanged frozen packet and completed all seven conversations, with six actual Qwen 3.5 0.8B calls. The fabric-library case generated no admissible relation candidates and required no model call.
+
+Run from repository root:
+node verification/model-dependencies/run-bounded.cjs qwen3.5:0.8b 95e7d292fe485b8c1071a9d1b796671e64f6c31159807e178d4ebf0ca67fef4a local-data/verification/bounded-dependency/NEW_OUTPUT_DIR
+
+Both synthetic input packets now reside in fixtures/ with exact bytes preserved by .gitattributes; the runners read those versioned copies. Outputs stay ignored in local-data. Input labels are assistant-authored development references, not independent human adjudication.
+
+Model digest: de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c.
+Raw local result SHA256: D6D34C25F8175A10B401A34769902A33E6900F4AAA36443F6FDFCFAD85A02049.
+
+| Approach | TP | FP | FN | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Existing deterministic | 2 | 0 | 10 | 100% | 16.67% | 28.57% |
+| All candidate options | 12 | 14 | 0 | 46.15% | 100% | 63.16% |
+| First option without model | 8 | 4 | 4 | 66.67% | 66.67% | 66.67% |
+| Qwen selections | 7 | 5 | 5 | 58.33% | 58.33% | 58.33% |
+| Baseline union with Qwen | 7 | 5 | 5 | 58.33% | 58.33% | 58.33% |
+
+Per-case correct/expected: ceramic-coop 3/3; community-theatre 1/1; book-exchange 1/1; botanical-survey 0/2; fabric-library 0/0 (correct abstention); repair-fleet 2/3; oral-history 0/2. The model chose C1 in 11/12 groups, reversing five relationships. All candidate spans were source-validated; grounded hybrid scores equal group-level scores. No inference errors. Median call 304 ms, P95 8562 ms (six calls; too small for a stable latency estimate). No mutation of the input brief; actual ScopeGuard assessment remained locked.
+
+Candidate coverage is not candidate precision. Exact references and constrained output do not prove correct direction. The baseline union is an evaluation only; it is not safe conflict arbitration. The experimental module has no runtime route or scheduler integration. Candidate ordering bias, unresolved alias ambiguity, mixed logical conditions, conflicting directions and real independent labels remain blockers. Do not promote or tune on this packet as an untouched holdout. The default deterministic scheduler remains the only application path. Independent acceptance remains 0/100 verified briefs. This is a development consolidation, not production approval or deployment.
+
+### Main consolidation verification
+- Fresh Windows Node suite: 894/894 passed. Actual Edge/Node/Ollama browser replays: semantic dependencies 8/8, scheduler 9/9, static preview 9/9, historical ScopeGuard 5/5 (eight analyses), lifecycle 10/10 including real unavailable-model recovery. Zero page errors reported in passing browser runs. Existing frozen fixtures were replayed without expectation changes. These are development regressions, not independent acceptance.
+- Review limitations: the bounded classifier selects almost exclusively the first option, and a union of baseline plus model results is not safe conflict arbitration. The deterministic graph remains bounded; multiple unresolved references, rendering/validation of auxiliary evidence, and worst-case recomputation cost need additional audit. No claim of general semantic correctness or production readiness. No automated approval, no deployment.

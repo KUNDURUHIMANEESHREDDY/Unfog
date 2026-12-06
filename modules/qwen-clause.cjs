@@ -1,5 +1,5 @@
 'use strict';
-const {isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans}=require('./briefcompiler.js');
+const {scopeWithdrawal,isUnverifiedAssumption,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans}=require('./briefcompiler.js');
 const {explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService}=require('./document-intent.cjs');
 const dialogueDecisions=require('./dialogue-decisions.cjs');
 const MODEL='qwen3.5:0.8b';
@@ -120,7 +120,7 @@ function roleRequest(t){
  if(!m||dutyRisk.test(m[1])||injection.test(t)||/\b(?:may|might|could|maybe|optional|if|unless|subject to|pending|not|never|example|hypothetical)\b/i.test(t))return null;
  return {role:m[1],tail:m[2],tailStart:t.indexOf(m[2],m[1].length)};
 }
-function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||scopeAuthorization.test(t)||tentativeDecision.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||uncertain.test(t)||speculativeProposal.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
+function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||scopeAuthorization.test(t)||tentativeDecision.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||scopeWithdrawal(t)||isUnverifiedAssumption(t)||uncertain.test(t)||speculativeProposal.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
 // Source-preserving segmentation. Keep qualifiers and subordinate conditions attached.
 // Speaker tags are presentation metadata, never authentication or approval.
 function dialogueSource(source){
@@ -358,6 +358,14 @@ function reconcile(source,records){
  for(const t of sentences){
   if(dialogueDecisions.referentialRefusal.test(t)&&dialogueSource(source).turns.length)continue;
   const negative=t.match(/^\s*(?:no|do not|don't|exclude|avoid|remove|drop)\s+(?:(?:include|add|use|support|enable)\s+)?(.+?)[.!;]?$/i);
+  const withdrawal=scopeWithdrawal(t);
+  if(withdrawal){
+   for(const r of featureGroups){
+    const m=norm(r.evidence).match(/^(?:include|require|support|enable)\s+([a-z][a-z0-9 -]{0,79}?)[.!]?$/i);
+    if(m&&m[1].toLowerCase().replace(/\s+/g,' ').trim()===withdrawal)downgrade(r,'Confirm the named scope change after the explicit withdrawal.');
+   }
+   continue;
+  }
   const adverse=(!cancellationAction(t)&&revoke.test(t))||conflict.test(t)||!!negative;
   if(!adverse)continue;
   const target=subject(negative?negative[1]:t);
@@ -388,6 +396,42 @@ function reconcile(source,records){
 }
 // The model receives bounded consecutive fragments with inherited section/list context.
 // Reconciliation remains document-wide; no partial batch is returned after a failure.
+// A named inclusion is still only a candidate if the source states that
+// the same object requires authority. No model label may bypass that gate.
+function namedAuthorityBlock(c,cs){
+ const inclusion=c.text.match(/^(?:Include|Require|Support|Enable) ([a-z][a-z0-9 -]{0,79}?)[.!]?$/i);
+ if(!inclusion)return null;
+ const key=t=>t.toLowerCase().replace(/\s+/g,' ').trim();
+ const target=key(inclusion[1]);
+ return cs.some(x=>{
+  const m=x.text.match(/^Only (?:the )?[a-z][a-z0-9 -]{0,79}? can approve ([a-z][a-z0-9 -]{0,79}?)[.!]?$/i)||x.text.match(/^(?:[a-z][a-z0-9 -]{0,79}:\s*)?I approve ([a-z][a-z0-9 -]{0,79}?)[.!]?$/i);
+  return m&&key(m[1])===target;
+ })?'Unclear':null;
+}
+// Resolve only an exact earlier optional named feature in the explicit clarification
+// section. All hard guards and document-wide adverse/authority checks still apply.
+function clarificationFeature(c,cs){
+ if(c.speaker||c.forced||!c.context.split('\n').includes('Client clarification:'))return null;
+ const hit=c.text.match(/^Include ([a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*){0,3})[.!]?$/i);
+ if(!hit||/\b(?:and|or|if|unless|when|except|but|not|no|maybe|approval|authorization|authority|permission|private|personal|confidential|sensitive|credentials|publication|disclosure|export|release|share|publish|payment|funding|budget|proposal|example)\b/i.test(hit[1]))return null;
+ const target=hit[1].toLowerCase();
+ const earlier=cs.some(x=>x.start<c.start&&!x.speaker&&x.text.toLowerCase().replace(/[.!]$/,'')==='maybe include '+target);
+ if(!earlier)return null;
+ const related=cs.filter(x=>x.text.toLowerCase().includes(target));
+ // An exact positive prerequisite is not a denial of either endpoint.
+ // Exempt only a narrow construction with two previously named, non-authority
+ // feature candidates. All other adverse wording still fails closed.
+ const namedPrerequisite=x=>{
+  if(x.speaker)return false;
+  const m=x.text.match(/^([a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*){0,3}) cannot proceed without ([a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*){0,3})[.!]?$/i);
+  if(!m)return false;
+  const ends=m.slice(1).map(v=>v.toLowerCase());
+  if(!ends.includes(target)||ends.some(v=>/\b(?:and|or|if|unless|when|except|but|not|no|maybe|approve|approved|approval|authority|authorization|authorisation|permission|private|personal|confidential|sensitive|credentials|publication|disclosure|export|release|share|publish|payment|funding|budget|proposal|example|withdraw|withdrawn|revoke|revoked|exclude|excluded|never|without|conflict|contradiction)\b/i.test(v)))return false;
+  return ends.every(v=>cs.some(d=>d.start<x.start&&!d.speaker&&['maybe include '+v,'include '+v].includes(d.text.toLowerCase().replace(/[.!]$/,''))));
+ };
+ if(related.some(x=>/\b(?:approve|approved|approval|authority|authoriz(?:e|ed|ation)|authoris(?:e|ed|ation)|permission|withdraw|withdrawn|revoke|revoked|exclude|excluded|no|not|never|without|conflict|contradiction)\b/i.test(x.text)&&!namedPrerequisite(x)))return null;
+ return 'Features';
+}
 function createClauseAdapter({model=process.env.UNFOG_MODEL||MODEL,fetchImpl=globalThis.fetch,timeoutMs=90000}={}){
  if(!/^qwen[\w.\-]*(?::[\w.\-]+)?$/i.test(model))throw Error('Use a Qwen model tag');
  return {model,async extract(source){
@@ -397,7 +441,7 @@ function createClauseAdapter({model=process.env.UNFOG_MODEL||MODEL,fetchImpl=glo
   const batches=[];let batch=[],size=0;
   // Only model-dependent records enter the classifier. Guard and forced labels
   // remain authoritative and document-wide reconciliation still sees every span.
-  const fixed=new Map(cs.map(c=>[c.id,guard(c.text)||c.forced]).filter(([,field])=>field));
+  const fixed=new Map(cs.map(c=>[c.id,guard(c.text)||namedAuthorityBlock(c,cs)||c.forced||clarificationFeature(c,cs)]).filter(([,field])=>field));
   for(const c of cs){
    if(fixed.has(c.id))continue;
    const n=JSON.stringify(input(c)).length;

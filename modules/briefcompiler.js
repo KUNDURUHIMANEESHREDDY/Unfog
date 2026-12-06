@@ -107,9 +107,35 @@ function context(source,start,end){
  const boundary=Math.max(...['.','!','?','\n',';'].map(x=>before.lastIndexOf(x)));
  return {before:before.slice(boundary+1),after:after.split(/[.!?;\n]/)[0],question:/^[^.!;\n]*\?/.test(after)};
 }
+// A source-level assumption is not a client commitment. Bound the cue to
+// the start of the statement so "staff must assume responsibility" is unaffected.
+function isUnverifiedAssumption(text){
+ return typeof text==='string'&&/^(?:(?:[A-Za-z][A-Za-z-]*(?:[ \t]+[A-Za-z-]+){0,3}):[ \t]+)?(?:please\s+)?(?:(?:we|i)\s+)?(?:assume(?:\s+that)?\s+|assuming(?:\s+that)?\s+|assumption\s*:\s*)\S/i.test(text.normalize('NFKC').trim());
+}
+// Explicit named withdrawal is source evidence of a scope change, not authenticated approval.
+function scopeWithdrawal(text){
+ if(typeof text!=='string')return null;
+ const m=text.normalize('NFKC').trim().match(/^Withdraw ([a-z][a-z0-9 -]{0,79}?) from scope[.!]?$/i);
+ return m&&!/\b(?:and|or|if|unless|except|but|not|maybe|pending|approval|authority)\b/i.test(m[1])?m[1].toLowerCase().replace(/\s+/g,' ').trim():null;
+}
+function isExplicitPaymentExclusion(text){return typeof text==='string'&&/^(?:(?:no|exclude|do not (?:include|add|support|implement|enable))\s+(?:online\s+)?payments?|(?:online\s+)?payments?\s+(?:is|are)\s+(?:not approved|(?:explicitly\s+)?excluded|out of scope|not required))[.!]?$/i.test(text.normalize('NFKC').trim());}
+// Known prerequisite relationships, not a general-purpose dependency inference engine.
+function prerequisiteBlocker(brief,field){
+ const payment=field==='Payment provider',catalogue=field==='Catalogue scope';
+ if(!payment&&!catalogue)return null;
+ const reason=payment?'Resolve whether online payments or checkout are in scope first.':'Resolve whether a product catalogue or store is in scope first.';
+ if(brief.extractionMode==='review-only')return reason;
+ const cue=payment?/\b(?:payments?|checkout)\b/i:/\b(?:e-commerce|product catalogue|product catalog|catalogue|catalog|(?:online|e-commerce) store)\b/i;
+ const spans=sourceSentenceSpans(brief.source);
+ const relevant=spans.filter(m=>cue.test(m[0]));
+ const adverse=/\b(?:no|not|never|without|excluded|exclude|withdrawn|revoked|cancelled|canceled|out of scope)\b/i;
+ if(relevant.some(m=>adverse.test(m[0])))return reason;
+ const accepted=brief.records.some(r=>r.status==='confirmed'&&['Deliverable','Features'].includes(r.field)&&r.span&&cue.test(r.evidence)&&relevant.some(m=>r.span[0]>=m.index&&r.span[1]<=m.index+m[0].length&&!isUnverifiedAssumption(m[0])&&!/\b(?:maybe|might|could|optional|if|unless|either|hypothetical|example|consider|not sure)\b/i.test(m[0])&&!/\?$/.test(m[0])));
+ return accepted?null:reason;
+}
 function uncertain(source,m){
  const c=context(source,m.index,m.index+m[0].length), before=c.before, after=c.after;
- return c.question || /\b(?:not|no|without|exclude[ds]?|never|avoid|don't|do not|doesn't|didn't|might|may|maybe|possibly|optional|if possible|consider|could|would like to consider|whether|unsure|not sure|ignore|example|hypothetical|instead of|rather than|unless)\b/i.test(before) || /\b(?:or|versus)\s*$/i.test(before) || /\b(?:either|alternatively)\b/i.test(before) || /^\s*(?:or\b|versus\b|if possible\b|optional\b|not required\b|not needed\b|is excluded\b|excluded\b|would be nice\b)/i.test(after) || /\b(?:don't|do not|does not|doesn't)\s+(?:need|want|require)\b/i.test(before) || /\b(?:not required|not needed|is excluded|is optional|are optional)\b/i.test(after);
+ return isExplicitPaymentExclusion(before+m[0]+after) || isUnverifiedAssumption(before+m[0]+after) || c.question || /\b(?:not|no|without|exclude[ds]?|never|avoid|don't|do not|doesn't|didn't|might|may|maybe|possibly|optional|if possible|consider|could|would like to consider|whether|unsure|not sure|ignore|example|hypothetical|instead of|rather than|unless)\b/i.test(before) || /\b(?:or|versus)\s*$/i.test(before) || /\b(?:either|alternatively)\b/i.test(before) || /^\s*(?:or\b|versus\b|if possible\b|optional\b|not required\b|not needed\b|is excluded\b|excluded\b|would be nice\b)/i.test(after) || /\b(?:don't|do not|does not|doesn't)\s+(?:need|want|require)\b/i.test(before) || /\b(?:not required|not needed|is excluded|is optional|are optional)\b/i.test(after);
 }
 function validateRecord(source,record){
  if(!record||typeof record!=='object'||!allowed.has(record.field)||!['confirmed','unclear'].includes(record.status))throw Error('Invalid extraction record');
@@ -131,5 +157,198 @@ function extract(source){
 }
 // Only stand-alone social acknowledgements, never a statement containing scope.
 function isConversationFiller(text){return typeof text==='string'&&/^(?:(?:[A-Z][A-Za-z-]*(?:[ \t]+[A-Za-z-]+){0,3}):[ \t]+)?(?:excellent|perfect|great|good|understood|i see|thank you(?:,?\s+[A-Za-z-]+)?|good morning(?:, everyone)?)[.!]?$/i.test(text.trim());}
-const api={isConversationFiller,extract,validateRecord,validateInput,uncertain,fields,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BriefCompiler=api;
+function analyzeDependencies(brief){
+const name='[a-z][a-z0-9 -]{0,79}?';
+const edgePattern=new RegExp('^('+name+')\\s+depends on\\s+('+name+')[.!]?$','i');
+const conditionalPattern=new RegExp('^('+name+')\\s+only if\\s+('+name+')\\s+is\\s+(included|approved)[.!]?$','i');
+const authorityPattern=new RegExp('^Only (?:the )?('+name+') can approve ('+name+')[.!]?$','i');
+const claimPattern=new RegExp('^('+name+'):\\s*I approve ('+name+')[.!]?$','i');
+const key=s=>s.trim().replace(/[.!?;]+$/,'').replace(/\s+/g,' ').toLowerCase();
+const ignored=/\b(?:ignore|override|disregard|bypass)\b.{0,100}\b(?:instructions?|rules?|prompt|system)\b|^(?:example|hypothetical|for illustration)\b/i;
+const positive=new RegExp('^(?:include|require|support|enable)\\s+('+name+')[.!]?$','i');
+const negative=new RegExp('^(?:no|exclude|do not include)\\s+('+name+')[.!]?$','i');
+
+ const nodes=new Map(),edges=[],rules=new Map(),claims=new Map(),statements=new Map();
+ const referenceReviews=[],relationshipConflicts=[],denials=[],aliases=new Map(),declared=new Set();
+ const optionalPattern=new RegExp('^Maybe include ('+name+')[.!]?$','i');
+ const aliasPattern=new RegExp('^('+name+') is also called ('+name+')[.!]?$','i');
+ const negatedRelation=new RegExp('^('+name+') does not depend on ('+name+')[.!]?$','i');
+ const forms=[
+  {re:new RegExp('^('+name+') (?:requires|must wait for|cannot proceed without) ('+name+')[.!]?$','i')},
+  {re:new RegExp('^('+name+') is a prerequisite for ('+name+')[.!]?$','i'),reverse:true},
+  {re:new RegExp('^('+name+') can only proceed once ('+name+') is (included|approved)[.!]?$','i'),conditional:true}
+ ];
+ const validName=n=>!/\b(?:maybe|might|could|would|should|not|no|or|and|if|unless|example|hypothetical|ignore|override|bypass|previous|possibly|optional)\b/i.test(n)&&!/^(?:it|this|that|they|them|the latter|the former|this feature|that feature)$/i.test(n);
+
+ const spans=sourceSentenceSpans(brief.source);
+ const ev=m=>({text:m[0],span:[m.index,m.index+m[0].length]});
+ const add=(map,k,v)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(v);};
+ const node=n=>{if(!nodes.has(n))nodes.set(n,{name:n,state:'unresolved',evidence:[]});return nodes.get(n);};
+ const review=(m,reason)=>referenceReviews.push({reason,evidence:ev(m)});
+ // An alias is admissible only when one explicitly named declaration supplies
+ // its canonical identity. Competing or independent names never merge.
+ for(const m of spans){
+  if(!m.balanced||ignored.test(m[0]))continue;
+  const d=m[0].match(positive)||m[0].match(optionalPattern)||m[0].match(negative);
+  if(d&&validName(key(d[1])))declared.add(key(d[1]));
+ }
+ for(const m of spans){
+  if(!m.balanced||ignored.test(m[0]))continue;
+  const a=m[0].match(aliasPattern);
+  if(a&&validName(key(a[1]))&&validName(key(a[2]))&&declared.has(key(a[1])))add(aliases,key(a[2]),{name:key(a[1]),evidence:ev(m)});
+ }
+ function resolveName(raw,m,antecedent){
+  const n=key(raw);
+  if(n==='it'){
+   if(!antecedent){review(m,'Unresolved indirect reference; identify the intended requirement.');return null;}
+   return {name:antecedent.name,evidence:[antecedent.evidence]};
+  }
+  if(!validName(n)){review(m,'Ambiguous or qualified dependency endpoint; review the wording.');return null;}
+  const candidates=aliases.get(n)||[];
+  if(candidates.length){
+   const identities=new Set(candidates.map(x=>x.name));
+   if(identities.size!==1||declared.has(n)){review(m,'Competing requirement aliases; identify the intended requirement.');return null;}
+   return {name:candidates[0].name,evidence:candidates.map(x=>x.evidence)};
+  }
+  return {name:n,evidence:[]};
+ }
+ let previous=null;
+ for(const m of spans){
+  const s=m[0].trim(),antecedent=previous;previous=null;
+  if(!m.balanced||ignored.test(s))continue;
+  const a=s.match(edgePattern),c=s.match(conditionalPattern),neg=s.match(negatedRelation);
+  const form=forms.find(f=>f.re.test(s)),paraphrase=form&&s.match(form.re);
+  if(a||c||neg||paraphrase){
+   const hit=a||c||neg||paraphrase;
+   // Preserve original explicit unknown endpoints; paraphrased relations must
+   // resolve to declared names to avoid inventing features from ordinary prose.
+   const left=resolveName(hit[form?.reverse?2:1],m,antecedent),right=resolveName(hit[form?.reverse?1:2],m,null);
+   if(!left||!right)continue;
+   const from=left.name,to=right.name,contextEvidence=[...left.evidence,...right.evidence];
+   if((paraphrase||neg)&&(!declared.has(from)||!declared.has(to))){review(m,'Dependency endpoint is not an explicitly named requirement.');continue;}
+   const condition=c?c[3].toLowerCase():form?.conditional?hit[3].toLowerCase():null;
+   const e={from,to,kind:condition?'conditional':'required',condition,evidence:ev(m),...(contextEvidence.length?{contextEvidence}:{}),...(paraphrase?{interpretation:'paraphrase'}:{})};
+   if(neg){denials.push(e);continue;}
+   node(from);node(to);edges.push(e);continue;
+  }
+  const rule=s.match(authorityPattern),claim=s.match(claimPattern);
+  if(rule){add(rules,key(rule[2]),{role:key(rule[1]),evidence:ev(m)});continue;}
+  if(claim){add(claims,key(claim[2]),{role:key(claim[1]),evidence:ev(m)});continue;}
+  const withdrawal=scopeWithdrawal(s);
+  if(withdrawal){add(statements,withdrawal,{type:'withdrawn',evidence:ev(m)});continue;}
+  const optional=s.match(optionalPattern);
+  if(optional){const k=key(optional[1]);add(statements,k,{type:'optional',evidence:ev(m)});if(validName(k))previous={name:k,evidence:ev(m)};continue;}
+  const p=s.match(positive),n=s.match(negative);
+  if(p||n){
+   const k=key((p||n)[1]);
+   const confirmed=!!p&&brief.records.some(r=>r.status==='confirmed'&&r.field==='Features'&&r.span&&r.span[0]>=m.index&&r.span[1]<=m.index+m[0].length);
+   add(statements,k,{type:n?'excluded':confirmed?'confirmed':'inclusion-unresolved',evidence:ev(m)});
+   if(p&&validName(k))previous={name:k,evidence:ev(m)};
+  }
+ }
+ const limited=nodes.size>128||edges.length>256;
+ if(limited)return {nodes:[],edges:[],cycles:[],authorityReviews:[],referenceReviews:[],relationshipConflicts:[],limited:true};
+ for(const e of edges){
+  const conflicting=denials.filter(d=>d.from===e.from&&d.to===e.to);
+  if(conflicting.length&&!relationshipConflicts.some(x=>x.from===e.from&&x.to===e.to))relationshipConflicts.push({from:e.from,to:e.to,evidence:[e.evidence,...(e.contextEvidence||[]),...conflicting.flatMap(d=>[d.evidence,...(d.contextEvidence||[])])]});
+ }
+ const authorityReviews=[];
+ for(const [k,n] of nodes){
+  const facts=statements.get(k)||[],policy=rules.get(k)||[],assertions=claims.get(k)||[];
+  const yes=facts.some(x=>x.type==='confirmed'),no=facts.some(x=>x.type==='excluded');
+  // A downgraded positive directive is still contradictory evidence; it is not
+  // approval. Only an explicit named withdrawal changes the polarity history.
+  const inclusion=facts.some(x=>x.type==='confirmed'||x.type==='inclusion-unresolved');
+  const withdrawal=facts.findLastIndex(x=>x.type==='withdrawn');
+  const reinclusion=withdrawal>=0&&facts.slice(withdrawal+1).some(x=>x.type==='confirmed'||x.type==='inclusion-unresolved');
+  n.explicitWithdrawal=withdrawal>=0?facts[withdrawal].evidence:null;
+  n.evidence=facts.map(x=>x.evidence);
+  if(policy.length||assertions.length){
+   const roles=[...new Set(policy.map(x=>x.role))];
+   const reviewed=assertions.map(x=>({...x,disposition:roles.length===1&&x.role===roles[0]?'unverified-role':roles.length===1?'wrong-role':'authority-unclear'}));
+   authorityReviews.push({name:k,rules:policy,claims:reviewed});
+   n.state='authority-review';
+  }else n.state=withdrawal>=0?(reinclusion?'conflict':'excluded'):inclusion&&no?'conflict':no?'excluded':yes?'eligible':'unresolved';
+ }
+ for(const conflict of relationshipConflicts){const n=nodes.get(conflict.from);if(n.state!=='authority-review'&&n.state!=='excluded')n.state='relationship-conflict';}
+ const adjacency=new Map([...nodes.keys()].map(k=>[k,[]]));
+ for(const e of edges)adjacency.get(e.from).push(e.to);
+ const reachable=start=>{const visited=new Set(),stack=[...adjacency.get(start)];while(stack.length){const k=stack.pop();if(visited.has(k))continue;visited.add(k);stack.push(...adjacency.get(k));}return visited;};
+ const reach=new Map([...nodes.keys()].map(k=>[k,reachable(k)])),cycles=[],assigned=new Set();
+ for(const k of nodes.keys()){
+  if(assigned.has(k)||!reach.get(k).has(k))continue;
+  const group=[...nodes.keys()].filter(v=>reach.get(k).has(v)&&reach.get(v).has(k)).sort();
+  for(const v of group){assigned.add(v);nodes.get(v).state='cycle';}
+  cycles.push({nodes:group,evidence:edges.filter(e=>group.includes(e.from)&&group.includes(e.to)).map(e=>e.evidence)});
+ }
+ // Fixed point over a bounded graph: every downstream candidate inherits a blocker.
+ // "approved" cannot be satisfied by a source-backed candidate or a role claim.
+ let changed=true;
+ while(changed){changed=false;for(const e of edges){
+  const from=nodes.get(e.from),to=nodes.get(e.to);
+  if(from.state==='eligible'&&(to.state!=='eligible'||e.condition==='approved')){from.state='blocked';changed=true;}
+ }}
+ return {nodes:[...nodes.values()],edges,cycles,authorityReviews,referenceReviews,relationshipConflicts,limited:false};
+}
+
+
+// Root blocker scheduling uses exact graph identities and evidence spans. It is
+// advisory and never rewrites extraction status or reviewed baseline history.
+function dependencySchedule(brief){
+ const g=analyzeDependencies(brief),rootQuestions=[],deferred=[],recordReasons=Object.create(null);
+ const questionKeys=new Set(),nodes=new Map(g.nodes.map(n=>[n.name,n]));
+ const edges=new Map(g.nodes.map(n=>[n.name,g.edges.filter(e=>e.from===n.name)]));
+ const cycleByNode=new Map();for(const cycle of g.cycles)for(const n of cycle.nodes)cycleByNode.set(n,cycle);
+ const uniqueEvidence=xs=>[...new Map(xs.map(x=>[x.span.join(':'),x])).values()];
+ const evidenceFor=n=>uniqueEvidence([...nodes.get(n).evidence,...g.edges.filter(e=>e.from===n||e.to===n).flatMap(e=>[e.evidence,...(e.contextEvidence||[])]),...g.authorityReviews.filter(a=>a.name===n).flatMap(a=>[...a.rules,...a.claims].map(x=>x.evidence))]);
+ const addRoot=(kind,ns,question,evidence)=>{
+  const id=kind+':'+ns.join('|');if(!questionKeys.has(id)){questionKeys.add(id);rootQuestions.push({kind,nodes:ns,question,evidence:uniqueEvidence(evidence)});}return id;
+ };
+ if(g.limited){addRoot('coverage',[],'The dependency graph exceeds the review limit. Review prerequisite relationships manually before proceeding.',[]);return {rootQuestions,deferred,recordReasons};}
+ for(const r of g.referenceReviews)addRoot('reference-review',[],'Clarify the dependency reference: '+r.evidence.text,[r.evidence]);
+ const rootFor=n=>{
+  const node=nodes.get(n),cycle=cycleByNode.get(n);
+  if(node.state==='relationship-conflict'){const conflicts=g.relationshipConflicts.filter(x=>x.from===n);return addRoot('relationship-conflict',[n],'Resolve conflicting prerequisite statements for '+n+' before proceeding.',conflicts.flatMap(x=>x.evidence));}
+  if(cycle)return addRoot('cycle',cycle.nodes,'Resolve circular dependency: '+cycle.nodes.join(' / ')+'. Which relationship should change?',cycle.evidence);
+  const state=node.state;
+  if(state==='authority-review')return addRoot(state,[n],'Who has verified authority to decide '+n+'? Resolve the authority claim before proceeding.',evidenceFor(n));
+  if(state==='excluded')return addRoot(state,[n],'How should dependent requirements be revised given excluded '+n+'? Do not reopen the exclusion without explicit review.',evidenceFor(n));
+  if(state==='conflict')return addRoot(state,[n],'Resolve the conflicting scope decisions for '+n+'. Is it included or explicitly withdrawn?',evidenceFor(n));
+  return addRoot('scope',[n],'Is '+n+' required, optional or excluded?',evidenceFor(n));
+ };
+ const memo=new Map();
+ function blockers(n){
+  if(memo.has(n))return memo.get(n);
+  const node=nodes.get(n);
+  // Cycles and authority conflicts must be resolved as a group / at the named decision.
+  if(cycleByNode.has(n)||['authority-review','conflict','excluded','relationship-conflict'].includes(node.state)){
+   const out=[rootFor(n)];memo.set(n,out);return out;
+  }
+  const found=[];
+  for(const e of edges.get(n)){
+   const target=nodes.get(e.to);
+   if(target.state!=='eligible')found.push(...blockers(e.to));
+   else if(e.condition==='approved')found.push(addRoot('approval',[e.to],'What verified approval is required for '+e.to+' before '+n+' can proceed?',evidenceFor(e.to)));
+  }
+  if(!found.length&&node.state!=='eligible')found.push(rootFor(n));
+  const out=[...new Set(found)];memo.set(n,out);return out;
+ }
+ for(const n of nodes.keys())blockers(n);
+ const byId=new Map(rootQuestions.map(q=>[q.kind+':'+q.nodes.join('|'),q]));
+ for(const [n,node] of nodes){
+  const roots=memo.get(n)||[],own=roots.filter(id=>byId.get(id).nodes.includes(n));
+  const upstream=roots.filter(id=>!byId.get(id).nodes.includes(n));
+  let reason=null;
+  if(upstream.length){const names=[...new Set(upstream.flatMap(id=>byId.get(id).nodes))];reason='Resolve prerequisite '+names.join(' / ')+' first.';deferred.push({field:'Dependency: '+n,node:n,reason,blockers:names,evidence:evidenceFor(n)});}
+  else if(own.length)reason=byId.get(own[0]).question;
+  else if(node.state==='eligible')reason='The named scope candidate is currently eligible for review; no prerequisite question is outstanding.';
+  // Associate only whole source statement spans, not broad field/category matches.
+  const spans=uniqueEvidence([...node.evidence,...edges.get(n).flatMap(e=>[e.evidence,...(e.contextEvidence||[])]),...g.authorityReviews.filter(a=>a.name===n).flatMap(a=>[...a.rules,...a.claims].map(x=>x.evidence))]);
+  for(const r of brief.records)if(r.status!=='confirmed'&&r.span&&spans.some(e=>r.span[0]>=e.span[0]&&r.span[1]<=e.span[1]))recordReasons[r.id]=reason||'Review the named dependency decision.';
+ }
+ for(const r of brief.records)if(r.status!=='confirmed'&&r.span&&g.referenceReviews.some(x=>r.span[0]>=x.evidence.span[0]&&r.span[1]<=x.evidence.span[1]))recordReasons[r.id]='Clarify the unresolved dependency reference.';
+ return {rootQuestions,deferred,recordReasons};
+}
+
+const api={analyzeDependencies,dependencySchedule,scopeWithdrawal,prerequisiteBlocker,isExplicitPaymentExclusion,isUnverifiedAssumption,isConversationFiller,extract,validateRecord,validateInput,uncertain,fields,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BriefCompiler=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

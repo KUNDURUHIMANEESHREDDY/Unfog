@@ -29,6 +29,18 @@
   function renderReport(data){
    output.replaceChildren();
    const summary=el('p',data.risks.length+' findings shown; '+data.omitted+' omitted. ClientTwin omitted: '+data.coverage.clientTwinOmitted+'; AmbiguityLab omitted: '+data.coverage.ambiguityLabOmitted+'; manual review decisions: '+data.coverage.clientTwinManualReview+'.','small');summary.id='sg-summary';output.append(summary);
+   const graph=data.dependencyGraph;
+   if(graph&&(graph.nodes.length||graph.limited)){
+    const section=el('section',undefined,'record');section.id='sg-dependency-graph';
+    section.append(el('h3','Dependency candidates','section-title'),el('p','Eligibility is advisory, not client approval.','small'));
+    if(graph.limited)section.append(el('p','Graph limit reached: review relationships manually.','small'));
+    for(const node of graph.nodes){const row=el('div',undefined,'quote');row.dataset.sgNode=node.name;row.dataset.sgState=node.state;row.append(el('strong',node.name+' | '+node.state));section.append(row);}
+    for(const edge of graph.edges){const row=el('div',undefined,'quote');row.dataset.sgGraphEdge='';row.append(el('span',edge.from+' depends on '+edge.to+(edge.condition?' ('+edge.condition+')':'')),el('p',edge.evidence.text));const jump=button('View dependency source');jump.onclick=()=>{if(current())ui.showSource(edge.evidence.span);};row.append(jump);section.append(row);}
+    for(const cycle of graph.cycles)section.append(el('p','Circular dependency: '+cycle.nodes.join(' / '),'small'));
+    for(const review of graph.authorityReviews){const row=el('div',undefined,'quote');row.dataset.sgAuthority=review.name;row.append(el('strong','Authority review: '+review.name));for(const claim of review.claims)row.append(el('p',claim.role+' | '+claim.disposition));section.append(row);}
+    output.append(section);
+   }
+
    if(!data.risks.length)output.append(el('p','No supported findings detected. Review the entire source; this is not clearance.','small'));
    for(const [index,risk] of data.risks.entries()){
     const card=el('article',undefined,'record');card.dataset.sgKind=risk.kind;card.style.overflowWrap='anywhere';card.style.borderInlineStart='4px solid '+(['unresolved-conflict','dependency-impact'].includes(risk.kind)?'var(--orange)':'var(--blue)');
@@ -76,6 +88,11 @@
     const data=await res.json();if(!current())return;
     if(data.status!=='advisory'||data.approvalAutomation!=='locked'||data.projectId!==project.id||data.baselineFingerprint!==fingerprint||data.completeRevision!==context.completeRevision)throw Error('Risk assessment unavailable.');
     for(const risk of data.risks)for(const e of risk.evidence){const source=e.source==='baseline'?base?.source:e.source==='current'?r.source:null;if(typeof source!=='string'||!Array.isArray(e.span)||e.span.length!==2||!e.span.every(Number.isInteger)||e.span[0]<0||e.span[1]>source.length||e.span[1]<=e.span[0]||source.slice(...e.span)!==e.text)throw Error('Invalid risk evidence.');}
+    const graph=data.dependencyGraph;
+    if(!graph||!Array.isArray(graph.nodes)||graph.nodes.length>128||!Array.isArray(graph.edges)||graph.edges.length>256||!Array.isArray(graph.cycles)||!Array.isArray(graph.authorityReviews))throw Error('Invalid dependency graph.');
+    const names=new Set(graph.nodes.map(n=>n.name));
+    if(names.size!==graph.nodes.length||graph.nodes.some(n=>typeof n.name!=='string'||!['eligible','unresolved','excluded','conflict','authority-review','cycle','blocked','relationship-conflict'].includes(n.state)))throw Error('Invalid dependency nodes.');
+    for(const edge of graph.edges){const e=edge.evidence;if(!names.has(edge.from)||!names.has(edge.to)||!e||!Array.isArray(e.span)||e.span.length!==2||!e.span.every(Number.isInteger)||e.span[0]<0||e.span[1]>r.source.length||e.span[1]<=e.span[0]||r.source.slice(...e.span)!==e.text)throw Error('Invalid dependency evidence.');}
     renderReport(data);status.textContent='Risk assessment ready. Human review required.';
    }catch(e){if(current()){output.replaceChildren();status.textContent=e.message;}}
    finally{if(current())run.disabled=false;}

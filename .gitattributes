@@ -2,3 +2,4 @@ verification/clienttwin/fixtures.json text eol=lf
 verification/ambiguitylab/fixtures.json text eol=lf
 verification/scopedna/fixtures.json text eol=lf
 verification/scopeguard/fixtures.json text eol=lf
+verification/model-dependencies/fixtures/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

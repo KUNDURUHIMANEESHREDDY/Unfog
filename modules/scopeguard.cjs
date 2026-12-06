@@ -1,6 +1,7 @@
 'use strict';
 // Deterministic advisory only. No approval, authentication, persistence or network.
 const {simulate}=require('./clienttwin.cjs');
+const {analyzeDependencies}=require('./dependency-graph.cjs');
 const {inspect}=require('./ambiguitylab.cjs');
 const {compare,validateHistory}=require('./scopedna.cjs');
 const freeze=o=>{if(o&&typeof o==='object'){for(const v of Object.values(o))freeze(v);Object.freeze(o);}return o;};
@@ -16,6 +17,7 @@ function assess(brief,{projectId,history=[],completeRevision=false,matches=[],li
  // Both modules validate source offsets and record identities. Recompute rather than trust external findings.
  const twin=simulate(brief,{limit:24}),ambiguity=inspect(brief,{limit:32});
  const risks=[],seen=new Set();
+ const dependencyGraph=brief.extractionMode==='review-only'?{nodes:[],edges:[],cycles:[],authorityReviews:[],limited:false}:analyzeDependencies(brief);
  function add(kind,field,question,ev=[],extra={}){
   const k=JSON.stringify([kind,field,ev.map(e=>[e.source,e.span]),extra.requirementIds,extra.recordId]);
   if(seen.has(k))return;seen.add(k);
@@ -23,7 +25,7 @@ function assess(brief,{projectId,history=[],completeRevision=false,matches=[],li
  }
  function finish(status){
   risks.sort((a,b)=>priority[a.kind]-priority[b.kind]);
-  return freeze({status,projectId,baselineFingerprint:base?.fingerprint??null,completeRevision,approvalAutomation:'locked',method:'bounded-deterministic-advisory',risks:risks.slice(0,limit).map((r,i)=>({id:'G'+(i+1),...r})),omitted:Math.max(0,risks.length-limit),coverage:{clientTwinOmitted:twin.omitted,ambiguityLabOmitted:ambiguity.omitted,clientTwinManualReview:twin.manualReviewCount}});
+  return freeze({status,projectId,baselineFingerprint:base?.fingerprint??null,completeRevision,approvalAutomation:'locked',dependencyGraph,method:'bounded-deterministic-advisory',risks:risks.slice(0,limit).map((r,i)=>({id:'G'+(i+1),...r})),omitted:Math.max(0,risks.length-limit),coverage:{clientTwinOmitted:twin.omitted,ambiguityLabOmitted:ambiguity.omitted,clientTwinManualReview:twin.manualReviewCount}});
  }
  if(brief.extractionMode==='review-only')return finish('unavailable');
  for(const f of ambiguity.findings){
@@ -33,6 +35,16 @@ function assess(brief,{projectId,history=[],completeRevision=false,matches=[],li
  for(const d of twin.decisions){
   add('open-decision',d.field,d.question,d.span?[evidence('current',d.evidence,d.span)]:[],{recordId:d.recordId,alternatives:d.alternatives.map(a=>({...a}))});
  }
+ // Graph findings are separate from reviewed-baseline comparisons.
+ if(dependencyGraph.limited)add('coverage-gap','Dependencies','Dependency graph exceeds bounded analysis limits; review all relationships manually.');
+ for(const r of dependencyGraph.referenceReviews||[])add('dependency-review','Dependencies',r.reason,[evidence('current',r.evidence.text,r.evidence.span)]);
+ for(const r of dependencyGraph.relationshipConflicts||[])add('unresolved-conflict','Dependencies','Resolve the contradictory prerequisite statements for '+r.from+'.',r.evidence.map(e=>evidence('current',e.text,e.span)));
+ for(const cycle of dependencyGraph.cycles)add('dependency-review','Dependencies','Circular dependency: '+cycle.nodes.join(' / ')+'. Review and break the cycle before activation.',cycle.evidence.map(e=>evidence('current',e.text,e.span)));
+ for(const n of dependencyGraph.nodes.filter(n=>n.state==='blocked')){
+  const links=dependencyGraph.edges.filter(e=>e.from===n.name);
+  add('dependency-review','Dependencies','Defer '+n.name+' until its prerequisite chain is resolved.',links.map(e=>evidence('current',e.evidence.text,e.evidence.span)));
+ }
+ for(const a of dependencyGraph.authorityReviews)add('dependency-review','Authority','Verify decision authority for '+a.name+'; speaker claims do not authenticate approval.',[...a.rules,...a.claims].map(x=>evidence('current',x.evidence.text,x.evidence.span)));
  if(!base){
   if(matches.length)throw Error('Identity matches require a baseline');
   add('baseline-missing','Reviewed baseline','Which requirements have been explicitly reviewed? Without a baseline, scope expansion cannot be assessed.');

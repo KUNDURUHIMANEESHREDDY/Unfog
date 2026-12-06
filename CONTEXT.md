@@ -23,3 +23,17 @@
 - **Operational constraint:** A source-backed condition that must hold during delivery or operation, distinct from the product or feature being delivered.
 - **Reaffirmation:** A statement referring back to an existing requirement; not a new requirement unless it changes an identifiable obligation.
 - **Conversational filler:** A standalone social acknowledgement without scope content. The original conversation remains available even when the acknowledgement does not appear as a decision.
+
+- **Dependency eligibility:** Advisory readiness of a named scope candidate after its supported prerequisite chain is evaluated; never client approval.
+- **Authority claim:** A source-attributed assertion of a role or approval, not authenticated identity or proof of permission.
+- **Dependency cycle:** A group of dependency candidates that require one another, including self-dependency; activation is blocked pending review.
+
+- **Explicit scope withdrawal:** A source statement naming a feature to be withdrawn from scope. Advisory evidence of intended removal, not authenticated approval.
+- **Unresolved contradiction:** Competing positive and negative directives for a named requirement without adequate evidence of a settled scope change; not a withdrawal.
+
+- **Root blocker:** An unresolved governing decision or grouped dependency cycle that prevents a dependent decision from becoming actionable.
+- **Deferred clarification:** An open decision whose prerequisite chain needs review first; its evidence is retained and it is not copied as an active client question.
+
+- **Dependency paraphrase:** Source wording expressing the same prerequisite direction without the canonical depends-on phrasing; supported interpretation retains original evidence.
+- **Requirement alias:** An explicitly stated alternate name for a named requirement, not an inferred equivalence from similar wording.
+- **Relationship conflict:** Competing evidence for and against the same dependency; preserve both statements for review before activation.

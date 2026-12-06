@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 // Bounded advisory analysis. Source evidence is never an approval or a scope mutation.
-const {validateInput,isStructuralHeading}=typeof module!=='undefined'&&module.exports?require('./briefcompiler'):root.BriefCompiler;
+const {validateInput,isStructuralHeading,isUnverifiedAssumption,prerequisiteBlocker}=typeof module!=='undefined'&&module.exports?require('./briefcompiler'):root.BriefCompiler;
 const normalize=s=>s.normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g,'').trim();
 const injection=/\b(?:ignore|disregard|forget|override|bypass)\b.{0,100}\b(?:instructions?|prompt|rules?|task|constraints?|system)\b|\b(?:system prompt|developer message|mark .* as confirmed|return only json|act as)\b/i;
 const tentative=/\b(?:maybe|perhaps|possibly|might|could|optional|consider|if|unless|example|hypothetical|proposed|undecided|assuming|assume)\b/i;
@@ -84,12 +84,12 @@ function inspect(brief,{limit=16}={}){
   const q=c.body.match(quality);
   if(q)add('vague-expectation',/^(modern|clean|professional|user-friendly)$/i.test(q[1])?'Design expectations':'Performance expectations',[c],'What measurable acceptance criteria or concrete reference would define this expectation?');
   else if(/^(?:need it|deliver it|finish it)\s+(?:ASAP|soon|urgently)$/i.test(c.body))add('vague-expectation','Delivery timing',[c],'What exact deadline and timezone should be approved?');
-  if(/^(?:we\s+)?assume(?:\s+that)?\s+\S/i.test(c.body))add('unverified-assumption','Scope uncertainty',[c],'Can the client explicitly verify this assumption and identify who is responsible?');
+  if(isUnverifiedAssumption(c.body))add('unverified-assumption','Scope uncertainty',[c],'Can the client explicitly verify this assumption and identify who is responsible?');
  }
  const provider=brief.records.find(r=>r.status!=='confirmed'&&r.field==='Payment provider');
  const payment=features.get('online payments')||features.get('payments');
  // Missing prerequisites are questions, not new scope. Do not reopen exclusions.
- if(provider&&payment?.yes&&!payment.no&&!cs.some(c=>/\b(?:payments?|checkout)\b/i.test(c.body)&&adverse.test(c.body))&&!cs.some(c=>/\b(?:Stripe|Razorpay|PayPal|PayU|UPI)\b/i.test(c.body)&&!tentative.test(c.body)&&!adverse.test(c.body)&&!chronology.test(c.body)&&!/\?$/.test(c.normalized))){
+ if(provider&&!prerequisiteBlocker(brief,provider.field)&&payment?.yes&&!payment.no&&!cs.some(c=>/\b(?:payments?|checkout)\b/i.test(c.body)&&adverse.test(c.body))&&!cs.some(c=>/\b(?:Stripe|Razorpay|PayPal|PayU|UPI)\b/i.test(c.body)&&!tentative.test(c.body)&&!adverse.test(c.body)&&!chronology.test(c.body)&&!/\?$/.test(c.normalized))){
   add('missing-prerequisite','Payment provider',[payment.yes],'Which payment provider and methods should be approved before implementation?',{decisionRecordId:provider.id,...(provider.status==='missing'?{missingRecordId:provider.id}:{})});
  }
  return finish('advisory',findings.slice(0,limit),Math.max(0,findings.length-limit));

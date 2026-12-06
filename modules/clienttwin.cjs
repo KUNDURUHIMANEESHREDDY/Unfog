@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 // Advisory decisions only. No network, persistence, model-generated text or approval writes.
-const {validateInput,isStructuralHeading}=typeof module!=='undefined'&&module.exports?require('./briefcompiler'):root.BriefCompiler;
+const {validateInput,isStructuralHeading,prerequisiteBlocker,dependencySchedule}=typeof module!=='undefined'&&module.exports?require('./briefcompiler'):root.BriefCompiler;
 const choices=Object.freeze({
  'Design expectations':['Adapt an existing design system','Create a custom design direction','Which design reference and review criteria should we follow?'],
  'Delivery timing':['Prioritize an initial usable release','Deliver the complete agreed scope together','What exact deadline and release scope should we agree?'],
@@ -63,10 +63,11 @@ function simulate(brief,{limit=12}={}){
  const open=brief.records.filter(r=>r.status!=='confirmed');
  const confirmedFields=new Set(brief.records.filter(r=>r.status==='confirmed').map(r=>r.field));
  const decisions=[],seen=new Set();
+ const scheduled=dependencySchedule(brief);
  let manual=0;
  for(const r of open.sort((a,b)=>Number(a.status==='missing')-Number(b.status==='missing'))){
   if(r.status==='missing'&&confirmedFields.has(r.field)){manual++;continue;}
-  if(r.status==='missing'&&r.field==='Payment provider'&&!brief.records.some(x=>x.status==='confirmed'&&x.field==='Features'&&/\b(?:payments?|checkout)\b/i.test(x.evidence)&&!adverse.test(context(brief.source,x.span))&&!unsafe.test(context(brief.source,x.span)))){manual++;continue;}
+  if(Object.hasOwn(scheduled.recordReasons,r.id)||prerequisiteBlocker(brief,r.field)){manual++;continue;}
   const field=category(r,brief.source);
   if(!field){manual++;continue;}
   const key=JSON.stringify([field,r.status,r.evidence]);
