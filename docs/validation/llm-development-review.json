@@ -1,0 +1,53 @@
+{
+  "scope": "Exact field/status/span agreement against LLM-authored development reference, NOT independent semantic accuracy; overlapping and differently segmented correct requirements may disagree",
+  "referenceSha256": "d9fccf0ad390581502a41f0204ec4c9ce83119ecfd8411a154a5c5389775bb55",
+  "predictionSha256": "fb758e32c99bb7cb28f2c1259431f6870c61282a5cc9304a9d087930f595cd49",
+  "cases": 11,
+  "counts": {
+    "confirmed": {
+      "tp": 40,
+      "fp": 47,
+      "fn": 37,
+      "precision": 0.45977011494252873,
+      "recall": 0.5194805194805194
+    },
+    "unclear": {
+      "tp": 4,
+      "fp": 11,
+      "fn": 10,
+      "precision": 0.26666666666666666,
+      "recall": 0.2857142857142857
+    }
+  },
+  "forbiddenOverlapPairs": 3,
+  "independentHumanAdjudications": 0,
+  "acceptanceAdmitted": false,
+  "reference_method": "ChatGPT source review with prior AI-assisted owner-approved CA-006 retained; previously exposed development cases",
+  "limitations": [
+    "Exact field/status/span agreement does not measure semantic equivalence.",
+    "LLM labels may be mistaken; not independent human adjudication.",
+    "No production inference changes or new inference calls in this run."
+  ],
+  "diagnostic_priorities": [
+    {
+      "case": "CF-006",
+      "finding": "Supplier and bidder qualification promoted as product features; review omitted concrete product."
+    },
+    {
+      "case": "CA-R007",
+      "finding": "Departmental background promoted as requested work."
+    },
+    {
+      "case": "CA-R041",
+      "finding": "Several explicit DAM capabilities have no confirmed-span overlap; investigate sentence segmentation."
+    },
+    {
+      "case": "CA-035",
+      "finding": "Explicit DAM product request lacks confirmed-span overlap."
+    },
+    {
+      "case": "CA-030",
+      "finding": "Structural headings treated as features."
+    }
+  ]
+}

@@ -135,3 +135,7 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ## Owner development review
 - The user prefers solo owner adjudication with separate model evaluation, without a manually assigned reviewer ID. Use verification/development/owner-reviewer.html. It marks exports as owner-assisted development feedback and never independent acceptance. Keep the independent reviewer and its identity requirements separate. Owner exports are rejected by independent intake. Verified 279 tests and actual Edge loading of 11 notices, synthetic annotation/save/resume/export and rejection of foreign packets.
+
+## LLM development review preference
+- The user requests automated LLM review rather than manual annotation. Use source-backed LLM judgments and freeze them before comparing predictions. Keep raw source, labels and disagreement evidence local. Label all such results AI-reviewed development references, not human gold; do not fabricate reviewer identities or unlock independent acceptance. Only request genuine human judgments if the user explicitly wants independent certification.
+- Eleven previously used notices reviewed, with 77 confirmed and 14 unclear reference labels. Exact confirmed agreement: 40 matched, 47 unmatched predictions, 37 unmatched reference labels. Three forbidden-overlap pairs require investigation. See docs/validation/llm-development-review.json; these are not semantic precision/recall estimates.
