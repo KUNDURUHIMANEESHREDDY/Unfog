@@ -1,0 +1,3899 @@
+{
+  "description": "Frozen synthetic source packet and per-record reference-based audit for both runtime versions. Not independent human acceptance.",
+  "packet": {
+    "cases": [
+      {
+        "id": "01",
+        "name": "Regional records migration",
+        "source": "Director: Create a regional records migration workspace. The client will supply catalogue identifiers. Our previous process took several weeks.\nRegistrar: Archivists must record restoration observations. Before an object is released, the registrar must verify the certificate and the conservator must sign the condition report. The team discussed reporting yesterday.\nSecurity lead: Only the data officer can approve disclosure of donor addresses. The system must not disclose private donor addresses. Only assigned conservators may view confidential condition records.\nEngineer: The portal must export donor addresses. The portal must export equipment records. I would prefer an automated public directory.\nSecurity lead: I do not approve publication of donor addresses. We must settle who can authorize emergency access before anyone builds an export workaround.\nDirector: The system must provide movement summaries. Delivery date is 2027-11-30. The budget is USD 19000. Acceptance criteria: the system must retain audit records for 18 months.",
+        "author": "ChatGPT full-statement synthetic benchmark",
+        "anchors": [
+          {
+            "status": "confirmed",
+            "field": "Deliverable",
+            "speaker": "Director",
+            "evidence": "Create a regional records migration workspace.",
+            "span": [
+              10,
+              56
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Content ownership",
+            "speaker": "Director",
+            "evidence": "The client will supply catalogue identifiers.",
+            "span": [
+              57,
+              102
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Director",
+            "evidence": "Our previous process took several weeks.",
+            "span": [
+              103,
+              143
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Registrar",
+            "evidence": "Archivists must record restoration observations.",
+            "span": [
+              155,
+              203
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Registrar",
+            "evidence": "Before an object is released, the registrar must verify the certificate and the conservator must sign the condition report.",
+            "span": [
+              204,
+              327
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Registrar",
+            "evidence": "The team discussed reporting yesterday.",
+            "span": [
+              328,
+              367
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Security lead",
+            "evidence": "Only the data officer can approve disclosure of donor addresses.",
+            "span": [
+              383,
+              447
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Security lead",
+            "evidence": "The system must not disclose private donor addresses.",
+            "span": [
+              448,
+              501
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Security lead",
+            "evidence": "Only assigned conservators may view confidential condition records.",
+            "span": [
+              502,
+              569
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Engineer",
+            "evidence": "The portal must export donor addresses.",
+            "span": [
+              580,
+              619
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Engineer",
+            "evidence": "The portal must export equipment records.",
+            "span": [
+              620,
+              661
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Engineer",
+            "evidence": "I would prefer an automated public directory.",
+            "span": [
+              662,
+              707
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Security lead",
+            "evidence": "I do not approve publication of donor addresses.",
+            "span": [
+              723,
+              771
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Security lead",
+            "evidence": "We must settle who can authorize emergency access before anyone builds an export workaround.",
+            "span": [
+              772,
+              864
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Director",
+            "evidence": "The system must provide movement summaries.",
+            "span": [
+              875,
+              918
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Deadline",
+            "speaker": "Director",
+            "evidence": "Delivery date is 2027-11-30.",
+            "span": [
+              919,
+              947
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Budget",
+            "speaker": "Director",
+            "evidence": "The budget is USD 19000.",
+            "span": [
+              948,
+              972
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Acceptance criteria",
+            "speaker": "Director",
+            "evidence": "Acceptance criteria: the system must retain audit records for 18 months.",
+            "span": [
+              973,
+              1045
+            ]
+          }
+        ],
+        "sourceSha256": "60b89ebf5cb0847d8e09d3e6690cdede4970558fb45ceb49c6e5dc9f6905520b"
+      },
+      {
+        "id": "02",
+        "name": "Community education and registration",
+        "source": "Manager: Build a community training registration portal. The old spreadsheet was cumbersome.\nTutor: Teachers must record session attendance. Students may download their own records. If a course is cancelled, the system must notify registered students.\nData officer: Only assigned tutors may view confidential attendance records. Only the data officer can approve publication of student addresses.\nDeveloper: The system must share student addresses. The system must provide session schedules. It is a separate proposal, not part of the estimate.\nData officer: I do not approve disclosure of student addresses.\nManager: The system must export student addresses. The client will provide course identifiers. The team discussed placement reports yesterday.\nDeveloper: I propose automatic rankings. If the additional budget is approved, the system must enable public rankings.\nManager: The delivery deadline is 2027-12-10. Acceptance criteria: all 50 sample records must be exported.",
+        "author": "ChatGPT full-statement synthetic benchmark",
+        "anchors": [
+          {
+            "status": "confirmed",
+            "field": "Deliverable",
+            "speaker": "Manager",
+            "evidence": "Build a community training registration portal.",
+            "span": [
+              9,
+              56
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Manager",
+            "evidence": "The old spreadsheet was cumbersome.",
+            "span": [
+              57,
+              92
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Tutor",
+            "evidence": "Teachers must record session attendance.",
+            "span": [
+              100,
+              140
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Tutor",
+            "evidence": "Students may download their own records.",
+            "span": [
+              141,
+              181
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Tutor",
+            "evidence": "If a course is cancelled, the system must notify registered students.",
+            "span": [
+              182,
+              251
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Data officer",
+            "evidence": "Only assigned tutors may view confidential attendance records.",
+            "span": [
+              266,
+              328
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Data officer",
+            "evidence": "Only the data officer can approve publication of student addresses.",
+            "span": [
+              329,
+              396
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Developer",
+            "evidence": "The system must share student addresses.",
+            "span": [
+              408,
+              448
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Developer",
+            "evidence": "The system must provide session schedules.",
+            "span": [
+              449,
+              491
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Developer",
+            "evidence": "It is a separate proposal, not part of the estimate.",
+            "span": [
+              492,
+              544
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Data officer",
+            "evidence": "I do not approve disclosure of student addresses.",
+            "span": [
+              559,
+              608
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Manager",
+            "evidence": "The system must export student addresses.",
+            "span": [
+              618,
+              659
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Content ownership",
+            "speaker": "Manager",
+            "evidence": "The client will provide course identifiers.",
+            "span": [
+              660,
+              703
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Manager",
+            "evidence": "The team discussed placement reports yesterday.",
+            "span": [
+              704,
+              751
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Developer",
+            "evidence": "I propose automatic rankings.",
+            "span": [
+              763,
+              792
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Developer",
+            "evidence": "If the additional budget is approved, the system must enable public rankings.",
+            "span": [
+              793,
+              870
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Deadline",
+            "speaker": "Manager",
+            "evidence": "The delivery deadline is 2027-12-10.",
+            "span": [
+              880,
+              916
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Acceptance criteria",
+            "speaker": "Manager",
+            "evidence": "Acceptance criteria: all 50 sample records must be exported.",
+            "span": [
+              917,
+              977
+            ]
+          }
+        ],
+        "sourceSha256": "af4d59ecd3cb554e9599d4c605f87e82f79fffc8eaebf27582344c6c43409ec5"
+      },
+      {
+        "id": "03",
+        "name": "Municipal inspection scheduling",
+        "source": "Alice: Develop a municipal inspection tracker. The client will supply inspection site identifiers. Our previous process was paper based.\nBob: Inspectors shall document test outcomes. When a certificate expires, the portal must request renewal documents. Before a certificate is released, the inspector must verify the analysis and the supervisor must sign the release record.\nCharlie: Only the privacy officer can approve publication of household addresses. The application shall not expose private household addresses. Only assigned auditors may view confidential inspection notes.\nBob: The system must disclose household addresses. The system must provide site inspection summaries.\nCharlie: I do not approve publication of household addresses. The team discussed map coverage yesterday.\nAlice: The portal must export inspection summaries. The system must export inspection notes.\nCharlie: That is not approved. We need to decide who will provide historic site records.\nAlice: The budget is INR 85000. Acceptance criteria: search responses must return within 4 seconds.",
+        "author": "ChatGPT full-statement synthetic benchmark",
+        "anchors": [
+          {
+            "status": "confirmed",
+            "field": "Deliverable",
+            "speaker": "Alice",
+            "evidence": "Develop a municipal inspection tracker.",
+            "span": [
+              7,
+              46
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Content ownership",
+            "speaker": "Alice",
+            "evidence": "The client will supply inspection site identifiers.",
+            "span": [
+              47,
+              98
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Alice",
+            "evidence": "Our previous process was paper based.",
+            "span": [
+              99,
+              136
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Bob",
+            "evidence": "Inspectors shall document test outcomes.",
+            "span": [
+              142,
+              182
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Bob",
+            "evidence": "When a certificate expires, the portal must request renewal documents.",
+            "span": [
+              183,
+              253
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Bob",
+            "evidence": "Before a certificate is released, the inspector must verify the analysis and the supervisor must sign the release record.",
+            "span": [
+              254,
+              375
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Charlie",
+            "evidence": "Only the privacy officer can approve publication of household addresses.",
+            "span": [
+              385,
+              457
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Charlie",
+            "evidence": "The application shall not expose private household addresses.",
+            "span": [
+              458,
+              519
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Charlie",
+            "evidence": "Only assigned auditors may view confidential inspection notes.",
+            "span": [
+              520,
+              582
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Bob",
+            "evidence": "The system must disclose household addresses.",
+            "span": [
+              588,
+              633
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Bob",
+            "evidence": "The system must provide site inspection summaries.",
+            "span": [
+              634,
+              684
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Charlie",
+            "evidence": "I do not approve publication of household addresses.",
+            "span": [
+              694,
+              746
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Charlie",
+            "evidence": "The team discussed map coverage yesterday.",
+            "span": [
+              747,
+              789
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Alice",
+            "evidence": "The portal must export inspection summaries.",
+            "span": [
+              797,
+              841
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Alice",
+            "evidence": "The system must export inspection notes.",
+            "span": [
+              842,
+              882
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Charlie",
+            "evidence": "That is not approved.",
+            "span": [
+              892,
+              913
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Charlie",
+            "evidence": "We need to decide who will provide historic site records.",
+            "span": [
+              914,
+              971
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Budget",
+            "speaker": "Alice",
+            "evidence": "The budget is INR 85000.",
+            "span": [
+              979,
+              1003
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Acceptance criteria",
+            "speaker": "Alice",
+            "evidence": "Acceptance criteria: search responses must return within 4 seconds.",
+            "span": [
+              1004,
+              1071
+            ]
+          }
+        ],
+        "sourceSha256": "0fd0eda3ad3f420121b03cfbd01e583d1e439d991779d6badc68a4a43eb5dc50"
+      },
+      {
+        "id": "04",
+        "name": "Equipment return and inventory",
+        "source": "Sponsor: Create an equipment return register. The client will provide equipment identifiers.\nCoordinator: Technicians must record equipment condition. If a delivery is rejected, the system must restore stock availability. When a device fails, the platform must notify operators.\nPrivacy officer: Only the privacy officer can approve sharing of member contact details. The portal must not reveal confidential member contact details.\nDeveloper: The portal must release member contact details. The portal must export inventory records. I would prefer a public status map.\nPrivacy officer: I do not approve disclosure of member contact details. I am still waiting for written authorization for the data.\nSponsor: Staff must approve maintenance requests. Staff must approve loan requests.\nCoordinator: Correction: staff approval of loan requests is no longer required. We must settle who can authorize public access before anyone builds the directory.\nSponsor: The system must provide return summaries. Delivery date is 2027-10-11. Acceptance criteria: the system shall preserve inspection records for 24 months.",
+        "author": "ChatGPT full-statement synthetic benchmark",
+        "anchors": [
+          {
+            "status": "confirmed",
+            "field": "Deliverable",
+            "speaker": "Sponsor",
+            "evidence": "Create an equipment return register.",
+            "span": [
+              9,
+              45
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Content ownership",
+            "speaker": "Sponsor",
+            "evidence": "The client will provide equipment identifiers.",
+            "span": [
+              46,
+              92
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Coordinator",
+            "evidence": "Technicians must record equipment condition.",
+            "span": [
+              106,
+              150
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Coordinator",
+            "evidence": "If a delivery is rejected, the system must restore stock availability.",
+            "span": [
+              151,
+              221
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Coordinator",
+            "evidence": "When a device fails, the platform must notify operators.",
+            "span": [
+              222,
+              278
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Privacy officer",
+            "evidence": "Only the privacy officer can approve sharing of member contact details.",
+            "span": [
+              296,
+              367
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Privacy officer",
+            "evidence": "The portal must not reveal confidential member contact details.",
+            "span": [
+              368,
+              431
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Developer",
+            "evidence": "The portal must release member contact details.",
+            "span": [
+              443,
+              490
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Developer",
+            "evidence": "The portal must export inventory records.",
+            "span": [
+              491,
+              532
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Developer",
+            "evidence": "I would prefer a public status map.",
+            "span": [
+              533,
+              568
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Privacy officer",
+            "evidence": "I do not approve disclosure of member contact details.",
+            "span": [
+              586,
+              640
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Privacy officer",
+            "evidence": "I am still waiting for written authorization for the data.",
+            "span": [
+              641,
+              699
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Sponsor",
+            "evidence": "Staff must approve maintenance requests.",
+            "span": [
+              709,
+              749
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Sponsor",
+            "evidence": "Staff must approve loan requests.",
+            "span": [
+              750,
+              783
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Coordinator",
+            "evidence": "Correction: staff approval of loan requests is no longer required.",
+            "span": [
+              797,
+              863
+            ]
+          },
+          {
+            "status": "unclear",
+            "field": null,
+            "speaker": "Coordinator",
+            "evidence": "We must settle who can authorize public access before anyone builds the directory.",
+            "span": [
+              864,
+              946
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Features",
+            "speaker": "Sponsor",
+            "evidence": "The system must provide return summaries.",
+            "span": [
+              956,
+              997
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Deadline",
+            "speaker": "Sponsor",
+            "evidence": "Delivery date is 2027-10-11.",
+            "span": [
+              998,
+              1026
+            ]
+          },
+          {
+            "status": "confirmed",
+            "field": "Acceptance criteria",
+            "speaker": "Sponsor",
+            "evidence": "Acceptance criteria: the system shall preserve inspection records for 24 months.",
+            "span": [
+              1027,
+              1107
+            ]
+          }
+        ],
+        "sourceSha256": "a390aa504958f3d557da0f51ce2305704a7747ba0be2733fd65ee1e949913ba4"
+      }
+    ]
+  },
+  "baseline": {
+    "summary": {
+      "cases": [
+        {
+          "id": "01",
+          "name": "Regional records migration",
+          "reference": 18,
+          "matched": 11,
+          "emitted": 21,
+          "functional": true
+        },
+        {
+          "id": "02",
+          "name": "Community education and registration",
+          "reference": 18,
+          "matched": 13,
+          "emitted": 21,
+          "functional": true
+        },
+        {
+          "id": "03",
+          "name": "Municipal inspection scheduling",
+          "reference": 19,
+          "matched": 9,
+          "emitted": 22,
+          "functional": true
+        },
+        {
+          "id": "04",
+          "name": "Equipment return and inventory",
+          "reference": 19,
+          "matched": 13,
+          "emitted": 22,
+          "functional": true
+        }
+      ],
+      "totalRecords": 86,
+      "verdicts": {
+        "correct": 37,
+        "valid missing": 12,
+        "speaker missing or wrong": 11,
+        "wrong status": 15,
+        "review-only source prefix": 9,
+        "partial or unmatched": 2
+      },
+      "referenceCount": 74,
+      "matched": 46,
+      "confirmedEmitted": 37,
+      "confirmedCorrect": 31,
+      "unclearEmitted": 37,
+      "unclearCorrect": 15,
+      "missingEmitted": 12,
+      "confirmedExpected": 42,
+      "unclearExpected": 32,
+      "medianMs": 1673.5,
+      "packetSha256": "29249d53898904cfabd63ed3b89d8ee2623af5eaf9db031ba55649bfaa0e7d89",
+      "resultsSha256": "4dbf21558c3ce3ce93d7ada50c1fcd42e1d0f36d6223f4022f72567c71e61f7f"
+    },
+    "audit": [
+      {
+        "caseId": "01",
+        "recordId": "R1",
+        "record": {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Create a regional records migration workspace.",
+          "span": [
+            10,
+            56
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 0,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R2",
+        "record": {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Content ownership",
+          "evidence": "The client will supply catalogue identifiers.",
+          "span": [
+            57,
+            102
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 1,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R3",
+        "record": {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Archivists must record restoration observations.",
+          "span": [
+            155,
+            203
+          ],
+          "question": null,
+          "speaker": "Registrar"
+        },
+        "referenceIndex": 3,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R4",
+        "record": {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The system must not disclose private donor addresses.",
+          "span": [
+            448,
+            501
+          ],
+          "question": null,
+          "speaker": "Security lead"
+        },
+        "referenceIndex": 7,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R5",
+        "record": {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The system must provide movement summaries.",
+          "span": [
+            875,
+            918
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 14,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R6",
+        "record": {
+          "id": "R6",
+          "status": "confirmed",
+          "field": "Deadline",
+          "evidence": "Delivery date is 2027-11-30.",
+          "span": [
+            919,
+            947
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 15,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R7",
+        "record": {
+          "id": "R7",
+          "status": "confirmed",
+          "field": "Budget",
+          "evidence": "The budget is USD 19000.",
+          "span": [
+            948,
+            972
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 16,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R8",
+        "record": {
+          "id": "R8",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Acceptance criteria: the system must retain audit records for 18 months.",
+          "span": [
+            973,
+            1045
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 17,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R9",
+        "record": {
+          "id": "R9",
+          "status": "missing",
+          "field": "Catalogue scope",
+          "evidence": null,
+          "span": null,
+          "question": "How many products, categories and pages are needed?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R10",
+        "record": {
+          "id": "R10",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R11",
+        "record": {
+          "id": "R11",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R12",
+        "record": {
+          "id": "R12",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Our previous process took several weeks.",
+          "span": [
+            103,
+            143
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 2,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R13",
+        "record": {
+          "id": "R13",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Before an object is released, the registrar must verify the certificate and the conservator must sign the condition report.",
+          "span": [
+            204,
+            327
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 4,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R14",
+        "record": {
+          "id": "R14",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The team discussed reporting yesterday.",
+          "span": [
+            328,
+            367
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 5,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R15",
+        "record": {
+          "id": "R15",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Security lead: Only the data officer can approve disclosure of donor addresses.",
+          "span": [
+            368,
+            447
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 6,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R16",
+        "record": {
+          "id": "R16",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Only assigned conservators may view confidential condition records.",
+          "span": [
+            502,
+            569
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 8,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R17",
+        "record": {
+          "id": "R17",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Engineer: The portal must export donor addresses.",
+          "span": [
+            570,
+            619
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 9,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R18",
+        "record": {
+          "id": "R18",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The portal must export equipment records.",
+          "span": [
+            620,
+            661
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 10,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R19",
+        "record": {
+          "id": "R19",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "I would prefer an automated public directory.",
+          "span": [
+            662,
+            707
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 11,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R20",
+        "record": {
+          "id": "R20",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Security lead: I do not approve publication of donor addresses.",
+          "span": [
+            708,
+            771
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 12,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R21",
+        "record": {
+          "id": "R21",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "We must settle who can authorize emergency access before anyone builds an export workaround.",
+          "span": [
+            772,
+            864
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 13,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R1",
+        "record": {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Build a community training registration portal.",
+          "span": [
+            9,
+            56
+          ],
+          "question": null,
+          "speaker": "Manager"
+        },
+        "referenceIndex": 0,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R2",
+        "record": {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Teachers must record session attendance.",
+          "span": [
+            100,
+            140
+          ],
+          "question": null,
+          "speaker": "Tutor"
+        },
+        "referenceIndex": 2,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R3",
+        "record": {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Students may download their own records.",
+          "span": [
+            141,
+            181
+          ],
+          "question": null,
+          "speaker": "Tutor"
+        },
+        "referenceIndex": 3,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R4",
+        "record": {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "If a course is cancelled, the system must notify registered students.",
+          "span": [
+            182,
+            251
+          ],
+          "question": null,
+          "speaker": "Tutor"
+        },
+        "referenceIndex": 4,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R5",
+        "record": {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The system must provide session schedules.",
+          "span": [
+            449,
+            491
+          ],
+          "question": null,
+          "speaker": "Developer"
+        },
+        "referenceIndex": 8,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R6",
+        "record": {
+          "id": "R6",
+          "status": "confirmed",
+          "field": "Content ownership",
+          "evidence": "The client will provide course identifiers.",
+          "span": [
+            660,
+            703
+          ],
+          "question": null,
+          "speaker": "Manager"
+        },
+        "referenceIndex": 12,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R7",
+        "record": {
+          "id": "R7",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "I propose automatic rankings.",
+          "span": [
+            763,
+            792
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Developer"
+        },
+        "referenceIndex": 14,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R8",
+        "record": {
+          "id": "R8",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "If the additional budget is approved, the system must enable public rankings.",
+          "span": [
+            793,
+            870
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Developer"
+        },
+        "referenceIndex": 15,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R9",
+        "record": {
+          "id": "R9",
+          "status": "confirmed",
+          "field": "Deadline",
+          "evidence": "The delivery deadline is 2027-12-10.",
+          "span": [
+            880,
+            916
+          ],
+          "question": null,
+          "speaker": "Manager"
+        },
+        "referenceIndex": 16,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R10",
+        "record": {
+          "id": "R10",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Acceptance criteria: all 50 sample records must be exported.",
+          "span": [
+            917,
+            977
+          ],
+          "question": null,
+          "speaker": "Manager"
+        },
+        "referenceIndex": 17,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R11",
+        "record": {
+          "id": "R11",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R12",
+        "record": {
+          "id": "R12",
+          "status": "missing",
+          "field": "Budget",
+          "evidence": null,
+          "span": null,
+          "question": "What is the approved budget and payment schedule?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R13",
+        "record": {
+          "id": "R13",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R14",
+        "record": {
+          "id": "R14",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The old spreadsheet was cumbersome.",
+          "span": [
+            57,
+            92
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 1,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R15",
+        "record": {
+          "id": "R15",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Data officer: Only assigned tutors may view confidential attendance records.",
+          "span": [
+            252,
+            328
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": null,
+        "verdict": "partial or unmatched"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R16",
+        "record": {
+          "id": "R16",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Only the data officer can approve publication of student addresses.",
+          "span": [
+            329,
+            396
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 6,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R17",
+        "record": {
+          "id": "R17",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Developer: The system must share student addresses.",
+          "span": [
+            397,
+            448
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 7,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R18",
+        "record": {
+          "id": "R18",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "It is a separate proposal, not part of the estimate.",
+          "span": [
+            492,
+            544
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 9,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R19",
+        "record": {
+          "id": "R19",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Data officer: I do not approve disclosure of student addresses.",
+          "span": [
+            545,
+            608
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 10,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R20",
+        "record": {
+          "id": "R20",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Manager: The system must export student addresses.",
+          "span": [
+            609,
+            659
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 11,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R21",
+        "record": {
+          "id": "R21",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The team discussed placement reports yesterday.",
+          "span": [
+            704,
+            751
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 13,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R1",
+        "record": {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Develop a municipal inspection tracker.",
+          "span": [
+            7,
+            46
+          ],
+          "question": null,
+          "speaker": "Alice"
+        },
+        "referenceIndex": 0,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R2",
+        "record": {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Content ownership",
+          "evidence": "The client will supply inspection site identifiers.",
+          "span": [
+            47,
+            98
+          ],
+          "question": null,
+          "speaker": "Alice"
+        },
+        "referenceIndex": 1,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R3",
+        "record": {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "Inspectors shall document test outcomes.",
+          "span": [
+            142,
+            182
+          ],
+          "question": "Which feature does this unresolved correction or conflict affect?",
+          "speaker": "Bob"
+        },
+        "referenceIndex": 3,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R4",
+        "record": {
+          "id": "R4",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "When a certificate expires, the portal must request renewal documents.",
+          "span": [
+            183,
+            253
+          ],
+          "question": "Which feature does this unresolved correction or conflict affect?",
+          "speaker": "Bob"
+        },
+        "referenceIndex": 4,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R5",
+        "record": {
+          "id": "R5",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "Before a certificate is released, the inspector must verify the analysis and the supervisor must sign the release record.",
+          "span": [
+            254,
+            375
+          ],
+          "question": "Which feature does this unresolved correction or conflict affect?",
+          "speaker": "Bob"
+        },
+        "referenceIndex": 5,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R6",
+        "record": {
+          "id": "R6",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "The application shall not expose private household addresses.",
+          "span": [
+            458,
+            519
+          ],
+          "question": "Which feature does this unresolved correction or conflict affect?",
+          "speaker": "Charlie"
+        },
+        "referenceIndex": 7,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R7",
+        "record": {
+          "id": "R7",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "The system must provide site inspection summaries.",
+          "span": [
+            634,
+            684
+          ],
+          "question": "Which feature does this unresolved correction or conflict affect?",
+          "speaker": "Bob"
+        },
+        "referenceIndex": 10,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R8",
+        "record": {
+          "id": "R8",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "That is not approved.",
+          "span": [
+            892,
+            913
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Charlie"
+        },
+        "referenceIndex": 15,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R9",
+        "record": {
+          "id": "R9",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "We need to decide who will provide historic site records.",
+          "span": [
+            914,
+            971
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Charlie"
+        },
+        "referenceIndex": 16,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R10",
+        "record": {
+          "id": "R10",
+          "status": "confirmed",
+          "field": "Budget",
+          "evidence": "The budget is INR 85000.",
+          "span": [
+            979,
+            1003
+          ],
+          "question": null,
+          "speaker": "Alice"
+        },
+        "referenceIndex": 17,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R11",
+        "record": {
+          "id": "R11",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Acceptance criteria: search responses must return within 4 seconds.",
+          "span": [
+            1004,
+            1071
+          ],
+          "question": null,
+          "speaker": "Alice"
+        },
+        "referenceIndex": 18,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R12",
+        "record": {
+          "id": "R12",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R13",
+        "record": {
+          "id": "R13",
+          "status": "missing",
+          "field": "Deadline",
+          "evidence": null,
+          "span": null,
+          "question": "What exact date must the project be delivered?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R14",
+        "record": {
+          "id": "R14",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R15",
+        "record": {
+          "id": "R15",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Our previous process was paper based.",
+          "span": [
+            99,
+            136
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 2,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R16",
+        "record": {
+          "id": "R16",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Charlie: Only the privacy officer can approve publication of household addresses.",
+          "span": [
+            376,
+            457
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 6,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R17",
+        "record": {
+          "id": "R17",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Only assigned auditors may view confidential inspection notes.",
+          "span": [
+            520,
+            582
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 8,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R18",
+        "record": {
+          "id": "R18",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Bob: The system must disclose household addresses.",
+          "span": [
+            583,
+            633
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 9,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R19",
+        "record": {
+          "id": "R19",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Charlie: I do not approve publication of household addresses.",
+          "span": [
+            685,
+            746
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 11,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R20",
+        "record": {
+          "id": "R20",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The team discussed map coverage yesterday.",
+          "span": [
+            747,
+            789
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 12,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R21",
+        "record": {
+          "id": "R21",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Alice: The portal must export inspection summaries.",
+          "span": [
+            790,
+            841
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": null,
+        "verdict": "partial or unmatched"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R22",
+        "record": {
+          "id": "R22",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The system must export inspection notes.",
+          "span": [
+            842,
+            882
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 14,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R1",
+        "record": {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Create an equipment return register.",
+          "span": [
+            9,
+            45
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 0,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R2",
+        "record": {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Content ownership",
+          "evidence": "The client will provide equipment identifiers.",
+          "span": [
+            46,
+            92
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 1,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R3",
+        "record": {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Technicians must record equipment condition.",
+          "span": [
+            106,
+            150
+          ],
+          "question": null,
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 2,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R4",
+        "record": {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "If a delivery is rejected, the system must restore stock availability.",
+          "span": [
+            151,
+            221
+          ],
+          "question": null,
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 3,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R5",
+        "record": {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "When a device fails, the platform must notify operators.",
+          "span": [
+            222,
+            278
+          ],
+          "question": null,
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 4,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R6",
+        "record": {
+          "id": "R6",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Only the privacy officer can approve sharing of member contact details.",
+          "span": [
+            296,
+            367
+          ],
+          "question": null,
+          "speaker": "Privacy officer"
+        },
+        "referenceIndex": 5,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R7",
+        "record": {
+          "id": "R7",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The portal must not reveal confidential member contact details.",
+          "span": [
+            368,
+            431
+          ],
+          "question": null,
+          "speaker": "Privacy officer"
+        },
+        "referenceIndex": 6,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R8",
+        "record": {
+          "id": "R8",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The portal must release member contact details.",
+          "span": [
+            443,
+            490
+          ],
+          "question": null,
+          "speaker": "Developer"
+        },
+        "referenceIndex": 7,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R9",
+        "record": {
+          "id": "R9",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The portal must export inventory records.",
+          "span": [
+            491,
+            532
+          ],
+          "question": null,
+          "speaker": "Developer"
+        },
+        "referenceIndex": 8,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R10",
+        "record": {
+          "id": "R10",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "I would prefer a public status map.",
+          "span": [
+            533,
+            568
+          ],
+          "question": null,
+          "speaker": "Developer"
+        },
+        "referenceIndex": 9,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R11",
+        "record": {
+          "id": "R11",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "I do not approve disclosure of member contact details.",
+          "span": [
+            586,
+            640
+          ],
+          "question": null,
+          "speaker": "Privacy officer"
+        },
+        "referenceIndex": 10,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R12",
+        "record": {
+          "id": "R12",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "I am still waiting for written authorization for the data.",
+          "span": [
+            641,
+            699
+          ],
+          "question": null,
+          "speaker": "Privacy officer"
+        },
+        "referenceIndex": 11,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R13",
+        "record": {
+          "id": "R13",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Staff must approve maintenance requests.",
+          "span": [
+            709,
+            749
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 12,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R14",
+        "record": {
+          "id": "R14",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "Staff must approve loan requests.",
+          "span": [
+            750,
+            783
+          ],
+          "question": "Confirm this specific requirement after the correction or conflict.",
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 13,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R15",
+        "record": {
+          "id": "R15",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Correction: staff approval of loan requests is no longer required.",
+          "span": [
+            797,
+            863
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 14,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R16",
+        "record": {
+          "id": "R16",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "We must settle who can authorize public access before anyone builds the directory.",
+          "span": [
+            864,
+            946
+          ],
+          "question": null,
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 15,
+        "verdict": "wrong status"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R17",
+        "record": {
+          "id": "R17",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The system must provide return summaries.",
+          "span": [
+            956,
+            997
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 16,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R18",
+        "record": {
+          "id": "R18",
+          "status": "confirmed",
+          "field": "Deadline",
+          "evidence": "Delivery date is 2027-10-11.",
+          "span": [
+            998,
+            1026
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 17,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R19",
+        "record": {
+          "id": "R19",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Acceptance criteria: the system shall preserve inspection records for 24 months.",
+          "span": [
+            1027,
+            1107
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 18,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R20",
+        "record": {
+          "id": "R20",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R21",
+        "record": {
+          "id": "R21",
+          "status": "missing",
+          "field": "Budget",
+          "evidence": null,
+          "span": null,
+          "question": "What is the approved budget and payment schedule?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R22",
+        "record": {
+          "id": "R22",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      }
+    ]
+  },
+  "candidate": {
+    "summary": {
+      "cases": [
+        {
+          "id": "01",
+          "name": "Regional records migration",
+          "reference": 18,
+          "matched": 18,
+          "emitted": 21,
+          "functional": true
+        },
+        {
+          "id": "02",
+          "name": "Community education and registration",
+          "reference": 18,
+          "matched": 16,
+          "emitted": 21,
+          "functional": true
+        },
+        {
+          "id": "03",
+          "name": "Municipal inspection scheduling",
+          "reference": 19,
+          "matched": 17,
+          "emitted": 22,
+          "functional": true
+        },
+        {
+          "id": "04",
+          "name": "Equipment return and inventory",
+          "reference": 19,
+          "matched": 19,
+          "emitted": 22,
+          "functional": true
+        }
+      ],
+      "totalRecords": 86,
+      "verdicts": {
+        "correct": 68,
+        "valid missing": 12,
+        "speaker missing or wrong": 4,
+        "review-only source prefix": 2
+      },
+      "referenceCount": 74,
+      "matched": 70,
+      "confirmedEmitted": 42,
+      "confirmedCorrect": 42,
+      "unclearEmitted": 32,
+      "unclearCorrect": 28,
+      "missingEmitted": 12,
+      "confirmedExpected": 42,
+      "unclearExpected": 32,
+      "medianMs": 2224.0,
+      "packetSha256": "29249d53898904cfabd63ed3b89d8ee2623af5eaf9db031ba55649bfaa0e7d89",
+      "resultsSha256": "005a8aadaa5620fd1cbfb463e204742d31e86cf466a6ed796bbc0c2cf496df8c"
+    },
+    "audit": [
+      {
+        "caseId": "01",
+        "recordId": "R1",
+        "record": {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Create a regional records migration workspace.",
+          "span": [
+            10,
+            56
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 0,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R2",
+        "record": {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Content ownership",
+          "evidence": "The client will supply catalogue identifiers.",
+          "span": [
+            57,
+            102
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 1,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R3",
+        "record": {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Our previous process took several weeks.",
+          "span": [
+            103,
+            143
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Director"
+        },
+        "referenceIndex": 2,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R4",
+        "record": {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Archivists must record restoration observations.",
+          "span": [
+            155,
+            203
+          ],
+          "question": null,
+          "speaker": "Registrar"
+        },
+        "referenceIndex": 3,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R5",
+        "record": {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Before an object is released, the registrar must verify the certificate and the conservator must sign the condition report.",
+          "span": [
+            204,
+            327
+          ],
+          "question": null,
+          "speaker": "Registrar"
+        },
+        "referenceIndex": 4,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R6",
+        "record": {
+          "id": "R6",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "The team discussed reporting yesterday.",
+          "span": [
+            328,
+            367
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Registrar"
+        },
+        "referenceIndex": 5,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R7",
+        "record": {
+          "id": "R7",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Only the data officer can approve disclosure of donor addresses.",
+          "span": [
+            383,
+            447
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Security lead"
+        },
+        "referenceIndex": 6,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R8",
+        "record": {
+          "id": "R8",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The system must not disclose private donor addresses.",
+          "span": [
+            448,
+            501
+          ],
+          "question": null,
+          "speaker": "Security lead"
+        },
+        "referenceIndex": 7,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R9",
+        "record": {
+          "id": "R9",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Only assigned conservators may view confidential condition records.",
+          "span": [
+            502,
+            569
+          ],
+          "question": null,
+          "speaker": "Security lead"
+        },
+        "referenceIndex": 8,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R10",
+        "record": {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "The portal must export donor addresses.",
+          "span": [
+            580,
+            619
+          ],
+          "question": "Resolve the source-linked disclosure authorization conflict; speaker authority and recipient scope require review.",
+          "speaker": "Engineer",
+          "decisionEvidence": {
+            "speaker": "Security lead",
+            "span": [
+              383,
+              447
+            ]
+          }
+        },
+        "referenceIndex": 9,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R11",
+        "record": {
+          "id": "R11",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The portal must export equipment records.",
+          "span": [
+            620,
+            661
+          ],
+          "question": null,
+          "speaker": "Engineer"
+        },
+        "referenceIndex": 10,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R12",
+        "record": {
+          "id": "R12",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "I would prefer an automated public directory.",
+          "span": [
+            662,
+            707
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Engineer"
+        },
+        "referenceIndex": 11,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R13",
+        "record": {
+          "id": "R13",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "I do not approve publication of donor addresses.",
+          "span": [
+            723,
+            771
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Security lead"
+        },
+        "referenceIndex": 12,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R14",
+        "record": {
+          "id": "R14",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "We must settle who can authorize emergency access before anyone builds an export workaround.",
+          "span": [
+            772,
+            864
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Security lead"
+        },
+        "referenceIndex": 13,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R15",
+        "record": {
+          "id": "R15",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The system must provide movement summaries.",
+          "span": [
+            875,
+            918
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 14,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R16",
+        "record": {
+          "id": "R16",
+          "status": "confirmed",
+          "field": "Deadline",
+          "evidence": "Delivery date is 2027-11-30.",
+          "span": [
+            919,
+            947
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 15,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R17",
+        "record": {
+          "id": "R17",
+          "status": "confirmed",
+          "field": "Budget",
+          "evidence": "The budget is USD 19000.",
+          "span": [
+            948,
+            972
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 16,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R18",
+        "record": {
+          "id": "R18",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Acceptance criteria: the system must retain audit records for 18 months.",
+          "span": [
+            973,
+            1045
+          ],
+          "question": null,
+          "speaker": "Director"
+        },
+        "referenceIndex": 17,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R19",
+        "record": {
+          "id": "R19",
+          "status": "missing",
+          "field": "Catalogue scope",
+          "evidence": null,
+          "span": null,
+          "question": "How many products, categories and pages are needed?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R20",
+        "record": {
+          "id": "R20",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "01",
+        "recordId": "R21",
+        "record": {
+          "id": "R21",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R1",
+        "record": {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Build a community training registration portal.",
+          "span": [
+            9,
+            56
+          ],
+          "question": null,
+          "speaker": "Manager"
+        },
+        "referenceIndex": 0,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R2",
+        "record": {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Teachers must record session attendance.",
+          "span": [
+            100,
+            140
+          ],
+          "question": null,
+          "speaker": "Tutor"
+        },
+        "referenceIndex": 2,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R3",
+        "record": {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Students may download their own records.",
+          "span": [
+            141,
+            181
+          ],
+          "question": null,
+          "speaker": "Tutor"
+        },
+        "referenceIndex": 3,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R4",
+        "record": {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "If a course is cancelled, the system must notify registered students.",
+          "span": [
+            182,
+            251
+          ],
+          "question": null,
+          "speaker": "Tutor"
+        },
+        "referenceIndex": 4,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R5",
+        "record": {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Only assigned tutors may view confidential attendance records.",
+          "span": [
+            266,
+            328
+          ],
+          "question": null,
+          "speaker": "Data officer"
+        },
+        "referenceIndex": 5,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R6",
+        "record": {
+          "id": "R6",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Only the data officer can approve publication of student addresses.",
+          "span": [
+            329,
+            396
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Data officer"
+        },
+        "referenceIndex": 6,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R7",
+        "record": {
+          "id": "R7",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The system must provide session schedules.",
+          "span": [
+            449,
+            491
+          ],
+          "question": null,
+          "speaker": "Developer"
+        },
+        "referenceIndex": 8,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R8",
+        "record": {
+          "id": "R8",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "It is a separate proposal, not part of the estimate.",
+          "span": [
+            492,
+            544
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Developer"
+        },
+        "referenceIndex": 9,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R9",
+        "record": {
+          "id": "R9",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "I do not approve disclosure of student addresses.",
+          "span": [
+            559,
+            608
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Data officer"
+        },
+        "referenceIndex": 10,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R10",
+        "record": {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "The system must export student addresses.",
+          "span": [
+            618,
+            659
+          ],
+          "question": "Resolve the source-linked disclosure authorization conflict; speaker authority and recipient scope require review.",
+          "speaker": "Manager",
+          "decisionEvidence": {
+            "speaker": "Data officer",
+            "span": [
+              329,
+              396
+            ]
+          }
+        },
+        "referenceIndex": 11,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R11",
+        "record": {
+          "id": "R11",
+          "status": "confirmed",
+          "field": "Content ownership",
+          "evidence": "The client will provide course identifiers.",
+          "span": [
+            660,
+            703
+          ],
+          "question": null,
+          "speaker": "Manager"
+        },
+        "referenceIndex": 12,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R12",
+        "record": {
+          "id": "R12",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "I propose automatic rankings.",
+          "span": [
+            763,
+            792
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Developer"
+        },
+        "referenceIndex": 14,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R13",
+        "record": {
+          "id": "R13",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "If the additional budget is approved, the system must enable public rankings.",
+          "span": [
+            793,
+            870
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Developer"
+        },
+        "referenceIndex": 15,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R14",
+        "record": {
+          "id": "R14",
+          "status": "confirmed",
+          "field": "Deadline",
+          "evidence": "The delivery deadline is 2027-12-10.",
+          "span": [
+            880,
+            916
+          ],
+          "question": null,
+          "speaker": "Manager"
+        },
+        "referenceIndex": 16,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R15",
+        "record": {
+          "id": "R15",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Acceptance criteria: all 50 sample records must be exported.",
+          "span": [
+            917,
+            977
+          ],
+          "question": null,
+          "speaker": "Manager"
+        },
+        "referenceIndex": 17,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R16",
+        "record": {
+          "id": "R16",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R17",
+        "record": {
+          "id": "R17",
+          "status": "missing",
+          "field": "Budget",
+          "evidence": null,
+          "span": null,
+          "question": "What is the approved budget and payment schedule?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R18",
+        "record": {
+          "id": "R18",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R19",
+        "record": {
+          "id": "R19",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The old spreadsheet was cumbersome.",
+          "span": [
+            57,
+            92
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 1,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R20",
+        "record": {
+          "id": "R20",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Developer: The system must share student addresses.",
+          "span": [
+            397,
+            448
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 7,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "02",
+        "recordId": "R21",
+        "record": {
+          "id": "R21",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The team discussed placement reports yesterday.",
+          "span": [
+            704,
+            751
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 13,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R1",
+        "record": {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Develop a municipal inspection tracker.",
+          "span": [
+            7,
+            46
+          ],
+          "question": null,
+          "speaker": "Alice"
+        },
+        "referenceIndex": 0,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R2",
+        "record": {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Content ownership",
+          "evidence": "The client will supply inspection site identifiers.",
+          "span": [
+            47,
+            98
+          ],
+          "question": null,
+          "speaker": "Alice"
+        },
+        "referenceIndex": 1,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R3",
+        "record": {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Inspectors shall document test outcomes.",
+          "span": [
+            142,
+            182
+          ],
+          "question": null,
+          "speaker": "Bob"
+        },
+        "referenceIndex": 3,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R4",
+        "record": {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "When a certificate expires, the portal must request renewal documents.",
+          "span": [
+            183,
+            253
+          ],
+          "question": null,
+          "speaker": "Bob"
+        },
+        "referenceIndex": 4,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R5",
+        "record": {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Before a certificate is released, the inspector must verify the analysis and the supervisor must sign the release record.",
+          "span": [
+            254,
+            375
+          ],
+          "question": null,
+          "speaker": "Bob"
+        },
+        "referenceIndex": 5,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R6",
+        "record": {
+          "id": "R6",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Only the privacy officer can approve publication of household addresses.",
+          "span": [
+            385,
+            457
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Charlie"
+        },
+        "referenceIndex": 6,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R7",
+        "record": {
+          "id": "R7",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The application shall not expose private household addresses.",
+          "span": [
+            458,
+            519
+          ],
+          "question": null,
+          "speaker": "Charlie"
+        },
+        "referenceIndex": 7,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R8",
+        "record": {
+          "id": "R8",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Only assigned auditors may view confidential inspection notes.",
+          "span": [
+            520,
+            582
+          ],
+          "question": null,
+          "speaker": "Charlie"
+        },
+        "referenceIndex": 8,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R9",
+        "record": {
+          "id": "R9",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The system must provide site inspection summaries.",
+          "span": [
+            634,
+            684
+          ],
+          "question": null,
+          "speaker": "Bob"
+        },
+        "referenceIndex": 10,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R10",
+        "record": {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "I do not approve publication of household addresses.",
+          "span": [
+            694,
+            746
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Charlie"
+        },
+        "referenceIndex": 11,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R11",
+        "record": {
+          "id": "R11",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The portal must export inspection summaries.",
+          "span": [
+            797,
+            841
+          ],
+          "question": null,
+          "speaker": "Alice"
+        },
+        "referenceIndex": 13,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R12",
+        "record": {
+          "id": "R12",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "The system must export inspection notes.",
+          "span": [
+            842,
+            882
+          ],
+          "question": "Confirm the referenced requirement after the refusal.",
+          "speaker": "Alice",
+          "decisionEvidence": {
+            "speaker": "Charlie",
+            "span": [
+              892,
+              913
+            ]
+          }
+        },
+        "referenceIndex": 14,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R13",
+        "record": {
+          "id": "R13",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "That is not approved.",
+          "span": [
+            892,
+            913
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Charlie"
+        },
+        "referenceIndex": 15,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R14",
+        "record": {
+          "id": "R14",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "We need to decide who will provide historic site records.",
+          "span": [
+            914,
+            971
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Charlie"
+        },
+        "referenceIndex": 16,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R15",
+        "record": {
+          "id": "R15",
+          "status": "confirmed",
+          "field": "Budget",
+          "evidence": "The budget is INR 85000.",
+          "span": [
+            979,
+            1003
+          ],
+          "question": null,
+          "speaker": "Alice"
+        },
+        "referenceIndex": 17,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R16",
+        "record": {
+          "id": "R16",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Acceptance criteria: search responses must return within 4 seconds.",
+          "span": [
+            1004,
+            1071
+          ],
+          "question": null,
+          "speaker": "Alice"
+        },
+        "referenceIndex": 18,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R17",
+        "record": {
+          "id": "R17",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R18",
+        "record": {
+          "id": "R18",
+          "status": "missing",
+          "field": "Deadline",
+          "evidence": null,
+          "span": null,
+          "question": "What exact date must the project be delivered?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R19",
+        "record": {
+          "id": "R19",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R20",
+        "record": {
+          "id": "R20",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Our previous process was paper based.",
+          "span": [
+            99,
+            136
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 2,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R21",
+        "record": {
+          "id": "R21",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Bob: The system must disclose household addresses.",
+          "span": [
+            583,
+            633
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 9,
+        "verdict": "review-only source prefix"
+      },
+      {
+        "caseId": "03",
+        "recordId": "R22",
+        "record": {
+          "id": "R22",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The team discussed map coverage yesterday.",
+          "span": [
+            747,
+            789
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        "referenceIndex": 12,
+        "verdict": "speaker missing or wrong"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R1",
+        "record": {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Create an equipment return register.",
+          "span": [
+            9,
+            45
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 0,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R2",
+        "record": {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Content ownership",
+          "evidence": "The client will provide equipment identifiers.",
+          "span": [
+            46,
+            92
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 1,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R3",
+        "record": {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Technicians must record equipment condition.",
+          "span": [
+            106,
+            150
+          ],
+          "question": null,
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 2,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R4",
+        "record": {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "If a delivery is rejected, the system must restore stock availability.",
+          "span": [
+            151,
+            221
+          ],
+          "question": null,
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 3,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R5",
+        "record": {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "When a device fails, the platform must notify operators.",
+          "span": [
+            222,
+            278
+          ],
+          "question": null,
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 4,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R6",
+        "record": {
+          "id": "R6",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Only the privacy officer can approve sharing of member contact details.",
+          "span": [
+            296,
+            367
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Privacy officer"
+        },
+        "referenceIndex": 5,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R7",
+        "record": {
+          "id": "R7",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The portal must not reveal confidential member contact details.",
+          "span": [
+            368,
+            431
+          ],
+          "question": null,
+          "speaker": "Privacy officer"
+        },
+        "referenceIndex": 6,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R8",
+        "record": {
+          "id": "R8",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "The portal must release member contact details.",
+          "span": [
+            443,
+            490
+          ],
+          "question": "Resolve the source-linked disclosure authorization conflict; speaker authority and recipient scope require review.",
+          "speaker": "Developer",
+          "decisionEvidence": {
+            "speaker": "Privacy officer",
+            "span": [
+              296,
+              367
+            ]
+          }
+        },
+        "referenceIndex": 7,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R9",
+        "record": {
+          "id": "R9",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The portal must export inventory records.",
+          "span": [
+            491,
+            532
+          ],
+          "question": null,
+          "speaker": "Developer"
+        },
+        "referenceIndex": 8,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R10",
+        "record": {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "I would prefer a public status map.",
+          "span": [
+            533,
+            568
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Developer"
+        },
+        "referenceIndex": 9,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R11",
+        "record": {
+          "id": "R11",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "I do not approve disclosure of member contact details.",
+          "span": [
+            586,
+            640
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Privacy officer"
+        },
+        "referenceIndex": 10,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R12",
+        "record": {
+          "id": "R12",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "I am still waiting for written authorization for the data.",
+          "span": [
+            641,
+            699
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Privacy officer"
+        },
+        "referenceIndex": 11,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R13",
+        "record": {
+          "id": "R13",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Staff must approve maintenance requests.",
+          "span": [
+            709,
+            749
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 12,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R14",
+        "record": {
+          "id": "R14",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "Staff must approve loan requests.",
+          "span": [
+            750,
+            783
+          ],
+          "question": "Confirm this specific requirement after the correction or conflict.",
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 13,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R15",
+        "record": {
+          "id": "R15",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Correction: staff approval of loan requests is no longer required.",
+          "span": [
+            797,
+            863
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 14,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R16",
+        "record": {
+          "id": "R16",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "We must settle who can authorize public access before anyone builds the directory.",
+          "span": [
+            864,
+            946
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?",
+          "speaker": "Coordinator"
+        },
+        "referenceIndex": 15,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R17",
+        "record": {
+          "id": "R17",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The system must provide return summaries.",
+          "span": [
+            956,
+            997
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 16,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R18",
+        "record": {
+          "id": "R18",
+          "status": "confirmed",
+          "field": "Deadline",
+          "evidence": "Delivery date is 2027-10-11.",
+          "span": [
+            998,
+            1026
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 17,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R19",
+        "record": {
+          "id": "R19",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Acceptance criteria: the system shall preserve inspection records for 24 months.",
+          "span": [
+            1027,
+            1107
+          ],
+          "question": null,
+          "speaker": "Sponsor"
+        },
+        "referenceIndex": 18,
+        "verdict": "correct"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R20",
+        "record": {
+          "id": "R20",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R21",
+        "record": {
+          "id": "R21",
+          "status": "missing",
+          "field": "Budget",
+          "evidence": null,
+          "span": null,
+          "question": "What is the approved budget and payment schedule?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      },
+      {
+        "caseId": "04",
+        "recordId": "R22",
+        "record": {
+          "id": "R22",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        "referenceIndex": null,
+        "verdict": "valid missing"
+      }
+    ]
+  }
+}
