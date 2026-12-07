@@ -3,6 +3,15 @@ const http=require('node:http'),crypto=require('node:crypto');
 const {createClauseAdapter}=require('../../modules/qwen-clause-llama-candidate.cjs');
 const Unfog=require('../../engine');
 const model='qwen2.5:0.5b-instruct-q4_0';
+async function waitHealthy(url,deadline,fetchImpl=fetch){
+ let reason='unreachable';
+ while(Date.now()<deadline){
+  try{const r=await fetchImpl(url,{redirect:'error',signal:AbortSignal.timeout(Math.max(1,Math.min(5000,deadline-Date.now())))});await r.body?.cancel();if(r.ok)return;reason='http_'+r.status;}catch(e){reason=e?.cause?.code||e?.name||'network';}
+  await new Promise(r=>setTimeout(r,Math.min(1000,Math.max(0,deadline-Date.now()))));
+ }
+ console.warn('PRIVATE_READINESS_FAILED '+String(reason).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,60));throw Error('Private readiness timeout');
+}
+
 function createGateway({token,endpoint='http://unfog-llama.railway.internal:8080',modelToken,fetchImpl=fetch,ready=()=>true}={}){
  if(typeof token!=='string'||token.length<32)throw Error('Inference token missing or too short');
  if(typeof modelToken!=='string'||modelToken.length<32)throw Error('Private model token missing');
@@ -13,8 +22,9 @@ function createGateway({token,endpoint='http://unfog-llama.railway.internal:8080
  let busy=false,next=0;
  const adapter=createClauseAdapter({model,timeoutMs:90000,fetchImpl:async(_,opt)=>{
   const p=JSON.parse(opt.body);
+  await waitHealthy(new URL('/health',upstream),Date.now()+30000,fetchImpl);
   const r=await fetchImpl(new URL('/v1/chat/completions',upstream),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+modelToken},body:JSON.stringify({model:'qwen2.5-0.5b-instruct-q4_0.gguf',messages:p.messages,temperature:0,max_tokens:1024,response_format:{type:'json_object',schema:p.format},stream:false}),signal:opt.signal,redirect:'error'});
-  if(!r.ok)throw Error('Model unavailable');
+  if(!r.ok){console.warn('PRIVATE_MODEL_HTTP '+r.status);throw Error('Model unavailable');}
   const raw=await r.text();if(raw.length>100000)throw Error('Model response too large');
   const j=JSON.parse(raw),c=j.choices?.[0];
   if(!c||c.finish_reason!=='stop'||typeof c.message?.content!=='string')throw Error('Incomplete model result');
@@ -36,7 +46,7 @@ function createGateway({token,endpoint='http://unfog-llama.railway.internal:8080
    const r=await adapter.extract(b.source);
    if(r.records.some(x=>!Array.isArray(x.span)||x.span.length!==2||!x.span.every(Number.isInteger)||x.span[0]<0||x.span[1]>b.source.length||x.span[1]<=x.span[0]||b.source.slice(...x.span)!==x.evidence))throw Error('Evidence mismatch');
    return reply(200,{mode:'qwen',model:r.model,elapsedMs:r.elapsedMs,proposed:r.proposed,classification:{modelCalls:r.modelCalls,modelClassified:r.modelClassified,deterministicResolved:r.deterministicResolved},result:{...Unfog.analyze(b.source,r.records),model:r.model},experimental:true});
-  }catch{return reply(503,{error:'Automatic verification incomplete; review only'})}
+  }catch(e){console.warn('INFERENCE_FAILED '+(e?.name==='AbortError'||e?.name==='TimeoutError'?'timeout':'verification_or_transport'));return reply(503,{error:'Automatic verification incomplete; review only'})}
   finally{busy=false;next=Date.now()+1000;}
  });
  server.requestTimeout=100000;server.headersTimeout=10000;server.maxHeadersCount=32;return server;
