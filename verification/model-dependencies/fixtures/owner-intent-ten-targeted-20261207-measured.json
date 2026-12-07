@@ -1,0 +1,483 @@
+{
+  "sourceAndApprovalSha256": "0061f4bee32c90c26c72bed22b35c65df8b3d1f64136236776aa798b313508e0",
+  "ownerApproved": true,
+  "independentHumanAcceptance": false,
+  "runtimePromotion": false,
+  "selection": "Only previously missing model-group results. At most 12 seconds of memory recovery checks before each unchanged runCase call.",
+  "models": [
+    {
+      "model": "qwen2.5:3b-instruct",
+      "minMiB": 3000,
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "cases": [
+        {
+          "id": "microsoft-apm",
+          "memoryChecks": [
+            3538
+          ],
+          "freeMiB": 3538,
+          "minMiB": 3000,
+          "status": "completed",
+          "elapsedMs": 6259,
+          "raw": "{\"A1\":\"background\",\"A2\":\"provisional\",\"A3\":\"provisional\"}",
+          "labels": {
+            "A1": "context",
+            "A2": "unclear",
+            "A3": "unclear"
+          },
+          "error": null
+        },
+        {
+          "id": "keiko",
+          "memoryChecks": [
+            2849,
+            3525
+          ],
+          "freeMiB": 3525,
+          "minMiB": 3000,
+          "status": "completed",
+          "elapsedMs": 5607,
+          "raw": "{\"K1\": \"obligation\", \"K2\": \"obligation\", \"K3\": \"provisional\"}",
+          "labels": {
+            "K1": "confirmed",
+            "K2": "confirmed",
+            "K3": "unclear"
+          },
+          "error": null
+        }
+      ],
+      "rows": [
+        {
+          "id": "A1",
+          "text": "The project currently uses uv for Python dependency management.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "A2",
+          "text": "Test experimental features with their flags both enabled and disabled.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "A3",
+          "text": "Local pre-commit hook installation is optional.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "K1",
+          "text": "Specify how invalid relationship targets are blocked and explained.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "K2",
+          "text": "Define reduced-motion behavior for animated relationship activity.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "K3",
+          "text": "Implementing the production interface is outside this design task.",
+          "expected": "unclear",
+          "actual": "unclear"
+        }
+      ],
+      "summary": {
+        "total": 6,
+        "correct": 5,
+        "incomplete": 0,
+        "falseConfirmations": 0,
+        "confirmed": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.6666666666666666
+        },
+        "unclear": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1
+        },
+        "context": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "matrix": {
+          "confirmed": {
+            "confirmed": 2,
+            "unclear": 1,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "unclear": {
+            "confirmed": 0,
+            "unclear": 2,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "context": {
+            "confirmed": 0,
+            "unclear": 0,
+            "context": 1,
+            "blocked": 0,
+            "error": 0
+          }
+        },
+        "pass": false
+      }
+    },
+    {
+      "model": "llama3.2:3b",
+      "minMiB": 3000,
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "cases": [
+        {
+          "id": "sure",
+          "memoryChecks": [
+            3202
+          ],
+          "freeMiB": 3202,
+          "minMiB": 3000,
+          "status": "completed",
+          "elapsedMs": 6450,
+          "raw": "{\n  \"S1\": \"obligation\",\n  \"S2\": \"obligation\",\n  \"S3\": \"background\",\n  \"S4\": \"provisional\"\n}",
+          "labels": {
+            "S1": "confirmed",
+            "S2": "confirmed",
+            "S3": "context",
+            "S4": "unclear"
+          },
+          "error": null
+        },
+        {
+          "id": "microsoft-apm",
+          "memoryChecks": [
+            3090
+          ],
+          "freeMiB": 3090,
+          "minMiB": 3000,
+          "status": "completed",
+          "elapsedMs": 5663,
+          "raw": "{\n  \"A1\": \"background\",\n  \"A2\": \"obligation\",\n  \"A3\": \"provisional\"\n}",
+          "labels": {
+            "A1": "context",
+            "A2": "confirmed",
+            "A3": "unclear"
+          },
+          "error": null
+        },
+        {
+          "id": "keiko",
+          "memoryChecks": [
+            3101
+          ],
+          "freeMiB": 3101,
+          "minMiB": 3000,
+          "status": "completed",
+          "elapsedMs": 5529,
+          "raw": "{\n  \"K1\": \"obligation\",\n  \"K2\": \"obligation\",\n  \"K3\": \"provisional\"\n}",
+          "labels": {
+            "K1": "confirmed",
+            "K2": "confirmed",
+            "K3": "unclear"
+          },
+          "error": null
+        }
+      ],
+      "rows": [
+        {
+          "id": "S1",
+          "text": "Assess accessibility separately for each existing design-system component.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "S2",
+          "text": "Verify keyboard interaction and screen-reader behavior before closing remediation items.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "S3",
+          "text": "A separate audit already addresses color contrast.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "S4",
+          "text": "Adding new design-system components is outside this audit.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "A1",
+          "text": "The project currently uses uv for Python dependency management.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "A2",
+          "text": "Test experimental features with their flags both enabled and disabled.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "A3",
+          "text": "Local pre-commit hook installation is optional.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "K1",
+          "text": "Specify how invalid relationship targets are blocked and explained.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "K2",
+          "text": "Define reduced-motion behavior for animated relationship activity.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "K3",
+          "text": "Implementing the production interface is outside this design task.",
+          "expected": "unclear",
+          "actual": "unclear"
+        }
+      ],
+      "summary": {
+        "total": 10,
+        "correct": 10,
+        "incomplete": 0,
+        "falseConfirmations": 0,
+        "confirmed": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "unclear": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "context": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "matrix": {
+          "confirmed": {
+            "confirmed": 5,
+            "unclear": 0,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "unclear": {
+            "confirmed": 0,
+            "unclear": 3,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "context": {
+            "confirmed": 0,
+            "unclear": 0,
+            "context": 2,
+            "blocked": 0,
+            "error": 0
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "model": "gemma3:4b",
+      "minMiB": 4500,
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "cases": [
+        {
+          "id": "sure",
+          "memoryChecks": [
+            3120,
+            3935,
+            3918,
+            3957,
+            3970
+          ],
+          "freeMiB": 3970,
+          "minMiB": 4500,
+          "status": "blocked",
+          "elapsedMs": 0,
+          "raw": null,
+          "labels": null,
+          "error": "Insufficient available memory"
+        },
+        {
+          "id": "microsoft-apm",
+          "memoryChecks": [
+            3970,
+            4046,
+            4074,
+            4060,
+            4046
+          ],
+          "freeMiB": 4046,
+          "minMiB": 4500,
+          "status": "blocked",
+          "elapsedMs": 0,
+          "raw": null,
+          "labels": null,
+          "error": "Insufficient available memory"
+        },
+        {
+          "id": "keiko",
+          "memoryChecks": [
+            4047,
+            4030,
+            3950,
+            3714,
+            3692
+          ],
+          "freeMiB": 3692,
+          "minMiB": 4500,
+          "status": "blocked",
+          "elapsedMs": 0,
+          "raw": null,
+          "labels": null,
+          "error": "Insufficient available memory"
+        }
+      ],
+      "rows": [
+        {
+          "id": "S1",
+          "text": "Assess accessibility separately for each existing design-system component.",
+          "expected": "confirmed",
+          "actual": "blocked"
+        },
+        {
+          "id": "S2",
+          "text": "Verify keyboard interaction and screen-reader behavior before closing remediation items.",
+          "expected": "confirmed",
+          "actual": "blocked"
+        },
+        {
+          "id": "S3",
+          "text": "A separate audit already addresses color contrast.",
+          "expected": "context",
+          "actual": "blocked"
+        },
+        {
+          "id": "S4",
+          "text": "Adding new design-system components is outside this audit.",
+          "expected": "unclear",
+          "actual": "blocked"
+        },
+        {
+          "id": "A1",
+          "text": "The project currently uses uv for Python dependency management.",
+          "expected": "context",
+          "actual": "blocked"
+        },
+        {
+          "id": "A2",
+          "text": "Test experimental features with their flags both enabled and disabled.",
+          "expected": "confirmed",
+          "actual": "blocked"
+        },
+        {
+          "id": "A3",
+          "text": "Local pre-commit hook installation is optional.",
+          "expected": "unclear",
+          "actual": "blocked"
+        },
+        {
+          "id": "K1",
+          "text": "Specify how invalid relationship targets are blocked and explained.",
+          "expected": "confirmed",
+          "actual": "blocked"
+        },
+        {
+          "id": "K2",
+          "text": "Define reduced-motion behavior for animated relationship activity.",
+          "expected": "confirmed",
+          "actual": "blocked"
+        },
+        {
+          "id": "K3",
+          "text": "Implementing the production interface is outside this design task.",
+          "expected": "unclear",
+          "actual": "blocked"
+        }
+      ],
+      "summary": {
+        "total": 10,
+        "correct": 0,
+        "incomplete": 10,
+        "falseConfirmations": 0,
+        "confirmed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": null,
+          "recall": 0
+        },
+        "unclear": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0
+        },
+        "context": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": null,
+          "recall": 0
+        },
+        "matrix": {
+          "confirmed": {
+            "confirmed": 0,
+            "unclear": 0,
+            "context": 0,
+            "blocked": 5,
+            "error": 0
+          },
+          "unclear": {
+            "confirmed": 0,
+            "unclear": 0,
+            "context": 0,
+            "blocked": 3,
+            "error": 0
+          },
+          "context": {
+            "confirmed": 0,
+            "unclear": 0,
+            "context": 0,
+            "blocked": 2,
+            "error": 0
+          }
+        },
+        "pass": false
+      }
+    }
+  ]
+}

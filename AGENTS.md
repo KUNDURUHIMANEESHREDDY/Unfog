@@ -326,3 +326,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Intent qualification retry (2026-12-07)
 - Phi3 Mini 8/10, precision/recall 80%, one false confirmation. Qwen2.5 3B partial 3/4 completed statements; Llama3.2 3B and Gemma3 4B blocked. Second retry all blocked. No model qualifies; default unchanged. See verification/model-dependencies/README.md.
+
+### Qwen and Llama ten-statement completion (2026-12-07)
+- Qwen2.5 3B combined two-run coverage 8/10, 100% precision/80% recall, zero false confirmations. Llama3.2 3B 10/10, 100% precision/recall, zero false confirmations: small packet gate passed, not general qualification. Gemma3 4B remains memory-blocked. Default runtime unchanged. Raw reports and targeted script in verification/model-dependencies/fixtures.
