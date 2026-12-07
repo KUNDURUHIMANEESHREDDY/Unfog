@@ -1,0 +1,12 @@
+**
+!engine.js
+!modules/
+!modules/briefcompiler.js
+!modules/document-intent.cjs
+!modules/dialogue-decisions.cjs
+!modules/contradiction-matcher.cjs
+!modules/qwen-clause-llama-candidate.cjs
+!deploy/
+!deploy/inference/
+!deploy/inference/gateway.cjs
+!deploy/inference/gateway.Dockerfile

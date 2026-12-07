@@ -1,0 +1,4 @@
+**
+!deploy/
+!deploy/inference/
+!deploy/inference/llama.Dockerfile
