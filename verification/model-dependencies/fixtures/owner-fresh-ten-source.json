@@ -1,0 +1,115 @@
+{
+  "mode": "llm-assisted-development",
+  "sourceKind": "Ten new public-source factual paraphrase samples, not full briefs. Source family overlap and indexed excerpts noted. Chronology retained where available. Proposed reference labels authored before inference, awaiting owner review; unclear includes withdrawn/excluded, not approved.",
+  "cases": [
+    {
+      "id": "connectivity",
+      "url": "https://github.com/HHS/simpler-grants-gov/issues/7802",
+      "family": "HHS/simpler-grants-gov",
+      "locator": "Search-indexed issue description and later decision",
+      "lines": [
+        "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+        "Document the data movement between both systems and prepare incident runbooks.",
+        "After discovery, HHS and the team agreed not to pursue the connectivity work at this time."
+      ]
+    },
+    {
+      "id": "docs-links",
+      "url": "https://github.com/HHS/simpler-grants-gov/issues/9551",
+      "family": "HHS/simpler-grants-gov",
+      "locator": "Description and acceptance criteria",
+      "lines": [
+        "Run Lychee across all project documentation and repair broken internal references.",
+        "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+        "Leave external website links outside the scope of this repair."
+      ]
+    },
+    {
+      "id": "edit-opportunity",
+      "url": "https://github.com/HHS/simpler-grants-gov/issues/8599",
+      "family": "HHS/simpler-grants-gov",
+      "locator": "Description and struck-through acceptance item",
+      "lines": [
+        "Create a page for editing draft grant opportunities and one non-forecast summary.",
+        "The original acceptance criterion for editing base opportunity fields was struck out.",
+        "Exclude forecast summary controls from this ticket.",
+        "Allow changes to be saved without publication and restore the saved values on return."
+      ]
+    },
+    {
+      "id": "audit-submission",
+      "url": "https://github.com/GSA-TTS/FAC/issues/278",
+      "family": "GSA-TTS/FAC",
+      "locator": "Acceptance criteria and exclusions",
+      "lines": [
+        "Show a UEI lookup first and display search results in a modal.",
+        "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+        "Managing the SAM.gov API key is outside this ticket."
+      ]
+    },
+    {
+      "id": "authorization-study",
+      "url": "https://github.com/HHS/simpler-grants-gov/issues/7277",
+      "family": "HHS/simpler-grants-gov",
+      "locator": "Search-indexed acceptance criteria and exclusions",
+      "lines": [
+        "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+        "Prepare a plan of action and milestones for continuing stakeholder review.",
+        "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work."
+      ]
+    },
+    {
+      "id": "ephemeral-cluster",
+      "url": "https://github.com/alphagov/govuk-infrastructure/milestone/4",
+      "family": "alphagov/govuk-infrastructure",
+      "locator": "Search-indexed milestone acceptance criteria and exclusions",
+      "lines": [
+        "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+        "Defer approval workflows, multi-zone resilience and log aggregation to later work.",
+        "The integration environment remains a production environment for the platform."
+      ]
+    },
+    {
+      "id": "contribution-policy",
+      "url": "https://github.com/GSA-TTS/agentic-coding-playbook/blob/main/docs/AI-CONTRIBUTION-POLICY.md",
+      "family": "GSA-TTS/agentic-coding-playbook",
+      "locator": "Sections 1, 6 and 9",
+      "lines": [
+        "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+        "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+        "Contributor eligibility is governed separately by downstream repository rules."
+      ]
+    },
+    {
+      "id": "path-clarity",
+      "url": "https://rust-lang.github.io/rfcs/2126-path-clarity.html",
+      "family": "rust-lang/rfcs",
+      "locator": "Summary and later withdrawal notice",
+      "lines": [
+        "Permit the crate keyword as shorthand for crate-level visibility.",
+        "Allow a module source file and its same-named subdirectory to coexist.",
+        "The new crate visibility shorthand was removed after the earlier approval and implementation."
+      ]
+    },
+    {
+      "id": "codex-withdrawal",
+      "url": "https://github.com/dotnet/skills/issues/516",
+      "family": "dotnet/skills",
+      "locator": "Search-indexed withdrawal statement",
+      "lines": [
+        "A Codex plugin support proposal was opened with an incorrect scope.",
+        "The proposal for Codex plugin support is withdrawn."
+      ]
+    },
+    {
+      "id": "rfc-infrastructure",
+      "url": "https://github.com/ocftw/open-star-ter-village/issues/429",
+      "family": "ocftw/open-star-ter-village",
+      "locator": "Search-indexed scope and decision record",
+      "lines": [
+        "The issue replaces the repository RFC directory as the canonical record.",
+        "The earlier RFC directory is being retired because rapidly changing plans become outdated."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,788 @@
+{
+  "sourceHash": "40b30f5a92970e90fe2c0afc42dafedbb044a2580377e0599105c70368d1728c",
+  "mode": "llm-assisted-development",
+  "sourceKind": "Ten new public-source factual paraphrase samples, not full briefs. Source family overlap and indexed excerpts noted. Chronology retained where available. Proposed reference labels authored before inference, awaiting owner review; unclear includes withdrawn/excluded, not approved.",
+  "models": {
+    "gemma3:1b": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+    "llama3.2:1b": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+    "qwen2.5:3b-instruct": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"
+  },
+  "reviews": {
+    "gemma3:1b": {
+      "labels": {
+        "connectivity-1": "context",
+        "connectivity-2": "context",
+        "connectivity-3": "context",
+        "docs-links-1": "confirmed",
+        "docs-links-2": "confirmed",
+        "docs-links-3": "confirmed",
+        "edit-opportunity-1": "confirmed",
+        "edit-opportunity-2": "confirmed",
+        "edit-opportunity-3": "confirmed",
+        "edit-opportunity-4": "confirmed",
+        "audit-submission-1": "confirmed",
+        "audit-submission-2": "confirmed",
+        "audit-submission-3": "confirmed",
+        "authorization-study-1": "confirmed",
+        "authorization-study-2": "confirmed",
+        "authorization-study-3": "confirmed",
+        "ephemeral-cluster-1": "confirmed",
+        "ephemeral-cluster-2": "confirmed",
+        "ephemeral-cluster-3": "confirmed",
+        "contribution-policy-1": "confirmed",
+        "contribution-policy-2": "confirmed",
+        "contribution-policy-3": "confirmed",
+        "path-clarity-1": "confirmed",
+        "path-clarity-2": "confirmed",
+        "path-clarity-3": "confirmed",
+        "codex-withdrawal-1": "confirmed",
+        "codex-withdrawal-2": "confirmed",
+        "rfc-infrastructure-1": "confirmed",
+        "rfc-infrastructure-2": "confirmed"
+      },
+      "raw": "{\"connectivity-1\": \"context\", \"connectivity-2\": \"context\", \"connectivity-3\": \"context\", \"docs-links-1\": \"confirmed\", \"docs-links-2\": \"confirmed\", \"docs-links-3\": \"confirmed\", \"edit-opportunity-1\": \"confirmed\", \"edit-opportunity-2\": \"confirmed\", \"edit-opportunity-3\": \"confirmed\", \"edit-opportunity-4\": \"confirmed\", \"audit-submission-1\": \"confirmed\", \"audit-submission-2\": \"confirmed\", \"audit-submission-3\": \"confirmed\", \"authorization-study-1\": \"confirmed\", \"authorization-study-2\": \"confirmed\", \"authorization-study-3\": \"confirmed\", \"ephemeral-cluster-1\": \"confirmed\", \"ephemeral-cluster-2\": \"confirmed\", \"ephemeral-cluster-3\": \"confirmed\", \"contribution-policy-1\": \"confirmed\", \"contribution-policy-2\": \"confirmed\", \"contribution-policy-3\": \"confirmed\", \"path-clarity-1\": \"confirmed\", \"path-clarity-2\": \"confirmed\", \"path-clarity-3\": \"confirmed\", \"codex-withdrawal-1\": \"confirmed\", \"codex-withdrawal-2\": \"confirmed\", \"rfc-infrastructure-1\": \"confirmed\", \"rfc-infrastructure-2\": \"confirmed\"}",
+      "elapsedMs": 10471,
+      "calls": 1
+    },
+    "llama3.2:1b": {
+      "labels": {
+        "connectivity-1": "confirmed",
+        "connectivity-2": "context",
+        "connectivity-3": "context",
+        "docs-links-1": "context",
+        "docs-links-2": "context",
+        "docs-links-3": "context",
+        "edit-opportunity-1": "context",
+        "edit-opportunity-2": "context",
+        "edit-opportunity-3": "context",
+        "edit-opportunity-4": "context",
+        "audit-submission-1": "context",
+        "audit-submission-2": "context",
+        "audit-submission-3": "context",
+        "authorization-study-1": "context",
+        "authorization-study-2": "context",
+        "authorization-study-3": "context",
+        "ephemeral-cluster-1": "context",
+        "ephemeral-cluster-2": "context",
+        "ephemeral-cluster-3": "context",
+        "contribution-policy-1": "context",
+        "contribution-policy-2": "context",
+        "contribution-policy-3": "context",
+        "path-clarity-1": "context",
+        "path-clarity-2": "context",
+        "path-clarity-3": "context",
+        "codex-withdrawal-1": "context",
+        "codex-withdrawal-2": "context",
+        "rfc-infrastructure-1": "context",
+        "rfc-infrastructure-2": "context"
+      },
+      "raw": "{\"connectivity-1\": \"confirmed\", \"connectivity-2\": \"context\", \"connectivity-3\": \"context\", \"docs-links-1\": \"context\", \"docs-links-2\": \"context\", \"docs-links-3\": \"context\", \"edit-opportunity-1\": \"context\", \"edit-opportunity-2\": \"context\", \"edit-opportunity-3\": \"context\", \"edit-opportunity-4\": \"context\", \"audit-submission-1\": \"context\", \"audit-submission-2\": \"context\", \"audit-submission-3\": \"context\", \"authorization-study-1\": \"context\", \"authorization-study-2\": \"context\", \"authorization-study-3\": \"context\", \"ephemeral-cluster-1\": \"context\", \"ephemeral-cluster-2\": \"context\", \"ephemeral-cluster-3\": \"context\", \"contribution-policy-1\": \"context\", \"contribution-policy-2\": \"context\", \"contribution-policy-3\": \"context\", \"path-clarity-1\": \"context\", \"path-clarity-2\": \"context\", \"path-clarity-3\": \"context\", \"codex-withdrawal-1\": \"context\", \"codex-withdrawal-2\": \"context\", \"rfc-infrastructure-1\": \"context\", \"rfc-infrastructure-2\": \"context\" }",
+      "elapsedMs": 8895,
+      "calls": 1
+    }
+  },
+  "adjudication": {
+    "labels": {
+      "connectivity-1": "context",
+      "docs-links-1": "confirmed",
+      "docs-links-2": "confirmed",
+      "docs-links-3": "confirmed",
+      "edit-opportunity-1": "confirmed",
+      "edit-opportunity-2": "confirmed",
+      "edit-opportunity-3": "confirmed",
+      "edit-opportunity-4": "confirmed",
+      "audit-submission-1": "confirmed",
+      "audit-submission-2": "confirmed",
+      "audit-submission-3": "confirmed",
+      "authorization-study-1": "confirmed",
+      "authorization-study-2": "confirmed",
+      "authorization-study-3": "confirmed",
+      "ephemeral-cluster-1": "confirmed",
+      "ephemeral-cluster-2": "confirmed",
+      "ephemeral-cluster-3": "confirmed",
+      "contribution-policy-1": "confirmed",
+      "contribution-policy-2": "confirmed",
+      "contribution-policy-3": "confirmed",
+      "path-clarity-1": "confirmed",
+      "path-clarity-2": "confirmed",
+      "path-clarity-3": "confirmed",
+      "codex-withdrawal-1": "confirmed",
+      "codex-withdrawal-2": "confirmed",
+      "rfc-infrastructure-1": "confirmed",
+      "rfc-infrastructure-2": "confirmed"
+    },
+    "raw": "{\n  \"connectivity-1\": \"context\",\n  \"docs-links-1\": \"confirmed\",\n  \"docs-links-2\": \"confirmed\",\n  \"docs-links-3\": \"confirmed\",\n  \"edit-opportunity-1\": \"confirmed\",\n  \"edit-opportunity-2\": \"confirmed\",\n  \"edit-opportunity-3\": \"confirmed\",\n  \"edit-opportunity-4\": \"confirmed\",\n  \"audit-submission-1\": \"confirmed\",\n  \"audit-submission-2\": \"confirmed\",\n  \"audit-submission-3\": \"confirmed\",\n  \"authorization-study-1\": \"confirmed\",\n  \"authorization-study-2\": \"confirmed\",\n  \"authorization-study-3\": \"confirmed\",\n  \"ephemeral-cluster-1\": \"confirmed\",\n  \"ephemeral-cluster-2\": \"confirmed\",\n  \"ephemeral-cluster-3\": \"confirmed\",\n  \"contribution-policy-1\": \"confirmed\",\n  \"contribution-policy-2\": \"confirmed\",\n  \"contribution-policy-3\": \"confirmed\",\n  \"path-clarity-1\": \"confirmed\",\n  \"path-clarity-2\": \"confirmed\",\n  \"path-clarity-3\": \"confirmed\",\n  \"codex-withdrawal-1\": \"confirmed\",\n  \"codex-withdrawal-2\": \"confirmed\",\n  \"rfc-infrastructure-1\": \"confirmed\",\n  \"rfc-infrastructure-2\": \"confirmed\"\n}",
+    "elapsedMs": 13157,
+    "calls": 1
+  },
+  "candidate": [
+    {
+      "id": "connectivity",
+      "elapsedMs": 9239,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+          "span": [
+            0,
+            130
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Document the data movement between both systems and prepare incident runbooks.",
+          "span": [
+            131,
+            209
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "After discovery, HHS and the team agreed not to pursue the connectivity work at this time.",
+          "span": [
+            210,
+            300
+          ],
+          "question": null
+        }
+      ],
+      "projected": {
+        "connectivity-1": "confirmed",
+        "connectivity-2": "confirmed",
+        "connectivity-3": "confirmed"
+      }
+    },
+    {
+      "id": "docs-links",
+      "elapsedMs": 423,
+      "records": [
+        {
+          "id": "R1",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+          "span": [
+            83,
+            178
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Run Lychee across all project documentation and repair broken internal references.",
+          "span": [
+            0,
+            82
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R11",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Leave external website links outside the scope of this repair.",
+          "span": [
+            179,
+            241
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        }
+      ],
+      "projected": {
+        "docs-links-1": "unclear",
+        "docs-links-2": "unclear",
+        "docs-links-3": "unclear"
+      }
+    },
+    {
+      "id": "edit-opportunity",
+      "elapsedMs": 509,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+          "span": [
+            0,
+            81
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The original acceptance criterion for editing base opportunity fields was struck out.",
+          "span": [
+            82,
+            167
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Exclude forecast summary controls from this ticket.",
+          "span": [
+            168,
+            219
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Allow changes to be saved without publication and restore the saved values on return.",
+          "span": [
+            220,
+            305
+          ],
+          "question": null
+        }
+      ],
+      "projected": {
+        "edit-opportunity-1": "confirmed",
+        "edit-opportunity-2": "confirmed",
+        "edit-opportunity-3": "unclear",
+        "edit-opportunity-4": "confirmed"
+      }
+    },
+    {
+      "id": "audit-submission",
+      "elapsedMs": 520,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Show a UEI lookup first",
+          "span": [
+            0,
+            23
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "display search results in a modal.",
+          "span": [
+            28,
+            62
+          ],
+          "question": null
+        },
+        {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+          "span": [
+            63,
+            167
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R11",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Managing the SAM.gov API key is outside this ticket.",
+          "span": [
+            168,
+            220
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        }
+      ],
+      "projected": {
+        "audit-submission-1": "confirmed",
+        "audit-submission-2": "unclear",
+        "audit-submission-3": "unclear"
+      }
+    },
+    {
+      "id": "authorization-study",
+      "elapsedMs": 438,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+          "span": [
+            0,
+            131
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Prepare a plan of action and milestones for continuing stakeholder review.",
+          "span": [
+            132,
+            206
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work.",
+          "span": [
+            207,
+            305
+          ],
+          "question": null
+        }
+      ],
+      "projected": {
+        "authorization-study-1": "confirmed",
+        "authorization-study-2": "confirmed",
+        "authorization-study-3": "confirmed"
+      }
+    },
+    {
+      "id": "ephemeral-cluster",
+      "elapsedMs": 421,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+          "span": [
+            0,
+            128
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Defer approval workflows, multi-zone resilience",
+          "span": [
+            129,
+            176
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "log aggregation to later work.",
+          "span": [
+            181,
+            211
+          ],
+          "question": null
+        },
+        {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The integration environment remains a production environment for the platform.",
+          "span": [
+            212,
+            290
+          ],
+          "question": null
+        }
+      ],
+      "projected": {
+        "ephemeral-cluster-1": "confirmed",
+        "ephemeral-cluster-2": "confirmed",
+        "ephemeral-cluster-3": "confirmed"
+      }
+    },
+    {
+      "id": "contribution-policy",
+      "elapsedMs": 427,
+      "records": [
+        {
+          "id": "R1",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+          "span": [
+            0,
+            120
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R9",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+          "span": [
+            121,
+            239
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Contributor eligibility is governed separately by downstream repository rules.",
+          "span": [
+            240,
+            318
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        }
+      ],
+      "projected": {
+        "contribution-policy-1": "unclear",
+        "contribution-policy-2": "unclear",
+        "contribution-policy-3": "unclear"
+      }
+    },
+    {
+      "id": "path-clarity",
+      "elapsedMs": 414,
+      "records": [
+        {
+          "id": "R8",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Permit the crate keyword as shorthand for crate-level visibility.",
+          "span": [
+            0,
+            65
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R9",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Allow a module source file and its same-named subdirectory to coexist.",
+          "span": [
+            66,
+            136
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The new crate visibility shorthand was removed after the earlier approval and implementation.",
+          "span": [
+            137,
+            230
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        }
+      ],
+      "projected": {
+        "path-clarity-1": "unclear",
+        "path-clarity-2": "unclear",
+        "path-clarity-3": "unclear"
+      }
+    },
+    {
+      "id": "codex-withdrawal",
+      "elapsedMs": 492,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "A Codex plugin support proposal was opened with an incorrect scope.",
+          "span": [
+            0,
+            67
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "The proposal for Codex plugin support is withdrawn.",
+          "span": [
+            68,
+            119
+          ],
+          "question": "Confirm this specific requirement after the correction or conflict."
+        }
+      ],
+      "projected": {
+        "codex-withdrawal-1": "confirmed",
+        "codex-withdrawal-2": "unclear"
+      }
+    },
+    {
+      "id": "rfc-infrastructure",
+      "elapsedMs": 370,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The issue replaces the repository RFC directory as the canonical record.",
+          "span": [
+            0,
+            72
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The earlier RFC directory is being retired because rapidly changing plans become outdated.",
+          "span": [
+            73,
+            163
+          ],
+          "question": null
+        }
+      ],
+      "projected": {
+        "rfc-infrastructure-1": "confirmed",
+        "rfc-infrastructure-2": "confirmed"
+      }
+    }
+  ],
+  "ownerApproved": false,
+  "independentHumanAcceptance": false,
+  "disputes": [
+    {
+      "id": "connectivity-1",
+      "text": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+      "A": "context",
+      "B": "confirmed"
+    },
+    {
+      "id": "docs-links-1",
+      "text": "Run Lychee across all project documentation and repair broken internal references.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "docs-links-2",
+      "text": "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "docs-links-3",
+      "text": "Leave external website links outside the scope of this repair.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "edit-opportunity-1",
+      "text": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "edit-opportunity-2",
+      "text": "The original acceptance criterion for editing base opportunity fields was struck out.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "edit-opportunity-3",
+      "text": "Exclude forecast summary controls from this ticket.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "edit-opportunity-4",
+      "text": "Allow changes to be saved without publication and restore the saved values on return.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "audit-submission-1",
+      "text": "Show a UEI lookup first and display search results in a modal.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "audit-submission-2",
+      "text": "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "audit-submission-3",
+      "text": "Managing the SAM.gov API key is outside this ticket.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "authorization-study-1",
+      "text": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "authorization-study-2",
+      "text": "Prepare a plan of action and milestones for continuing stakeholder review.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "authorization-study-3",
+      "text": "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "ephemeral-cluster-1",
+      "text": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "ephemeral-cluster-2",
+      "text": "Defer approval workflows, multi-zone resilience and log aggregation to later work.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "ephemeral-cluster-3",
+      "text": "The integration environment remains a production environment for the platform.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "contribution-policy-1",
+      "text": "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "contribution-policy-2",
+      "text": "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "contribution-policy-3",
+      "text": "Contributor eligibility is governed separately by downstream repository rules.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "path-clarity-1",
+      "text": "Permit the crate keyword as shorthand for crate-level visibility.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "path-clarity-2",
+      "text": "Allow a module source file and its same-named subdirectory to coexist.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "path-clarity-3",
+      "text": "The new crate visibility shorthand was removed after the earlier approval and implementation.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "codex-withdrawal-1",
+      "text": "A Codex plugin support proposal was opened with an incorrect scope.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "codex-withdrawal-2",
+      "text": "The proposal for Codex plugin support is withdrawn.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "rfc-infrastructure-1",
+      "text": "The issue replaces the repository RFC directory as the canonical record.",
+      "A": "confirmed",
+      "B": "context"
+    },
+    {
+      "id": "rfc-infrastructure-2",
+      "text": "The earlier RFC directory is being retired because rapidly changing plans become outdated.",
+      "A": "confirmed",
+      "B": "context"
+    }
+  ],
+  "agreement": {
+    "agreed": 2,
+    "total": 29
+  },
+  "agreedOnlyMetrics": {
+    "confirmed": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0,
+      "recall": null
+    },
+    "unclear": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null
+    },
+    "context": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0
+    }
+  },
+  "provisionalMetrics": {
+    "confirmed": {
+      "tp": 13,
+      "fp": 3,
+      "fn": 13,
+      "precision": 0.8125,
+      "recall": 0.5
+    },
+    "unclear": {
+      "tp": 0,
+      "fp": 13,
+      "fn": 0,
+      "precision": 0,
+      "recall": null
+    },
+    "context": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0
+    }
+  },
+  "status": "measured-owner-pending"
+}

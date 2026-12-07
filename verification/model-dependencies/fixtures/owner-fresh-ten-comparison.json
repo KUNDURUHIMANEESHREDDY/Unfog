@@ -1,0 +1,368 @@
+{
+  "sourceHash": "40b30f5a92970e90fe2c0afc42dafedbb044a2580377e0599105c70368d1728c",
+  "proposedHash": "f36379a0ce50d32414a9bd10188124020baea64331df4292aead0da2e09442ac",
+  "resultHash": "3539f81a364fa91ba718325759b750d627b67ea982b2a0e5773942c438f7ddec",
+  "ownerApproved": false,
+  "independentHumanAcceptance": false,
+  "correct": 13,
+  "total": 29,
+  "metrics": {
+    "confirmed": {
+      "tp": 7,
+      "fp": 9,
+      "fn": 6,
+      "precision": 0.4375,
+      "recall": 0.5384615384615384
+    },
+    "unclear": {
+      "tp": 6,
+      "fp": 7,
+      "fn": 6,
+      "precision": 0.46153846153846156,
+      "recall": 0.5
+    },
+    "context": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "precision": null,
+      "recall": 0
+    }
+  },
+  "falseConfirmations": [
+    "connectivity-1",
+    "connectivity-2",
+    "connectivity-3",
+    "edit-opportunity-2",
+    "authorization-study-3",
+    "ephemeral-cluster-2",
+    "ephemeral-cluster-3",
+    "codex-withdrawal-1",
+    "rfc-infrastructure-2"
+  ],
+  "cases": [
+    {
+      "id": "connectivity",
+      "correct": 0,
+      "total": 3,
+      "elapsedMs": 9239
+    },
+    {
+      "id": "docs-links",
+      "correct": 1,
+      "total": 3,
+      "elapsedMs": 423
+    },
+    {
+      "id": "edit-opportunity",
+      "correct": 3,
+      "total": 4,
+      "elapsedMs": 509
+    },
+    {
+      "id": "audit-submission",
+      "correct": 2,
+      "total": 3,
+      "elapsedMs": 520
+    },
+    {
+      "id": "authorization-study",
+      "correct": 2,
+      "total": 3,
+      "elapsedMs": 438
+    },
+    {
+      "id": "ephemeral-cluster",
+      "correct": 1,
+      "total": 3,
+      "elapsedMs": 421
+    },
+    {
+      "id": "contribution-policy",
+      "correct": 0,
+      "total": 3,
+      "elapsedMs": 427
+    },
+    {
+      "id": "path-clarity",
+      "correct": 2,
+      "total": 3,
+      "elapsedMs": 414
+    },
+    {
+      "id": "codex-withdrawal",
+      "correct": 1,
+      "total": 2,
+      "elapsedMs": 492
+    },
+    {
+      "id": "rfc-infrastructure",
+      "correct": 1,
+      "total": 2,
+      "elapsedMs": 370
+    }
+  ],
+  "rows": [
+    {
+      "id": "connectivity-1",
+      "text": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+      "expected": "unclear",
+      "actual": "confirmed",
+      "A": "context",
+      "B": "confirmed",
+      "adjudicated": "context"
+    },
+    {
+      "id": "connectivity-2",
+      "text": "Document the data movement between both systems and prepare incident runbooks.",
+      "expected": "unclear",
+      "actual": "confirmed",
+      "A": "context",
+      "B": "context",
+      "adjudicated": "context"
+    },
+    {
+      "id": "connectivity-3",
+      "text": "After discovery, HHS and the team agreed not to pursue the connectivity work at this time.",
+      "expected": "unclear",
+      "actual": "confirmed",
+      "A": "context",
+      "B": "context",
+      "adjudicated": "context"
+    },
+    {
+      "id": "docs-links-1",
+      "text": "Run Lychee across all project documentation and repair broken internal references.",
+      "expected": "confirmed",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "docs-links-2",
+      "text": "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+      "expected": "confirmed",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "docs-links-3",
+      "text": "Leave external website links outside the scope of this repair.",
+      "expected": "unclear",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "edit-opportunity-1",
+      "text": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "edit-opportunity-2",
+      "text": "The original acceptance criterion for editing base opportunity fields was struck out.",
+      "expected": "unclear",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "edit-opportunity-3",
+      "text": "Exclude forecast summary controls from this ticket.",
+      "expected": "unclear",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "edit-opportunity-4",
+      "text": "Allow changes to be saved without publication and restore the saved values on return.",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "audit-submission-1",
+      "text": "Show a UEI lookup first and display search results in a modal.",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "audit-submission-2",
+      "text": "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+      "expected": "confirmed",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "audit-submission-3",
+      "text": "Managing the SAM.gov API key is outside this ticket.",
+      "expected": "unclear",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "authorization-study-1",
+      "text": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "authorization-study-2",
+      "text": "Prepare a plan of action and milestones for continuing stakeholder review.",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "authorization-study-3",
+      "text": "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work.",
+      "expected": "unclear",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "ephemeral-cluster-1",
+      "text": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "ephemeral-cluster-2",
+      "text": "Defer approval workflows, multi-zone resilience and log aggregation to later work.",
+      "expected": "unclear",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "ephemeral-cluster-3",
+      "text": "The integration environment remains a production environment for the platform.",
+      "expected": "context",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "contribution-policy-1",
+      "text": "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+      "expected": "confirmed",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "contribution-policy-2",
+      "text": "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+      "expected": "confirmed",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "contribution-policy-3",
+      "text": "Contributor eligibility is governed separately by downstream repository rules.",
+      "expected": "context",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "path-clarity-1",
+      "text": "Permit the crate keyword as shorthand for crate-level visibility.",
+      "expected": "unclear",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "path-clarity-2",
+      "text": "Allow a module source file and its same-named subdirectory to coexist.",
+      "expected": "confirmed",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "path-clarity-3",
+      "text": "The new crate visibility shorthand was removed after the earlier approval and implementation.",
+      "expected": "unclear",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "codex-withdrawal-1",
+      "text": "A Codex plugin support proposal was opened with an incorrect scope.",
+      "expected": "context",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "codex-withdrawal-2",
+      "text": "The proposal for Codex plugin support is withdrawn.",
+      "expected": "unclear",
+      "actual": "unclear",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "rfc-infrastructure-1",
+      "text": "The issue replaces the repository RFC directory as the canonical record.",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    },
+    {
+      "id": "rfc-infrastructure-2",
+      "text": "The earlier RFC directory is being retired because rapidly changing plans become outdated.",
+      "expected": "context",
+      "actual": "confirmed",
+      "A": "confirmed",
+      "B": "context",
+      "adjudicated": "confirmed"
+    }
+  ]
+}
