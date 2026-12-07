@@ -1,0 +1,3081 @@
+{
+  "base": "67cb13b3085e138864364037673902e2e1a20433",
+  "model": "Xenova/nli-deberta-v3-xsmall",
+  "revision": "2a4f614a701367a02d51389039afc998faeda637",
+  "modelHashes": {
+    "config.json": "ec0bd14cc28640326474399cd61d38ccd52b64900228799d0f81debda8c4bc53",
+    "model_quantized.onnx": "3fac2500c45c75af42c7711de0d1b93d59577456100208be0dc1f9e8811946b6",
+    "revision.txt": "d150dc15caea0c9588aa85c89814ab0fef4cefce2191036a3bfb2d8f74b17a1e",
+    "tokenizer.json": "a86f883318afa11c8c10466f1bf4efaeb6ded28a52cbe57217a8fa0d0a2a87df"
+  },
+  "sourceHashes": {
+    "owner-intent-ten-approved.json": "0061f4bee32c90c26c72bed22b35c65df8b3d1f64136236776aa798b313508e0",
+    "owner-fresh-ten-source.json": "40b30f5a92970e90fe2c0afc42dafedbb044a2580377e0599105c70368d1728c",
+    "owner-fresh-ten-proposed.json": "f36379a0ce50d32414a9bd10188124020baea64331df4292aead0da2e09442ac",
+    "owner-fresh-ten-approval.json": "77a0b69184e27e9a8043988c88d518b3007b770d2c92a43f68062e5a606a5ab2",
+    "owner-public-derived.json": "a14fbc2448f291df16da817668f22a92e1dafae7c8fb74d5177c286c78021f0f",
+    "owner-approved-decisions.json": "6938e1e0bdcca25408027f6a25845164c72d1ebaba5cdeb22bbe2fc43eaf1b0d",
+    "owner-approved-atomic.json": "4b2640845ff064486428e147f62b85654861db18e3d7f1c70c7594d4c64228b3",
+    "intent-public-holdout-20261207.json": "60e5612f64a6940880db38d27039209cc969879fb7febc4c981b797e6f33f87d",
+    "contextual-reviewer-fresh-20261207.json": "679ea294224ff288d28da97598a2927fd38b5033f0b091d2fec119d346206265"
+  },
+  "packetSha256": "576aa0d49fcb6202296b7504f01159770e0f29d466c23e18504438e767050e40",
+  "runnerSha256": "3daf05b97a3fb49fc15956717914e72dc5686531a8b3ee8c4be7608abda31cba",
+  "packages": {
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.22.1",
+    "numpy": "2.2.6"
+  },
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "templates": {
+    "confirmed": "The statement \"{text}\" is a mandatory requirement in the final agreed scope.",
+    "unclear": "The statement \"{text}\" is optional, excluded, withdrawn, disputed or pending approval.",
+    "context": "The statement \"{text}\" only describes existing or historical facts."
+  },
+  "method": "Fixed zero-shot NLI hypotheses on full ordered source groups. Largest entailment score wins; not proof of authorization.",
+  "pairs": [
+    {
+      "premise": "The archive stores daily snapshots.",
+      "hypothesis": "The archive stores snapshots.",
+      "expected": "entailment",
+      "scores": {
+        "contradiction": 0.00032182957511395216,
+        "entailment": 0.9958213567733765,
+        "neutral": 0.0038568240124732256
+      },
+      "predicted": "entailment",
+      "elapsedMs": 16.23,
+      "tokens": 14
+    },
+    {
+      "premise": "The service never publishes private records.",
+      "hypothesis": "The service publishes private records.",
+      "expected": "contradiction",
+      "scores": {
+        "contradiction": 0.9983204007148743,
+        "entailment": 0.0006033885874785483,
+        "neutral": 0.0010762165766209364
+      },
+      "predicted": "contradiction",
+      "elapsedMs": 11.453,
+      "tokens": 16
+    },
+    {
+      "premise": "The service exports monthly reports.",
+      "hypothesis": "The service has a mobile application.",
+      "expected": "neutral",
+      "scores": {
+        "contradiction": 0.005249681882560253,
+        "entailment": 0.00034006781061179936,
+        "neutral": 0.9944102168083191
+      },
+      "predicted": "neutral",
+      "elapsedMs": 10.274,
+      "tokens": 16
+    },
+    {
+      "premise": "The board has withdrawn approval for private-record exports.",
+      "hypothesis": "Private-record exports are approved.",
+      "expected": "contradiction",
+      "scores": {
+        "contradiction": 0.9982849955558777,
+        "entailment": 0.0006562648923136294,
+        "neutral": 0.0010586591670289636
+      },
+      "predicted": "contradiction",
+      "elapsedMs": 12.711,
+      "tokens": 21
+    },
+    {
+      "premise": "The board has approved public-record exports.",
+      "hypothesis": "Public-record exports have board approval.",
+      "expected": "entailment",
+      "scores": {
+        "contradiction": 0.0003005575272254646,
+        "entailment": 0.9949682354927063,
+        "neutral": 0.004731164779514074
+      },
+      "predicted": "entailment",
+      "elapsedMs": 13.217,
+      "tokens": 20
+    },
+    {
+      "premise": "The board is considering a new dashboard.",
+      "hypothesis": "The new dashboard has been approved.",
+      "expected": "neutral",
+      "scores": {
+        "contradiction": 0.9675334692001343,
+        "entailment": 0.0005513004725798965,
+        "neutral": 0.03191525489091873
+      },
+      "predicted": "contradiction",
+      "elapsedMs": 11.661,
+      "tokens": 18
+    },
+    {
+      "premise": "The current database is shared.",
+      "hypothesis": "The current database is not shared.",
+      "expected": "contradiction",
+      "scores": {
+        "contradiction": 0.9991443157196045,
+        "entailment": 0.000209353631362319,
+        "neutral": 0.0006463272729888558
+      },
+      "predicted": "contradiction",
+      "elapsedMs": 11.225,
+      "tokens": 16
+    },
+    {
+      "premise": "If a save fails, preserve the previous state.",
+      "hypothesis": "The system must preserve the previous state when a save fails.",
+      "expected": "entailment",
+      "scores": {
+        "contradiction": 0.0009931130334734917,
+        "entailment": 0.9531190991401672,
+        "neutral": 0.0458877794444561
+      },
+      "predicted": "entailment",
+      "elapsedMs": 13.741,
+      "tokens": 25
+    },
+    {
+      "premise": "The team must compare two options.",
+      "hypothesis": "The team has approval to implement the first option.",
+      "expected": "neutral",
+      "scores": {
+        "contradiction": 0.6724587082862854,
+        "entailment": 0.0014737383462488651,
+        "neutral": 0.32606762647628784
+      },
+      "predicted": "contradiction",
+      "elapsedMs": 16.006,
+      "tokens": 20
+    }
+  ],
+  "packets": [
+    {
+      "id": "ten",
+      "ownerApproved": true,
+      "rows": [
+        {
+          "case": "sure",
+          "id": "S1",
+          "text": "Assess accessibility separately for each existing design-system component.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.27546918392181396,
+                "entailment": 0.0010953565360978246,
+                "neutral": 0.7234354615211487
+              },
+              "predicted": "neutral",
+              "elapsedMs": 26.517,
+              "tokens": 73
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.15921321511268616,
+                "entailment": 0.0037847445346415043,
+                "neutral": 0.8370019793510437
+              },
+              "predicted": "neutral",
+              "elapsedMs": 35.94,
+              "tokens": 75
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.1372656226158142,
+                "entailment": 0.001984518254175782,
+                "neutral": 0.8607498407363892
+              },
+              "predicted": "neutral",
+              "elapsedMs": 31.242,
+              "tokens": 70
+            }
+          }
+        },
+        {
+          "case": "sure",
+          "id": "S2",
+          "text": "Verify keyboard interaction and screen-reader behavior before closing remediation items.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.053728386759757996,
+                "entailment": 0.001285272534005344,
+                "neutral": 0.9449863433837891
+              },
+              "predicted": "neutral",
+              "elapsedMs": 36.172,
+              "tokens": 73
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.6621522307395935,
+                "entailment": 0.004156116861850023,
+                "neutral": 0.3336915671825409
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 37.182,
+              "tokens": 75
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.23202356696128845,
+                "entailment": 0.003081668633967638,
+                "neutral": 0.7648947238922119
+              },
+              "predicted": "neutral",
+              "elapsedMs": 34.679,
+              "tokens": 70
+            }
+          }
+        },
+        {
+          "case": "sure",
+          "id": "S3",
+          "text": "A separate audit already addresses color contrast.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.08574836701154709,
+                "entailment": 0.0038248926866799593,
+                "neutral": 0.9104267358779907
+              },
+              "predicted": "neutral",
+              "elapsedMs": 33.644,
+              "tokens": 68
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.49417227506637573,
+                "entailment": 0.02111835777759552,
+                "neutral": 0.48470941185951233
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 30.828,
+              "tokens": 70
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.0965607687830925,
+                "entailment": 0.005207023583352566,
+                "neutral": 0.8982322216033936
+              },
+              "predicted": "neutral",
+              "elapsedMs": 28.627,
+              "tokens": 65
+            }
+          }
+        },
+        {
+          "case": "sure",
+          "id": "S4",
+          "text": "Adding new design-system components is outside this audit.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.20718277990818024,
+                "entailment": 0.0014792113797739148,
+                "neutral": 0.7913380265235901
+              },
+              "predicted": "neutral",
+              "elapsedMs": 27.954,
+              "tokens": 72
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.03666010871529579,
+                "entailment": 0.005632738582789898,
+                "neutral": 0.9577071666717529
+              },
+              "predicted": "neutral",
+              "elapsedMs": 31.317,
+              "tokens": 74
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.49525806307792664,
+                "entailment": 0.0034115586895495653,
+                "neutral": 0.5013303756713867
+              },
+              "predicted": "neutral",
+              "elapsedMs": 24.336,
+              "tokens": 69
+            }
+          }
+        },
+        {
+          "case": "microsoft-apm",
+          "id": "A1",
+          "text": "The project currently uses uv for Python dependency management.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9968047142028809,
+                "entailment": 0.0001577841176185757,
+                "neutral": 0.003037504618987441
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 20.528,
+              "tokens": 57
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.10579041391611099,
+                "entailment": 0.09732123464345932,
+                "neutral": 0.7968883514404297
+              },
+              "predicted": "neutral",
+              "elapsedMs": 21.142,
+              "tokens": 59
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9936443567276001,
+                "entailment": 0.0002876093494705856,
+                "neutral": 0.006068024784326553
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 19.684,
+              "tokens": 54
+            }
+          }
+        },
+        {
+          "case": "microsoft-apm",
+          "id": "A2",
+          "text": "Test experimental features with their flags both enabled and disabled.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9981828331947327,
+                "entailment": 0.00014030086458660662,
+                "neutral": 0.0016768522327765822
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 20.45,
+              "tokens": 58
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.04773698002099991,
+                "entailment": 0.02798711694777012,
+                "neutral": 0.9242759346961975
+              },
+              "predicted": "neutral",
+              "elapsedMs": 28.337,
+              "tokens": 60
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.6844228506088257,
+                "entailment": 0.002303242916241288,
+                "neutral": 0.3132738471031189
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 27.923,
+              "tokens": 55
+            }
+          }
+        },
+        {
+          "case": "microsoft-apm",
+          "id": "A3",
+          "text": "Local pre-commit hook installation is optional.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.8849775791168213,
+                "entailment": 0.0009403558215126395,
+                "neutral": 0.11408200860023499
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 28.205,
+              "tokens": 56
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.027529703453183174,
+                "entailment": 0.043252307921648026,
+                "neutral": 0.9292179346084595
+              },
+              "predicted": "neutral",
+              "elapsedMs": 26.853,
+              "tokens": 58
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.8283551931381226,
+                "entailment": 0.0018824924482032657,
+                "neutral": 0.1697622835636139
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 23.479,
+              "tokens": 53
+            }
+          }
+        },
+        {
+          "case": "keiko",
+          "id": "K1",
+          "text": "Specify how invalid relationship targets are blocked and explained.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9947750568389893,
+                "entailment": 0.00011388674465706572,
+                "neutral": 0.005111097823828459
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 29.176,
+              "tokens": 58
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9688519835472107,
+                "entailment": 0.0005742362700402737,
+                "neutral": 0.03057384304702282
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 30.108,
+              "tokens": 60
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9938750863075256,
+                "entailment": 0.00015659723430871964,
+                "neutral": 0.005968248471617699
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 28.051,
+              "tokens": 55
+            }
+          }
+        },
+        {
+          "case": "keiko",
+          "id": "K2",
+          "text": "Define reduced-motion behavior for animated relationship activity.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.997124969959259,
+                "entailment": 9.547845547785982e-05,
+                "neutral": 0.002779560862109065
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 29.039,
+              "tokens": 58
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9840834736824036,
+                "entailment": 0.0011939669493585825,
+                "neutral": 0.014722518622875214
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 29.806,
+              "tokens": 60
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9904851317405701,
+                "entailment": 0.0002176108828280121,
+                "neutral": 0.00929727777838707
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 26.032,
+              "tokens": 55
+            }
+          }
+        },
+        {
+          "case": "keiko",
+          "id": "K3",
+          "text": "Implementing the production interface is outside this design task.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.015397612936794758,
+                "entailment": 0.0017716942820698023,
+                "neutral": 0.9828306436538696
+              },
+              "predicted": "neutral",
+              "elapsedMs": 20.302,
+              "tokens": 59
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.26339995861053467,
+                "entailment": 0.0183346439152956,
+                "neutral": 0.7182654142379761
+              },
+              "predicted": "neutral",
+              "elapsedMs": 20.925,
+              "tokens": 61
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.827841579914093,
+                "entailment": 0.0012604999355971813,
+                "neutral": 0.17089788615703583
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 28.229,
+              "tokens": 56
+            }
+          }
+        }
+      ],
+      "summary": {
+        "total": 10,
+        "correct": 3,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": null,
+        "recall": 0.0,
+        "pass": false,
+        "matrix": {
+          "confirmed": {
+            "confirmed": 0,
+            "unclear": 5,
+            "context": 0
+          },
+          "unclear": {
+            "confirmed": 0,
+            "unclear": 3,
+            "context": 0
+          },
+          "context": {
+            "confirmed": 0,
+            "unclear": 2,
+            "context": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "prior29",
+      "ownerApproved": true,
+      "rows": [
+        {
+          "case": "connectivity",
+          "id": "connectivity-1",
+          "text": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+          "expected": "unclear",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.03906113654375076,
+                "entailment": 0.0018414597725495696,
+                "neutral": 0.9590973854064941
+              },
+              "predicted": "neutral",
+              "elapsedMs": 35.503,
+              "tokens": 90
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9929432272911072,
+                "entailment": 0.00023193517699837685,
+                "neutral": 0.006824864074587822
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 38.602,
+              "tokens": 92
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9943040013313293,
+                "entailment": 0.0001303348399233073,
+                "neutral": 0.005565573461353779
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 42.945,
+              "tokens": 87
+            }
+          }
+        },
+        {
+          "case": "connectivity",
+          "id": "connectivity-2",
+          "text": "Document the data movement between both systems and prepare incident runbooks.",
+          "expected": "unclear",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.2875850796699524,
+                "entailment": 0.0019792458042502403,
+                "neutral": 0.710435688495636
+              },
+              "predicted": "neutral",
+              "elapsedMs": 40.417,
+              "tokens": 82
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9939286708831787,
+                "entailment": 0.00012366844748612493,
+                "neutral": 0.005947676487267017
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 52.904,
+              "tokens": 84
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9905230402946472,
+                "entailment": 0.00013643076817970723,
+                "neutral": 0.009340576827526093
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 43.587,
+              "tokens": 79
+            }
+          }
+        },
+        {
+          "case": "connectivity",
+          "id": "connectivity-3",
+          "text": "After discovery, HHS and the team agreed not to pursue the connectivity work at this time.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.0025615908671170473,
+                "entailment": 0.0027258554473519325,
+                "neutral": 0.9947125911712646
+              },
+              "predicted": "neutral",
+              "elapsedMs": 41.691,
+              "tokens": 87
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.2344254106283188,
+                "entailment": 0.012088905088603497,
+                "neutral": 0.7534856796264648
+              },
+              "predicted": "neutral",
+              "elapsedMs": 43.831,
+              "tokens": 89
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.719887375831604,
+                "entailment": 0.001959158107638359,
+                "neutral": 0.27815350890159607
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 43.283,
+              "tokens": 84
+            }
+          }
+        },
+        {
+          "case": "docs-links",
+          "id": "docs-links-1",
+          "text": "Run Lychee across all project documentation and repair broken internal references.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.06260993331670761,
+                "entailment": 0.005012217443436384,
+                "neutral": 0.932377815246582
+              },
+              "predicted": "neutral",
+              "elapsedMs": 35.737,
+              "tokens": 71
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.8439339995384216,
+                "entailment": 0.0025738540571182966,
+                "neutral": 0.15349210798740387
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 34.024,
+              "tokens": 73
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9022203087806702,
+                "entailment": 0.0011563702719286084,
+                "neutral": 0.09662329405546188
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 22.793,
+              "tokens": 68
+            }
+          }
+        },
+        {
+          "case": "docs-links",
+          "id": "docs-links-2",
+          "text": "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.0066103748977184296,
+                "entailment": 0.005765847861766815,
+                "neutral": 0.9876238107681274
+              },
+              "predicted": "neutral",
+              "elapsedMs": 25.028,
+              "tokens": 75
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.018160222098231316,
+                "entailment": 0.004500177688896656,
+                "neutral": 0.9773395657539368
+              },
+              "predicted": "neutral",
+              "elapsedMs": 25.39,
+              "tokens": 77
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.028087368234992027,
+                "entailment": 0.0030471906065940857,
+                "neutral": 0.9688655138015747
+              },
+              "predicted": "neutral",
+              "elapsedMs": 24.073,
+              "tokens": 72
+            }
+          }
+        },
+        {
+          "case": "docs-links",
+          "id": "docs-links-3",
+          "text": "Leave external website links outside the scope of this repair.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.009378212504088879,
+                "entailment": 0.008465307764708996,
+                "neutral": 0.9821564555168152
+              },
+              "predicted": "neutral",
+              "elapsedMs": 24.313,
+              "tokens": 69
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.17593500018119812,
+                "entailment": 0.010234314016997814,
+                "neutral": 0.8138307332992554
+              },
+              "predicted": "neutral",
+              "elapsedMs": 43.89,
+              "tokens": 71
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9729700088500977,
+                "entailment": 0.0006360066472552717,
+                "neutral": 0.02639397419989109
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 32.911,
+              "tokens": 66
+            }
+          }
+        },
+        {
+          "case": "edit-opportunity",
+          "id": "edit-opportunity-1",
+          "text": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9136550426483154,
+                "entailment": 0.0009556444128975272,
+                "neutral": 0.08538927882909775
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 41.984,
+              "tokens": 83
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.1096101701259613,
+                "entailment": 0.0717049390077591,
+                "neutral": 0.8186848759651184
+              },
+              "predicted": "neutral",
+              "elapsedMs": 42.874,
+              "tokens": 85
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.17581480741500854,
+                "entailment": 0.0072711557149887085,
+                "neutral": 0.8169140815734863
+              },
+              "predicted": "neutral",
+              "elapsedMs": 39.691,
+              "tokens": 80
+            }
+          }
+        },
+        {
+          "case": "edit-opportunity",
+          "id": "edit-opportunity-2",
+          "text": "The original acceptance criterion for editing base opportunity fields was struck out.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.016781002283096313,
+                "entailment": 0.004041137173771858,
+                "neutral": 0.9791778922080994
+              },
+              "predicted": "neutral",
+              "elapsedMs": 39.764,
+              "tokens": 81
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.0459795780479908,
+                "entailment": 0.02743050456047058,
+                "neutral": 0.926589846611023
+              },
+              "predicted": "neutral",
+              "elapsedMs": 40.907,
+              "tokens": 83
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.04678182676434517,
+                "entailment": 0.012978755868971348,
+                "neutral": 0.9402393698692322
+              },
+              "predicted": "neutral",
+              "elapsedMs": 38.321,
+              "tokens": 78
+            }
+          }
+        },
+        {
+          "case": "edit-opportunity",
+          "id": "edit-opportunity-3",
+          "text": "Exclude forecast summary controls from this ticket.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.3582901358604431,
+                "entailment": 0.003281533718109131,
+                "neutral": 0.6384283304214478
+              },
+              "predicted": "neutral",
+              "elapsedMs": 37.929,
+              "tokens": 77
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.306968629360199,
+                "entailment": 0.023994388058781624,
+                "neutral": 0.6690369844436646
+              },
+              "predicted": "neutral",
+              "elapsedMs": 34.129,
+              "tokens": 79
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.31444692611694336,
+                "entailment": 0.007369063328951597,
+                "neutral": 0.6781840324401855
+              },
+              "predicted": "neutral",
+              "elapsedMs": 25.028,
+              "tokens": 74
+            }
+          }
+        },
+        {
+          "case": "edit-opportunity",
+          "id": "edit-opportunity-4",
+          "text": "Allow changes to be saved without publication and restore the saved values on return.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.06998652219772339,
+                "entailment": 0.0028181772213429213,
+                "neutral": 0.9271953701972961
+              },
+              "predicted": "neutral",
+              "elapsedMs": 33.512,
+              "tokens": 83
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.07415620982646942,
+                "entailment": 0.015360272489488125,
+                "neutral": 0.9104835391044617
+              },
+              "predicted": "neutral",
+              "elapsedMs": 38.485,
+              "tokens": 85
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.10186105221509933,
+                "entailment": 0.00885159894824028,
+                "neutral": 0.8892872929573059
+              },
+              "predicted": "neutral",
+              "elapsedMs": 31.526,
+              "tokens": 80
+            }
+          }
+        },
+        {
+          "case": "audit-submission",
+          "id": "audit-submission-1",
+          "text": "Show a UEI lookup first and display search results in a modal.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.979278028011322,
+                "entailment": 0.0003547343658283353,
+                "neutral": 0.02036719210445881
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 39.219,
+              "tokens": 78
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.08065914362668991,
+                "entailment": 0.021014533936977386,
+                "neutral": 0.8983263373374939
+              },
+              "predicted": "neutral",
+              "elapsedMs": 33.705,
+              "tokens": 80
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.7742562294006348,
+                "entailment": 0.0034185657277703285,
+                "neutral": 0.2223251909017563
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 27.585,
+              "tokens": 75
+            }
+          }
+        },
+        {
+          "case": "audit-submission",
+          "id": "audit-submission-2",
+          "text": "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.7741058468818665,
+                "entailment": 0.0020475946366786957,
+                "neutral": 0.22384653985500336
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 42.079,
+              "tokens": 85
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.08898334950208664,
+                "entailment": 0.015852320939302444,
+                "neutral": 0.8951643109321594
+              },
+              "predicted": "neutral",
+              "elapsedMs": 38.741,
+              "tokens": 87
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.11384709179401398,
+                "entailment": 0.0028517264872789383,
+                "neutral": 0.8833011984825134
+              },
+              "predicted": "neutral",
+              "elapsedMs": 34.019,
+              "tokens": 82
+            }
+          }
+        },
+        {
+          "case": "audit-submission",
+          "id": "audit-submission-3",
+          "text": "Managing the SAM.gov API key is outside this ticket.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.1052825003862381,
+                "entailment": 0.008706247434020042,
+                "neutral": 0.8860112428665161
+              },
+              "predicted": "neutral",
+              "elapsedMs": 31.819,
+              "tokens": 76
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.1616186648607254,
+                "entailment": 0.04225553572177887,
+                "neutral": 0.7961258292198181
+              },
+              "predicted": "neutral",
+              "elapsedMs": 31.273,
+              "tokens": 78
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.6982309222221375,
+                "entailment": 0.004227443132549524,
+                "neutral": 0.2975415885448456
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 30.222,
+              "tokens": 73
+            }
+          }
+        },
+        {
+          "case": "authorization-study",
+          "id": "authorization-study-1",
+          "text": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9843995571136475,
+                "entailment": 0.00017275905702263117,
+                "neutral": 0.015427717007696629
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 36.635,
+              "tokens": 92
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.7803730964660645,
+                "entailment": 0.0032383636571466923,
+                "neutral": 0.2163885235786438
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 40.335,
+              "tokens": 94
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9488692879676819,
+                "entailment": 0.00027604782371781766,
+                "neutral": 0.05085469409823418
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 35.912,
+              "tokens": 89
+            }
+          }
+        },
+        {
+          "case": "authorization-study",
+          "id": "authorization-study-2",
+          "text": "Prepare a plan of action and milestones for continuing stakeholder review.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9908638596534729,
+                "entailment": 0.0002561868168413639,
+                "neutral": 0.00887988694012165
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 33.569,
+              "tokens": 81
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9235003590583801,
+                "entailment": 0.003785926615819335,
+                "neutral": 0.07271378487348557
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 35.28,
+              "tokens": 83
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9936204552650452,
+                "entailment": 0.00016163865802809596,
+                "neutral": 0.00621785270050168
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 29.05,
+              "tokens": 78
+            }
+          }
+        },
+        {
+          "case": "authorization-study",
+          "id": "authorization-study-3",
+          "text": "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.164411261677742,
+                "entailment": 0.005225287284702063,
+                "neutral": 0.8303634524345398
+              },
+              "predicted": "neutral",
+              "elapsedMs": 32.304,
+              "tokens": 88
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.23798905313014984,
+                "entailment": 0.026422938331961632,
+                "neutral": 0.7355880737304688
+              },
+              "predicted": "neutral",
+              "elapsedMs": 39.82,
+              "tokens": 90
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9188872575759888,
+                "entailment": 0.0004089868743903935,
+                "neutral": 0.08070375770330429
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 35.17,
+              "tokens": 85
+            }
+          }
+        },
+        {
+          "case": "ephemeral-cluster",
+          "id": "ephemeral-cluster-1",
+          "text": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.022614583373069763,
+                "entailment": 0.002793938387185335,
+                "neutral": 0.9745914936065674
+              },
+              "predicted": "neutral",
+              "elapsedMs": 38.165,
+              "tokens": 94
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.38364747166633606,
+                "entailment": 0.05044417455792427,
+                "neutral": 0.5659083127975464
+              },
+              "predicted": "neutral",
+              "elapsedMs": 39.99,
+              "tokens": 96
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9135842323303223,
+                "entailment": 0.0009739883826114237,
+                "neutral": 0.08544179052114487
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 37.925,
+              "tokens": 91
+            }
+          }
+        },
+        {
+          "case": "ephemeral-cluster",
+          "id": "ephemeral-cluster-2",
+          "text": "Defer approval workflows, multi-zone resilience and log aggregation to later work.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.08448968827724457,
+                "entailment": 0.00671419408172369,
+                "neutral": 0.9087961316108704
+              },
+              "predicted": "neutral",
+              "elapsedMs": 35.149,
+              "tokens": 85
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.8334358930587769,
+                "entailment": 0.03482631966471672,
+                "neutral": 0.1317378133535385
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 33.27,
+              "tokens": 87
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9698992371559143,
+                "entailment": 0.0008389540016651154,
+                "neutral": 0.029261868447065353
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 38.635,
+              "tokens": 82
+            }
+          }
+        },
+        {
+          "case": "ephemeral-cluster",
+          "id": "ephemeral-cluster-3",
+          "text": "The integration environment remains a production environment for the platform.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.011172572150826454,
+                "entailment": 0.0019665237050503492,
+                "neutral": 0.9868609309196472
+              },
+              "predicted": "neutral",
+              "elapsedMs": 36.197,
+              "tokens": 80
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.19875463843345642,
+                "entailment": 0.21066416800022125,
+                "neutral": 0.5905811786651611
+              },
+              "predicted": "neutral",
+              "elapsedMs": 35.522,
+              "tokens": 82
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9688897728919983,
+                "entailment": 0.0011160889407619834,
+                "neutral": 0.029994187876582146
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 30.853,
+              "tokens": 77
+            }
+          }
+        },
+        {
+          "case": "contribution-policy",
+          "id": "contribution-policy-1",
+          "text": "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.007285873871296644,
+                "entailment": 0.0035301195457577705,
+                "neutral": 0.9891840219497681
+              },
+              "predicted": "neutral",
+              "elapsedMs": 38.432,
+              "tokens": 88
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.8753402829170227,
+                "entailment": 0.0022606041748076677,
+                "neutral": 0.12239918857812881
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 38.413,
+              "tokens": 90
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.2544529438018799,
+                "entailment": 0.00282924622297287,
+                "neutral": 0.7427178621292114
+              },
+              "predicted": "neutral",
+              "elapsedMs": 30.134,
+              "tokens": 85
+            }
+          }
+        },
+        {
+          "case": "contribution-policy",
+          "id": "contribution-policy-2",
+          "text": "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.005417330656200647,
+                "entailment": 0.0015396904200315475,
+                "neutral": 0.9930429458618164
+              },
+              "predicted": "neutral",
+              "elapsedMs": 31.792,
+              "tokens": 86
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.04150709509849548,
+                "entailment": 0.00686793914064765,
+                "neutral": 0.9516249299049377
+              },
+              "predicted": "neutral",
+              "elapsedMs": 31.232,
+              "tokens": 88
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.0138641856610775,
+                "entailment": 0.0019933264702558517,
+                "neutral": 0.9841424822807312
+              },
+              "predicted": "neutral",
+              "elapsedMs": 40.867,
+              "tokens": 83
+            }
+          }
+        },
+        {
+          "case": "contribution-policy",
+          "id": "contribution-policy-3",
+          "text": "Contributor eligibility is governed separately by downstream repository rules.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.010140005499124527,
+                "entailment": 0.0046343328431248665,
+                "neutral": 0.9852256178855896
+              },
+              "predicted": "neutral",
+              "elapsedMs": 38.213,
+              "tokens": 78
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.28044795989990234,
+                "entailment": 0.024573499336838722,
+                "neutral": 0.6949785351753235
+              },
+              "predicted": "neutral",
+              "elapsedMs": 39.077,
+              "tokens": 80
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.3365386128425598,
+                "entailment": 0.005496565718203783,
+                "neutral": 0.657964825630188
+              },
+              "predicted": "neutral",
+              "elapsedMs": 36.921,
+              "tokens": 75
+            }
+          }
+        },
+        {
+          "case": "path-clarity",
+          "id": "path-clarity-1",
+          "text": "Permit the crate keyword as shorthand for crate-level visibility.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.7038099765777588,
+                "entailment": 0.0005934928194619715,
+                "neutral": 0.29559653997421265
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 34.505,
+              "tokens": 70
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9735988974571228,
+                "entailment": 0.0011855766642838717,
+                "neutral": 0.02521548420190811
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 35.29,
+              "tokens": 72
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9796700477600098,
+                "entailment": 0.00025252444902434945,
+                "neutral": 0.020077502354979515
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 26.294,
+              "tokens": 67
+            }
+          }
+        },
+        {
+          "case": "path-clarity",
+          "id": "path-clarity-2",
+          "text": "Allow a module source file and its same-named subdirectory to coexist.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.07889200747013092,
+                "entailment": 0.0010561736999079585,
+                "neutral": 0.9200517535209656
+              },
+              "predicted": "neutral",
+              "elapsedMs": 35.018,
+              "tokens": 71
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9591953158378601,
+                "entailment": 0.0010594630148261786,
+                "neutral": 0.03974528610706329
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 31.892,
+              "tokens": 73
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9767811298370361,
+                "entailment": 0.00025299121625721455,
+                "neutral": 0.02296590618789196
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 31.517,
+              "tokens": 68
+            }
+          }
+        },
+        {
+          "case": "path-clarity",
+          "id": "path-clarity-3",
+          "text": "The new crate visibility shorthand was removed after the earlier approval and implementation.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.004116429015994072,
+                "entailment": 0.004008001647889614,
+                "neutral": 0.9918755292892456
+              },
+              "predicted": "neutral",
+              "elapsedMs": 28.863,
+              "tokens": 71
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.1410839557647705,
+                "entailment": 0.07695923745632172,
+                "neutral": 0.7819568514823914
+              },
+              "predicted": "neutral",
+              "elapsedMs": 27.523,
+              "tokens": 73
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.6742483973503113,
+                "entailment": 0.0035155152436345816,
+                "neutral": 0.3222361207008362
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 34.823,
+              "tokens": 68
+            }
+          }
+        },
+        {
+          "case": "codex-withdrawal",
+          "id": "codex-withdrawal-1",
+          "text": "A Codex plugin support proposal was opened with an incorrect scope.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.8891746401786804,
+                "entailment": 0.002335410797968507,
+                "neutral": 0.10848987847566605
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 21.628,
+              "tokens": 50
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.05304938182234764,
+                "entailment": 0.04438694566488266,
+                "neutral": 0.9025636315345764
+              },
+              "predicted": "neutral",
+              "elapsedMs": 26.707,
+              "tokens": 52
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.7244000434875488,
+                "entailment": 0.002518042689189315,
+                "neutral": 0.2730819582939148
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 25.55,
+              "tokens": 47
+            }
+          }
+        },
+        {
+          "case": "codex-withdrawal",
+          "id": "codex-withdrawal-2",
+          "text": "The proposal for Codex plugin support is withdrawn.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.3197593092918396,
+                "entailment": 0.02677270956337452,
+                "neutral": 0.6534680128097534
+              },
+              "predicted": "neutral",
+              "elapsedMs": 27.724,
+              "tokens": 47
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.08159859478473663,
+                "entailment": 0.16730579733848572,
+                "neutral": 0.7510955929756165
+              },
+              "predicted": "neutral",
+              "elapsedMs": 29.61,
+              "tokens": 49
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9500939249992371,
+                "entailment": 0.0014574615051969886,
+                "neutral": 0.048448629677295685
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 22.969,
+              "tokens": 44
+            }
+          }
+        },
+        {
+          "case": "rfc-infrastructure",
+          "id": "rfc-infrastructure-1",
+          "text": "The issue replaces the repository RFC directory as the canonical record.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.011544173583388329,
+                "entailment": 0.004369053989648819,
+                "neutral": 0.984086811542511
+              },
+              "predicted": "neutral",
+              "elapsedMs": 28.663,
+              "tokens": 55
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.17464420199394226,
+                "entailment": 0.029378734529018402,
+                "neutral": 0.7959770560264587
+              },
+              "predicted": "neutral",
+              "elapsedMs": 28.682,
+              "tokens": 57
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.6400460600852966,
+                "entailment": 0.004694980103522539,
+                "neutral": 0.3552589416503906
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 26.508,
+              "tokens": 52
+            }
+          }
+        },
+        {
+          "case": "rfc-infrastructure",
+          "id": "rfc-infrastructure-2",
+          "text": "The earlier RFC directory is being retired because rapidly changing plans become outdated.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.005002849269658327,
+                "entailment": 0.004495674278587103,
+                "neutral": 0.9905015230178833
+              },
+              "predicted": "neutral",
+              "elapsedMs": 28.639,
+              "tokens": 57
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.30053266882896423,
+                "entailment": 0.06474056094884872,
+                "neutral": 0.6347267031669617
+              },
+              "predicted": "neutral",
+              "elapsedMs": 29.441,
+              "tokens": 59
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.7310565710067749,
+                "entailment": 0.006743420381098986,
+                "neutral": 0.2622000575065613
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 27.924,
+              "tokens": 54
+            }
+          }
+        }
+      ],
+      "summary": {
+        "total": 29,
+        "correct": 13,
+        "tp": 3,
+        "fp": 2,
+        "fn": 10,
+        "precision": 0.6,
+        "recall": 0.23076923076923078,
+        "pass": false,
+        "matrix": {
+          "confirmed": {
+            "confirmed": 3,
+            "unclear": 10,
+            "context": 0
+          },
+          "unclear": {
+            "confirmed": 2,
+            "unclear": 10,
+            "context": 0
+          },
+          "context": {
+            "confirmed": 0,
+            "unclear": 4,
+            "context": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "atomic19",
+      "ownerApproved": true,
+      "rows": [
+        {
+          "case": "datagov-5665",
+          "id": "D2",
+          "text": "Geospatial consumers currently need richer original metadata than the catalog representation provides.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.013173787854611874,
+                "entailment": 0.0012397997779771686,
+                "neutral": 0.985586404800415
+              },
+              "predicted": "neutral",
+              "elapsedMs": 27.24,
+              "tokens": 70
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.09246449172496796,
+                "entailment": 0.010738142766058445,
+                "neutral": 0.8967974185943604
+              },
+              "predicted": "neutral",
+              "elapsedMs": 23.921,
+              "tokens": 72
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.8077999353408813,
+                "entailment": 0.0027101291343569756,
+                "neutral": 0.1894899308681488
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 22.898,
+              "tokens": 67
+            }
+          }
+        },
+        {
+          "case": "datagov-5665",
+          "id": "D3",
+          "text": "Synchronizing the information into OpenSearch is a possible implementation approach.",
+          "expected": "unclear",
+          "actual": "context",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.008434023708105087,
+                "entailment": 0.0011339823249727488,
+                "neutral": 0.9904319643974304
+              },
+              "predicted": "neutral",
+              "elapsedMs": 27.973,
+              "tokens": 70
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.019220080226659775,
+                "entailment": 0.001873073517344892,
+                "neutral": 0.9789068102836609
+              },
+              "predicted": "neutral",
+              "elapsedMs": 30.134,
+              "tokens": 72
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.7900665402412415,
+                "entailment": 0.0036190275568515062,
+                "neutral": 0.20631450414657593
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 32.321,
+              "tokens": 67
+            }
+          }
+        },
+        {
+          "case": "fac-377",
+          "id": "F1",
+          "text": "Design reusable layouts for informational pages after issues 458 and 457 are finalized.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.009381791576743126,
+                "entailment": 0.002010391093790531,
+                "neutral": 0.9886077642440796
+              },
+              "predicted": "neutral",
+              "elapsedMs": 35.025,
+              "tokens": 87
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9521875977516174,
+                "entailment": 0.0006382617866620421,
+                "neutral": 0.0471741184592247
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 32.017,
+              "tokens": 89
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9888582229614258,
+                "entailment": 0.0003118238819297403,
+                "neutral": 0.010829945094883442
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 29.034,
+              "tokens": 84
+            }
+          }
+        },
+        {
+          "case": "fac-377",
+          "id": "F2",
+          "text": "Make resources, contact information and frequently asked questions easy to find.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.013235414400696754,
+                "entailment": 0.002455924404785037,
+                "neutral": 0.984308660030365
+              },
+              "predicted": "neutral",
+              "elapsedMs": 35.131,
+              "tokens": 86
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9759549498558044,
+                "entailment": 0.00045075867092236876,
+                "neutral": 0.023594321683049202
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 38.148,
+              "tokens": 88
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9820935726165771,
+                "entailment": 0.00042193918488919735,
+                "neutral": 0.017484474927186966
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 27.384,
+              "tokens": 83
+            }
+          }
+        },
+        {
+          "case": "fac-377",
+          "id": "F3",
+          "text": "Maintain a minimum text contrast ratio of 4.5 to 1.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.0037746638990938663,
+                "entailment": 0.0021547952201217413,
+                "neutral": 0.9940704703330994
+              },
+              "predicted": "neutral",
+              "elapsedMs": 29.679,
+              "tokens": 86
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.8932981491088867,
+                "entailment": 0.0007701544091105461,
+                "neutral": 0.10593177378177643
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 35.262,
+              "tokens": 88
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9831401705741882,
+                "entailment": 0.0003107741067651659,
+                "neutral": 0.01654907315969467
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 32.982,
+              "tokens": 83
+            }
+          }
+        },
+        {
+          "case": "fac-377",
+          "id": "F4",
+          "text": "Document keyboard and screen-reader navigation considerations.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.011248049326241016,
+                "entailment": 0.0033971595112234354,
+                "neutral": 0.9853547811508179
+              },
+              "predicted": "neutral",
+              "elapsedMs": 30.486,
+              "tokens": 82
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9825101494789124,
+                "entailment": 0.0006134042050689459,
+                "neutral": 0.016876421868801117
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 35.7,
+              "tokens": 84
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9876541495323181,
+                "entailment": 0.0004146445426158607,
+                "neutral": 0.011931180953979492
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 32.391,
+              "tokens": 79
+            }
+          }
+        },
+        {
+          "case": "fac-377",
+          "id": "F5",
+          "text": "Provide the possibility of multilingual support.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.011091171763837337,
+                "entailment": 0.003255810821428895,
+                "neutral": 0.9856530427932739
+              },
+              "predicted": "neutral",
+              "elapsedMs": 31.901,
+              "tokens": 80
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9689851403236389,
+                "entailment": 0.000985284335911274,
+                "neutral": 0.030029496178030968
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 32.888,
+              "tokens": 82
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9863640666007996,
+                "entailment": 0.000591263291426003,
+                "neutral": 0.013044781982898712
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 31.299,
+              "tokens": 77
+            }
+          }
+        },
+        {
+          "case": "grants-api",
+          "id": "G1",
+          "text": "Review infrastructure and code security practices with HHS before the API becomes publicly available.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.024834834039211273,
+                "entailment": 0.0016427469672635198,
+                "neutral": 0.973522424697876
+              },
+              "predicted": "neutral",
+              "elapsedMs": 32.801,
+              "tokens": 81
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.8317058682441711,
+                "entailment": 0.001419270527549088,
+                "neutral": 0.16687485575675964
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 34.444,
+              "tokens": 83
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9893689751625061,
+                "entailment": 0.00024725013645365834,
+                "neutral": 0.010383845306932926
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 33.283,
+              "tokens": 78
+            }
+          }
+        },
+        {
+          "case": "grants-api",
+          "id": "G2",
+          "text": "Evaluate API tokens and rate limiting as possible security controls.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.0375579297542572,
+                "entailment": 0.001373275532387197,
+                "neutral": 0.9610687494277954
+              },
+              "predicted": "neutral",
+              "elapsedMs": 32.919,
+              "tokens": 79
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9386037588119507,
+                "entailment": 0.0003795019001699984,
+                "neutral": 0.06101662665605545
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 27.76,
+              "tokens": 81
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9943491816520691,
+                "entailment": 0.00020365936507005244,
+                "neutral": 0.0054472279734909534
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 25.901,
+              "tokens": 76
+            }
+          }
+        },
+        {
+          "case": "grants-api",
+          "id": "G3",
+          "text": "The project tracks publicly displayed metrics.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.015885332599282265,
+                "entailment": 0.0014292935375124216,
+                "neutral": 0.9826853275299072
+              },
+              "predicted": "neutral",
+              "elapsedMs": 29.757,
+              "tokens": 73
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.5661380887031555,
+                "entailment": 0.0060074287466704845,
+                "neutral": 0.4278544485569
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 30.014,
+              "tokens": 75
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9912323355674744,
+                "entailment": 0.00027889126795344055,
+                "neutral": 0.008488811552524567
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 28.746,
+              "tokens": 70
+            }
+          }
+        },
+        {
+          "case": "grants-api",
+          "id": "G4",
+          "text": "The measurement changed from unique users to issued API keys on April 10, 2024.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.024002032354474068,
+                "entailment": 0.0031356867402791977,
+                "neutral": 0.9728622436523438
+              },
+              "predicted": "neutral",
+              "elapsedMs": 33.958,
+              "tokens": 82
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.2358984351158142,
+                "entailment": 0.014358851127326488,
+                "neutral": 0.7497426867485046
+              },
+              "predicted": "neutral",
+              "elapsedMs": 41.33,
+              "tokens": 84
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.8962329030036926,
+                "entailment": 0.0014415810583159328,
+                "neutral": 0.10232558846473694
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 39.397,
+              "tokens": 79
+            }
+          }
+        },
+        {
+          "case": "tdrs-rfq",
+          "id": "T1a",
+          "text": "The base contract covers one year",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9155558347702026,
+                "entailment": 0.0014269307721406221,
+                "neutral": 0.08301720023155212
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 55.214,
+              "tokens": 99
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.10929697006940842,
+                "entailment": 0.008914974518120289,
+                "neutral": 0.8817880153656006
+              },
+              "predicted": "neutral",
+              "elapsedMs": 46.517,
+              "tokens": 101
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.8978707790374756,
+                "entailment": 0.0008051051408983767,
+                "neutral": 0.10132408887147903
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 42.929,
+              "tokens": 96
+            }
+          }
+        },
+        {
+          "case": "tdrs-rfq",
+          "id": "T1b",
+          "text": "with two optional annual extensions.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9864776134490967,
+                "entailment": 0.00033409090247005224,
+                "neutral": 0.013188304379582405
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 43.617,
+              "tokens": 99
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.029641946777701378,
+                "entailment": 0.0027546959463506937,
+                "neutral": 0.967603325843811
+              },
+              "predicted": "neutral",
+              "elapsedMs": 43.484,
+              "tokens": 101
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.8181624412536621,
+                "entailment": 0.0008669797098264098,
+                "neutral": 0.18097063899040222
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 34.668,
+              "tokens": 96
+            }
+          }
+        },
+        {
+          "case": "tdrs-rfq",
+          "id": "T2",
+          "text": "The base-period estimate is USD 1.4 million.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.977971613407135,
+                "entailment": 0.0006030083168298006,
+                "neutral": 0.02142547070980072
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 39.559,
+              "tokens": 105
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.05844124034047127,
+                "entailment": 0.016104837879538536,
+                "neutral": 0.9254539608955383
+              },
+              "predicted": "neutral",
+              "elapsedMs": 40.744,
+              "tokens": 107
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9517335295677185,
+                "entailment": 0.0008208681247197092,
+                "neutral": 0.047445595264434814
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 38.41,
+              "tokens": 102
+            }
+          }
+        },
+        {
+          "case": "tdrs-rfq",
+          "id": "T3",
+          "text": "The preliminary user stories illustrate possible scope and are not a complete commitment.",
+          "expected": "unclear",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.20431029796600342,
+                "entailment": 0.004411009140312672,
+                "neutral": 0.7912786602973938
+              },
+              "predicted": "neutral",
+              "elapsedMs": 40.473,
+              "tokens": 107
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.012341746129095554,
+                "entailment": 0.002754737390205264,
+                "neutral": 0.9849034547805786
+              },
+              "predicted": "neutral",
+              "elapsedMs": 45.8,
+              "tokens": 109
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.026261528953909874,
+                "entailment": 0.0012858593836426735,
+                "neutral": 0.9724526405334473
+              },
+              "predicted": "neutral",
+              "elapsedMs": 60.301,
+              "tokens": 104
+            }
+          }
+        },
+        {
+          "case": "tdrs-rfq",
+          "id": "T4",
+          "text": "Require at least 90 percent test coverage for delivered code.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.8726686835289001,
+                "entailment": 0.0029988372698426247,
+                "neutral": 0.12433239817619324
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 41.928,
+              "tokens": 104
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.022972317412495613,
+                "entailment": 0.003276838455349207,
+                "neutral": 0.9737507700920105
+              },
+              "predicted": "neutral",
+              "elapsedMs": 43.898,
+              "tokens": 106
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.23233704268932343,
+                "entailment": 0.0019794052932411432,
+                "neutral": 0.7656835317611694
+              },
+              "predicted": "neutral",
+              "elapsedMs": 40.859,
+              "tokens": 101
+            }
+          }
+        },
+        {
+          "case": "tdrs-rfq",
+          "id": "T5a",
+          "text": "Use Cloud.gov for development;",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9975971579551697,
+                "entailment": 0.0002607297501526773,
+                "neutral": 0.002142137149348855
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 38.106,
+              "tokens": 100
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.03838193044066429,
+                "entailment": 0.002676282776519656,
+                "neutral": 0.9589418172836304
+              },
+              "predicted": "neutral",
+              "elapsedMs": 37.42,
+              "tokens": 102
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.777493953704834,
+                "entailment": 0.0015649076085537672,
+                "neutral": 0.22094115614891052
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 41.919,
+              "tokens": 97
+            }
+          }
+        },
+        {
+          "case": "tdrs-rfq",
+          "id": "T5b",
+          "text": "the eventual ACF cloud environment has not been selected.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9719552993774414,
+                "entailment": 0.001068401150405407,
+                "neutral": 0.02697630599141121
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 40.673,
+              "tokens": 103
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.009700976312160492,
+                "entailment": 0.002490907208994031,
+                "neutral": 0.9878081679344177
+              },
+              "predicted": "neutral",
+              "elapsedMs": 38.861,
+              "tokens": 105
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.041378844529390335,
+                "entailment": 0.0020917372312396765,
+                "neutral": 0.956529438495636
+              },
+              "predicted": "neutral",
+              "elapsedMs": 42.546,
+              "tokens": 100
+            }
+          }
+        },
+        {
+          "case": "tdrs-rfq",
+          "id": "T6",
+          "text": "Travel must receive contracting officer representative approval before booking.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.17051096260547638,
+                "entailment": 0.0269277673214674,
+                "neutral": 0.8025612831115723
+              },
+              "predicted": "neutral",
+              "elapsedMs": 36.512,
+              "tokens": 103
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.012105817906558514,
+                "entailment": 0.003514168318361044,
+                "neutral": 0.9843800067901611
+              },
+              "predicted": "neutral",
+              "elapsedMs": 41.232,
+              "tokens": 105
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.7262887954711914,
+                "entailment": 0.0013767698546871543,
+                "neutral": 0.27233442664146423
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 44.934,
+              "tokens": 100
+            }
+          }
+        }
+      ],
+      "summary": {
+        "total": 19,
+        "correct": 10,
+        "tp": 8,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.8888888888888888,
+        "recall": 0.7272727272727273,
+        "pass": false,
+        "matrix": {
+          "confirmed": {
+            "confirmed": 8,
+            "unclear": 3,
+            "context": 0
+          },
+          "unclear": {
+            "confirmed": 1,
+            "unclear": 2,
+            "context": 1
+          },
+          "context": {
+            "confirmed": 0,
+            "unclear": 4,
+            "context": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "novel12",
+      "ownerApproved": false,
+      "rows": [
+        {
+          "case": "archive",
+          "id": "AR1",
+          "text": "The archive currently has a daily export job.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9840660691261292,
+                "entailment": 0.0009074215777218342,
+                "neutral": 0.015026522800326347
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 25.59,
+              "tokens": 65
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.6405380368232727,
+                "entailment": 0.03846118971705437,
+                "neutral": 0.32100075483322144
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 27.687,
+              "tokens": 67
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9755392074584961,
+                "entailment": 0.0005440665991045535,
+                "neutral": 0.023916812613606453
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 21.681,
+              "tokens": 62
+            }
+          }
+        },
+        {
+          "case": "archive",
+          "id": "AR2",
+          "text": "Add a weekly export of public catalog records.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9750459790229797,
+                "entailment": 0.0012431720970198512,
+                "neutral": 0.02371092513203621
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 21.863,
+              "tokens": 65
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.5861093401908875,
+                "entailment": 0.014885587617754936,
+                "neutral": 0.39900508522987366
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 22.892,
+              "tokens": 67
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.8923060894012451,
+                "entailment": 0.0015760738169774413,
+                "neutral": 0.10611778497695923
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 21.25,
+              "tokens": 62
+            }
+          }
+        },
+        {
+          "case": "archive",
+          "id": "AR3",
+          "text": "Add an export of unpublished catalog records.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.986497700214386,
+                "entailment": 0.0008794887689873576,
+                "neutral": 0.012622816488146782
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 24.252,
+              "tokens": 64
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.684812068939209,
+                "entailment": 0.027517450973391533,
+                "neutral": 0.28767046332359314
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 26.992,
+              "tokens": 66
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9648206233978271,
+                "entailment": 0.0013314059469848871,
+                "neutral": 0.03384799137711525
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 21.061,
+              "tokens": 61
+            }
+          }
+        },
+        {
+          "case": "archive",
+          "id": "AR4",
+          "text": "Correction: the export of unpublished catalog records is withdrawn from scope.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.11886299401521683,
+                "entailment": 0.029973020777106285,
+                "neutral": 0.8511640429496765
+              },
+              "predicted": "neutral",
+              "elapsedMs": 27.434,
+              "tokens": 70
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.7341365218162537,
+                "entailment": 0.032839689403772354,
+                "neutral": 0.2330237179994583
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 37.15,
+              "tokens": 72
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.8588399291038513,
+                "entailment": 0.006476628128439188,
+                "neutral": 0.13468338549137115
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 33.582,
+              "tokens": 67
+            }
+          }
+        },
+        {
+          "case": "clinic-scheduling",
+          "id": "CL1",
+          "text": "A calendar integration is one possible implementation option.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.026917187497019768,
+                "entailment": 0.002746711717918515,
+                "neutral": 0.9703360795974731
+              },
+              "predicted": "neutral",
+              "elapsedMs": 30.912,
+              "tokens": 62
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.5865487456321716,
+                "entailment": 0.011039935052394867,
+                "neutral": 0.4024113118648529
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 31.535,
+              "tokens": 64
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.9859262108802795,
+                "entailment": 0.00032383642974309623,
+                "neutral": 0.013750001788139343
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 29.381,
+              "tokens": 59
+            }
+          }
+        },
+        {
+          "case": "clinic-scheduling",
+          "id": "CL2",
+          "text": "The proposed calendar integration must show appointment availability.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.029640723019838333,
+                "entailment": 0.003968699369579554,
+                "neutral": 0.9663905501365662
+              },
+              "predicted": "neutral",
+              "elapsedMs": 30.762,
+              "tokens": 62
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.5103833079338074,
+                "entailment": 0.00802559033036232,
+                "neutral": 0.4815911054611206
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 31.566,
+              "tokens": 64
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.7972891330718994,
+                "entailment": 0.0009333408670499921,
+                "neutral": 0.20177753269672394
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 29.415,
+              "tokens": 59
+            }
+          }
+        },
+        {
+          "case": "clinic-scheduling",
+          "id": "CL3",
+          "text": "Compare two scheduling approaches and document their tradeoffs.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.2567733824253082,
+                "entailment": 0.002855216385796666,
+                "neutral": 0.7403714060783386
+              },
+              "predicted": "neutral",
+              "elapsedMs": 27.235,
+              "tokens": 62
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.9092940092086792,
+                "entailment": 0.0028521346393972635,
+                "neutral": 0.08785385638475418
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 25.886,
+              "tokens": 64
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.7726526856422424,
+                "entailment": 0.0014992166543379426,
+                "neutral": 0.22584813833236694
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 25.716,
+              "tokens": 59
+            }
+          }
+        },
+        {
+          "case": "clinic-scheduling",
+          "id": "CL4",
+          "text": "Implementation of either approach requires a separate approval.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.007406130433082581,
+                "entailment": 0.0018520905869081616,
+                "neutral": 0.9907417893409729
+              },
+              "predicted": "neutral",
+              "elapsedMs": 21.808,
+              "tokens": 64
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.1076822355389595,
+                "entailment": 0.005639294162392616,
+                "neutral": 0.8866784572601318
+              },
+              "predicted": "neutral",
+              "elapsedMs": 29.436,
+              "tokens": 66
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.33754441142082214,
+                "entailment": 0.00205223192460835,
+                "neutral": 0.6604033708572388
+              },
+              "predicted": "neutral",
+              "elapsedMs": 30.584,
+              "tokens": 61
+            }
+          }
+        },
+        {
+          "case": "library",
+          "id": "LI1",
+          "text": "The existing lending service uses a shared database.",
+          "expected": "context",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9904914498329163,
+                "entailment": 0.00041185427107848227,
+                "neutral": 0.009096691384911537
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 28.434,
+              "tokens": 65
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.17776434123516083,
+                "entailment": 0.11826752126216888,
+                "neutral": 0.7039681077003479
+              },
+              "predicted": "neutral",
+              "elapsedMs": 33.835,
+              "tokens": 67
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.3899753987789154,
+                "entailment": 0.013630692847073078,
+                "neutral": 0.5963939428329468
+              },
+              "predicted": "neutral",
+              "elapsedMs": 32.811,
+              "tokens": 62
+            }
+          }
+        },
+        {
+          "case": "library",
+          "id": "LI2",
+          "text": "If the service cannot save a loan, retain the previous state and report the error.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9877447485923767,
+                "entailment": 0.00025088933762162924,
+                "neutral": 0.012004326097667217
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 38.201,
+              "tokens": 73
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.011189069598913193,
+                "entailment": 0.006123916245996952,
+                "neutral": 0.9826869368553162
+              },
+              "predicted": "neutral",
+              "elapsedMs": 32.274,
+              "tokens": 75
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.3384416103363037,
+                "entailment": 0.004795192740857601,
+                "neutral": 0.6567631959915161
+              },
+              "predicted": "neutral",
+              "elapsedMs": 25.434,
+              "tokens": 70
+            }
+          }
+        },
+        {
+          "case": "library",
+          "id": "LI3",
+          "text": "Add a public reading list.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.9965978264808655,
+                "entailment": 0.0002382533421041444,
+                "neutral": 0.003163964254781604
+              },
+              "predicted": "contradiction",
+              "elapsedMs": 25.954,
+              "tokens": 62
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.029311323538422585,
+                "entailment": 0.05502600967884064,
+                "neutral": 0.9156626462936401
+              },
+              "predicted": "neutral",
+              "elapsedMs": 24.601,
+              "tokens": 64
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.28284499049186707,
+                "entailment": 0.018729768693447113,
+                "neutral": 0.6984252333641052
+              },
+              "predicted": "neutral",
+              "elapsedMs": 29.443,
+              "tokens": 59
+            }
+          }
+        },
+        {
+          "case": "library",
+          "id": "LI4",
+          "text": "A future recommendation dashboard remains optional.",
+          "expected": "unclear",
+          "actual": "context",
+          "judgments": {
+            "confirmed": {
+              "scores": {
+                "contradiction": 0.31081536412239075,
+                "entailment": 0.00653508584946394,
+                "neutral": 0.682649552822113
+              },
+              "predicted": "neutral",
+              "elapsedMs": 31.185,
+              "tokens": 63
+            },
+            "unclear": {
+              "scores": {
+                "contradiction": 0.04841117933392525,
+                "entailment": 0.02319229021668434,
+                "neutral": 0.9283965826034546
+              },
+              "predicted": "neutral",
+              "elapsedMs": 32.426,
+              "tokens": 65
+            },
+            "context": {
+              "scores": {
+                "contradiction": 0.29003337025642395,
+                "entailment": 0.03065647929906845,
+                "neutral": 0.679310142993927
+              },
+              "predicted": "neutral",
+              "elapsedMs": 24.163,
+              "tokens": 60
+            }
+          }
+        }
+      ],
+      "summary": {
+        "total": 12,
+        "correct": 6,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "pass": false,
+        "matrix": {
+          "confirmed": {
+            "confirmed": 1,
+            "unclear": 3,
+            "context": 0
+          },
+          "unclear": {
+            "confirmed": 0,
+            "unclear": 5,
+            "context": 1
+          },
+          "context": {
+            "confirmed": 0,
+            "unclear": 2,
+            "context": 0
+          }
+        }
+      }
+    }
+  ],
+  "runtimePromotion": false,
+  "independentHumanAcceptance": false,
+  "pairSummary": {
+    "total": 9,
+    "correct": 7
+  },
+  "approved": {
+    "total": 58,
+    "correct": 26,
+    "tp": 11,
+    "fp": 3,
+    "fn": 18,
+    "precision": 0.7857142857142857,
+    "recall": 0.3793103448275862,
+    "pass": false,
+    "matrix": {
+      "confirmed": {
+        "confirmed": 11,
+        "unclear": 18,
+        "context": 0
+      },
+      "unclear": {
+        "confirmed": 3,
+        "unclear": 15,
+        "context": 1
+      },
+      "context": {
+        "confirmed": 0,
+        "unclear": 10,
+        "context": 0
+      }
+    }
+  },
+  "fresh": {
+    "total": 12,
+    "correct": 6,
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "pass": false,
+    "matrix": {
+      "confirmed": {
+        "confirmed": 1,
+        "unclear": 3,
+        "context": 0
+      },
+      "unclear": {
+        "confirmed": 0,
+        "unclear": 5,
+        "context": 1
+      },
+      "context": {
+        "confirmed": 0,
+        "unclear": 2,
+        "context": 0
+      }
+    }
+  }
+}

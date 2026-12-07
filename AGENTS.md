@@ -347,3 +347,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Independent contextual reviewer experiment (2026-12-07)
 - Gemma3 4B final-scope prompt, 58 frozen approved and 12 owner-pending authored statements. Initial 10/20 groups completed then Ollama unavailable; restarted local service, retried precisely ten failed groups, all completed. Combined approved 47/58, 83.87% precision, 89.66% recall, 5 false confirmations; fresh 7/12, 4 false confirmations. Reviewer fails qualification; no runtime change, no promotion. Reports and reproducer in verification/model-dependencies.
+
+### Dedicated NLI research (2026-12-07)
+- Pinned DeBERTa-v3-xsmall quantized ONNX, CPU, 219 real inference calls; direct NLI 7/9, approved scope 26/58 (78.57% precision, 37.93% recall, 3 false confirmations), owner-pending challenge 6/12. Failed gate; no runtime promotion. Reproducer and exact model/source hashes in verification/model-dependencies.
