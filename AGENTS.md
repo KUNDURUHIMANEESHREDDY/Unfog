@@ -350,3 +350,7 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Dedicated NLI research (2026-12-07)
 - Pinned DeBERTa-v3-xsmall quantized ONNX, CPU, 219 real inference calls; direct NLI 7/9, approved scope 26/58 (78.57% precision, 37.93% recall, 3 false confirmations), owner-pending challenge 6/12. Failed gate; no runtime promotion. Reproducer and exact model/source hashes in verification/model-dependencies.
+
+## Submission MVP five-module journey (2026-12-07)
+- Native Edge, actual Node app and three real guarded Qwen3.5 0.8B requests on pinned f94709d. One authored craft-store brief through BriefCompiler export, ClientTwin budget clarification, AmbiguityLab source highlight, ScopeDNA explicit simulated review and revised scope, ScopeGuard advisory assessment. All five module checks passed; zero browser errors, external browser requests or blocked model calls. Three baseline items unchanged, one addition, zero removals; 11 advisory risks, automated approval locked. Browser command exit 0, elapsed process 47.05s. No independent reviewer qualification or production deployment; this is a local bounded MVP demonstration, not a general semantic acceptance test. Report and reproducer in verification/mvp; screenshots retained locally.
+Report SHA256 46D162E58B6F7E81D827436032DE4589800B617BF407435E011344DC5983FF15.

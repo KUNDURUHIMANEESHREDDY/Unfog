@@ -1,0 +1,453 @@
+{
+  "base": "f94709db727781546c44fc7cca133594706f2149",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "scope": "Authored five-module local MVP journey; simulated explicit reviewer selections; real Edge/Node/Ollama with existing test guard",
+  "source": "Build a craft store website. Include search. Make it modern.",
+  "clarification": "The budget is INR 18000.",
+  "revision": "Build a craft store website. Include search. Make it modern.\n\nClient clarification:\nThe budget is INR 18000.\nInclude online payments.",
+  "checks": [
+    {
+      "module": "BriefCompiler",
+      "passed": true,
+      "details": {
+        "confirmed": 2,
+        "unclear": 1,
+        "missing": 7,
+        "exportExact": true
+      }
+    },
+    {
+      "module": "ClientTwin",
+      "passed": true,
+      "details": {
+        "hypotheticalOptions": 2,
+        "budgetClarified": true,
+        "sourcePreserved": true
+      }
+    },
+    {
+      "module": "AmbiguityLab",
+      "passed": true,
+      "details": {
+        "kind": "vague-expectation",
+        "evidence": [
+          "Make it modern."
+        ],
+        "exactHighlight": true
+      }
+    },
+    {
+      "module": "ScopeDNA",
+      "passed": true,
+      "details": {
+        "reviewedBaseline": 3,
+        "unchanged": 3,
+        "additions": 1,
+        "removals": 0
+      }
+    },
+    {
+      "module": "ScopeGuard",
+      "passed": true,
+      "details": {
+        "riskKinds": [
+          "coverage-gap",
+          "interpretation-review",
+          "open-decision",
+          "scope-expansion"
+        ],
+        "riskCount": 11,
+        "approvalAutomation": "locked"
+      }
+    }
+  ],
+  "analyses": [
+    {
+      "source": "Build a craft store website. Include search. Make it modern.",
+      "elapsedMs": 11793,
+      "classification": {
+        "modelCalls": 1,
+        "modelClassified": 2,
+        "deterministicResolved": 1
+      },
+      "confirmed": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Build a craft store website.",
+          "span": [
+            0,
+            28
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Include search.",
+          "span": [
+            29,
+            44
+          ],
+          "question": null
+        }
+      ],
+      "unclear": [
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Make it modern.",
+          "span": [
+            45,
+            60
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ],
+      "missing": [
+        {
+          "id": "R4",
+          "status": "missing",
+          "field": "Catalogue scope",
+          "evidence": null,
+          "span": null,
+          "question": "How many products, categories and pages are needed?"
+        },
+        {
+          "id": "R5",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        {
+          "id": "R6",
+          "status": "missing",
+          "field": "Deadline",
+          "evidence": null,
+          "span": null,
+          "question": "What exact date must the project be delivered?"
+        },
+        {
+          "id": "R7",
+          "status": "missing",
+          "field": "Budget",
+          "evidence": null,
+          "span": null,
+          "question": "What is the approved budget and payment schedule?"
+        },
+        {
+          "id": "R8",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        {
+          "id": "R9",
+          "status": "missing",
+          "field": "Content ownership",
+          "evidence": null,
+          "span": null,
+          "question": "Who provides content, images, data and approvals?"
+        },
+        {
+          "id": "R10",
+          "status": "missing",
+          "field": "Acceptance criteria",
+          "evidence": null,
+          "span": null,
+          "question": "What measurable checks will determine whether the work is accepted?"
+        }
+      ]
+    },
+    {
+      "source": "Build a craft store website. Include search. Make it modern.\n\nClient clarification:\nThe budget is INR 18000.",
+      "elapsedMs": 10819,
+      "classification": {
+        "modelCalls": 1,
+        "modelClassified": 3,
+        "deterministicResolved": 2
+      },
+      "confirmed": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Build a craft store website.",
+          "span": [
+            0,
+            28
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Include search.",
+          "span": [
+            29,
+            44
+          ],
+          "question": null
+        },
+        {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Budget",
+          "evidence": "The budget is INR 18000.",
+          "span": [
+            84,
+            108
+          ],
+          "question": null
+        }
+      ],
+      "unclear": [
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Make it modern.",
+          "span": [
+            45,
+            60
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ],
+      "missing": [
+        {
+          "id": "R5",
+          "status": "missing",
+          "field": "Catalogue scope",
+          "evidence": null,
+          "span": null,
+          "question": "How many products, categories and pages are needed?"
+        },
+        {
+          "id": "R6",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        {
+          "id": "R7",
+          "status": "missing",
+          "field": "Deadline",
+          "evidence": null,
+          "span": null,
+          "question": "What exact date must the project be delivered?"
+        },
+        {
+          "id": "R8",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        {
+          "id": "R9",
+          "status": "missing",
+          "field": "Content ownership",
+          "evidence": null,
+          "span": null,
+          "question": "Who provides content, images, data and approvals?"
+        },
+        {
+          "id": "R10",
+          "status": "missing",
+          "field": "Acceptance criteria",
+          "evidence": null,
+          "span": null,
+          "question": "What measurable checks will determine whether the work is accepted?"
+        }
+      ]
+    },
+    {
+      "source": "Build a craft store website. Include search. Make it modern.\n\nClient clarification:\nThe budget is INR 18000.\nInclude online payments.",
+      "elapsedMs": 13154,
+      "classification": {
+        "modelCalls": 1,
+        "modelClassified": 4,
+        "deterministicResolved": 2
+      },
+      "confirmed": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Build a craft store website.",
+          "span": [
+            0,
+            28
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Include search.",
+          "span": [
+            29,
+            44
+          ],
+          "question": null
+        },
+        {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Budget",
+          "evidence": "The budget is INR 18000.",
+          "span": [
+            84,
+            108
+          ],
+          "question": null
+        },
+        {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Include online payments.",
+          "span": [
+            109,
+            133
+          ],
+          "question": null
+        }
+      ],
+      "unclear": [
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Make it modern.",
+          "span": [
+            45,
+            60
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ],
+      "missing": [
+        {
+          "id": "R6",
+          "status": "missing",
+          "field": "Catalogue scope",
+          "evidence": null,
+          "span": null,
+          "question": "How many products, categories and pages are needed?"
+        },
+        {
+          "id": "R7",
+          "status": "missing",
+          "field": "Payment provider",
+          "evidence": null,
+          "span": null,
+          "question": "Which payment provider and payment methods are required?"
+        },
+        {
+          "id": "R8",
+          "status": "missing",
+          "field": "Deployment and maintenance",
+          "evidence": null,
+          "span": null,
+          "question": "Who owns hosting, deployment and maintenance after delivery?"
+        },
+        {
+          "id": "R9",
+          "status": "missing",
+          "field": "Deadline",
+          "evidence": null,
+          "span": null,
+          "question": "What exact date must the project be delivered?"
+        },
+        {
+          "id": "R10",
+          "status": "missing",
+          "field": "Audience",
+          "evidence": null,
+          "span": null,
+          "question": "Who will use the product, and what are their key tasks?"
+        },
+        {
+          "id": "R11",
+          "status": "missing",
+          "field": "Content ownership",
+          "evidence": null,
+          "span": null,
+          "question": "Who provides content, images, data and approvals?"
+        },
+        {
+          "id": "R12",
+          "status": "missing",
+          "field": "Acceptance criteria",
+          "evidence": null,
+          "span": null,
+          "question": "What measurable checks will determine whether the work is accepted?"
+        }
+      ]
+    }
+  ],
+  "runtimePromotion": false,
+  "pageErrors": [],
+  "externalRequests": 0,
+  "inference": [
+    {
+      "model": "qwen3.5:0.8b",
+      "freeMiB": 7403,
+      "minMiB": 2000,
+      "ids": [
+        "c0",
+        "c1"
+      ],
+      "status": "response",
+      "httpStatus": 200,
+      "elapsedMs": 11346
+    },
+    {
+      "model": "qwen3.5:0.8b",
+      "freeMiB": 6614,
+      "minMiB": 2000,
+      "ids": [
+        "c0",
+        "c1",
+        "c4"
+      ],
+      "status": "response",
+      "httpStatus": 200,
+      "elapsedMs": 10757
+    },
+    {
+      "model": "qwen3.5:0.8b",
+      "freeMiB": 3311,
+      "minMiB": 2000,
+      "ids": [
+        "c0",
+        "c1",
+        "c4",
+        "c5"
+      ],
+      "status": "response",
+      "httpStatus": 200,
+      "elapsedMs": 13127
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "liveRequests": 3,
+    "blockedRequests": 0
+  }
+}
