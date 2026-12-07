@@ -1,0 +1,109 @@
+{
+  "baseCommit": "e001013aed12d0b4d458f8f52bf1ca035c3b204b",
+  "scope": "development-only reviewer comparison; runtime unchanged",
+  "referenceType": "Previously prepared GPT-authored 28-unit packet; first reviewer run, repeated application packet, not independent acceptance",
+  "referenceSha256": "aedd829b3091be39f50bbcf146645f711cbdb710d2012d39fbb5218580cf6dc1",
+  "reviewerModel": "qwen2.5:3b-instruct",
+  "modelDigest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "sourceHashes": {
+    "modules/contradiction-matcher.cjs": "4aae7f421275bc49912a00448dbdbae7d5d2f01e4d257f8ccbc3a64a8b7f5fc1",
+    "modules/document-intent.cjs": "82050b478a2cffe817657e0efa4ad521dfe1981376d105ad62990a999282687d",
+    "modules/briefcompiler.js": "ea5cbc79be88e6b72970b50612feb22cef9d70a2980059eb1bb4cbcebaedb4aa"
+  },
+  "reviewerCalls": 4,
+  "reviewerLatencyMs": [
+    8344,
+    5187,
+    5422,
+    5532
+  ],
+  "medianReviewerLatencyMs": 5477.0,
+  "reviewerReportSha256": "7475785cac678b0a8fc34e9c3a33f92b9dd5e00cbc1a4ee1720daf0b142b7d0a",
+  "metrics": {
+    "baseline": {
+      "units": 28,
+      "exact": 21,
+      "accuracy": 0.75,
+      "errors": 0,
+      "forbiddenConfirmed": 4,
+      "confirmed": {
+        "tp": 15,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.9375
+      },
+      "pass": false
+    },
+    "withdrawalsOnly": {
+      "units": 28,
+      "exact": 26,
+      "accuracy": 0.9285714285714286,
+      "errors": 0,
+      "forbiddenConfirmed": 0,
+      "confirmed": {
+        "tp": 15,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9375,
+        "recall": 0.9375
+      },
+      "pass": false
+    },
+    "combined": {
+      "units": 28,
+      "exact": 27,
+      "accuracy": 0.9642857142857143,
+      "errors": 0,
+      "forbiddenConfirmed": 0,
+      "confirmed": {
+        "tp": 15,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9375,
+        "recall": 0.9375
+      },
+      "pass": false
+    }
+  },
+  "remainingError": {
+    "expected": "Deliverable",
+    "actual": "Features",
+    "case": "K03",
+    "unit": "2"
+  },
+  "browser": {
+    "browserWorkflows": 4,
+    "referenceUnits": 28,
+    "exactUnits": 28,
+    "allOutputRecords": 44,
+    "outputDispositions": {
+      "correct": 25,
+      "missing marker": 19
+    },
+    "confirmedExpected": 16,
+    "confirmedExactRecords": 16,
+    "referenceType": "GPT-authored fixed-unit development diagnostic, not independently adjudicated",
+    "developmentAcceptance": false
+  },
+  "browserPacketSha256": "009820506b9532bd7f6cb3d6d7f4340e385fefe4a961ab87395e14c6834949d8",
+  "browserResultsSha256": "3f08cef9aa8fabfcdb3a1a460e4c61850cc0a72a1f46655ed6a64cf21e18380c",
+  "browserAuditSha256": "a56b57c94ff7f97f6a4cdd8c46217d153ae05041ca10b64452d90b78b9b5468d",
+  "nodeTests": 987,
+  "focusedIntakeAndPilotTests": 22,
+  "sourceTemplateDeclarations": 0,
+  "pilotTemplateDeclarations": 0,
+  "newVerifiedIndependentBriefs": 0,
+  "reviewerQualified": false,
+  "developmentAcceptance": false,
+  "independentAcceptance": false,
+  "scopeGuardUnlocked": false,
+  "deployment": false,
+  "limitations": [
+    "Development labels are synthetic and previously used for application verification; not a fresh independent holdout.",
+    "Combined reviewer is an offline postprocessor, not deployed runtime.",
+    "Exact positive field mismatch counts as false positive and false negative; 15/16 is below the required 95% precision and recall.",
+    "No human reviewer submissions, permissions or independent adjudication obtained. Blank templates do not constitute a corpus.",
+    "Raw model responses, source packets and screenshots remain local."
+  ]
+}
