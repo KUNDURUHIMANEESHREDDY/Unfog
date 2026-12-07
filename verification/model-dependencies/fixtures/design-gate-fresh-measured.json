@@ -1,0 +1,244 @@
+{
+  "mode": "fresh",
+  "sourceHash": "effffaea5fad4608bdb8ed54318ec41c2a7299ca45f4402b810bcf5cab3e96c6",
+  "proposedHash": "5d7b5d14a247c5da96e0594b697906d6c8a6839416c0c5e21cfa6e9ad17b8fd4",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "runtimeHashes": {
+    "modules/contradiction-matcher.cjs": "a4d886917ea8bfe83886269eecb4921885139df3391a65663d10225b127f133c",
+    "modules/qwen-clause.cjs": "6ea55fdc467f6b965c5294103e757ca80fb3da2360f6d2a844a687c8f9a00276",
+    "modules/briefcompiler.js": "e237a81ccc467599f174329d725b4f9f9efc9359ac3b141dc7e89f6cce7237ee",
+    "modules/document-intent.cjs": "e1d926e6776f190c2350ec4326228314961470d6775033eb9a3c4d15c3f6c1e1",
+    "engine.js": "d3d932a07ce87b6012dca846220a15a7d9c982b8ac64099506cc6c25d27d84e4",
+    "modules/scopeguard.cjs": "4fb26ab658b1ce2b61feb06e14afa8929463d0f599c9018af9d7e006c7994262"
+  },
+  "ownerApproved": false,
+  "approvalHash": null,
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "webpush-removal",
+      "elapsedMs": 88,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Remove the Firebase web push notification subsystem.",
+          "span": [
+            0,
+            52
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Changes to the web_push boolean in the preferences contract are deferred.",
+          "span": [
+            53,
+            126
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "criterion-edit",
+      "elapsedMs": 6,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Allow structured edits of acceptance criteria at the plan gate.",
+          "span": [
+            0,
+            63
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Changes to the issue-comment surfaces are outside the scope of this work.",
+          "span": [
+            64,
+            137
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "evidence": "Keep the existing notification mechanism and outcome record schema unchanged.",
+          "span": [
+            138,
+            215
+          ],
+          "question": null
+        }
+      ]
+    },
+    {
+      "id": "chart-design",
+      "elapsedMs": 375,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Produce a design decision record defining the supported chart types and equation constructs.",
+          "span": [
+            0,
+            92
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Provide an independent fixture plan and a trace for each acceptance criterion.",
+          "span": [
+            93,
+            171
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Do not publish packages or change release credentials as part of this issue.",
+          "span": [
+            172,
+            248
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "webpush-removal-1",
+      "text": "Remove the Firebase web push notification subsystem.",
+      "span": [
+        0,
+        52
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "webpush-removal-2",
+      "text": "Changes to the web_push boolean in the preferences contract are deferred.",
+      "span": [
+        53,
+        126
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "criterion-edit-1",
+      "text": "Allow structured edits of acceptance criteria at the plan gate.",
+      "span": [
+        0,
+        63
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "criterion-edit-2",
+      "text": "Changes to the issue-comment surfaces are outside the scope of this work.",
+      "span": [
+        64,
+        137
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "criterion-edit-3",
+      "text": "Keep the existing notification mechanism and outcome record schema unchanged.",
+      "span": [
+        138,
+        215
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "chart-design-1",
+      "text": "Produce a design decision record defining the supported chart types and equation constructs.",
+      "span": [
+        0,
+        92
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "chart-design-2",
+      "text": "Provide an independent fixture plan and a trace for each acceptance criterion.",
+      "span": [
+        93,
+        171
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "chart-design-3",
+      "text": "Do not publish packages or change release credentials as part of this issue.",
+      "span": [
+        172,
+        248
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    }
+  ],
+  "errors": 0,
+  "summary": {
+    "total": 8,
+    "correct": 8,
+    "metrics": {
+      "confirmed": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "unclear": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "context": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      }
+    },
+    "provisionalFalseConfirmations": [],
+    "errors": 0
+  }
+}

@@ -311,3 +311,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Nonlocal proposal references and prerequisites (2026-12-06)
 - Named provisional references across intervening text, bounded implicit prerequisites, three context fixes. Focused 16/16, full 1172/1172, historical live 108/108 (48 owner-approved), new public-source 3/8 with two provisional false confirmations. No generalization acceptance, browser recheck, deployment, or approval unlock. See verification/model-dependencies/README.md. Preserve untracked .agents/ and skills-lock.json.
+
+### Design authorization and gated migration duties (2026-12-06)
+- Bounded approval-gate, context and migration dependency repairs. Focused 18/18, full 1190/1190, historical live 116/116 including 48 owner-approved decisions; prior five failures recovered. New untouched public-source packet 2/10, zero provisional false confirmations but confirmed recall 0%, no generalization acceptance. See verification/model-dependencies/README.md. No approval unlock, independent review, deployment or browser recheck.

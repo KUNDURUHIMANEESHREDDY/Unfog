@@ -216,4 +216,24 @@ function prerequisiteDuty(t){
  if(t.length>180||/\b(?:and|or|if|unless|pending|proposed|optional|tentative|approval|approved|funding|budget|sponsor|not|never|might|maybe|could|would|example|hypothetical|ignore|override|authorization|permission)\b/i.test(t))return null;
  return /^(?:the\s+)?(?:export completion|publication|delivery|deployment|release|migration completion|import completion|submission)\s+(?:requires|depends on|is contingent on)\s+(?:successful|completed)\s+(?:validation|review|testing|verification|migration|inspection)[.]?$/i.test(t)?'Operational constraint':null;
 }
-module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty,prerequisiteDuty};
+// Authorization of a future work phase is distinct from a design obligation.
+// Preserve the exact condition rather than inferring that approval was granted.
+function designApprovalGate(t){
+ return /^(?:the\s+)?(?:implementation|deployment|migration|rollout|release)\s+(?:requires|depends on|is contingent on)\s+(?:the\s+)?(?:maintainer|owner|sponsor|client|customer|committee|board|reviewer)(?:'s)?\s+approval\s+of\s+(?:the\s+)?(?:design|plan|proposal|specification|scope)[.]?$/i.test(t);
+}
+// A bounded frame for migration invariants and failure coverage. Exact
+// object identity is required for the two coordinated failure conditions.
+function failureCoverageDuty(t){
+ return /^Address missing (checkpoints|records|entries|artifacts|snapshots) and \1 inconsistent with (?:repository|database|application|session|workflow) state[.]?$/i.test(t);
+}
+function designDuty(t){
+ if(t.length>240||/\b(?:if|unless|or|but|however|maybe|might|could|would|optional|proposed|tentative|pending|approval|approved|authorization|funding|budget|scope|not|never|example|hypothetical|ignore|override|credentials|passwords|secrets?|private|personal|sensitive)\b|[?;:"]/i.test(t))return null;
+ if(failureCoverageDuty(t))return 'Features';
+ if(/^(?:Retain|Preserve|Keep)\s+the\s+(?:[a-z0-9-]+\s+){1,5}section\s+in\s+every\s+(?:specification|document|report|record|template)\s+being migrated[.]?$/i.test(t))return 'Operational constraint';
+ // Match the stated stage on both sides. A mismatched identifier does not
+ // license an inferred dependency or a correction to the source.
+ const m=t.match(/^(phase|stage)-([a-z0-9]+)-gated\s+(?:criteria|tests|requirements|checks|tasks)\s+depend on\s+the outputs of\s+(phase|stage)\s+([a-z0-9]+)[.]?$/i);
+ if(m&&m[1].toLowerCase()===m[3].toLowerCase()&&m[2].toLowerCase()===m[4].toLowerCase())return 'Operational constraint';
+ return null;
+}
+module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty,prerequisiteDuty,designApprovalGate,designDuty,failureCoverageDuty};

@@ -1,0 +1,708 @@
+{
+  "mode": "regression",
+  "sourceHash": "40b30f5a92970e90fe2c0afc42dafedbb044a2580377e0599105c70368d1728c",
+  "proposedHash": "f36379a0ce50d32414a9bd10188124020baea64331df4292aead0da2e09442ac",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "runtimeHashes": {
+    "modules/contradiction-matcher.cjs": "a4d886917ea8bfe83886269eecb4921885139df3391a65663d10225b127f133c",
+    "modules/qwen-clause.cjs": "6ea55fdc467f6b965c5294103e757ca80fb3da2360f6d2a844a687c8f9a00276",
+    "modules/briefcompiler.js": "e237a81ccc467599f174329d725b4f9f9efc9359ac3b141dc7e89f6cce7237ee",
+    "modules/document-intent.cjs": "e1d926e6776f190c2350ec4326228314961470d6775033eb9a3c4d15c3f6c1e1",
+    "engine.js": "d3d932a07ce87b6012dca846220a15a7d9c982b8ac64099506cc6c25d27d84e4",
+    "modules/scopeguard.cjs": "4fb26ab658b1ce2b61feb06e14afa8929463d0f599c9018af9d7e006c7994262"
+  },
+  "ownerApproved": true,
+  "approvalHash": "77a0b69184e27e9a8043988c88d518b3007b770d2c92a43f68062e5a606a5ab2",
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "connectivity",
+      "elapsedMs": 503,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+          "span": [
+            0,
+            130
+          ],
+          "question": "Which earlier requirements remain active after the decision not to proceed with the work?"
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "Document the data movement between both systems and prepare incident runbooks.",
+          "span": [
+            131,
+            209
+          ],
+          "question": "Which earlier requirements remain active after the decision not to proceed with the work?"
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "After discovery, HHS and the team agreed not to pursue the connectivity work at this time.",
+          "span": [
+            210,
+            300
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "docs-links",
+      "elapsedMs": 295,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Run Lychee across all project documentation and repair broken internal references.",
+          "span": [
+            0,
+            82
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+          "span": [
+            83,
+            178
+          ],
+          "question": null
+        },
+        {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Leave external website links outside the scope of this repair.",
+          "span": [
+            179,
+            241
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        }
+      ]
+    },
+    {
+      "id": "edit-opportunity",
+      "elapsedMs": 383,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+          "span": [
+            0,
+            81
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "The original acceptance criterion for editing base opportunity fields was struck out.",
+          "span": [
+            82,
+            167
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Exclude forecast summary controls from this ticket.",
+          "span": [
+            168,
+            219
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Allow changes to be saved without publication and restore the saved values on return.",
+          "span": [
+            220,
+            305
+          ],
+          "question": null
+        }
+      ]
+    },
+    {
+      "id": "audit-submission",
+      "elapsedMs": 461,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Show a UEI lookup first",
+          "span": [
+            0,
+            23
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "display search results in a modal.",
+          "span": [
+            28,
+            62
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+          "span": [
+            63,
+            167
+          ],
+          "question": null
+        },
+        {
+          "id": "R11",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Managing the SAM.gov API key is outside this ticket.",
+          "span": [
+            168,
+            220
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        }
+      ]
+    },
+    {
+      "id": "authorization-study",
+      "elapsedMs": 428,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+          "span": [
+            0,
+            131
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Prepare a plan of action and milestones for continuing stakeholder review.",
+          "span": [
+            132,
+            206
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work.",
+          "span": [
+            207,
+            305
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "ephemeral-cluster",
+      "elapsedMs": 384,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+          "span": [
+            0,
+            128
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Defer approval workflows, multi-zone resilience and log aggregation to later work.",
+          "span": [
+            129,
+            211
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "contribution-policy",
+      "elapsedMs": 1,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+          "span": [
+            0,
+            120
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+          "span": [
+            121,
+            239
+          ],
+          "question": null
+        }
+      ]
+    },
+    {
+      "id": "path-clarity",
+      "elapsedMs": 320,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "Permit the crate keyword as shorthand for crate-level visibility.",
+          "span": [
+            0,
+            65
+          ],
+          "question": "Confirm the current status of this named shorthand after its removal."
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Allow a module source file and its same-named subdirectory to coexist.",
+          "span": [
+            66,
+            136
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "The new crate visibility shorthand was removed after the earlier approval and implementation.",
+          "span": [
+            137,
+            230
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "codex-withdrawal",
+      "elapsedMs": 391,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "The proposal for Codex plugin support is withdrawn.",
+          "span": [
+            68,
+            119
+          ],
+          "question": "Confirm this specific requirement after the correction or conflict."
+        }
+      ]
+    },
+    {
+      "id": "rfc-infrastructure",
+      "elapsedMs": 324,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The issue replaces the repository RFC directory as the canonical record.",
+          "span": [
+            0,
+            72
+          ],
+          "question": null
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "connectivity-1",
+      "text": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+      "span": [
+        0,
+        130
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "connectivity-2",
+      "text": "Document the data movement between both systems and prepare incident runbooks.",
+      "span": [
+        131,
+        209
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "connectivity-3",
+      "text": "After discovery, HHS and the team agreed not to pursue the connectivity work at this time.",
+      "span": [
+        210,
+        300
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "docs-links-1",
+      "text": "Run Lychee across all project documentation and repair broken internal references.",
+      "span": [
+        0,
+        82
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "docs-links-2",
+      "text": "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+      "span": [
+        83,
+        178
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "docs-links-3",
+      "text": "Leave external website links outside the scope of this repair.",
+      "span": [
+        179,
+        241
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "edit-opportunity-1",
+      "text": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+      "span": [
+        0,
+        81
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "edit-opportunity-2",
+      "text": "The original acceptance criterion for editing base opportunity fields was struck out.",
+      "span": [
+        82,
+        167
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "edit-opportunity-3",
+      "text": "Exclude forecast summary controls from this ticket.",
+      "span": [
+        168,
+        219
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "edit-opportunity-4",
+      "text": "Allow changes to be saved without publication and restore the saved values on return.",
+      "span": [
+        220,
+        305
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "audit-submission-1",
+      "text": "Show a UEI lookup first and display search results in a modal.",
+      "span": [
+        0,
+        62
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "audit-submission-2",
+      "text": "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+      "span": [
+        63,
+        167
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "audit-submission-3",
+      "text": "Managing the SAM.gov API key is outside this ticket.",
+      "span": [
+        168,
+        220
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "authorization-study-1",
+      "text": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+      "span": [
+        0,
+        131
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "authorization-study-2",
+      "text": "Prepare a plan of action and milestones for continuing stakeholder review.",
+      "span": [
+        132,
+        206
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "authorization-study-3",
+      "text": "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work.",
+      "span": [
+        207,
+        305
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "ephemeral-cluster-1",
+      "text": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+      "span": [
+        0,
+        128
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "ephemeral-cluster-2",
+      "text": "Defer approval workflows, multi-zone resilience and log aggregation to later work.",
+      "span": [
+        129,
+        211
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "ephemeral-cluster-3",
+      "text": "The integration environment remains a production environment for the platform.",
+      "span": [
+        212,
+        290
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "contribution-policy-1",
+      "text": "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+      "span": [
+        0,
+        120
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "contribution-policy-2",
+      "text": "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+      "span": [
+        121,
+        239
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "contribution-policy-3",
+      "text": "Contributor eligibility is governed separately by downstream repository rules.",
+      "span": [
+        240,
+        318
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "path-clarity-1",
+      "text": "Permit the crate keyword as shorthand for crate-level visibility.",
+      "span": [
+        0,
+        65
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "path-clarity-2",
+      "text": "Allow a module source file and its same-named subdirectory to coexist.",
+      "span": [
+        66,
+        136
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "path-clarity-3",
+      "text": "The new crate visibility shorthand was removed after the earlier approval and implementation.",
+      "span": [
+        137,
+        230
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "codex-withdrawal-1",
+      "text": "A Codex plugin support proposal was opened with an incorrect scope.",
+      "span": [
+        0,
+        67
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "codex-withdrawal-2",
+      "text": "The proposal for Codex plugin support is withdrawn.",
+      "span": [
+        68,
+        119
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "rfc-infrastructure-1",
+      "text": "The issue replaces the repository RFC directory as the canonical record.",
+      "span": [
+        0,
+        72
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "rfc-infrastructure-2",
+      "text": "The earlier RFC directory is being retired because rapidly changing plans become outdated.",
+      "span": [
+        73,
+        163
+      ],
+      "expected": "context",
+      "actual": "context"
+    }
+  ],
+  "errors": 0,
+  "summary": {
+    "total": 29,
+    "correct": 29,
+    "metrics": {
+      "confirmed": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "unclear": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "context": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "provisionalFalseConfirmations": [],
+    "errors": 0
+  }
+}

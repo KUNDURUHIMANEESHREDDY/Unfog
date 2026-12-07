@@ -1,0 +1,30 @@
+{
+  "mode": "llm-assisted-development",
+  "sourceKind": "Issue-time factual paraphrases of two public issues, one previously used project family; not full briefs or independent/training-isolated references",
+  "cases": [
+    {
+      "id": "build-tool-assessment",
+      "url": "https://github.com/adrianhall/cloudflare-toolkit/issues/35",
+      "locator": "Original issue summary, background and acceptance criteria",
+      "lines": [
+        "The toolkit currently uses tsup to produce distribution artifacts.",
+        "Compare three alternative build tools in a written assessment.",
+        "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+        "If migration is recommended, scope implementation in a separate follow-up issue.",
+        "Changes to the module output strategy are outside this investigation."
+      ]
+    },
+    {
+      "id": "acceptance-locks",
+      "url": "https://github.com/mattpocock/skills/issues/1060",
+      "locator": "Problem statement and required improvements",
+      "lines": [
+        "The existing workflow treats acceptance criteria as advisory context.",
+        "Preserve the original acceptance identifiers and requirement text during implementation.",
+        "Before production edits, establish concrete proof of each acceptance criterion.",
+        "If the implementation contradicts a locked requirement, stop for user approval.",
+        "Review must block completion when required proof is missing."
+      ]
+    }
+  ]
+}

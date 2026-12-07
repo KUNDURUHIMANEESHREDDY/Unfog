@@ -1,0 +1,296 @@
+{
+  "mode": "persistence2",
+  "sourceHash": "a34cc2da9aa246bd71054a92f2a675e82e1b296ec0e4d6ad059168cf332b2d38",
+  "proposedHash": "54384272882bf41e41798a6de3edb5fc102beb3353bb693457ed35cadf85c504",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "runtimeHashes": {
+    "modules/contradiction-matcher.cjs": "a4d886917ea8bfe83886269eecb4921885139df3391a65663d10225b127f133c",
+    "modules/qwen-clause.cjs": "6ea55fdc467f6b965c5294103e757ca80fb3da2360f6d2a844a687c8f9a00276",
+    "modules/briefcompiler.js": "e237a81ccc467599f174329d725b4f9f9efc9359ac3b141dc7e89f6cce7237ee",
+    "modules/document-intent.cjs": "e1d926e6776f190c2350ec4326228314961470d6775033eb9a3c4d15c3f6c1e1",
+    "engine.js": "d3d932a07ce87b6012dca846220a15a7d9c982b8ac64099506cc6c25d27d84e4",
+    "modules/scopeguard.cjs": "4fb26ab658b1ce2b61feb06e14afa8929463d0f599c9018af9d7e006c7994262"
+  },
+  "ownerApproved": false,
+  "approvalHash": null,
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "archive-stream",
+      "elapsedMs": 583,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Copy only the files explicitly selected by the user.",
+          "span": [
+            0,
+            52
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Persist a transactional manifest containing each file's checksum and operation status.",
+          "span": [
+            53,
+            139
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Show per-file transfer progress in the desktop interface without blocking it.",
+          "span": [
+            140,
+            217
+          ],
+          "question": null
+        },
+        {
+          "id": "R4",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Interrupted-copy resumption and restoration are outside this work.",
+          "span": [
+            218,
+            284
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "checkpoint-receipt",
+      "elapsedMs": 2,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Store the waiting checkpoint before emitting a resumable receipt.",
+          "span": [
+            86,
+            151
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "If saving fails, report a non-resumable error and omit the resume target.",
+          "span": [
+            152,
+            225
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Live provider testing is outside this work.",
+          "span": [
+            226,
+            269
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "persona-selection",
+      "elapsedMs": 511,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Persist the selected persona in operational settings.",
+          "span": [
+            0,
+            53
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Freeze the conversation's selected persona at its start so subsequent edits cannot alter its recorded history.",
+          "span": [
+            54,
+            164
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Use real browser tests to verify selection and reload behavior.",
+          "span": [
+            165,
+            228
+          ],
+          "question": null
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "archive-stream-1",
+      "text": "Copy only the files explicitly selected by the user.",
+      "span": [
+        0,
+        52
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "archive-stream-2",
+      "text": "Persist a transactional manifest containing each file's checksum and operation status.",
+      "span": [
+        53,
+        139
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "archive-stream-3",
+      "text": "Show per-file transfer progress in the desktop interface without blocking it.",
+      "span": [
+        140,
+        217
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "archive-stream-4",
+      "text": "Interrupted-copy resumption and restoration are outside this work.",
+      "span": [
+        218,
+        284
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "checkpoint-receipt-1",
+      "text": "The existing noninteractive path exits before the normal turn-completion save occurs.",
+      "span": [
+        0,
+        85
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "checkpoint-receipt-2",
+      "text": "Store the waiting checkpoint before emitting a resumable receipt.",
+      "span": [
+        86,
+        151
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "checkpoint-receipt-3",
+      "text": "If saving fails, report a non-resumable error and omit the resume target.",
+      "span": [
+        152,
+        225
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "checkpoint-receipt-4",
+      "text": "Live provider testing is outside this work.",
+      "span": [
+        226,
+        269
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "persona-selection-1",
+      "text": "Persist the selected persona in operational settings.",
+      "span": [
+        0,
+        53
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "persona-selection-2",
+      "text": "Freeze the conversation's selected persona at its start so subsequent edits cannot alter its recorded history.",
+      "span": [
+        54,
+        164
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "persona-selection-3",
+      "text": "Use real browser tests to verify selection and reload behavior.",
+      "span": [
+        165,
+        228
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    }
+  ],
+  "errors": 0,
+  "summary": {
+    "total": 11,
+    "correct": 11,
+    "metrics": {
+      "confirmed": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "unclear": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "context": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "provisionalFalseConfirmations": [],
+    "errors": 0
+  }
+}

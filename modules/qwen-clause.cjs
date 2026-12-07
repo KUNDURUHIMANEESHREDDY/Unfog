@@ -1,6 +1,6 @@
 'use strict';
 const {scopeWithdrawal,isUnverifiedAssumption,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans}=require('./briefcompiler.js');
-const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty,prerequisiteDuty}=require('./document-intent.cjs');
+const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty,prerequisiteDuty,designApprovalGate,designDuty,failureCoverageDuty}=require('./document-intent.cjs');
 const dialogueDecisions=require('./dialogue-decisions.cjs');
 const contradictions=require('./contradiction-matcher.cjs');
 const MODEL='qwen3.5:0.8b';
@@ -149,7 +149,7 @@ function pendingProposal(t){
  return /^(?:a|an|the)\s+[^.!?]{2,160}\s+is proposed,\s+subject to agreement on\s+[^.!?]{2,120}[.]?$/i.test(t)||
  /^(?:the\s+)?[^.!?]{2,100}\s+is a proposed range of\s+\d+(?:\.\d+)?\s+to\s+\d+(?:\.\d+)?\s+[a-z]+,\s+pending\s+(?:measurement|testing|validation|review)[.]?$/i.test(t);
 }
-function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':contradictions.scopeNotice(t)||contradictions.withdrawal(t)||contradictions.conditionalApproval(t)||bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||scopeAuthorization.test(t)||tentativeDecision.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||scopeWithdrawal(t)||isUnverifiedAssumption(t)||(uncertain.test(t)&&!documentOperationalCondition(t))||pendingProposal(t)||speculativeProposal.test(t)||possibleApproach.test(t)||unresolvedDeployment(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
+function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':designApprovalGate(t)||contradictions.scopeNotice(t)||contradictions.withdrawal(t)||contradictions.conditionalApproval(t)||bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||scopeAuthorization.test(t)||tentativeDecision.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||scopeWithdrawal(t)||isUnverifiedAssumption(t)||(uncertain.test(t)&&!documentOperationalCondition(t))||pendingProposal(t)||speculativeProposal.test(t)||possibleApproach.test(t)||unresolvedDeployment(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
 // Source-preserving segmentation. Keep qualifiers and subordinate conditions attached.
 // Speaker tags are presentation metadata, never authentication or approval.
 function dialogueSource(source){
@@ -232,7 +232,7 @@ function clauses(source){
   const hard=guard(t);if(hard==='Ignore'){emit(t,offset,'Ignore');return;}
   if(inherited==='Unclear'){emit(t,offset,'Unclear',context);return;}
   if(provisionalRefs.has(offset)){emit(t,offset,'Unclear',provisionalRefs.get(offset));return;}
-  if(contradictions.scopeNotice(t)||pendingProposal(t)){emit(t,offset,'Unclear',context);return;}
+  if(designApprovalGate(t)||contradictions.scopeNotice(t)||pendingProposal(t)){emit(t,offset,'Unclear',context);return;}
   // Only the narrow contract frame can separate an optional suffix from its
   // mandatory term. Other uncertain, conditional or malformed text stays intact.
   const term=contractTermParts(t);
@@ -246,7 +246,7 @@ function clauses(source){
   // Explicit evaluation and review duties are obligations, not adoption of candidate controls.
   // Recognize only bounded affirmative frames; all inherited and hard guards run first.
   if(!hard){
-   const duty=publicDocumentDuty(t)||maintenanceDuty(t)||persistenceDuty(t)||recoveryDuty(t)||assessmentDuty(t)||orderingDuty(t)||prerequisiteDuty(t);
+   const duty=publicDocumentDuty(t)||maintenanceDuty(t)||persistenceDuty(t)||recoveryDuty(t)||assessmentDuty(t)||orderingDuty(t)||prerequisiteDuty(t)||designDuty(t);
    if(duty){emit(t,offset,duty,context);return;}
   }
   if(!hard&&operationalContinuity(t)){emit(t,offset,'Operational constraint',context);return;}
@@ -396,7 +396,8 @@ function resolve(text,label){const t=norm(text);const blocked=guard(t);if(blocke
 // Resolve only the records named by an adverse decision; ambiguous references fail closed.
 function reconcile(source,records){
  const revoke=/\b(?:correction(?=\s*:)|revok(?:e|ed)|withdrawn|cancelled|canceled|no longer approved|not approved|hasn't (?:been )?approved|has not (?:been )?approved|not signed off|has not been signed off|hasn't been signed off|will confirm a new|not been agreed|hasn't been agreed|no longer required|no longer needed|dropped(?=\s*(?:[.!?;]|$)|\s+from scope\b)|retracted|out of scope|excluded)\b/i;
- const conflict=/\b(?:contradict(?:s|ion|ory)?|conflicting|inconsistent|disagree(?:s|ment)?|different versions)\b/i;
+ const conflictPattern=/\b(?:contradict(?:s|ion|ory)?|conflicting|inconsistent|disagree(?:s|ment)?|different versions)\b/i;
+ const conflict={test:t=>!failureCoverageDuty(t)&&conflictPattern.test(t)};
  const scalar={Deadline:/\b(?:deadline|delivery date|delivery window|due date|completion date|new date)\b/i,Budget:/\b(?:budget|cost|spend|ceiling|maximum)\b/i};
  const decisionSource=dialogueSource(source).masked;
  const sentences=sourceSentenceSpans(decisionSource).map(m=>norm(m[0]).trim()).filter(t=>!injection.test(t));

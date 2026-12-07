@@ -44,6 +44,8 @@ function isContextualPreamble(text){
   /^(?:the\s+)?(?:base[- ]period|initial|preliminary|project)\s+estimate\s+is\s+(?:USD|EUR|INR)\s+\d+(?:[,.]\d+)*(?:\s+(?:million|billion|thousand))?[.!]?$/i.test(t)))return true;
  // Bare schedule descriptions are distinct from explicit ordering duties.
  if(descriptive&&/^(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)\s+(?:precedes|preceded|follows|followed)\s+(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)[.]?$/i.test(t)&&!/\b(?:and|or|requires?|needs?|approval|pending|proposed|optional|tentative)\b/i.test(t))return true;
+ // Existing reconstruction behavior describes the starting state, not a request.
+ if(descriptive&&/^(?:the\s+)?(?:existing|current|legacy)\s+(?:[a-z0-9-]+\s+){1,4}(?:sessions|workflows|processes)\s+reconstruct\s+(?:progress|state|history)\s+from\s+[^,.!?]{2,80}\s+and\s+[^,.!?]{2,80}[.]?$/i.test(t)&&!/\b(?:require|requires|need|needs|approval|pending|proposed|scope|or)\b/i.test(t))return true;
  // Completed decisions and narrowly described incumbent behavior are context.
  // Do not discard a new obligation, an active approval decision or a compound tail.
  if(descriptive&&/^The earlier request to change (?:the\s+)?(?:[a-z0-9-]+\s+){1,5}(?:behavior|behaviour|layout|format|workflow) was declined[.]?$/i.test(t)&&!/\b(?:and|or|scope|requirement|proposal|approval|funding|budget)\b/i.test(t))return true;

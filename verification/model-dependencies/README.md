@@ -283,3 +283,21 @@ Reproduce with run-work-scope-review.cjs nonlocal NEW_OUTPUT_DIR and the existin
 - nonlocal-reference-discourse-measured.json SHA256 52B55CA09C35BEB21F7F13AC05001773C0160C3F4D026FC8356AB798F2F40976
 - nonlocal-reference-nonlocal-measured.json SHA256 6BC694BE1864534BB6070186D9CA761568F25BDAE352018D9F6548B13BF31908
 - nonlocal-reference-atomic-measured.json SHA256 9EAE8B90E65086322FCC56EEB057DDDC7C5AF449166B6A605EBFA6FAF5CB6B62
+
+## Design authorization, existing behavior and gated migration duties (2026-12-06)
+
+Base 81975c2. Separate bounded implementation-approval prerequisites from confirmed implementation obligations. Existing reconstruction behavior is context; migration section retention, failure coverage and matching phase/stage output dependencies retain exact source spans. Operational inconsistency coverage no longer triggers the generic scope-conflict downgrade; explicit scope cancellation and contradiction guards remain tested. This is bounded grammar, not general named-dependency inference or permission to implement. No approval automation changes.
+
+Focused initial red 4/16, intermediate 14/16, final 18/18 (two extra safeguards). Full 1190/1190 with no skips. Actual default Qwen adapter + engine + ScopeGuard: prior nonlocal packet 3/8 -> 8/8, all five failures recovered, two false confirmations -> zero. Other historical replays: regression 29/29, persistence 12/12, persistence2 11/11, event 6/6, maintenance 12/12, fresh 8/8, discourse 11/11, atomic 19/19 with four exact atomic spans. Historical total 116/116, including 48 owner-approved decisions; all other labels provisional. New frozen ten-statement packet 2/10 (confirmed TP0 FP0 FN6, precision undefined, recall 0%; unclear TP2 FP8 FN0, context TP0 FP0 FN2). No provisional false confirmations, but all six mandatory duties withheld and both context statements unclear. This is a failed untouched evaluation, not acceptance. Total 35 brief executions, 118/126 statement matches, zero recorded extraction errors. No tuning on new packet. The fresh packet contains issue-time factual paraphrases from adrianhall/cloudflare-toolkit #35 and mattpocock/skills #1060; the latter is a previously used project family. Not complete briefs or independently qualified references. Labels owner-pending. No claim of training isolation.
+
+New source hash 1D9A59AA8F94EF26B511BEB8EE57235191A24B9A2359C8A194C518EA7364AEA1; proposed reference hash 06543119601FAA354D9040B78F51D69B8376B6140205327BEBFE1040F1BA4ABD. Reproduce with run-work-scope-review.cjs design NEW_OUTPUT_DIR and the existing modes; run-owner-approved.cjs NEW_OUTPUT_DIR --atomic. Separate design research and operational approval from implementation authorization. Manual standards/spec review, not independent subagents; no live browser or deployment verification. Preserve existing .agents/ and skills-lock.json (untracked, excluded). Next priority: diagnose model abstention on coherent design/review requirements rather than endlessly adding narrow patterns; qualify broader semantic extraction on independently reviewed unfamiliar samples.
+- design-gate-nonlocal-measured.json SHA256 1DC20A640563CF34EE24CF55B596BD5AB0B62449815596F17C394AB537BE2153
+- design-gate-design-measured.json SHA256 7317C55D906EE8D7360EDA5235E8F476A8CDF95C417665284323C1B99FB2F728
+- design-gate-regression-measured.json SHA256 9CFAED23666463C6FE1899985643F4E3B969782869CC0FBD74029C57905650CC
+- design-gate-persistence-measured.json SHA256 3A306B5401148BC72D881B20306E4228B66B2977FAFD78BB88B0C6ACBFAAB793
+- design-gate-persistence2-measured.json SHA256 8FDCA4BAAD3CED0CAC146EFBB9DCE37DFEB066DB59B7AC4E5A2C21F0BDCCE283
+- design-gate-event-measured.json SHA256 9C7E025BF8D7A27BB1BC0CAC1354603A2D60F584FE1923CC50C74F519D0B5BF3
+- design-gate-maintenance-measured.json SHA256 7DDA752FA9C45919CD309631D69FB01752B622617B69050FAB3BCF6F4271E353
+- design-gate-fresh-measured.json SHA256 CDEFB6A3614FEF07ADF938BB88FDB1A873A32DFB1F77BA5F009C86E63B4F90EC
+- design-gate-discourse-measured.json SHA256 27915D0265281248FAD57C519110AB0AAD5CA1026CD8163A9F4E6A1E658291F7
+- design-gate-atomic-measured.json SHA256 B7CB9A48E66A12BE2A6DD1157652F6FDBE8B5875E94D86C9741492E16B45CCA1

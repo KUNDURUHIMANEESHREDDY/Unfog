@@ -1,0 +1,295 @@
+{
+  "mode": "persistence",
+  "sourceHash": "ba79ba9f076a1823d56918693343549022a64ef62bf3a23771b64f0957c3f8b5",
+  "proposedHash": "f2ca948f88af6f11d0eab55a0e2c22684edc86dc369edb62985c137da92c83d8",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "runtimeHashes": {
+    "modules/contradiction-matcher.cjs": "a4d886917ea8bfe83886269eecb4921885139df3391a65663d10225b127f133c",
+    "modules/qwen-clause.cjs": "6ea55fdc467f6b965c5294103e757ca80fb3da2360f6d2a844a687c8f9a00276",
+    "modules/briefcompiler.js": "e237a81ccc467599f174329d725b4f9f9efc9359ac3b141dc7e89f6cce7237ee",
+    "modules/document-intent.cjs": "e1d926e6776f190c2350ec4326228314961470d6775033eb9a3c4d15c3f6c1e1",
+    "engine.js": "d3d932a07ce87b6012dca846220a15a7d9c982b8ac64099506cc6c25d27d84e4",
+    "modules/scopeguard.cjs": "4fb26ab658b1ce2b61feb06e14afa8929463d0f599c9018af9d7e006c7994262"
+  },
+  "ownerApproved": false,
+  "approvalHash": null,
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "rollback-choice",
+      "elapsedMs": 610,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Show available releases in descending date order and mark the currently installed version.",
+          "span": [
+            75,
+            165
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Persist the selected version pin across update checks.",
+          "span": [
+            166,
+            220
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "After a manual rollback, the updater must respect the pinned version.",
+          "span": [
+            221,
+            290
+          ],
+          "question": null
+        },
+        {
+          "id": "R4",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Independent rollback of backend models is outside this work.",
+          "span": [
+            291,
+            351
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "persistence-assessment",
+      "elapsedMs": 3,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Assess the responsibilities and boundaries of three opt-in persistence strategies.",
+          "span": [
+            70,
+            152
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Document how completed tasks and historical artifacts would be preserved.",
+          "span": [
+            153,
+            226
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "A mandatory persistence strategy is outside this work.",
+          "span": [
+            227,
+            281
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "refresh-telemetry",
+      "elapsedMs": 2,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "If processing panics, record the error and close the telemetry span while preserving the existing recovery behavior.",
+          "span": [
+            105,
+            221
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Dashboard filtering and sampling-policy changes are outside this work.",
+          "span": [
+            222,
+            292
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "rollback-choice-1",
+      "text": "At the time of the request, users had to locate older installers manually.",
+      "span": [
+        0,
+        74
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "rollback-choice-2",
+      "text": "Show available releases in descending date order and mark the currently installed version.",
+      "span": [
+        75,
+        165
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "rollback-choice-3",
+      "text": "Persist the selected version pin across update checks.",
+      "span": [
+        166,
+        220
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "rollback-choice-4",
+      "text": "After a manual rollback, the updater must respect the pinned version.",
+      "span": [
+        221,
+        290
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "rollback-choice-5",
+      "text": "Independent rollback of backend models is outside this work.",
+      "span": [
+        291,
+        351
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "persistence-assessment-1",
+      "text": "The earlier request to change core persistence behavior was declined.",
+      "span": [
+        0,
+        69
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "persistence-assessment-2",
+      "text": "Assess the responsibilities and boundaries of three opt-in persistence strategies.",
+      "span": [
+        70,
+        152
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "persistence-assessment-3",
+      "text": "Document how completed tasks and historical artifacts would be preserved.",
+      "span": [
+        153,
+        226
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "persistence-assessment-4",
+      "text": "A mandatory persistence strategy is outside this work.",
+      "span": [
+        227,
+        281
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "refresh-telemetry-1",
+      "text": "An out-of-sync or degraded application state does not by itself indicate a controller execution failure.",
+      "span": [
+        0,
+        104
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "refresh-telemetry-2",
+      "text": "If processing panics, record the error and close the telemetry span while preserving the existing recovery behavior.",
+      "span": [
+        105,
+        221
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "refresh-telemetry-3",
+      "text": "Dashboard filtering and sampling-policy changes are outside this work.",
+      "span": [
+        222,
+        292
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    }
+  ],
+  "errors": 0,
+  "summary": {
+    "total": 12,
+    "correct": 12,
+    "metrics": {
+      "confirmed": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "unclear": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "context": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "provisionalFalseConfirmations": [],
+    "errors": 0
+  }
+}

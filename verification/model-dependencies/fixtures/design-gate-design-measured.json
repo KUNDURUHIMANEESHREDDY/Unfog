@@ -1,0 +1,278 @@
+{
+  "mode": "design",
+  "sourceHash": "1d9a59aa8f94ef26b511beb8ee57235191a24b9a2359c8a194c518ea7364aea1",
+  "proposedHash": "06543119601faa354d9040b78f51d69b8376b6140205327bebfe1040f1ba4abd",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "runtimeHashes": {
+    "modules/contradiction-matcher.cjs": "a4d886917ea8bfe83886269eecb4921885139df3391a65663d10225b127f133c",
+    "modules/qwen-clause.cjs": "6ea55fdc467f6b965c5294103e757ca80fb3da2360f6d2a844a687c8f9a00276",
+    "modules/briefcompiler.js": "e237a81ccc467599f174329d725b4f9f9efc9359ac3b141dc7e89f6cce7237ee",
+    "modules/document-intent.cjs": "e1d926e6776f190c2350ec4326228314961470d6775033eb9a3c4d15c3f6c1e1",
+    "engine.js": "d3d932a07ce87b6012dca846220a15a7d9c982b8ac64099506cc6c25d27d84e4",
+    "modules/scopeguard.cjs": "4fb26ab658b1ce2b61feb06e14afa8929463d0f599c9018af9d7e006c7994262"
+  },
+  "ownerApproved": false,
+  "approvalHash": null,
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "build-tool-assessment",
+      "elapsedMs": 658,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R8",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "The toolkit currently uses tsup to produce distribution artifacts.",
+          "span": [
+            0,
+            66
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R9",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Compare three alternative build tools in a written assessment.",
+          "span": [
+            67,
+            129
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+          "span": [
+            130,
+            228
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R11",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "If migration is recommended, scope implementation in a separate follow-up issue.",
+          "span": [
+            229,
+            309
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R12",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Changes to the module output strategy are outside this investigation.",
+          "span": [
+            310,
+            379
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        }
+      ]
+    },
+    {
+      "id": "acceptance-locks",
+      "elapsedMs": 517,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "The existing workflow treats acceptance criteria as advisory context.",
+          "span": [
+            0,
+            69
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R9",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Preserve the original acceptance identifiers and requirement text during implementation.",
+          "span": [
+            70,
+            158
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R10",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Before production edits, establish concrete proof of each acceptance criterion.",
+          "span": [
+            159,
+            238
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R11",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "If the implementation contradicts a locked requirement, stop for user approval.",
+          "span": [
+            239,
+            318
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        },
+        {
+          "id": "R12",
+          "status": "unclear",
+          "field": "Unclassified statement",
+          "evidence": "Review must block completion when required proof is missing.",
+          "span": [
+            319,
+            379
+          ],
+          "question": "What specific requirement or decision does this statement establish?"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "build-tool-assessment-1",
+      "text": "The toolkit currently uses tsup to produce distribution artifacts.",
+      "span": [
+        0,
+        66
+      ],
+      "expected": "context",
+      "actual": "unclear"
+    },
+    {
+      "id": "build-tool-assessment-2",
+      "text": "Compare three alternative build tools in a written assessment.",
+      "span": [
+        67,
+        129
+      ],
+      "expected": "confirmed",
+      "actual": "unclear"
+    },
+    {
+      "id": "build-tool-assessment-3",
+      "text": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+      "span": [
+        130,
+        228
+      ],
+      "expected": "confirmed",
+      "actual": "unclear"
+    },
+    {
+      "id": "build-tool-assessment-4",
+      "text": "If migration is recommended, scope implementation in a separate follow-up issue.",
+      "span": [
+        229,
+        309
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "build-tool-assessment-5",
+      "text": "Changes to the module output strategy are outside this investigation.",
+      "span": [
+        310,
+        379
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "acceptance-locks-1",
+      "text": "The existing workflow treats acceptance criteria as advisory context.",
+      "span": [
+        0,
+        69
+      ],
+      "expected": "context",
+      "actual": "unclear"
+    },
+    {
+      "id": "acceptance-locks-2",
+      "text": "Preserve the original acceptance identifiers and requirement text during implementation.",
+      "span": [
+        70,
+        158
+      ],
+      "expected": "confirmed",
+      "actual": "unclear"
+    },
+    {
+      "id": "acceptance-locks-3",
+      "text": "Before production edits, establish concrete proof of each acceptance criterion.",
+      "span": [
+        159,
+        238
+      ],
+      "expected": "confirmed",
+      "actual": "unclear"
+    },
+    {
+      "id": "acceptance-locks-4",
+      "text": "If the implementation contradicts a locked requirement, stop for user approval.",
+      "span": [
+        239,
+        318
+      ],
+      "expected": "confirmed",
+      "actual": "unclear"
+    },
+    {
+      "id": "acceptance-locks-5",
+      "text": "Review must block completion when required proof is missing.",
+      "span": [
+        319,
+        379
+      ],
+      "expected": "confirmed",
+      "actual": "unclear"
+    }
+  ],
+  "errors": 0,
+  "summary": {
+    "total": 10,
+    "correct": 2,
+    "metrics": {
+      "confirmed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0
+      },
+      "unclear": {
+        "tp": 2,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.2,
+        "recall": 1
+      },
+      "context": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0
+      }
+    },
+    "provisionalFalseConfirmations": [],
+    "errors": 0
+  }
+}

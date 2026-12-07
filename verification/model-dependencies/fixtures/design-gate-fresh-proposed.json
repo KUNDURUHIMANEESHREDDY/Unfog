@@ -1,0 +1,16 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "decisions": {
+    "build-tool-assessment-1": "context",
+    "build-tool-assessment-2": "confirmed",
+    "build-tool-assessment-3": "confirmed",
+    "build-tool-assessment-4": "unclear",
+    "build-tool-assessment-5": "unclear",
+    "acceptance-locks-1": "context",
+    "acceptance-locks-2": "confirmed",
+    "acceptance-locks-3": "confirmed",
+    "acceptance-locks-4": "confirmed",
+    "acceptance-locks-5": "confirmed"
+  }
+}

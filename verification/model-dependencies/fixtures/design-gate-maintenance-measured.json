@@ -1,0 +1,306 @@
+{
+  "mode": "maintenance",
+  "sourceHash": "5377545eabd098a71c05be06a6d717d21058014103ab4da90fd7ddf24a2a4054",
+  "proposedHash": "0d57ed9921b55a2f6f8700025fc47f5e4d999189439f35709738cc41d975277c",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "runtimeHashes": {
+    "modules/contradiction-matcher.cjs": "a4d886917ea8bfe83886269eecb4921885139df3391a65663d10225b127f133c",
+    "modules/qwen-clause.cjs": "6ea55fdc467f6b965c5294103e757ca80fb3da2360f6d2a844a687c8f9a00276",
+    "modules/briefcompiler.js": "e237a81ccc467599f174329d725b4f9f9efc9359ac3b141dc7e89f6cce7237ee",
+    "modules/document-intent.cjs": "e1d926e6776f190c2350ec4326228314961470d6775033eb9a3c4d15c3f6c1e1",
+    "engine.js": "d3d932a07ce87b6012dca846220a15a7d9c982b8ac64099506cc6c25d27d84e4",
+    "modules/scopeguard.cjs": "4fb26ab658b1ce2b61feb06e14afa8929463d0f599c9018af9d7e006c7994262"
+  },
+  "ownerApproved": false,
+  "approvalHash": null,
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "test-inventory",
+      "elapsedMs": 89,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "A review-only test inventory is proposed, subject to agreement on placement and output shape.",
+          "span": [
+            80,
+            173
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "For the proposed inventory, identify which requirements have executable test evidence.",
+          "span": [
+            174,
+            260
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Do not modify tests as part of the proposed review.",
+          "span": [
+            261,
+            312
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "durable-adapter",
+      "elapsedMs": 554,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Implement a shared interface for transactions and database migrations.",
+          "span": [
+            0,
+            70
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Records must survive restarting the Android and iOS applications.",
+          "span": [
+            71,
+            136
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Keep the implementation within a single pull request.",
+          "span": [
+            137,
+            190
+          ],
+          "question": null
+        }
+      ]
+    },
+    {
+      "id": "topic-pagination",
+      "elapsedMs": 4,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Persist sidebar sorting and display preferences across open windows.",
+          "span": [
+            62,
+            130
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Retain existing loaded-window size when refreshing after a deletion.",
+          "span": [
+            131,
+            199
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Offline conflict resolution and multi-device synchronization are outside this work.",
+          "span": [
+            200,
+            283
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R4",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Default page size is a proposed range of 30 to 50 records, pending measurement.",
+          "span": [
+            284,
+            363
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "test-inventory-1",
+      "text": "The existing testing workflow already includes focused tests and change review.",
+      "span": [
+        0,
+        79
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "test-inventory-2",
+      "text": "A review-only test inventory is proposed, subject to agreement on placement and output shape.",
+      "span": [
+        80,
+        173
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "test-inventory-3",
+      "text": "For the proposed inventory, identify which requirements have executable test evidence.",
+      "span": [
+        174,
+        260
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "test-inventory-4",
+      "text": "Do not modify tests as part of the proposed review.",
+      "span": [
+        261,
+        312
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "durable-adapter-1",
+      "text": "Implement a shared interface for transactions and database migrations.",
+      "span": [
+        0,
+        70
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "durable-adapter-2",
+      "text": "Records must survive restarting the Android and iOS applications.",
+      "span": [
+        71,
+        136
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "durable-adapter-3",
+      "text": "Keep the implementation within a single pull request.",
+      "span": [
+        137,
+        190
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "topic-pagination-1",
+      "text": "The existing topic group identifier has already been removed.",
+      "span": [
+        0,
+        61
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "topic-pagination-2",
+      "text": "Persist sidebar sorting and display preferences across open windows.",
+      "span": [
+        62,
+        130
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "topic-pagination-3",
+      "text": "Retain existing loaded-window size when refreshing after a deletion.",
+      "span": [
+        131,
+        199
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "topic-pagination-4",
+      "text": "Offline conflict resolution and multi-device synchronization are outside this work.",
+      "span": [
+        200,
+        283
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "topic-pagination-5",
+      "text": "Default page size is a proposed range of 30 to 50 records, pending measurement.",
+      "span": [
+        284,
+        363
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    }
+  ],
+  "errors": 0,
+  "summary": {
+    "total": 12,
+    "correct": 12,
+    "metrics": {
+      "confirmed": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "unclear": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "context": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "provisionalFalseConfirmations": [],
+    "errors": 0
+  }
+}
