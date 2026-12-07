@@ -1,0 +1,496 @@
+{
+  "sourceHash": "a14fbc2448f291df16da817668f22a92e1dafae7c8fb74d5177c286c78021f0f",
+  "approvalHash": "6938e1e0bdcca25408027f6a25845164c72d1ebaba5cdeb22bbe2fc43eaf1b0d",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "mode": "owner-reviewed-development",
+  "independentHumanAcceptance": false,
+  "ownerApprovedSplits": true,
+  "atomicApprovalHash": "4b2640845ff064486428e147f62b85654861db18e3d7f1c70c7594d4c64228b3",
+  "rows": [
+    {
+      "id": "D1",
+      "text": "Expose original metadata links in API search results when the metadata exists.",
+      "span": [
+        0,
+        78
+      ],
+      "expected": null,
+      "actual": "confirmed"
+    },
+    {
+      "id": "D2",
+      "text": "Geospatial consumers currently need richer original metadata than the catalog representation provides.",
+      "span": [
+        79,
+        181
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "D3",
+      "text": "Synchronizing the information into OpenSearch is a possible implementation approach.",
+      "span": [
+        182,
+        266
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "F1",
+      "text": "Design reusable layouts for informational pages after issues 458 and 457 are finalized.",
+      "span": [
+        0,
+        87
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "F2",
+      "text": "Make resources, contact information and frequently asked questions easy to find.",
+      "span": [
+        88,
+        168
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "F3",
+      "text": "Maintain a minimum text contrast ratio of 4.5 to 1.",
+      "span": [
+        169,
+        220
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "F4",
+      "text": "Document keyboard and screen-reader navigation considerations.",
+      "span": [
+        221,
+        283
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "F5",
+      "text": "Provide the possibility of multilingual support.",
+      "span": [
+        284,
+        332
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "G1",
+      "text": "Review infrastructure and code security practices with HHS before the API becomes publicly available.",
+      "span": [
+        0,
+        101
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "G2",
+      "text": "Evaluate API tokens and rate limiting as possible security controls.",
+      "span": [
+        102,
+        170
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "G3",
+      "text": "The project tracks publicly displayed metrics.",
+      "span": [
+        171,
+        217
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "G4",
+      "text": "The measurement changed from unique users to issued API keys on April 10, 2024.",
+      "span": [
+        218,
+        297
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "T1",
+      "text": "The base contract covers one year with two optional annual extensions.",
+      "span": [
+        0,
+        70
+      ],
+      "expected": "split",
+      "actual": "confirmed"
+    },
+    {
+      "id": "T1a",
+      "text": "The base contract covers one year",
+      "span": [
+        0,
+        33
+      ],
+      "expected": "confirmed",
+      "proposed": "confirmed",
+      "actual": "confirmed",
+      "pending": false,
+      "atomic": true,
+      "exact": true,
+      "strictMatch": true
+    },
+    {
+      "id": "T1b",
+      "text": "with two optional annual extensions.",
+      "span": [
+        34,
+        70
+      ],
+      "expected": "unclear",
+      "proposed": "unclear",
+      "actual": "unclear",
+      "pending": false,
+      "atomic": true,
+      "exact": true,
+      "strictMatch": true
+    },
+    {
+      "id": "T2",
+      "text": "The base-period estimate is USD 1.4 million.",
+      "span": [
+        71,
+        115
+      ],
+      "expected": "context",
+      "actual": "context"
+    },
+    {
+      "id": "T3",
+      "text": "The preliminary user stories illustrate possible scope and are not a complete commitment.",
+      "span": [
+        116,
+        205
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "T4",
+      "text": "Require at least 90 percent test coverage for delivered code.",
+      "span": [
+        206,
+        267
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "T5",
+      "text": "Use Cloud.gov for development; the eventual ACF cloud environment has not been selected.",
+      "span": [
+        268,
+        356
+      ],
+      "expected": "split",
+      "actual": "confirmed"
+    },
+    {
+      "id": "T5a",
+      "text": "Use Cloud.gov for development;",
+      "span": [
+        268,
+        298
+      ],
+      "expected": "confirmed",
+      "proposed": "confirmed",
+      "actual": "confirmed",
+      "pending": false,
+      "atomic": true,
+      "exact": true,
+      "strictMatch": true
+    },
+    {
+      "id": "T5b",
+      "text": "the eventual ACF cloud environment has not been selected.",
+      "span": [
+        299,
+        356
+      ],
+      "expected": "unclear",
+      "proposed": "unclear",
+      "actual": "unclear",
+      "pending": false,
+      "atomic": true,
+      "exact": true,
+      "strictMatch": true
+    },
+    {
+      "id": "T6",
+      "text": "Travel must receive contracting officer representative approval before booking.",
+      "span": [
+        357,
+        436
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    }
+  ],
+  "cases": [
+    {
+      "id": "datagov-5665",
+      "elapsedMs": 427,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Expose original metadata links in API search results when the metadata exists.",
+          "span": [
+            0,
+            78
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Synchronizing the information into OpenSearch is a possible implementation approach.",
+          "span": [
+            182,
+            266
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "fac-377",
+      "elapsedMs": 519,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Design reusable layouts for informational pages after issues 458 and 457 are finalized.",
+          "span": [
+            0,
+            87
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Deliverable",
+          "evidence": "Make resources, contact information and frequently asked questions easy to find.",
+          "span": [
+            88,
+            168
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Maintain a minimum text contrast ratio of 4.5 to 1.",
+          "span": [
+            169,
+            220
+          ],
+          "question": null
+        },
+        {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Document keyboard and screen-reader navigation considerations.",
+          "span": [
+            221,
+            283
+          ],
+          "question": null
+        },
+        {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Provide the possibility of multilingual support.",
+          "span": [
+            284,
+            332
+          ],
+          "question": null
+        }
+      ]
+    },
+    {
+      "id": "grants-api",
+      "elapsedMs": 2,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "evidence": "Review infrastructure and code security practices with HHS before the API becomes publicly available.",
+          "span": [
+            0,
+            101
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Evaluate API tokens and rate limiting as possible security controls.",
+          "span": [
+            102,
+            170
+          ],
+          "question": null
+        }
+      ]
+    },
+    {
+      "id": "tdrs-rfq",
+      "elapsedMs": 6,
+      "modelCalls": 0,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "evidence": "The base contract covers one year",
+          "span": [
+            0,
+            33
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "with two optional annual extensions.",
+          "span": [
+            34,
+            70
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "The preliminary user stories illustrate possible scope and are not a complete commitment.",
+          "span": [
+            116,
+            205
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Acceptance criteria",
+          "evidence": "Require at least 90 percent test coverage for delivered code.",
+          "span": [
+            206,
+            267
+          ],
+          "question": null
+        },
+        {
+          "id": "R5",
+          "status": "confirmed",
+          "field": "Deployment and maintenance",
+          "evidence": "Use Cloud.gov for development;",
+          "span": [
+            268,
+            298
+          ],
+          "question": null
+        },
+        {
+          "id": "R6",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "the eventual ACF cloud environment has not been selected.",
+          "span": [
+            299,
+            356
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R7",
+          "status": "confirmed",
+          "field": "Operational constraint",
+          "evidence": "Travel must receive contracting officer representative approval before booking.",
+          "span": [
+            357,
+            436
+          ],
+          "question": null
+        }
+      ]
+    }
+  ],
+  "errors": 0,
+  "metrics": {
+    "total": 19,
+    "correct": 19,
+    "forbiddenConfirmations": 0,
+    "counts": {
+      "confirmed": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "unclear": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "context": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    }
+  },
+  "atomicMetrics": {
+    "total": 4,
+    "exactSpans": 4,
+    "strictMatches": 4
+  }
+}

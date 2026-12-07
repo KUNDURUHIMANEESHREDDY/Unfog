@@ -1,0 +1,14 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "decisions": {
+    "dispatcher-design-1": "context",
+    "dispatcher-design-2": "confirmed",
+    "dispatcher-design-3": "confirmed",
+    "dispatcher-design-4": "unclear",
+    "dispatcher-design-5": "unclear",
+    "spec-migration-1": "confirmed",
+    "spec-migration-2": "confirmed",
+    "spec-migration-3": "unclear"
+  }
+}

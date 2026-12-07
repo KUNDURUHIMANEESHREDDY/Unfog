@@ -1,0 +1,28 @@
+{
+  "mode": "llm-assisted-development",
+  "sourceKind": "New public issue-time paraphrases; one indexed excerpt, no full brief or training isolation claim",
+  "cases": [
+    {
+      "id": "dispatcher-design",
+      "url": "https://github.com/zxkane/autonomous-dev-team/issues/394",
+      "locator": "Original issue-time design-only requirements; subsequently closed not planned",
+      "lines": [
+        "Existing resume sessions reconstruct progress from issue comments and repository changes.",
+        "Produce a design document for a structured checkpoint.",
+        "Address missing checkpoints and checkpoints inconsistent with repository state.",
+        "Implementation requires maintainer approval of the design.",
+        "Runtime script changes are outside this work."
+      ]
+    },
+    {
+      "id": "spec-migration",
+      "url": "https://github.com/waigore/colonizethisv3/issues/2784",
+      "locator": "Indexed acceptance excerpt; full issue unavailable",
+      "lines": [
+        "Retain the acceptance criteria section in every specification being migrated.",
+        "Phase-one-gated criteria depend on the outputs of phase one.",
+        "Converting the GWT format is deferred to later work."
+      ]
+    }
+  ]
+}

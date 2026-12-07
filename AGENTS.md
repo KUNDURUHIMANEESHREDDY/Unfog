@@ -308,3 +308,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Discourse reference and ordering duties (2026-12-06)
 - Adjacent provisional-topic reference hold, explicit actor/modal recovery frames, and bounded descriptive vs mandatory milestone ordering. Focused 18/18; full 1156/1156; actual 31 briefs, 105/108 decisions, 48/48 owner-approved, no false confirmations against respective labels. New frozen synthetic challenge 11/11, not independent/public-source acceptance. Three context errors and ambiguous references outside the bounded tracking window remain open. No generalization claim, new browser test, deployment or approval unlock. See verification/model-dependencies/README.md.
+
+### Nonlocal proposal references and prerequisites (2026-12-06)
+- Named provisional references across intervening text, bounded implicit prerequisites, three context fixes. Focused 16/16, full 1172/1172, historical live 108/108 (48 owner-approved), new public-source 3/8 with two provisional false confirmations. No generalization acceptance, browser recheck, deployment, or approval unlock. See verification/model-dependencies/README.md. Preserve untracked .agents/ and skills-lock.json.

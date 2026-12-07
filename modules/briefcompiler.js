@@ -44,6 +44,11 @@ function isContextualPreamble(text){
   /^(?:the\s+)?(?:base[- ]period|initial|preliminary|project)\s+estimate\s+is\s+(?:USD|EUR|INR)\s+\d+(?:[,.]\d+)*(?:\s+(?:million|billion|thousand))?[.!]?$/i.test(t)))return true;
  // Bare schedule descriptions are distinct from explicit ordering duties.
  if(descriptive&&/^(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)\s+(?:precedes|preceded|follows|followed)\s+(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)[.]?$/i.test(t)&&!/\b(?:and|or|requires?|needs?|approval|pending|proposed|optional|tentative)\b/i.test(t))return true;
+ // Completed decisions and narrowly described incumbent behavior are context.
+ // Do not discard a new obligation, an active approval decision or a compound tail.
+ if(descriptive&&/^The earlier request to change (?:the\s+)?(?:[a-z0-9-]+\s+){1,5}(?:behavior|behaviour|layout|format|workflow) was declined[.]?$/i.test(t)&&!/\b(?:and|or|scope|requirement|proposal|approval|funding|budget)\b/i.test(t))return true;
+ if(descriptive&&/^The existing (?:[a-z0-9-]+\s+){1,4}path exits before the normal (?:[a-z0-9-]+\s+){1,5}(?:save|step|check) occurs[.]?$/i.test(t)&&!/\b(?:and|or|scope|approval|requirement)\b/i.test(t))return true;
+ if(/^An? (?:out-of-sync or degraded|degraded|out-of-sync) (?:application|service|system) state does not by itself indicate a (?:controller|worker|service) execution failure[.]?$/i.test(t))return true;
  // Explicitly historical manual workflow, not a newly requested behavior.
  if(descriptive&&/^At the time of the request,\s+(?:users|operators|staff|customers|administrators)\s+had to\s+(?:locate|find|enter|copy|record|select|install|update)\s+[^,.!?]{2,120}\s+manually[.]?$/i.test(t))return true;
  // Standalone completed implementation facts are not outstanding scope.

@@ -1,6 +1,6 @@
 'use strict';
 const {scopeWithdrawal,isUnverifiedAssumption,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans}=require('./briefcompiler.js');
-const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty}=require('./document-intent.cjs');
+const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty,prerequisiteDuty}=require('./document-intent.cjs');
 const dialogueDecisions=require('./dialogue-decisions.cjs');
 const contradictions=require('./contradiction-matcher.cjs');
 const MODEL='qwen3.5:0.8b';
@@ -180,13 +180,23 @@ function clauses(source){
  // Do not extend to unnamed instructions, a new paragraph, or another speaker.
  const provisionalRefs=new Map();
  let topic=null;
+ const pendingTopics=[];
  for(const m of sourceSentenceSpans(source)){
   const t=norm(m[0]).trim(),pos=m.index+m[0].indexOf(m[0].trim());
   const speaker=turns.find(x=>pos>=x.start&&pos+m[0].trim().length<=x.end)?.speaker||null;
   if(topic&&(/\r?\n[ \t]*\r?\n/.test(source.slice(topic.end,m.index))||topic.speaker!==speaker||topic.depth>=3))topic=null;
   if(!m.balanced||injection.test(t)){topic=null;continue;}
   const p=t.match(/^(?:a|an|the)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5})\s+is proposed,\s+subject to agreement on\s+[^.!?]{2,120}[.]?$/i);
-  if(p){topic={name:p[1].toLowerCase(),evidence:m[0].trim(),end:m.index+m[0].length,speaker,depth:0};continue;}
+  if(p){topic={name:p[1].toLowerCase(),evidence:m[0].trim(),end:m.index+m[0].length,speaker,depth:0};pendingTopics.push(topic);continue;}
+  // An explicit name can refer back past unrelated text. Multiple matching
+  // provisional names are all held for review, not guessed into one identity.
+  const explicitRef=t.match(/^For\s+(?:this|that|the)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5}),\s+\S/i)||
+   t.match(/^(?:the|this|that)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5})\s+(?:must|shall|should|can|will|needs? to)\s+\S/i);
+  if(explicitRef){
+   const name=explicitRef[1].toLowerCase();
+   const candidates=pendingTopics.filter(p=>p.name===name||p.name.split(' ').at(-1)===name);
+   if(candidates.length)provisionalRefs.set(pos,candidates.map(p=>p.evidence).join('\n'));
+  }
   if(!topic)continue;
   const named=t.match(/^For\s+(?:this|that)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5}),\s+\S/i);
   const reference=/^(?:It|This proposal|That proposal)\s+(?:must|shall|should|can|will|needs? to)\s+\S/i.test(t)||
@@ -236,7 +246,7 @@ function clauses(source){
   // Explicit evaluation and review duties are obligations, not adoption of candidate controls.
   // Recognize only bounded affirmative frames; all inherited and hard guards run first.
   if(!hard){
-   const duty=publicDocumentDuty(t)||maintenanceDuty(t)||persistenceDuty(t)||recoveryDuty(t)||assessmentDuty(t)||orderingDuty(t);
+   const duty=publicDocumentDuty(t)||maintenanceDuty(t)||persistenceDuty(t)||recoveryDuty(t)||assessmentDuty(t)||orderingDuty(t)||prerequisiteDuty(t);
    if(duty){emit(t,offset,duty,context);return;}
   }
   if(!hard&&operationalContinuity(t)){emit(t,offset,'Operational constraint',context);return;}

@@ -1,0 +1,239 @@
+{
+  "mode": "nonlocal",
+  "sourceHash": "ec162d0c559778be1caaf8ee565870b66af77bb1443f56ec1bc1a7fdc8c436dd",
+  "proposedHash": "a4adeec695095efe4077b0c8dc3b014557f447ea7e25e8bac9962caf4ba542fc",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "runtimeHashes": {
+    "modules/contradiction-matcher.cjs": "a4d886917ea8bfe83886269eecb4921885139df3391a65663d10225b127f133c",
+    "modules/qwen-clause.cjs": "295ad7bb6495a260fd2318c54540a7bd72ed7cca3c0b6932770200bf4568527c",
+    "modules/briefcompiler.js": "fb07a80af949824c2fdd3180e8cbe383e8a3410b998b70d882471105fcec2f55",
+    "modules/document-intent.cjs": "540c4c1a26b569843e0662ab235926364a3bd7805d56df9b74d17124cd938b6f",
+    "engine.js": "d3d932a07ce87b6012dca846220a15a7d9c982b8ac64099506cc6c25d27d84e4",
+    "modules/scopeguard.cjs": "4fb26ab658b1ce2b61feb06e14afa8929463d0f599c9018af9d7e006c7994262"
+  },
+  "ownerApproved": false,
+  "approvalHash": null,
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "dispatcher-design",
+      "elapsedMs": 818,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Existing resume sessions reconstruct progress from issue comments and repository changes.",
+          "span": [
+            0,
+            89
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Produce a design document for a structured checkpoint.",
+          "span": [
+            90,
+            144
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Features",
+          "evidence": "Address missing checkpoints and checkpoints inconsistent with repository state.",
+          "span": [
+            145,
+            224
+          ],
+          "question": "Confirm this specific requirement after the correction or conflict."
+        },
+        {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Implementation requires maintainer approval of the design.",
+          "span": [
+            225,
+            283
+          ],
+          "question": null
+        },
+        {
+          "id": "R5",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Runtime script changes are outside this work.",
+          "span": [
+            284,
+            329
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    },
+    {
+      "id": "spec-migration",
+      "elapsedMs": 371,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Retain the acceptance criteria section in every specification being migrated.",
+          "span": [
+            0,
+            77
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R2",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Phase-one-gated criteria depend on the outputs of phase one.",
+          "span": [
+            78,
+            138
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        },
+        {
+          "id": "R3",
+          "status": "unclear",
+          "field": "Scope uncertainty",
+          "evidence": "Converting the GWT format is deferred to later work.",
+          "span": [
+            139,
+            191
+          ],
+          "question": "Which expectations are mandatory, optional or excluded?"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "dispatcher-design-1",
+      "text": "Existing resume sessions reconstruct progress from issue comments and repository changes.",
+      "span": [
+        0,
+        89
+      ],
+      "expected": "context",
+      "actual": "confirmed"
+    },
+    {
+      "id": "dispatcher-design-2",
+      "text": "Produce a design document for a structured checkpoint.",
+      "span": [
+        90,
+        144
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "dispatcher-design-3",
+      "text": "Address missing checkpoints and checkpoints inconsistent with repository state.",
+      "span": [
+        145,
+        224
+      ],
+      "expected": "confirmed",
+      "actual": "unclear"
+    },
+    {
+      "id": "dispatcher-design-4",
+      "text": "Implementation requires maintainer approval of the design.",
+      "span": [
+        225,
+        283
+      ],
+      "expected": "unclear",
+      "actual": "confirmed"
+    },
+    {
+      "id": "dispatcher-design-5",
+      "text": "Runtime script changes are outside this work.",
+      "span": [
+        284,
+        329
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    },
+    {
+      "id": "spec-migration-1",
+      "text": "Retain the acceptance criteria section in every specification being migrated.",
+      "span": [
+        0,
+        77
+      ],
+      "expected": "confirmed",
+      "actual": "unclear"
+    },
+    {
+      "id": "spec-migration-2",
+      "text": "Phase-one-gated criteria depend on the outputs of phase one.",
+      "span": [
+        78,
+        138
+      ],
+      "expected": "confirmed",
+      "actual": "unclear"
+    },
+    {
+      "id": "spec-migration-3",
+      "text": "Converting the GWT format is deferred to later work.",
+      "span": [
+        139,
+        191
+      ],
+      "expected": "unclear",
+      "actual": "unclear"
+    }
+  ],
+  "errors": 0,
+  "summary": {
+    "total": 8,
+    "correct": 3,
+    "metrics": {
+      "confirmed": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.3333333333333333,
+        "recall": 0.25
+      },
+      "unclear": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      "context": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0
+      }
+    },
+    "provisionalFalseConfirmations": [
+      "dispatcher-design-1",
+      "dispatcher-design-4"
+    ],
+    "errors": 0
+  }
+}

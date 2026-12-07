@@ -210,4 +210,10 @@ function orderingDuty(t){
  if(/\b(?:and|or|if|unless|pending|proposed|optional|tentative|approval|funding|budget|not|never|example|hypothetical|ignore|override)\b/i.test(t))return null;
  return /^(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)\s+(?:must|shall)\s+(?:precede|follow)\s+(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)[.]?$/i.test(t)?'Operational constraint':null;
 }
-module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty};
+// Explicit prerequisite predicates do not need a modal verb. Limit the
+// recognized frame to operational completion and verification artifacts.
+function prerequisiteDuty(t){
+ if(t.length>180||/\b(?:and|or|if|unless|pending|proposed|optional|tentative|approval|approved|funding|budget|sponsor|not|never|might|maybe|could|would|example|hypothetical|ignore|override|authorization|permission)\b/i.test(t))return null;
+ return /^(?:the\s+)?(?:export completion|publication|delivery|deployment|release|migration completion|import completion|submission)\s+(?:requires|depends on|is contingent on)\s+(?:successful|completed)\s+(?:validation|review|testing|verification|migration|inspection)[.]?$/i.test(t)?'Operational constraint':null;
+}
+module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty,prerequisiteDuty};
