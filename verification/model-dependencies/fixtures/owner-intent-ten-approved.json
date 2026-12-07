@@ -1,0 +1,78 @@
+{
+  "mode": "owner-reviewed-development",
+  "ownerApproved": true,
+  "independentHumanAcceptance": false,
+  "sourceKind": "Ten exact user-approved source-derived paraphrases; source families as presented to owner, not full original briefs; training isolation and independent provenance not established",
+  "cases": [
+    {
+      "id": "sure",
+      "sourceFamily": "Sure accessibility audit",
+      "statements": [
+        {
+          "id": "S1",
+          "text": "Assess accessibility separately for each existing design-system component."
+        },
+        {
+          "id": "S2",
+          "text": "Verify keyboard interaction and screen-reader behavior before closing remediation items."
+        },
+        {
+          "id": "S3",
+          "text": "A separate audit already addresses color contrast."
+        },
+        {
+          "id": "S4",
+          "text": "Adding new design-system components is outside this audit."
+        }
+      ]
+    },
+    {
+      "id": "microsoft-apm",
+      "sourceFamily": "Microsoft APM engineering requirements",
+      "statements": [
+        {
+          "id": "A1",
+          "text": "The project currently uses uv for Python dependency management."
+        },
+        {
+          "id": "A2",
+          "text": "Test experimental features with their flags both enabled and disabled."
+        },
+        {
+          "id": "A3",
+          "text": "Local pre-commit hook installation is optional."
+        }
+      ]
+    },
+    {
+      "id": "keiko",
+      "sourceFamily": "Keiko interface design specification",
+      "statements": [
+        {
+          "id": "K1",
+          "text": "Specify how invalid relationship targets are blocked and explained."
+        },
+        {
+          "id": "K2",
+          "text": "Define reduced-motion behavior for animated relationship activity."
+        },
+        {
+          "id": "K3",
+          "text": "Implementing the production interface is outside this design task."
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "S1": "confirmed",
+    "S2": "confirmed",
+    "S3": "context",
+    "S4": "unclear",
+    "A1": "context",
+    "A2": "confirmed",
+    "A3": "unclear",
+    "K1": "confirmed",
+    "K2": "confirmed",
+    "K3": "unclear"
+  }
+}

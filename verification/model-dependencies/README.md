@@ -340,3 +340,16 @@ Sixteen model-dependent batches, 32 actual inference calls (16 primary and 16 bl
 Measured file: fixtures/split-semantic-measured.json SHA256 B490B553D0E70928602C669C6B9BED72875521206E3C29F81DC8E940893DEE96.
 Reproduce: node verification/model-dependencies/run-split-semantic.cjs NEW_OUTPUT_DIR
 Runner binds original frozen source and approval hashes, checks all output evidence spans and approval lock, records stage answers, disagreement, timing and model digests. Owner label bytes preserved. Manual standards/spec review only, no independent review agents, live browser or deployment. Existing untracked .agents/ and skills-lock.json excluded.
+
+## Independent model qualification and owner-approved ten-statement packet (2026-12-06)
+
+Base 13b50c0. Exact ten source-derived paraphrases and all ten labels were explicitly approved by the owner for development acceptance. Three source families (Sure, Microsoft APM, Keiko) as presented to the owner; no independent source-provenance or complete-original-brief claim, no model training isolation claim. Five confirmed, three unclear, two context. The frozen fixture binds source text and approval together; previous 48 owner-approved decisions are unchanged. This increases the approved reference count to 58, not the number of verified successful classifications.
+
+New research-only qualify-intent.cjs runs four installed models independently with identical three-class prompt, fixed source-only input, schema validation, no answer leakage, pinned packet hash, recorded model digests, and class-confusion scoring. Majority-class baseline 5/10 with five false confirmations. Promotion gate requires at least 95% confirmed precision and recall, zero false confirmations and complete execution; this bounded metric gate does not establish broader application or release acceptance. Blocked/error cases remain incomplete, not successful abstentions. No default runtime import.
+
+Fresh baseline 1209/1209; focused red missing-module then 8/8 green; full suite 1217/1217, no failures or skips. Actual admission benchmark executed 12 case checks (three per candidate). All 12 were blocked prior to model inference, 1116-1124 MiB available; Qwen2.5 3B Instruct, Llama3.2 3B and Phi3 Mini require 3000 MiB, Gemma3 4B requires 4500 MiB (conservative threshold based on installed size). No model inference requests were issued, no actual semantic scores or qualification can be inferred. A subsequent system reading showed 490 MiB free. Do not terminate unrelated user processes or lower thresholds. Need adequate memory and actual complete inference before qualification. Test suite demonstrates runner behavior, including source-only request shape with mocked responses, not semantic accuracy.
+
+Frozen owner reference SHA256 0061F4BEE32C90C26C72BED22B35C65DF8B3D1F64136236776AA798B313508E0.
+Measured admission report SHA256 BE59E671B18D979F90E1642AE11C8A9A5C9B5BFD3D3538D182227104274C00BB.
+Reproduce: node verification/model-dependencies/qualify-intent.cjs NEW_OUTPUT_DIR
+No runtime promotion, independent entailment qualification, deployment or browser verification. Manual standards/spec inspection only. Existing untracked .agents/ and skills-lock.json preserved.

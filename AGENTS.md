@@ -320,3 +320,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Split semantic intent and background reconciliation (2026-12-06)
 - Experimental separate intent/field stages with blind Qwen0.8B/Llama1B agreement; exact-sentence background channel opt-in only, no default runtime promotion. Focused 8/8, full 1209/1209, 19/19 brief executions. Owner-reviewed regression 43/48 (confirmed recall 79.17%), provisional 8/24 (confirmed recall 0%), zero false confirmations, four exact atoms. 41 model-classified fragments: 23 disagreements, 17 agreed provisional, one agreed background, no agreed obligations; field stage tested with mocks only. Candidate failed acceptance. No newly owner-approved unfamiliar packet, independent entailment qualification, browser verification, deployment or approval unlock. See verification/model-dependencies/README.md.
+
+### Independent intent model qualification (2026-12-06)
+- Ten owner-approved exact source-derived decisions frozen (58 approved references in total). Research-only independent qualification runner, focused 8/8, full 1217/1217. Four installed candidates, all 12 admission checks blocked before inference (1116-1124 MiB available). No semantic accuracy claim or model promotion. See verification/model-dependencies/README.md. Approval lock and default runtime unchanged.
