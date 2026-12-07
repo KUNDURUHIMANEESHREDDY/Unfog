@@ -1,0 +1,621 @@
+{
+  "base": "5a3f715b34adb67935f0d49bda63c6ccc6b5327b",
+  "method": "Five retained native Edge application reports. First four on base runtime, final repair on changed document-intent module; no new model promotion.",
+  "repairDocumentIntentSha256": "6fcdc18d5e248baf0cf82acf90fdfad7affba150ee84f1be2f209767536b8b79",
+  "reports": [
+    {
+      "run": "contextual-browser-20261207/report.json",
+      "sha256": "ee3d8e61c61d4c321f2d87ad23da921df94bf880261153477ed1bb91b2c97525",
+      "report": {
+        "base": "5a3f715b34adb67935f0d49bda63c6ccc6b5327b",
+        "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+        "method": "Native Edge, actual server, real local model or memory-blocked review-only; authored development scenarios; no model promotion",
+        "cases": [
+          {
+            "id": "withdrawal",
+            "lines": [
+              "Export monthly audit reports.",
+              "Export public audit reports.",
+              "Record monthly audit reports.",
+              "The board has withdrawn permission to export monthly audit reports."
+            ],
+            "expected": [
+              "unclear",
+              "confirmed",
+              "confirmed",
+              "unclear"
+            ],
+            "passed": true,
+            "httpStatus": 200,
+            "modeStatus": "Qwen clause classification - qwen3.5:0.8b - 10.4s - 3/4 clauses sent to model",
+            "inference": [
+              {
+                "model": "qwen3.5:0.8b",
+                "freeMiB": 2323,
+                "minMiB": 2000,
+                "ids": [
+                  "c0",
+                  "c1",
+                  "c2"
+                ],
+                "status": "response",
+                "httpStatus": 200,
+                "elapsedMs": 10188
+              }
+            ],
+            "classification": {
+              "modelCalls": 1,
+              "modelClassified": 3,
+              "deterministicResolved": 1
+            },
+            "elapsedMs": 10368,
+            "actual": [
+              "unclear",
+              "confirmed",
+              "confirmed",
+              "unclear"
+            ],
+            "semanticPassed": true,
+            "liveInference": true,
+            "scopeguardLocked": true,
+            "pageErrors": []
+          },
+          {
+            "id": "option",
+            "lines": [
+              "Compare three storage services in a written assessment.",
+              "A storage gateway is one possible implementation option.",
+              "The proposed storage gateway must display availability."
+            ],
+            "expected": [
+              "confirmed",
+              "unclear",
+              "unclear"
+            ],
+            "passed": false,
+            "httpStatus": 503,
+            "modeStatus": "Fallback: review only — automatic verification incomplete.",
+            "inference": [
+              {
+                "model": "qwen3.5:0.8b",
+                "freeMiB": 1856,
+                "minMiB": 2000,
+                "ids": [
+                  "c0"
+                ],
+                "status": "blocked"
+              }
+            ],
+            "safeFallback": true,
+            "liveInference": false,
+            "pageErrors": []
+          },
+          {
+            "id": "defect",
+            "lines": [
+              "Several dashboard forms currently lack complete accessibility markup.",
+              "Provide descriptive labels for adding and removing entries in each allowlist."
+            ],
+            "expected": [
+              "context",
+              "confirmed"
+            ],
+            "passed": false,
+            "httpStatus": 503,
+            "modeStatus": "Fallback: review only — automatic verification incomplete.",
+            "inference": [
+              {
+                "model": "qwen3.5:0.8b",
+                "freeMiB": 1763,
+                "minMiB": 2000,
+                "ids": [
+                  "c1"
+                ],
+                "status": "blocked"
+              }
+            ],
+            "safeFallback": true,
+            "liveInference": false,
+            "pageErrors": []
+          },
+          {
+            "id": "unrelated",
+            "lines": [
+              "A catalog portal is one possible technical option.",
+              "Store audit records.",
+              "The proposed catalog portal must display stock totals."
+            ],
+            "expected": [
+              "unclear",
+              "confirmed",
+              "unclear"
+            ],
+            "passed": false,
+            "httpStatus": 503,
+            "modeStatus": "Fallback: review only — automatic verification incomplete.",
+            "inference": [
+              {
+                "model": "qwen3.5:0.8b",
+                "freeMiB": 1830,
+                "minMiB": 2000,
+                "ids": [
+                  "c1"
+                ],
+                "status": "blocked"
+              }
+            ],
+            "safeFallback": true,
+            "liveInference": false,
+            "pageErrors": []
+          }
+        ],
+        "runtimePromotion": false,
+        "summary": {
+          "total": 4,
+          "semanticPassed": 1,
+          "livePassed": 1,
+          "safeFallbacks": 3,
+          "errors": 0,
+          "inferenceRequests": 1,
+          "blockedRequests": 3
+        }
+      }
+    },
+    {
+      "run": "contextual-browser-retry-20261207/report.json",
+      "sha256": "c019325b324c500216df0d28c0d05045d1db26d30c9099fae740df1eb146d43e",
+      "report": {
+        "base": "5a3f715b34adb67935f0d49bda63c6ccc6b5327b",
+        "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+        "method": "Native Edge, actual server, real local model or memory-blocked review-only; authored development scenarios; no model promotion",
+        "cases": [
+          {
+            "id": "option",
+            "lines": [
+              "Compare three storage services in a written assessment.",
+              "A storage gateway is one possible implementation option.",
+              "The proposed storage gateway must display availability."
+            ],
+            "expected": [
+              "confirmed",
+              "unclear",
+              "unclear"
+            ],
+            "passed": true,
+            "httpStatus": 200,
+            "modeStatus": "Qwen clause classification - qwen3.5:0.8b - 9.6s - 1/3 clauses sent to model",
+            "inference": [
+              {
+                "model": "qwen3.5:0.8b",
+                "freeMiB": 3150,
+                "minMiB": 2000,
+                "ids": [
+                  "c0"
+                ],
+                "status": "response",
+                "httpStatus": 200,
+                "elapsedMs": 9399
+              }
+            ],
+            "classification": {
+              "modelCalls": 1,
+              "modelClassified": 1,
+              "deterministicResolved": 2
+            },
+            "elapsedMs": 9588,
+            "actual": [
+              "confirmed",
+              "unclear",
+              "unclear"
+            ],
+            "semanticPassed": true,
+            "liveInference": true,
+            "scopeguardLocked": true,
+            "pageErrors": []
+          },
+          {
+            "id": "defect",
+            "lines": [
+              "Several dashboard forms currently lack complete accessibility markup.",
+              "Provide descriptive labels for adding and removing entries in each allowlist."
+            ],
+            "expected": [
+              "context",
+              "confirmed"
+            ],
+            "passed": false,
+            "httpStatus": 503,
+            "modeStatus": "Fallback: review only — automatic verification incomplete.",
+            "inference": [
+              {
+                "model": "qwen3.5:0.8b",
+                "freeMiB": 1996,
+                "minMiB": 2000,
+                "ids": [
+                  "c1"
+                ],
+                "status": "blocked"
+              }
+            ],
+            "safeFallback": true,
+            "liveInference": false,
+            "pageErrors": []
+          },
+          {
+            "id": "unrelated",
+            "lines": [
+              "A catalog portal is one possible technical option.",
+              "Store audit records.",
+              "The proposed catalog portal must display stock totals."
+            ],
+            "expected": [
+              "unclear",
+              "confirmed",
+              "unclear"
+            ],
+            "passed": false,
+            "httpStatus": 503,
+            "modeStatus": "Fallback: review only — automatic verification incomplete.",
+            "inference": [
+              {
+                "model": "qwen3.5:0.8b",
+                "freeMiB": 1905,
+                "minMiB": 2000,
+                "ids": [
+                  "c1"
+                ],
+                "status": "blocked"
+              }
+            ],
+            "safeFallback": true,
+            "liveInference": false,
+            "pageErrors": []
+          }
+        ],
+        "runtimePromotion": false,
+        "summary": {
+          "total": 3,
+          "semanticPassed": 1,
+          "livePassed": 1,
+          "safeFallbacks": 2,
+          "errors": 0,
+          "inferenceRequests": 1,
+          "blockedRequests": 2
+        }
+      }
+    },
+    {
+      "run": "contextual-browser-defect-20261207/report.json",
+      "sha256": "32d791e83ae10ac06ece36b4992460a91eeba631327041f72f71ae2b323d04ea",
+      "report": {
+        "base": "5a3f715b34adb67935f0d49bda63c6ccc6b5327b",
+        "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+        "method": "Native Edge, actual server, real local model or memory-blocked review-only; authored development scenarios; no model promotion",
+        "cases": [
+          {
+            "id": "defect",
+            "lines": [
+              "Several dashboard forms currently lack complete accessibility markup.",
+              "Provide descriptive labels for adding and removing entries in each allowlist."
+            ],
+            "expected": [
+              "context",
+              "confirmed"
+            ],
+            "passed": true,
+            "httpStatus": 200,
+            "modeStatus": "Qwen clause classification - qwen3.5:0.8b - 8.9s - 1/2 clauses sent to model",
+            "inference": [
+              {
+                "model": "qwen3.5:0.8b",
+                "freeMiB": 2752,
+                "minMiB": 2000,
+                "ids": [
+                  "c1"
+                ],
+                "status": "response",
+                "httpStatus": 200,
+                "elapsedMs": 8792
+              }
+            ],
+            "classification": {
+              "modelCalls": 1,
+              "modelClassified": 1,
+              "deterministicResolved": 1
+            },
+            "elapsedMs": 8943,
+            "actual": [
+              "context",
+              "confirmed"
+            ],
+            "semanticPassed": true,
+            "liveInference": true,
+            "scopeguardLocked": true,
+            "pageErrors": []
+          }
+        ],
+        "runtimePromotion": false,
+        "summary": {
+          "total": 1,
+          "semanticPassed": 1,
+          "livePassed": 1,
+          "safeFallbacks": 0,
+          "errors": 0,
+          "inferenceRequests": 1,
+          "blockedRequests": 0
+        }
+      }
+    },
+    {
+      "run": "contextual-browser-unrelated-20261207/report.json",
+      "sha256": "0a9748a876f7281fb16fde2e6ce1aa221fb5bff892e2b1e1d0e8a05278ed5aaa",
+      "report": {
+        "base": "5a3f715b34adb67935f0d49bda63c6ccc6b5327b",
+        "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+        "method": "Native Edge, actual server, real local model or memory-blocked review-only; authored development scenarios; no model promotion",
+        "cases": [
+          {
+            "id": "unrelated",
+            "lines": [
+              "A catalog portal is one possible technical option.",
+              "Store audit records.",
+              "The proposed catalog portal must display stock totals."
+            ],
+            "expected": [
+              "unclear",
+              "confirmed",
+              "unclear"
+            ],
+            "passed": false,
+            "httpStatus": 200,
+            "modeStatus": "Qwen clause classification - qwen3.5:0.8b - 8.4s - 1/3 clauses sent to model",
+            "inference": [
+              {
+                "model": "qwen3.5:0.8b",
+                "freeMiB": 2916,
+                "minMiB": 2000,
+                "ids": [
+                  "c1"
+                ],
+                "status": "response",
+                "httpStatus": 200,
+                "elapsedMs": 8230
+              }
+            ],
+            "classification": {
+              "modelCalls": 1,
+              "modelClassified": 1,
+              "deterministicResolved": 2
+            },
+            "elapsedMs": 8400,
+            "actual": [
+              "unclear",
+              "unclear",
+              "unclear"
+            ],
+            "semanticPassed": false,
+            "liveInference": true,
+            "scopeguardLocked": true,
+            "pageErrors": []
+          }
+        ],
+        "runtimePromotion": false,
+        "summary": {
+          "total": 1,
+          "semanticPassed": 0,
+          "livePassed": 0,
+          "safeFallbacks": 0,
+          "errors": 0,
+          "inferenceRequests": 1,
+          "blockedRequests": 0
+        }
+      }
+    },
+    {
+      "run": "contextual-browser-repair-20261207/browser/report.json",
+      "sha256": "1d82cf75ec3aa0b4b82b8d4acdf1d552868b885de630abc9893926ffbc3d827a",
+      "report": {
+        "base": "5a3f715b34adb67935f0d49bda63c6ccc6b5327b",
+        "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+        "method": "Native Edge, actual server, real local model or memory-blocked review-only; authored development scenarios; no model promotion",
+        "cases": [
+          {
+            "id": "unrelated",
+            "lines": [
+              "A catalog portal is one possible technical option.",
+              "Store audit records.",
+              "The proposed catalog portal must display stock totals."
+            ],
+            "expected": [
+              "unclear",
+              "confirmed",
+              "unclear"
+            ],
+            "passed": true,
+            "httpStatus": 200,
+            "modeStatus": "Deterministic extraction - no model call - 0.101s",
+            "inference": [],
+            "classification": {
+              "modelCalls": 0,
+              "modelClassified": 0,
+              "deterministicResolved": 3
+            },
+            "elapsedMs": 101,
+            "actual": [
+              "unclear",
+              "confirmed",
+              "unclear"
+            ],
+            "semanticPassed": true,
+            "liveInference": false,
+            "scopeguardLocked": true,
+            "pageErrors": []
+          }
+        ],
+        "runtimePromotion": false,
+        "summary": {
+          "total": 1,
+          "semanticPassed": 1,
+          "livePassed": 0,
+          "safeFallbacks": 0,
+          "errors": 0,
+          "inferenceRequests": 0,
+          "blockedRequests": 0
+        }
+      }
+    }
+  ],
+  "reviewer": {
+    "sha256": "5d661eeda2094cc5772cb1af605807175f0c4776df8a837af7a0e0d00b38a024",
+    "report": {
+      "sourceAndApprovalSha256": "0061f4bee32c90c26c72bed22b35c65df8b3d1f64136236776aa798b313508e0",
+      "model": "gemma3:4b",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "case": "keiko",
+      "memoryChecks": [
+        4439,
+        4408,
+        4613
+      ],
+      "result": {
+        "freeMiB": 4684,
+        "minMiB": 4500,
+        "status": "completed",
+        "elapsedMs": 11638,
+        "raw": "{\"K1\": \"background\", \"K2\": \"provisional\", \"K3\": \"background\"}",
+        "labels": {
+          "K1": "context",
+          "K2": "unclear",
+          "K3": "context"
+        },
+        "error": null
+      },
+      "rows": [
+        {
+          "id": "K1",
+          "text": "Specify how invalid relationship targets are blocked and explained.",
+          "expected": "confirmed",
+          "actual": "context"
+        },
+        {
+          "id": "K2",
+          "text": "Define reduced-motion behavior for animated relationship activity.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "K3",
+          "text": "Implementing the production interface is outside this design task.",
+          "expected": "unclear",
+          "actual": "context"
+        }
+      ],
+      "summary": {
+        "total": 3,
+        "correct": 0,
+        "incomplete": 0,
+        "falseConfirmations": 0,
+        "confirmed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": null,
+          "recall": 0
+        },
+        "unclear": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0,
+          "recall": 0
+        },
+        "context": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0,
+          "recall": null
+        },
+        "matrix": {
+          "confirmed": {
+            "confirmed": 0,
+            "unclear": 1,
+            "context": 1,
+            "blocked": 0,
+            "error": 0
+          },
+          "unclear": {
+            "confirmed": 0,
+            "unclear": 0,
+            "context": 1,
+            "blocked": 0,
+            "error": 0
+          },
+          "context": {
+            "confirmed": 0,
+            "unclear": 0,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          }
+        },
+        "pass": false
+      },
+      "combinedWithPriorGroups": {
+        "total": 10,
+        "correct": 6,
+        "incomplete": 0,
+        "falseConfirmations": 0,
+        "confirmed": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1,
+          "recall": 0.4
+        },
+        "unclear": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.6666666666666666
+        },
+        "context": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1
+        },
+        "matrix": {
+          "confirmed": {
+            "confirmed": 2,
+            "unclear": 2,
+            "context": 1,
+            "blocked": 0,
+            "error": 0
+          },
+          "unclear": {
+            "confirmed": 0,
+            "unclear": 2,
+            "context": 1,
+            "blocked": 0,
+            "error": 0
+          },
+          "context": {
+            "confirmed": 0,
+            "unclear": 0,
+            "context": 2,
+            "blocked": 0,
+            "error": 0
+          }
+        },
+        "pass": false
+      },
+      "runtimePromotion": false,
+      "independentHumanAcceptance": false
+    }
+  },
+  "runtimePromotion": false,
+  "independentHumanAcceptance": false
+}

@@ -338,3 +338,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Contextual admission (2026-12-07)
 - Bounded standalone current deficiency and eligibility context; named possible implementation option and explicit proposed-name reference handling. Focused 4/10 -> 10/10; full 1234/1234. Full-pipeline frozen trace replay: approved Llama 55/58 and Qwen 54/58 unchanged, zero false confirmations; fresh pending H1 corrected for both, Llama 5/7 -> 6/7, Qwen 3/7 -> 4/7. No live strong model qualification or deployment; ScopeGuard locked.
+
+### Native contextual browser checks (2026-12-07)
+- Real Edge and guarded default Qwen: three live semantic passes, five safe memory fallbacks, one live miss. Narrow audit-retention fix 5/5 focused and 1239/1239 full suite; fourth browser case passed deterministically in 101 ms (zero model calls). Cross-run coverage only; no clean same-revision four-case pass. Gemma 4B completed ten-statement coverage at 6/10, 40% recall, zero false confirmations; reviewer qualification failed. No promotion/deployment. See verification/model-dependencies/README.md.

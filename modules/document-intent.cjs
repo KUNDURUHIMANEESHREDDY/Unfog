@@ -150,7 +150,9 @@ const lifecycle='(?:across (?:open windows|(?:application|app|browser|page|windo
 const persistenceFrame=new RegExp('^(?:please\\s+)?(?:Persist|Preserve|Retain|Save|Restore)\\s+(?:the\\s+)?'+stateObject+'(?:\\s+and\\s+'+stateObject+')?\\s+'+lifecycle+'[.]?$','i');
 function persistenceDuty(t){
  if(t.length>240||/\b(?:if|unless|or|but|however|not|never|without|may|might|could|would|maybe|perhaps|optional|proposed|tentative|example|hypothetical|pending|approval|approved|authorization|authorisation|funding|budget|scope|credentials|passwords|secrets?|tokens?|personal|private|sensitive|security|authentication|ignore|override|bypass|withdrawn|excluded)\b/i.test(t))return null;
- return persistenceFrame.test(t)?'Features':null;
+ // Exact affirmative audit-retention duty; never infer the data contents,
+ // retention period, privacy policy or authorization from this phrase.
+ return (persistenceFrame.test(t)||/^(?:please\s+)?(?:store|persist|retain)\s+audit\s+(?:records|logs)[.]?$/i.test(t))?'Features':null;
 }
 // Compose operational frames from action and object classes. The full source
 // remains the evidence; an event is not itself a scope approval.
