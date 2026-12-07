@@ -344,3 +344,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Consecutive contextual browser acceptance (2026-12-07)
 - Recovered original interrupted run 2 recorded passes; raw trace tail damaged. Fresh unselected run on pinned 7ed1589 passed all 4 scenarios consecutively, three real Qwen inference calls and one deterministic result. 12/12 statement statuses, zero false confirmations, blocks, fallbacks or browser errors; ScopeGuard locked throughout. Full 1239/1239; no runtime changes, no promotion or deployment. Both reports retained in verification/model-dependencies/fixtures.
+
+### Independent contextual reviewer experiment (2026-12-07)
+- Gemma3 4B final-scope prompt, 58 frozen approved and 12 owner-pending authored statements. Initial 10/20 groups completed then Ollama unavailable; restarted local service, retried precisely ten failed groups, all completed. Combined approved 47/58, 83.87% precision, 89.66% recall, 5 false confirmations; fresh 7/12, 4 false confirmations. Reviewer fails qualification; no runtime change, no promotion. Reports and reproducer in verification/model-dependencies.

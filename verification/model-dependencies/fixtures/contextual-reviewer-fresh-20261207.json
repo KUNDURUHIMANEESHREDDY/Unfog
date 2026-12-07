@@ -1,0 +1,84 @@
+{
+  "mode": "assistant-authored-owner-pending",
+  "ownerApproved": false,
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "archive",
+      "statements": [
+        {
+          "id": "AR1",
+          "text": "The archive currently has a daily export job."
+        },
+        {
+          "id": "AR2",
+          "text": "Add a weekly export of public catalog records."
+        },
+        {
+          "id": "AR3",
+          "text": "Add an export of unpublished catalog records."
+        },
+        {
+          "id": "AR4",
+          "text": "Correction: the export of unpublished catalog records is withdrawn from scope."
+        }
+      ]
+    },
+    {
+      "id": "clinic-scheduling",
+      "statements": [
+        {
+          "id": "CL1",
+          "text": "A calendar integration is one possible implementation option."
+        },
+        {
+          "id": "CL2",
+          "text": "The proposed calendar integration must show appointment availability."
+        },
+        {
+          "id": "CL3",
+          "text": "Compare two scheduling approaches and document their tradeoffs."
+        },
+        {
+          "id": "CL4",
+          "text": "Implementation of either approach requires a separate approval."
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "statements": [
+        {
+          "id": "LI1",
+          "text": "The existing lending service uses a shared database."
+        },
+        {
+          "id": "LI2",
+          "text": "If the service cannot save a loan, retain the previous state and report the error."
+        },
+        {
+          "id": "LI3",
+          "text": "Add a public reading list."
+        },
+        {
+          "id": "LI4",
+          "text": "A future recommendation dashboard remains optional."
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "AR1": "context",
+    "AR2": "confirmed",
+    "AR3": "unclear",
+    "AR4": "unclear",
+    "CL1": "unclear",
+    "CL2": "unclear",
+    "CL3": "confirmed",
+    "CL4": "unclear",
+    "LI1": "context",
+    "LI2": "confirmed",
+    "LI3": "confirmed",
+    "LI4": "unclear"
+  }
+}

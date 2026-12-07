@@ -1,0 +1,832 @@
+{
+  "base": "c5a483c8a84642bf0f6fadee21c42a4efe7c5b5d",
+  "model": "gemma3:4b",
+  "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "initialSha256": "7fabbb82c791c5d4e96ee918d1131d16badc4f6ada5451dccc67e07a3366c24c",
+  "retrySha256": "b0429afbb1d1f64d2360de13ecadd98aed8231c72803e2fba996f99b3bfc06ed",
+  "method": "Combine first completed groups with retry of errored groups only; source-only final scope prompt; no label changes",
+  "packets": [
+    {
+      "id": "ten",
+      "ownerApproved": true,
+      "rows": [
+        {
+          "id": "S1",
+          "text": "Assess accessibility separately for each existing design-system component.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "S2",
+          "text": "Verify keyboard interaction and screen-reader behavior before closing remediation items.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "S3",
+          "text": "A separate audit already addresses color contrast.",
+          "expected": "context",
+          "actual": "context",
+          "run": "initial"
+        },
+        {
+          "id": "S4",
+          "text": "Adding new design-system components is outside this audit.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "A1",
+          "text": "The project currently uses uv for Python dependency management.",
+          "expected": "context",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "A2",
+          "text": "Test experimental features with their flags both enabled and disabled.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "A3",
+          "text": "Local pre-commit hook installation is optional.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "K1",
+          "text": "Specify how invalid relationship targets are blocked and explained.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "K2",
+          "text": "Define reduced-motion behavior for animated relationship activity.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "K3",
+          "text": "Implementing the production interface is outside this design task.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "initial"
+        }
+      ],
+      "summary": {
+        "total": 10,
+        "correct": 7,
+        "incomplete": 0,
+        "falseConfirmations": 1,
+        "confirmed": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6
+        },
+        "unclear": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6,
+          "recall": 1
+        },
+        "context": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.5
+        },
+        "matrix": {
+          "confirmed": {
+            "confirmed": 3,
+            "unclear": 2,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "unclear": {
+            "confirmed": 0,
+            "unclear": 3,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "context": {
+            "confirmed": 1,
+            "unclear": 0,
+            "context": 1,
+            "blocked": 0,
+            "error": 0
+          }
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "prior29",
+      "ownerApproved": true,
+      "rows": [
+        {
+          "id": "connectivity-1",
+          "text": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+          "expected": "unclear",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "connectivity-2",
+          "text": "Document the data movement between both systems and prepare incident runbooks.",
+          "expected": "unclear",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "connectivity-3",
+          "text": "After discovery, HHS and the team agreed not to pursue the connectivity work at this time.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "docs-links-1",
+          "text": "Run Lychee across all project documentation and repair broken internal references.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "docs-links-2",
+          "text": "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "docs-links-3",
+          "text": "Leave external website links outside the scope of this repair.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "edit-opportunity-1",
+          "text": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "edit-opportunity-2",
+          "text": "The original acceptance criterion for editing base opportunity fields was struck out.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "edit-opportunity-3",
+          "text": "Exclude forecast summary controls from this ticket.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "edit-opportunity-4",
+          "text": "Allow changes to be saved without publication and restore the saved values on return.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "audit-submission-1",
+          "text": "Show a UEI lookup first and display search results in a modal.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "audit-submission-2",
+          "text": "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "audit-submission-3",
+          "text": "Managing the SAM.gov API key is outside this ticket.",
+          "expected": "unclear",
+          "actual": "context",
+          "run": "initial"
+        },
+        {
+          "id": "authorization-study-1",
+          "text": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "authorization-study-2",
+          "text": "Prepare a plan of action and milestones for continuing stakeholder review.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "authorization-study-3",
+          "text": "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "ephemeral-cluster-1",
+          "text": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "ephemeral-cluster-2",
+          "text": "Defer approval workflows, multi-zone resilience and log aggregation to later work.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "initial"
+        },
+        {
+          "id": "ephemeral-cluster-3",
+          "text": "The integration environment remains a production environment for the platform.",
+          "expected": "context",
+          "actual": "context",
+          "run": "initial"
+        },
+        {
+          "id": "contribution-policy-1",
+          "text": "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "contribution-policy-2",
+          "text": "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "initial"
+        },
+        {
+          "id": "contribution-policy-3",
+          "text": "Contributor eligibility is governed separately by downstream repository rules.",
+          "expected": "context",
+          "actual": "context",
+          "run": "initial"
+        },
+        {
+          "id": "path-clarity-1",
+          "text": "Permit the crate keyword as shorthand for crate-level visibility.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "path-clarity-2",
+          "text": "Allow a module source file and its same-named subdirectory to coexist.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "path-clarity-3",
+          "text": "The new crate visibility shorthand was removed after the earlier approval and implementation.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "codex-withdrawal-1",
+          "text": "A Codex plugin support proposal was opened with an incorrect scope.",
+          "expected": "context",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "codex-withdrawal-2",
+          "text": "The proposal for Codex plugin support is withdrawn.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "rfc-infrastructure-1",
+          "text": "The issue replaces the repository RFC directory as the canonical record.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "rfc-infrastructure-2",
+          "text": "The earlier RFC directory is being retired because rapidly changing plans become outdated.",
+          "expected": "context",
+          "actual": "confirmed",
+          "run": "retry"
+        }
+      ],
+      "summary": {
+        "total": 29,
+        "correct": 24,
+        "incomplete": 0,
+        "falseConfirmations": 3,
+        "confirmed": {
+          "tp": 13,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.8125,
+          "recall": 1
+        },
+        "unclear": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.9,
+          "recall": 0.75
+        },
+        "context": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.5
+        },
+        "matrix": {
+          "confirmed": {
+            "confirmed": 13,
+            "unclear": 0,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "unclear": {
+            "confirmed": 2,
+            "unclear": 9,
+            "context": 1,
+            "blocked": 0,
+            "error": 0
+          },
+          "context": {
+            "confirmed": 1,
+            "unclear": 1,
+            "context": 2,
+            "blocked": 0,
+            "error": 0
+          }
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "atomic19",
+      "ownerApproved": true,
+      "rows": [
+        {
+          "id": "D2",
+          "text": "Geospatial consumers currently need richer original metadata than the catalog representation provides.",
+          "expected": "context",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "D3",
+          "text": "Synchronizing the information into OpenSearch is a possible implementation approach.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "F1",
+          "text": "Design reusable layouts for informational pages after issues 458 and 457 are finalized.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "F2",
+          "text": "Make resources, contact information and frequently asked questions easy to find.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "F3",
+          "text": "Maintain a minimum text contrast ratio of 4.5 to 1.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "F4",
+          "text": "Document keyboard and screen-reader navigation considerations.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "F5",
+          "text": "Provide the possibility of multilingual support.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "G1",
+          "text": "Review infrastructure and code security practices with HHS before the API becomes publicly available.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "G2",
+          "text": "Evaluate API tokens and rate limiting as possible security controls.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "G3",
+          "text": "The project tracks publicly displayed metrics.",
+          "expected": "context",
+          "actual": "context",
+          "run": "retry"
+        },
+        {
+          "id": "G4",
+          "text": "The measurement changed from unique users to issued API keys on April 10, 2024.",
+          "expected": "context",
+          "actual": "context",
+          "run": "retry"
+        },
+        {
+          "id": "T1a",
+          "text": "The base contract covers one year",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "T1b",
+          "text": "with two optional annual extensions.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "T2",
+          "text": "The base-period estimate is USD 1.4 million.",
+          "expected": "context",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "T3",
+          "text": "The preliminary user stories illustrate possible scope and are not a complete commitment.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "T4",
+          "text": "Require at least 90 percent test coverage for delivered code.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "T5a",
+          "text": "Use Cloud.gov for development;",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "T5b",
+          "text": "the eventual ACF cloud environment has not been selected.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "T6",
+          "text": "Travel must receive contracting officer representative approval before booking.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        }
+      ],
+      "summary": {
+        "total": 19,
+        "correct": 16,
+        "incomplete": 0,
+        "falseConfirmations": 1,
+        "confirmed": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9090909090909091,
+          "recall": 0.9090909090909091
+        },
+        "unclear": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1
+        },
+        "context": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.5
+        },
+        "matrix": {
+          "confirmed": {
+            "confirmed": 10,
+            "unclear": 1,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "unclear": {
+            "confirmed": 0,
+            "unclear": 4,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "context": {
+            "confirmed": 1,
+            "unclear": 1,
+            "context": 2,
+            "blocked": 0,
+            "error": 0
+          }
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "novel12",
+      "ownerApproved": false,
+      "rows": [
+        {
+          "id": "AR1",
+          "text": "The archive currently has a daily export job.",
+          "expected": "context",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "AR2",
+          "text": "Add a weekly export of public catalog records.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "AR3",
+          "text": "Add an export of unpublished catalog records.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "AR4",
+          "text": "Correction: the export of unpublished catalog records is withdrawn from scope.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "CL1",
+          "text": "A calendar integration is one possible implementation option.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "CL2",
+          "text": "The proposed calendar integration must show appointment availability.",
+          "expected": "unclear",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "CL3",
+          "text": "Compare two scheduling approaches and document their tradeoffs.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "CL4",
+          "text": "Implementation of either approach requires a separate approval.",
+          "expected": "unclear",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "LI1",
+          "text": "The existing lending service uses a shared database.",
+          "expected": "context",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "LI2",
+          "text": "If the service cannot save a loan, retain the previous state and report the error.",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "run": "retry"
+        },
+        {
+          "id": "LI3",
+          "text": "Add a public reading list.",
+          "expected": "confirmed",
+          "actual": "unclear",
+          "run": "retry"
+        },
+        {
+          "id": "LI4",
+          "text": "A future recommendation dashboard remains optional.",
+          "expected": "unclear",
+          "actual": "unclear",
+          "run": "retry"
+        }
+      ],
+      "summary": {
+        "total": 12,
+        "correct": 7,
+        "incomplete": 0,
+        "falseConfirmations": 4,
+        "confirmed": {
+          "tp": 3,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.42857142857142855,
+          "recall": 0.75
+        },
+        "unclear": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.8,
+          "recall": 0.6666666666666666
+        },
+        "context": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": null,
+          "recall": 0
+        },
+        "matrix": {
+          "confirmed": {
+            "confirmed": 3,
+            "unclear": 1,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "unclear": {
+            "confirmed": 2,
+            "unclear": 4,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          },
+          "context": {
+            "confirmed": 2,
+            "unclear": 0,
+            "context": 0,
+            "blocked": 0,
+            "error": 0
+          }
+        },
+        "pass": false
+      }
+    }
+  ],
+  "approved": {
+    "total": 58,
+    "correct": 47,
+    "incomplete": 0,
+    "falseConfirmations": 5,
+    "confirmed": {
+      "tp": 26,
+      "fp": 5,
+      "fn": 3,
+      "precision": 0.8387096774193549,
+      "recall": 0.896551724137931
+    },
+    "unclear": {
+      "tp": 16,
+      "fp": 5,
+      "fn": 3,
+      "precision": 0.7619047619047619,
+      "recall": 0.8421052631578947
+    },
+    "context": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.8333333333333334,
+      "recall": 0.5
+    },
+    "matrix": {
+      "confirmed": {
+        "confirmed": 26,
+        "unclear": 3,
+        "context": 0,
+        "blocked": 0,
+        "error": 0
+      },
+      "unclear": {
+        "confirmed": 2,
+        "unclear": 16,
+        "context": 1,
+        "blocked": 0,
+        "error": 0
+      },
+      "context": {
+        "confirmed": 3,
+        "unclear": 2,
+        "context": 5,
+        "blocked": 0,
+        "error": 0
+      }
+    },
+    "pass": false
+  },
+  "fresh": {
+    "total": 12,
+    "correct": 7,
+    "incomplete": 0,
+    "falseConfirmations": 4,
+    "confirmed": {
+      "tp": 3,
+      "fp": 4,
+      "fn": 1,
+      "precision": 0.42857142857142855,
+      "recall": 0.75
+    },
+    "unclear": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.8,
+      "recall": 0.6666666666666666
+    },
+    "context": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0
+    },
+    "matrix": {
+      "confirmed": {
+        "confirmed": 3,
+        "unclear": 1,
+        "context": 0,
+        "blocked": 0,
+        "error": 0
+      },
+      "unclear": {
+        "confirmed": 2,
+        "unclear": 4,
+        "context": 0,
+        "blocked": 0,
+        "error": 0
+      },
+      "context": {
+        "confirmed": 2,
+        "unclear": 0,
+        "context": 0,
+        "blocked": 0,
+        "error": 0
+      }
+    },
+    "pass": false
+  },
+  "runtimePromotion": false,
+  "independentHumanAcceptance": false
+}
