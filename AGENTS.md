@@ -341,3 +341,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Native contextual browser checks (2026-12-07)
 - Real Edge and guarded default Qwen: three live semantic passes, five safe memory fallbacks, one live miss. Narrow audit-retention fix 5/5 focused and 1239/1239 full suite; fourth browser case passed deterministically in 101 ms (zero model calls). Cross-run coverage only; no clean same-revision four-case pass. Gemma 4B completed ten-statement coverage at 6/10, 40% recall, zero false confirmations; reviewer qualification failed. No promotion/deployment. See verification/model-dependencies/README.md.
+
+### Consecutive contextual browser acceptance (2026-12-07)
+- Recovered original interrupted run 2 recorded passes; raw trace tail damaged. Fresh unselected run on pinned 7ed1589 passed all 4 scenarios consecutively, three real Qwen inference calls and one deterministic result. 12/12 statement statuses, zero false confirmations, blocks, fallbacks or browser errors; ScopeGuard locked throughout. Full 1239/1239; no runtime changes, no promotion or deployment. Both reports retained in verification/model-dependencies/fixtures.

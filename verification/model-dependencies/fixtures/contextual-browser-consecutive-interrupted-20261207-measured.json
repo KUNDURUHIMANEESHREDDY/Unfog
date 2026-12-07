@@ -1,0 +1,101 @@
+{
+  "base": "7ed1589e84faa7d46f20fdfa0e1586a5431c0348",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "method": "Native Edge, actual server, real local model or memory-blocked review-only; authored development scenarios; no model promotion",
+  "cases": [
+    {
+      "id": "withdrawal",
+      "lines": [
+        "Export monthly audit reports.",
+        "Export public audit reports.",
+        "Record monthly audit reports.",
+        "The board has withdrawn permission to export monthly audit reports."
+      ],
+      "expected": [
+        "unclear",
+        "confirmed",
+        "confirmed",
+        "unclear"
+      ],
+      "passed": true,
+      "httpStatus": 200,
+      "modeStatus": "Qwen clause classification - qwen3.5:0.8b - 8.9s - 3/4 clauses sent to model",
+      "inference": [
+        {
+          "model": "qwen3.5:0.8b",
+          "freeMiB": 3822,
+          "minMiB": 2000,
+          "ids": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "status": "response",
+          "httpStatus": 200,
+          "elapsedMs": 8685
+        }
+      ],
+      "classification": {
+        "modelCalls": 1,
+        "modelClassified": 3,
+        "deterministicResolved": 1
+      },
+      "elapsedMs": 8868,
+      "actual": [
+        "unclear",
+        "confirmed",
+        "confirmed",
+        "unclear"
+      ],
+      "semanticPassed": true,
+      "liveInference": true,
+      "scopeguardLocked": true,
+      "pageErrors": []
+    },
+    {
+      "id": "option",
+      "lines": [
+        "Compare three storage services in a written assessment.",
+        "A storage gateway is one possible implementation option.",
+        "The proposed storage gateway must display availability."
+      ],
+      "expected": [
+        "confirmed",
+        "unclear",
+        "unclear"
+      ],
+      "passed": true,
+      "httpStatus": 200,
+      "modeStatus": "Qwen clause classification - qwen3.5:0.8b - 5.9s - 1/3 clauses sent to model",
+      "inference": [
+        {
+          "model": "qwen3.5:0.8b",
+          "freeMiB": 3070,
+          "minMiB": 2000,
+          "ids": [
+            "c0"
+          ],
+          "status": "response",
+          "httpStatus": 200,
+          "elapsedMs": 5830
+        }
+      ],
+      "classification": {
+        "modelCalls": 1,
+        "modelClassified": 1,
+        "deterministicResolved": 2
+      },
+      "elapsedMs": 5859,
+      "actual": [
+        "confirmed",
+        "unclear",
+        "unclear"
+      ],
+      "semanticPassed": true,
+      "liveInference": true,
+      "scopeguardLocked": true,
+      "pageErrors": []
+    }
+  ],
+  "runtimePromotion": false
+}

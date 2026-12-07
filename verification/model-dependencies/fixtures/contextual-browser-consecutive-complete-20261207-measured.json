@@ -1,0 +1,183 @@
+{
+  "base": "7ed1589e84faa7d46f20fdfa0e1586a5431c0348",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "method": "Native Edge, actual server, real local model or memory-blocked review-only; authored development scenarios; no model promotion",
+  "cases": [
+    {
+      "id": "withdrawal",
+      "lines": [
+        "Export monthly audit reports.",
+        "Export public audit reports.",
+        "Record monthly audit reports.",
+        "The board has withdrawn permission to export monthly audit reports."
+      ],
+      "expected": [
+        "unclear",
+        "confirmed",
+        "confirmed",
+        "unclear"
+      ],
+      "passed": true,
+      "httpStatus": 200,
+      "modeStatus": "Qwen clause classification - qwen3.5:0.8b - 10.4s - 3/4 clauses sent to model",
+      "inference": [
+        {
+          "model": "qwen3.5:0.8b",
+          "freeMiB": 5385,
+          "minMiB": 2000,
+          "ids": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "status": "response",
+          "httpStatus": 200,
+          "elapsedMs": 10177
+        }
+      ],
+      "classification": {
+        "modelCalls": 1,
+        "modelClassified": 3,
+        "deterministicResolved": 1
+      },
+      "elapsedMs": 10367,
+      "actual": [
+        "unclear",
+        "confirmed",
+        "confirmed",
+        "unclear"
+      ],
+      "semanticPassed": true,
+      "liveInference": true,
+      "scopeguardLocked": true,
+      "pageErrors": []
+    },
+    {
+      "id": "option",
+      "lines": [
+        "Compare three storage services in a written assessment.",
+        "A storage gateway is one possible implementation option.",
+        "The proposed storage gateway must display availability."
+      ],
+      "expected": [
+        "confirmed",
+        "unclear",
+        "unclear"
+      ],
+      "passed": true,
+      "httpStatus": 200,
+      "modeStatus": "Qwen clause classification - qwen3.5:0.8b - 8.0s - 1/3 clauses sent to model",
+      "inference": [
+        {
+          "model": "qwen3.5:0.8b",
+          "freeMiB": 5809,
+          "minMiB": 2000,
+          "ids": [
+            "c0"
+          ],
+          "status": "response",
+          "httpStatus": 200,
+          "elapsedMs": 7972
+        }
+      ],
+      "classification": {
+        "modelCalls": 1,
+        "modelClassified": 1,
+        "deterministicResolved": 2
+      },
+      "elapsedMs": 8016,
+      "actual": [
+        "confirmed",
+        "unclear",
+        "unclear"
+      ],
+      "semanticPassed": true,
+      "liveInference": true,
+      "scopeguardLocked": true,
+      "pageErrors": []
+    },
+    {
+      "id": "defect",
+      "lines": [
+        "Several dashboard forms currently lack complete accessibility markup.",
+        "Provide descriptive labels for adding and removing entries in each allowlist."
+      ],
+      "expected": [
+        "context",
+        "confirmed"
+      ],
+      "passed": true,
+      "httpStatus": 200,
+      "modeStatus": "Qwen clause classification - qwen3.5:0.8b - 8.5s - 1/2 clauses sent to model",
+      "inference": [
+        {
+          "model": "qwen3.5:0.8b",
+          "freeMiB": 5763,
+          "minMiB": 2000,
+          "ids": [
+            "c1"
+          ],
+          "status": "response",
+          "httpStatus": 200,
+          "elapsedMs": 8522
+        }
+      ],
+      "classification": {
+        "modelCalls": 1,
+        "modelClassified": 1,
+        "deterministicResolved": 1
+      },
+      "elapsedMs": 8548,
+      "actual": [
+        "context",
+        "confirmed"
+      ],
+      "semanticPassed": true,
+      "liveInference": true,
+      "scopeguardLocked": true,
+      "pageErrors": []
+    },
+    {
+      "id": "unrelated",
+      "lines": [
+        "A catalog portal is one possible technical option.",
+        "Store audit records.",
+        "The proposed catalog portal must display stock totals."
+      ],
+      "expected": [
+        "unclear",
+        "confirmed",
+        "unclear"
+      ],
+      "passed": true,
+      "httpStatus": 200,
+      "modeStatus": "Deterministic extraction - no model call - 0.002s",
+      "inference": [],
+      "classification": {
+        "modelCalls": 0,
+        "modelClassified": 0,
+        "deterministicResolved": 3
+      },
+      "elapsedMs": 2,
+      "actual": [
+        "unclear",
+        "confirmed",
+        "unclear"
+      ],
+      "semanticPassed": true,
+      "liveInference": false,
+      "scopeguardLocked": true,
+      "pageErrors": []
+    }
+  ],
+  "runtimePromotion": false,
+  "summary": {
+    "total": 4,
+    "semanticPassed": 4,
+    "livePassed": 3,
+    "safeFallbacks": 0,
+    "errors": 0,
+    "inferenceRequests": 3,
+    "blockedRequests": 0
+  }
+}
