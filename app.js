@@ -355,7 +355,7 @@ const renameBefore13=$('projectName').onchange;$('projectName').onchange=()=>{co
 const versionBefore13=addVersion;addVersion=function(p,text,label,source){const changed=versionBefore13(p,text,label,source);if(changed)recordActivity(p,label);return changed;};
 const openBefore13=openLibrary;openLibrary=function(section='projects'){syncSettings();openBefore13(section);};$('openLibrary').onclick=()=>openLibrary();$('openSettings').onclick=()=>openLibrary('settings');
 // v0.14: UI preferences, layout controls, local analytics and session inbox.
-const defaults14=()=>({theme:'system',layout:'split',width:33});
+const defaults14=()=>({theme:'light',layout:'split',width:33});
 function cleanAppearance(raw){const d=defaults14();return {theme:['system','light','dark'].includes(raw?.theme)?raw.theme:d.theme,layout:['split','review','stack'].includes(raw?.layout)?raw.layout:d.layout,width:Number.isFinite(raw?.width)?Math.min(55,Math.max(28,Math.round(raw.width))):d.width};}
 const cleanBefore14=cleanLibrary;cleanLibrary=function(raw){const m=cleanBefore14(raw);m.appearance=cleanAppearance(raw?.appearance);return m;};
 const systemTheme=matchMedia('(prefers-color-scheme: dark)'),desktopLayout=matchMedia('(min-width:1000px)'),workspace14=document.querySelector('.workspace');
