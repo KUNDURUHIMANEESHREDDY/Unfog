@@ -234,3 +234,21 @@ Frozen files in fixtures/:
 - persistence-duty-holdout2-measured.json: F1761607E32D28FA7E30253C3706AE715D3301E391488D6F8F79B4F52B31C68F
 
 Local final regression SHA256 E6B8A21AD3B193B630F967389A20697C375D348F8F3D057DDDCD4D7E7EABBA22 and atomic SHA256 1C53C32C067F91E061B15091A28A26116436F5904DE5F201AFC74ECB29E32363. Reproduce via run-work-scope-review.cjs maintenance|fresh|regression|persistence|persistence2 NEW_OUTPUT_DIR (choose one mode) and run-owner-approved.cjs NEW_OUTPUT_DIR --atomic. Replays are not fresh evaluations. Manual diff review only; no isolated review agents. Earlier intermittent browser failures remain unresolved. Preserve all prior owner labels. Next priority: proposal-scoped task inheritance and operational checkpoint obligations; no promotion until untouched evaluation meets acceptance.
+
+## Proposal-scoped duties and operational event frames (2026-12-06)
+
+Base 7c7128d. Explicit proposed/tentative/unapproved governing prefixes now retain the full instruction as unclear. Added a bounded compositional recovery recognizer using action classes, object classes, temporal ordering, failure event and coordinated action roles; no dependency on an LLM positive label for matched frames. Added bounded assessment/documentation duties, without confirming adoption of candidate strategies. Existing inherited uncertainty and guards remain ahead of recognition. This is not unrestricted NLP: lexicons and grammar are bounded, action objects are shallow token classes, and unmarked cross-sentence proposal references are not resolved. No authority, deployment or approval-gate changes.
+
+Focused tests red 11/23, green 23/23; complete suite 1138/1138. Actual default Qwen adapter + engine + ScopeGuard: maintenance packet 11/12 -> 12/12 with the remaining proposal false confirmation removed; persistence packet 7/12 -> 10/12; second persistence packet 8/11 -> 10/11; earlier eight 8/8; owner-approved ten 29/29 and atomic 19/19 including four exact spans. All five newly recovered mandatory duties across the two persistence packets matched; three historical/context statements remain unclear. All 28 brief executions completed without recorded errors. Zero false confirmations on historical packets. These are regression replays, not generalization evidence.
+
+Fresh issue-time paraphrase packet frozen before implementation: vllm-project/agentic-api issue 71, NVIDIA-NeMo/Gym issue 3293 (indexed excerpt; full page unavailable). Actual 5/6, confirmed TP5 FP1 FN0; the milestone-ordering statement was confirmed against a proposed context label. No claim that this label is owner-approved or that original project implementation exists. This is a failed untouched acceptance measurement; no further tuning on it in this change. Public samples are not full briefs and model training isolation is unknown.
+
+Frozen artifacts:
+- event-duty-fresh-source.json D8DA367C8172D0044EDB4FA7239BA8F215876EDAAEBBB4090060E5DCABC513B9
+- event-duty-fresh-proposed.json 0B7C51C95FCD34E6C3CDA5D380DF63E8DA869043ECD5E7305E2E08197C29EC03
+- event-duty-event-measured.json 716D2B9D9A9D0535249BF61A3EC4CE77A4CFB1740390FC5F8AB19AD51D380A0A
+- event-duty-maintenance-measured.json A159EC31370474423A0D6850C9F0BF0F1DA6CE6AAF547A1FD511BD765E06A887
+- event-duty-persistence-measured.json 1FE5F0135FD96589932272316FE1236552C2526F217586C6204FE4D8B8FA2FAB
+- event-duty-persistence2-measured.json B1C66990C9C0663CFF41810A0224BA982FB1122ABEED6867ECEED60E5D15DC03
+
+Other reports retained in ignored local-data/verification/event-duty: live-atomic SHA256 D0294000344147D40646819C2A7FFCC8D89C80CA947329C9A539B370C010275D; live-regression E60DDEE75302DAB8C77F25350C1F9F4C2E00CCA74E4DCE7B4844248A8B08653A; live-fresh A6B4A075E37C8E781D1C89B1BF6A02B23A8EC27B6193827CFD2E548DCA985CCB. Reproduce with run-work-scope-review.cjs event|maintenance|persistence|persistence2|regression|fresh NEW_OUTPUT_DIR (choose mode), plus run-owner-approved.cjs NEW_OUTPUT_DIR --atomic. Prior owner approvals unchanged. Manual code review only, no independent agents or new live browser test. Next priority: distinguish descriptive milestone relationships from actionable dependencies, improve contextual reference resolution and broader compositional parsing. Generalization and independent reviewer gates remain closed.

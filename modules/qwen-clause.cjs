@@ -1,6 +1,6 @@
 'use strict';
 const {scopeWithdrawal,isUnverifiedAssumption,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans}=require('./briefcompiler.js');
-const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty}=require('./document-intent.cjs');
+const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty}=require('./document-intent.cjs');
 const dialogueDecisions=require('./dialogue-decisions.cjs');
 const contradictions=require('./contradiction-matcher.cjs');
 const MODEL='qwen3.5:0.8b';
@@ -145,6 +145,7 @@ function publicDocumentDuty(t){
 }
 // Explicitly provisional scope and numerical ranges must remain reviewable.
 function pendingProposal(t){
+ if(/^For\s+(?:the|a|an)\s+(?:proposed|tentative|unapproved)\s+[^,.!?]{2,100},\s+[^.!?]{2,200}[.]?$/i.test(t))return true;
  return /^(?:a|an|the)\s+[^.!?]{2,160}\s+is proposed,\s+subject to agreement on\s+[^.!?]{2,120}[.]?$/i.test(t)||
  /^(?:the\s+)?[^.!?]{2,100}\s+is a proposed range of\s+\d+(?:\.\d+)?\s+to\s+\d+(?:\.\d+)?\s+[a-z]+,\s+pending\s+(?:measurement|testing|validation|review)[.]?$/i.test(t);
 }
@@ -215,7 +216,7 @@ function clauses(source){
   // Explicit evaluation and review duties are obligations, not adoption of candidate controls.
   // Recognize only bounded affirmative frames; all inherited and hard guards run first.
   if(!hard){
-   const duty=publicDocumentDuty(t)||maintenanceDuty(t)||persistenceDuty(t);
+   const duty=publicDocumentDuty(t)||maintenanceDuty(t)||persistenceDuty(t)||recoveryDuty(t)||assessmentDuty(t);
    if(duty){emit(t,offset,duty,context);return;}
   }
   if(!hard&&operationalContinuity(t)){emit(t,offset,'Operational constraint',context);return;}

@@ -152,4 +152,52 @@ function persistenceDuty(t){
  if(t.length>240||/\b(?:if|unless|or|but|however|not|never|without|may|might|could|would|maybe|perhaps|optional|proposed|tentative|example|hypothetical|pending|approval|approved|authorization|authorisation|funding|budget|scope|credentials|passwords|secrets?|tokens?|personal|private|sensitive|security|authentication|ignore|override|bypass|withdrawn|excluded)\b/i.test(t))return null;
  return persistenceFrame.test(t)?'Features':null;
 }
-module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty};
+// Compose operational frames from action and object classes. The full source
+// remains the evidence; an event is not itself a scope approval.
+const checkpointActions=new Set(['store','persist','save','write']);
+const receiptActions=new Set(['emitting','returning','sending','issuing']);
+const failureActions=new Map([
+ ['report',new Set(['error','failure'])],['record',new Set(['error','failure'])],
+ ['return',new Set(['error','failure'])],['log',new Set(['error','failure'])],
+ ['omit',new Set(['target','link','receipt','token'])],['suppress',new Set(['target','link','receipt','token'])],
+ ['close',new Set(['span','stream'])],['retain',new Set(['checkpoint','state'])],
+ ['preserving',new Set(['behavior','behaviour','state'])]
+]);
+const stateKinds=new Set(['checkpoint','state']);
+const receiptKinds=new Set(['receipt','token','target','link']);
+function recoveryTokens(t){
+ if(t.length>300||! /^[a-z0-9 ,.-]+$/i.test(t)||/\b(?:funding|budget|sponsor|scope|proposal|proposed|tentative|optional|approval|approved|unapproved|authorization|authorisation|permission|maybe|might|could|whether|or|unless|not|never|no|without|but|however|example|hypothetical|credentials|passwords|secrets?|private|personal|sensitive|security|authentication|ignore|override|bypass|withdrawn|excluded)\b/i.test(t))return null;
+ return t.toLowerCase().replace(/\.$/,'').split(/\s+/);
+}
+function actionObject(tokens,verbs,kinds){
+ if(tokens.length<2||tokens.length>9||!verbs.has(tokens[0]))return false;
+ const obj=tokens.slice(1);
+ return kinds.has(obj.at(-1))&&obj.every(w=>/^[a-z][a-z0-9-]*$/.test(w)&&!['if','when','while','before','after','until','and','to','by','for','with','is','are','must','shall','will','would','may'].includes(w));
+}
+function recoveryDuty(t){
+ const words=recoveryTokens(t);if(!words)return null;
+ const before=words.indexOf('before');
+ if(before>1&&actionObject(words.slice(0,before),checkpointActions,stateKinds)&&actionObject(words.slice(before+1),receiptActions,receiptKinds))return 'Features';
+ // Failure-event subject and predicate plus a sequence of typed actions.
+ if(!['if','when'].includes(words[0]))return null;
+ const event=words[1],failure=words[2];
+ if(!['saving','storage','writing','processing','persistence','loading','execution'].includes(event)||!['fails,','panics,','crashes,'].includes(failure))return null;
+ const actions=[];let part=[];
+ for(const word of words.slice(3)){
+  if(word==='and'||word==='while'){if(!part.length)return null;actions.push(part);part=[];}
+  else part.push(word);
+ }
+ if(!part.length)return null;actions.push(part);
+ if(actions.length<2||actions.length>3)return null;
+ if(!['report','record','return','log'].includes(actions[0][0]))return null;
+ if(actions.some((a,i)=>!failureActions.has(a[0])||!actionObject(a,new Set([a[0]]),failureActions.get(a[0]))||(a[0]==='preserving'&&i!==actions.length-1)))return null;
+ return 'Features';
+}
+// A request to assess a candidate strategy is not adoption of that strategy.
+function assessmentDuty(t){
+ if(t.length>240||/\b(?:if|unless|maybe|might|could|proposed|tentative|optional|approval|approved|pending|example|hypothetical|ignore|override|or|but|however)\b|[?;:"]/i.test(t))return null;
+ if(/^Assess the responsibilities and boundaries of (?:one|two|three|four|five|\d{1,2}) (?:opt-in )?(?:persistence|recovery|checkpoint|storage) strategies[.]?$/i.test(t)||
+ /^Document how (?:completed tasks|completed workflows|saved records) and (?:historical artifacts|historical records|prior results) would be preserved[.]?$/i.test(t))return 'Features';
+ return null;
+}
+module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty};

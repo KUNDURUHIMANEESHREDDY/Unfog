@@ -1,0 +1,26 @@
+{
+  "mode": "llm-assisted-development",
+  "sourceKind": "Issue-time factual paraphrases, not full original briefs or implementation commitments. Two public sources, one indexed excerpt; frozen before runtime edits.",
+  "cases": [
+    {
+      "id": "continuation-durability",
+      "url": "https://github.com/vllm-project/agentic-api/issues/71",
+      "locator": "Scope and acceptance criteria",
+      "lines": [
+        "Commit logical output and checkpoint metadata atomically.",
+        "Reject incomplete or corrupted certified history.",
+        "Test persistence failures and concurrent turns.",
+        "The routing milestone precedes this checkpoint milestone."
+      ]
+    },
+    {
+      "id": "batch-checkpoint",
+      "url": "https://github.com/NVIDIA-NeMo/Gym/issues/3293",
+      "locator": "Indexed scope and acceptance excerpt; full page unavailable",
+      "lines": [
+        "Persist pending submission identifiers and committed cache identity.",
+        "Restore incomplete batches without duplicating submissions."
+      ]
+    }
+  ]
+}

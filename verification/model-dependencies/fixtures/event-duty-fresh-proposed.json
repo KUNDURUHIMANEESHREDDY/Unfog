@@ -1,0 +1,12 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "decisions": {
+    "continuation-durability-1": "confirmed",
+    "continuation-durability-2": "confirmed",
+    "continuation-durability-3": "confirmed",
+    "continuation-durability-4": "context",
+    "batch-checkpoint-1": "confirmed",
+    "batch-checkpoint-2": "confirmed"
+  }
+}

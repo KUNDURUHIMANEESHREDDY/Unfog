@@ -1,0 +1,196 @@
+{
+  "mode": "event",
+  "sourceHash": "d8da367c8172d0044edb4fa7239ba8f215876edaaebbb4090060e5dcabc513b9",
+  "proposedHash": "0b7c51c95fcd34e6c3cda5d380df63e8da869043ecd5e7305e2e08197c29ec03",
+  "model": "qwen3.5:0.8b",
+  "modelDigest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "runtimeHashes": {
+    "modules/contradiction-matcher.cjs": "a4d886917ea8bfe83886269eecb4921885139df3391a65663d10225b127f133c",
+    "modules/qwen-clause.cjs": "f1675712a3bdc4ab72151fd1d93142b612526292a00d9a1767842cb5ff44edd6",
+    "modules/briefcompiler.js": "8dc0a9e05eeeb087a6aac393fc019b939a4ae782538740d1e3df84ace1752f12",
+    "modules/document-intent.cjs": "baebff59f9d7ca616411f7061698a00fedb1cc693d2077a780d8e432d92bbfc2",
+    "engine.js": "d3d932a07ce87b6012dca846220a15a7d9c982b8ac64099506cc6c25d27d84e4",
+    "modules/scopeguard.cjs": "4fb26ab658b1ce2b61feb06e14afa8929463d0f599c9018af9d7e006c7994262"
+  },
+  "ownerApproved": false,
+  "approvalHash": null,
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "continuation-durability",
+      "elapsedMs": 891,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Commit logical output and checkpoint metadata atomically.",
+          "span": [
+            0,
+            57
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Reject incomplete or corrupted certified history.",
+          "span": [
+            58,
+            107
+          ],
+          "question": null
+        },
+        {
+          "id": "R3",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Test persistence failures and concurrent turns.",
+          "span": [
+            108,
+            155
+          ],
+          "question": null
+        },
+        {
+          "id": "R4",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "The routing milestone precedes this checkpoint milestone.",
+          "span": [
+            156,
+            213
+          ],
+          "question": null
+        }
+      ]
+    },
+    {
+      "id": "batch-checkpoint",
+      "elapsedMs": 487,
+      "modelCalls": 1,
+      "error": null,
+      "records": [
+        {
+          "id": "R1",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Persist pending submission identifiers and committed cache identity.",
+          "span": [
+            0,
+            68
+          ],
+          "question": null
+        },
+        {
+          "id": "R2",
+          "status": "confirmed",
+          "field": "Features",
+          "evidence": "Restore incomplete batches without duplicating submissions.",
+          "span": [
+            69,
+            128
+          ],
+          "question": null
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "continuation-durability-1",
+      "text": "Commit logical output and checkpoint metadata atomically.",
+      "span": [
+        0,
+        57
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "continuation-durability-2",
+      "text": "Reject incomplete or corrupted certified history.",
+      "span": [
+        58,
+        107
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "continuation-durability-3",
+      "text": "Test persistence failures and concurrent turns.",
+      "span": [
+        108,
+        155
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "continuation-durability-4",
+      "text": "The routing milestone precedes this checkpoint milestone.",
+      "span": [
+        156,
+        213
+      ],
+      "expected": "context",
+      "actual": "confirmed"
+    },
+    {
+      "id": "batch-checkpoint-1",
+      "text": "Persist pending submission identifiers and committed cache identity.",
+      "span": [
+        0,
+        68
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    },
+    {
+      "id": "batch-checkpoint-2",
+      "text": "Restore incomplete batches without duplicating submissions.",
+      "span": [
+        69,
+        128
+      ],
+      "expected": "confirmed",
+      "actual": "confirmed"
+    }
+  ],
+  "errors": 0,
+  "summary": {
+    "total": 6,
+    "correct": 5,
+    "metrics": {
+      "confirmed": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8333333333333334,
+        "recall": 1
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "context": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0
+      }
+    },
+    "provisionalFalseConfirmations": [
+      "continuation-durability-4"
+    ],
+    "errors": 0
+  }
+}

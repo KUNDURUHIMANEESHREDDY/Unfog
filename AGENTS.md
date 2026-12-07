@@ -302,3 +302,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Persistence and historical context (2026-12-06)
 - Bounded lifecycle-state recognition and completed-context/provisional proposal guards. Focused 29/29; suite 1115/1115; approved decisions 48/48; prior eight 8/8. Earlier 12 improved 8/12 -> 11/12 but one proposal-scoped false confirmation remains. First holdout 6/12 then 7/12 development replay; second untouched 8/11, 75% confirmed recall and zero provisional false confirmations. All new references owner-pending; generalization failed. No independent acceptance, live browser recheck, deployment or approval unlock. See verification/model-dependencies/README.md.
+
+### Proposal-scoped operational event duties (2026-12-06)
+- Explicit proposal-scoped instruction guard and bounded compositional action/event recognizer; focused 23/23, full 1138/1138. Previous maintenance 12/12, persistence 10/12, persistence2 10/11, earlier eight 8/8, approved 48/48, four exact spans. Fresh two-source six-statement packet 5/6, one provisional false confirmation (milestone ordering). No untouched acceptance, unrestricted semantic reasoning, independent review or live browser recheck. See verification/model-dependencies/README.md; no deployment or unlock.
