@@ -335,3 +335,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Exact imperative withdrawal reconciliation (2026-12-07)
 - Named withdrawal now matches bounded actorless imperative action/object identities without widening actor or qualifier matching. 4 red failures -> 7/7 focused; full 1224/1224. Frozen actual model trace reconciliation replay 130 unchanged statuses before/after; historical reconciliation-only Llama 50/58 (2 false confirmations), Qwen 42/58 (4 false confirmations), no improvement attributable to patch on that corpus. No new live inference, model qualification or deployment. ScopeGuard locked.
+
+### Contextual admission (2026-12-07)
+- Bounded standalone current deficiency and eligibility context; named possible implementation option and explicit proposed-name reference handling. Focused 4/10 -> 10/10; full 1234/1234. Full-pipeline frozen trace replay: approved Llama 55/58 and Qwen 54/58 unchanged, zero false confirmations; fresh pending H1 corrected for both, Llama 5/7 -> 6/7, Qwen 3/7 -> 4/7. No live strong model qualification or deployment; ScopeGuard locked.

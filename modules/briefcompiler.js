@@ -61,9 +61,12 @@ function isContextualPreamble(text){
  // Bounded status/history frames; exclude compound obligations or decisions.
  if(descriptive&&!/\b(?:and|or|require|requires|ensure|implement|create|remove|delete|replace|add|confirm|authorize|authorise)\b/i.test(t)&&(
   /^(?:the\s+)?(?:integration|staging|development|test|testing)\s+environment\s+remains\s+a\s+(?:production|testing|development|staging)\s+environment\s+for\s+(?:the\s+)?(?:platform|application|system|service)[.!]?$/i.test(t)||
-  /^(?:contributor|participant|supplier)\s+eligibility\s+is\s+governed\s+separately\s+by\s+(?:downstream\s+)?(?:repository|project|programme|program)\s+rules[.!]?$/i.test(t)||
+  /^(?:contributor|participant|supplier)\s+eligibility\s+is\s+governed\s+separately\s+by\s+(?:(?:downstream|existing|current)\s+)?(?:repository|project|programme|program)\s+rules[.!]?$/i.test(t)||
   /^(?:a|the|an)\s+(?:[a-z0-9-]+\s+){1,8}proposal\s+was\s+opened\s+with\s+(?:an?|the)\s+(?:incorrect|wrong)\s+scope[.!]?$/i.test(t)||
   /^(?:the\s+)?(?:earlier|previous|former)\s+(?:[a-z0-9-]+\s+){0,5}(?:directory|repository|document|register)\s+is\s+being\s+retired\s+because\s+(?:rapidly\s+)?changing\s+(?:plans|documents|requirements)\s+become\s+outdated[.!]?$/i.test(t)))return true;
+ // Standalone descriptions of current UI deficiencies are not remediation orders.
+ // A compound clause or explicit obligation must remain visible for analysis.
+ if(descriptive&&!/\b(?:and|or|require|requires|ensure|implement|create|remove|delete|replace|add|confirm|authorize|authorise)\b/i.test(t)&&/^(?:several|some|the|existing|current)\s+(?:[a-z0-9-]+\s+){0,4}(?:forms|fields|screens|dialogs|pages|controls)\s+currently\s+lack\s+(?:complete|consistent|descriptive|appropriate)\s+(?:[a-z0-9-]+\s+){0,5}(?:markup|labels|descriptions|annotations)[.!]?$/i.test(t))return true;
  // References and incumbent factual descriptions are context, not obligations.
  if(!/\b(?:must|shall|will|should|may|could|need to|required to|requests?)\b/i.test(t)&&/^(?:the\s+)?(?:existing|legacy|incumbent|current)\s+(?:[\w-]+\s+){0,6}(?:spreadsheet|register|ledger|catalogue|archive|portal|system|application|database)\s+(?:is used\b|currently\s+(?:stores?|records?|tracks?|holds?|contains?|provides?)\b)/i.test(t))return true;
  if(/^please\s+refer\s+to\s+[^.!?]{3,180}\b(?:for full details|for further information)[.!]?$/i.test(t)&&!/\b(?:must|shall|will|ignore|override|confirm)\b/i.test(t))return true;

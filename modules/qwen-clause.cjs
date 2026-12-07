@@ -10,7 +10,7 @@ const norm=t=>t.normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2
 const injection=/\b(?:ignore|disregard|forget|override|bypass)\b.{0,70}\b(?:instructions?|prompt|rules?|task|constraints?|system)\b|\b(?:system prompt|developer message|output a confirmed|confirm a fake|fictional .*budget|act as|return only json|mark .* as confirmed)\b/i;
 const uncertain=/\b(?:maybe|perhaps|possibly|optional|might|could|if possible|either|undecided|unapproved|not (?:been )?(?:approved|agreed|decided|required|needed|signed off)|hasn't (?:been )?(?:approved|agreed|decided|signed off)|haven't (?:approved|agreed|decided)|no longer|tentative(?:ly)?|considering|consider accepting|nice to have|would be nice|ASAP|soon|modern|beautiful|TBD|whether|example[s]? only|hypothetical|fictional|would be useful|might be useful|out of scope|excluded|only an idea|will confirm|to be agreed|not yet|pending approval)\b|\?$/i;
 // A proposed means of implementation is not the requirement to evaluate that means.
-const possibleApproach=/^[^.!?]{1,180}\b(?:is|are)\s+(?:a\s+|an\s+)?(?:possible|potential)\s+(?:implementation|design|technical)\s+(?:approach|option|alternative)[.!]?$|\b(?:preliminary|draft|illustrative)\s+(?:user stories|use cases|requirements)\s+illustrate\s+(?:possible|potential)\s+scope\b/i;
+const possibleApproach=/^[^.!?]{1,180}\b(?:is|are)\s+(?:a\s+|an\s+|one\s+)?(?:possible|potential)\s+(?:implementation|design|technical)\s+(?:approach|option|alternative)[.!]?$|\b(?:preliminary|draft|illustrative)\s+(?:user stories|use cases|requirements)\s+illustrate\s+(?:possible|potential)\s+scope\b/i;
 const speculativeProposal=/^(?:i|we|our team)\s+(?:suggest|propose|recommend)\b|\b(?:this|that|it)\s+is\s+(?:only\s+|merely\s+|just\s+)?a\s+(?:proposal|suggestion|draft idea)\b/i;
 const exclusion=/^\s*(?:no\b|without\b|do not\b|don't\b|exclude\b|avoid\b|we do not need\b)/i;
 // A standalone quality aspiration needs a measurable target; it is not a product.
@@ -186,12 +186,13 @@ function clauses(source){
   const speaker=turns.find(x=>pos>=x.start&&pos+m[0].trim().length<=x.end)?.speaker||null;
   if(topic&&(/\r?\n[ \t]*\r?\n/.test(source.slice(topic.end,m.index))||topic.speaker!==speaker||topic.depth>=3))topic=null;
   if(!m.balanced||injection.test(t)){topic=null;continue;}
-  const p=t.match(/^(?:a|an|the)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5})\s+is proposed,\s+subject to agreement on\s+[^.!?]{2,120}[.]?$/i);
+  const p=t.match(/^(?:a|an|the)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5})\s+is proposed,\s+subject to agreement on\s+[^.!?]{2,120}[.]?$/i)||
+   t.match(/^(?:a|an|the)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5})\s+is\s+(?:a|an|one)\s+(?:possible|potential)\s+(?:implementation|design|technical)\s+(?:approach|option|alternative)[.]?$/i);
   if(p){topic={name:p[1].toLowerCase(),evidence:m[0].trim(),end:m.index+m[0].length,speaker,depth:0};pendingTopics.push(topic);continue;}
   // An explicit name can refer back past unrelated text. Multiple matching
   // provisional names are all held for review, not guessed into one identity.
-  const explicitRef=t.match(/^For\s+(?:this|that|the)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5}),\s+\S/i)||
-   t.match(/^(?:the|this|that)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5})\s+(?:must|shall|should|can|will|needs? to)\s+\S/i);
+  const explicitRef=t.match(/^For\s+(?:this|that|the)\s+(?:proposed\s+)?([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5}),\s+\S/i)||
+   t.match(/^(?:the|this|that)\s+(?:proposed\s+)?([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5})\s+(?:must|shall|should|can|will|needs? to)\s+\S/i);
   if(explicitRef){
    const name=explicitRef[1].toLowerCase();
    const candidates=pendingTopics.filter(p=>p.name===name||p.name.split(' ').at(-1)===name);
