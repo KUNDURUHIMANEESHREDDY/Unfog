@@ -42,6 +42,8 @@ function isContextualPreamble(text){
   /^(?:the\s+)?project\s+tracks\s+(?:publicly displayed|published)\s+(?:metrics|usage statistics|performance statistics)[.!]?$/i.test(t)||
   /^(?:the\s+)?(?:reporting\s+)?(?:measurement|metric)\s+changed\s+from\s+[^.!?]{1,100}\s+to\s+[^.!?]{1,100}\s+on\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}[.!]?$/i.test(t)||
   /^(?:the\s+)?(?:base[- ]period|initial|preliminary|project)\s+estimate\s+is\s+(?:USD|EUR|INR)\s+\d+(?:[,.]\d+)*(?:\s+(?:million|billion|thousand))?[.!]?$/i.test(t)))return true;
+ // Bare schedule descriptions are distinct from explicit ordering duties.
+ if(descriptive&&/^(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)\s+(?:precedes|preceded|follows|followed)\s+(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)[.]?$/i.test(t)&&!/\b(?:and|or|requires?|needs?|approval|pending|proposed|optional|tentative)\b/i.test(t))return true;
  // Explicitly historical manual workflow, not a newly requested behavior.
  if(descriptive&&/^At the time of the request,\s+(?:users|operators|staff|customers|administrators)\s+had to\s+(?:locate|find|enter|copy|record|select|install|update)\s+[^,.!?]{2,120}\s+manually[.]?$/i.test(t))return true;
  // Standalone completed implementation facts are not outstanding scope.

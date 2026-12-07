@@ -1,0 +1,32 @@
+{
+  "mode": "synthetic-development",
+  "sourceKind": "Assistant-authored compositional challenge; frozen before implementation, not public or independent.",
+  "cases": [
+    {
+      "id": "museum",
+      "lines": [
+        "A gallery display is proposed, subject to agreement on layout.",
+        "For this display, show object descriptions.",
+        "It must display visitor guidance.",
+        "The installation phase follows the design phase.",
+        "The review phase must precede the installation phase."
+      ]
+    },
+    {
+      "id": "archive",
+      "lines": [
+        "The worker must persist the export state before issuing a continuation receipt.",
+        "If writing fails, the worker shall log the failure and retain the previous checkpoint.",
+        "The export phase precedes the reconciliation phase."
+      ]
+    },
+    {
+      "id": "library",
+      "lines": [
+        "A lending dashboard is proposed, subject to agreement on format.",
+        "For this dashboard, show borrowing statistics.",
+        "The service must save the session state before returning a resume receipt."
+      ]
+    }
+  ]
+}

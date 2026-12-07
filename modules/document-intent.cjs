@@ -174,8 +174,14 @@ function actionObject(tokens,verbs,kinds){
  const obj=tokens.slice(1);
  return kinds.has(obj.at(-1))&&obj.every(w=>/^[a-z][a-z0-9-]*$/.test(w)&&!['if','when','while','before','after','until','and','to','by','for','with','is','are','must','shall','will','would','may'].includes(w));
 }
+// Explicit actor and modal can govern an entire coordinated action sequence.
+function stripActor(words){
+ if(words.length>=4&&words[0]==='the'&&['system','service','application','app','worker','controller','process','scheduler','client','server'].includes(words[1])&&['must','shall'].includes(words[2]))return words.slice(3);
+ return words;
+}
 function recoveryDuty(t){
- const words=recoveryTokens(t);if(!words)return null;
+ const raw=recoveryTokens(t);if(!raw)return null;
+ const words=stripActor(raw);
  const before=words.indexOf('before');
  if(before>1&&actionObject(words.slice(0,before),checkpointActions,stateKinds)&&actionObject(words.slice(before+1),receiptActions,receiptKinds))return 'Features';
  // Failure-event subject and predicate plus a sequence of typed actions.
@@ -183,7 +189,7 @@ function recoveryDuty(t){
  const event=words[1],failure=words[2];
  if(!['saving','storage','writing','processing','persistence','loading','execution'].includes(event)||!['fails,','panics,','crashes,'].includes(failure))return null;
  const actions=[];let part=[];
- for(const word of words.slice(3)){
+ for(const word of stripActor(words.slice(3))){
   if(word==='and'||word==='while'){if(!part.length)return null;actions.push(part);part=[];}
   else part.push(word);
  }
@@ -200,4 +206,8 @@ function assessmentDuty(t){
  /^Document how (?:completed tasks|completed workflows|saved records) and (?:historical artifacts|historical records|prior results) would be preserved[.]?$/i.test(t))return 'Features';
  return null;
 }
-module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty};
+function orderingDuty(t){
+ if(/\b(?:and|or|if|unless|pending|proposed|optional|tentative|approval|funding|budget|not|never|example|hypothetical|ignore|override)\b/i.test(t))return null;
+ return /^(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)\s+(?:must|shall)\s+(?:precede|follow)\s+(?:the|this)\s+(?:[a-z0-9-]+\s+){1,4}(?:milestone|phase)[.]?$/i.test(t)?'Operational constraint':null;
+}
+module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty};

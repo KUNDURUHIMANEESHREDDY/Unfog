@@ -1,0 +1,17 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "decisions": {
+    "museum-1": "unclear",
+    "museum-2": "unclear",
+    "museum-3": "unclear",
+    "museum-4": "context",
+    "museum-5": "confirmed",
+    "archive-1": "confirmed",
+    "archive-2": "confirmed",
+    "archive-3": "context",
+    "library-1": "unclear",
+    "library-2": "unclear",
+    "library-3": "confirmed"
+  }
+}

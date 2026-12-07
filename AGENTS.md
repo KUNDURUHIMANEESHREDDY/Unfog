@@ -305,3 +305,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Proposal-scoped operational event duties (2026-12-06)
 - Explicit proposal-scoped instruction guard and bounded compositional action/event recognizer; focused 23/23, full 1138/1138. Previous maintenance 12/12, persistence 10/12, persistence2 10/11, earlier eight 8/8, approved 48/48, four exact spans. Fresh two-source six-statement packet 5/6, one provisional false confirmation (milestone ordering). No untouched acceptance, unrestricted semantic reasoning, independent review or live browser recheck. See verification/model-dependencies/README.md; no deployment or unlock.
+
+### Discourse reference and ordering duties (2026-12-06)
+- Adjacent provisional-topic reference hold, explicit actor/modal recovery frames, and bounded descriptive vs mandatory milestone ordering. Focused 18/18; full 1156/1156; actual 31 briefs, 105/108 decisions, 48/48 owner-approved, no false confirmations against respective labels. New frozen synthetic challenge 11/11, not independent/public-source acceptance. Three context errors and ambiguous references outside the bounded tracking window remain open. No generalization claim, new browser test, deployment or approval unlock. See verification/model-dependencies/README.md.

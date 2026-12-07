@@ -1,6 +1,6 @@
 'use strict';
 const {scopeWithdrawal,isUnverifiedAssumption,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans}=require('./briefcompiler.js');
-const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty}=require('./document-intent.cjs');
+const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty,recoveryDuty,assessmentDuty,orderingDuty}=require('./document-intent.cjs');
 const dialogueDecisions=require('./dialogue-decisions.cjs');
 const contradictions=require('./contradiction-matcher.cjs');
 const MODEL='qwen3.5:0.8b';
@@ -176,6 +176,25 @@ function clauses(source){
  const {masked,turns}=dialogueSource(source);
  source=masked;
  let section='';
+ // Track only explicit adjacent references to a named provisional topic.
+ // Do not extend to unnamed instructions, a new paragraph, or another speaker.
+ const provisionalRefs=new Map();
+ let topic=null;
+ for(const m of sourceSentenceSpans(source)){
+  const t=norm(m[0]).trim(),pos=m.index+m[0].indexOf(m[0].trim());
+  const speaker=turns.find(x=>pos>=x.start&&pos+m[0].trim().length<=x.end)?.speaker||null;
+  if(topic&&(/\r?\n[ \t]*\r?\n/.test(source.slice(topic.end,m.index))||topic.speaker!==speaker||topic.depth>=3))topic=null;
+  if(!m.balanced||injection.test(t)){topic=null;continue;}
+  const p=t.match(/^(?:a|an|the)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5})\s+is proposed,\s+subject to agreement on\s+[^.!?]{2,120}[.]?$/i);
+  if(p){topic={name:p[1].toLowerCase(),evidence:m[0].trim(),end:m.index+m[0].length,speaker,depth:0};continue;}
+  if(!topic)continue;
+  const named=t.match(/^For\s+(?:this|that)\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*){0,5}),\s+\S/i);
+  const reference=/^(?:It|This proposal|That proposal)\s+(?:must|shall|should|can|will|needs? to)\s+\S/i.test(t)||
+   !!named&&(named[1].toLowerCase()===topic.name||named[1].toLowerCase()===topic.name.split(' ').at(-1));
+  if(reference){provisionalRefs.set(pos,topic.evidence);topic.end=m.index+m[0].length;topic.depth++;}
+  else topic=null;
+ }
+
  const out=[];
  const emit=(s,start,forced=null,context='')=>{const t=s.trim();if(t){const pos=start+s.indexOf(t),turn=turns.find(x=>pos>=x.start&&pos+t.length<=x.end);out.push({id:'c'+out.length,text:t,start:pos,forced,context:[section,context].filter(Boolean).join('\n'),...(turn?{speaker:turn.speaker}:{})});}};
  const verb='(?:record|track|show|support|export|filter|publish|implement|save|send|allow|retain|provide|display|search|sort|download|upload|create|edit|delete|manage|generate|notify|assign|review|print|offer|store|validate|list|update|accept|reject|calculate|archive|schedule|book|reserve|select|view|inspect|import|enable|disable|add|remove|restrict|log)';
@@ -202,6 +221,7 @@ function clauses(source){
   if(administrativeStatement(t)||tentativeService(t)){emit(t,offset,'Unclear',context);return;}
   const hard=guard(t);if(hard==='Ignore'){emit(t,offset,'Ignore');return;}
   if(inherited==='Unclear'){emit(t,offset,'Unclear',context);return;}
+  if(provisionalRefs.has(offset)){emit(t,offset,'Unclear',provisionalRefs.get(offset));return;}
   if(contradictions.scopeNotice(t)||pendingProposal(t)){emit(t,offset,'Unclear',context);return;}
   // Only the narrow contract frame can separate an optional suffix from its
   // mandatory term. Other uncertain, conditional or malformed text stays intact.
@@ -216,7 +236,7 @@ function clauses(source){
   // Explicit evaluation and review duties are obligations, not adoption of candidate controls.
   // Recognize only bounded affirmative frames; all inherited and hard guards run first.
   if(!hard){
-   const duty=publicDocumentDuty(t)||maintenanceDuty(t)||persistenceDuty(t)||recoveryDuty(t)||assessmentDuty(t);
+   const duty=publicDocumentDuty(t)||maintenanceDuty(t)||persistenceDuty(t)||recoveryDuty(t)||assessmentDuty(t)||orderingDuty(t);
    if(duty){emit(t,offset,duty,context);return;}
   }
   if(!hard&&operationalContinuity(t)){emit(t,offset,'Operational constraint',context);return;}

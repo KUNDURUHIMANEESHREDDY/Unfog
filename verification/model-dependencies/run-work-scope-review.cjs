@@ -9,9 +9,10 @@ const config={
  maintenance:['maintenance-duty-fresh-source.json','5377545eabd098a71c05be06a6d717d21058014103ab4da90fd7ddf24a2a4054','maintenance-duty-fresh-proposed.json','0d57ed9921b55a2f6f8700025fc47f5e4d999189439f35709738cc41d975277c'],
  persistence:['persistence-duty-fresh-source.json','ba79ba9f076a1823d56918693343549022a64ef62bf3a23771b64f0957c3f8b5','persistence-duty-fresh-proposed.json','f2ca948f88af6f11d0eab55a0e2c22684edc86dc369edb62985c137da92c83d8'],
  persistence2:['persistence-duty-holdout2-source.json', 'a34cc2da9aa246bd71054a92f2a675e82e1b296ec0e4d6ad059168cf332b2d38', 'persistence-duty-holdout2-proposed.json', '54384272882bf41e41798a6de3edb5fc102beb3353bb693457ed35cadf85c504'],
- event:['event-duty-fresh-source.json','d8da367c8172d0044edb4fa7239ba8f215876edaaebbb4090060e5dcabc513b9','event-duty-fresh-proposed.json','0b7c51c95fcd34e6c3cda5d380df63e8da869043ecd5e7305e2e08197c29ec03']
+ event:['event-duty-fresh-source.json','d8da367c8172d0044edb4fa7239ba8f215876edaaebbb4090060e5dcabc513b9','event-duty-fresh-proposed.json','0b7c51c95fcd34e6c3cda5d380df63e8da869043ecd5e7305e2e08197c29ec03'],
+ discourse:['discourse-order-fresh-source.json','32e8533970f8536511c878f7b41b3e889255c87f0c5382e72e687df2b070083d','discourse-order-fresh-proposed.json','f9368396882181ca87783be83bbd39d11435374cd194e3ea6f8dcbff92389cbf']
 };
-if(!Object.hasOwn(config,mode)||!dir)throw Error('usage: regression|fresh|maintenance|persistence|persistence2|event NEW_OUTPUT_DIR');
+if(!Object.hasOwn(config,mode)||!dir)throw Error('usage: regression|fresh|maintenance|persistence|persistence2|event|discourse NEW_OUTPUT_DIR');
 const [sf,sh,gf,gh]=config[mode],read=f=>fs.readFileSync(path.join(__dirname,'fixtures',f));
 const sourceBytes=read(sf),goldBytes=read(gf);
 if(sha(sourceBytes)!==sh||sha(goldBytes)!==gh)throw Error('Frozen source or proposed reference hash mismatch');
