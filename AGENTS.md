@@ -323,3 +323,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Independent intent model qualification (2026-12-06)
 - Ten owner-approved exact source-derived decisions frozen (58 approved references in total). Research-only independent qualification runner, focused 8/8, full 1217/1217. Four installed candidates, all 12 admission checks blocked before inference (1116-1124 MiB available). No semantic accuracy claim or model promotion. See verification/model-dependencies/README.md. Approval lock and default runtime unchanged.
+
+### Intent qualification retry (2026-12-07)
+- Phi3 Mini 8/10, precision/recall 80%, one false confirmation. Qwen2.5 3B partial 3/4 completed statements; Llama3.2 3B and Gemma3 4B blocked. Second retry all blocked. No model qualifies; default unchanged. See verification/model-dependencies/README.md.

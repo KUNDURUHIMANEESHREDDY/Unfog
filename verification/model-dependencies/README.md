@@ -353,3 +353,8 @@ Frozen owner reference SHA256 0061F4BEE32C90C26C72BED22B35C65DF8B3D1F64136236776
 Measured admission report SHA256 BE59E671B18D979F90E1642AE11C8A9A5C9B5BFD3D3538D182227104274C00BB.
 Reproduce: node verification/model-dependencies/qualify-intent.cjs NEW_OUTPUT_DIR
 No runtime promotion, independent entailment qualification, deployment or browser verification. Manual standards/spec inspection only. Existing untracked .agents/ and skills-lock.json preserved.
+
+## Live intent qualification retry (2026-12-07)
+
+Base 847c179, frozen ten-statement owner-approved packet unchanged. Two sequential attempts used the committed runner, no threshold reduction. First retry: Qwen2.5 3B completed Sure (3/4, 7276 ms; S4 incorrectly background), two groups blocked; Phi3 Mini completed all three groups (8/10, 80% confirmed precision and recall, one false confirmation A1 and missed obligation A2; 5612/4611/4599 ms); Llama3.2 3B and Gemma3 4B blocked all groups. First retry 4/12 completed, eight blocked; second retry all 12 blocked (1762-1767 MiB). Across both 4/24 completed, 20 blocked, no inference errors on admitted runs. Incomplete candidates cannot qualify, and Phi3 Mini fails the gate. Actual classifier outputs are independent model judgments on the small owner-approved packet, not end-to-end runtime or independent human acceptance. No promotion, no code changes, no process termination.
+First retry report SHA256 28B667FFD1A92ACC0A7BA48C7910740CA3E7ED69E0FAB8FC81A4EE9E641CBF71; second retry report SHA256 3C756CF2C5964271E968BF0CCEC3CEBCA43F11BC10B6B669976220365454383B.
