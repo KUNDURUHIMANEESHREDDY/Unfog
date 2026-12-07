@@ -1,0 +1,2195 @@
+{
+  "ownerApproved": false,
+  "independentHumanAcceptance": false,
+  "runtimePromotion": false,
+  "packets": [
+    {
+      "id": "design",
+      "sourceHash": "1d9a59aa8f94ef26b511beb8ee57235191a24b9a2359c8a194c518ea7364aea1",
+      "goldHash": "06543119601faa354d9040b78f51d69b8376b6140205327bebfe1040f1ba4abd"
+    },
+    {
+      "id": "challenge",
+      "sourceHash": "627f8191d29b6ba41b795e69525388c16a8ec4f1e1f2c83915a100f807feb49b",
+      "goldHash": "e5596491183cc5133c5cf0b778df1b580680acd1d7abb479301a2a2301803d48"
+    }
+  ],
+  "variants": [
+    {
+      "name": "baseline",
+      "model": "qwen3.5:0.8b",
+      "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+      "mode": "field",
+      "packets": [
+        {
+          "id": "design",
+          "rows": [
+            {
+              "id": "build-tool-assessment-1",
+              "span": [
+                0,
+                66
+              ],
+              "text": "The toolkit currently uses tsup to produce distribution artifacts.",
+              "expected": "context",
+              "actual": "unclear"
+            },
+            {
+              "id": "build-tool-assessment-2",
+              "span": [
+                67,
+                129
+              ],
+              "text": "Compare three alternative build tools in a written assessment.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "build-tool-assessment-3",
+              "span": [
+                130,
+                228
+              ],
+              "text": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "build-tool-assessment-4",
+              "span": [
+                229,
+                309
+              ],
+              "text": "If migration is recommended, scope implementation in a separate follow-up issue.",
+              "expected": "unclear",
+              "actual": "unclear"
+            },
+            {
+              "id": "build-tool-assessment-5",
+              "span": [
+                310,
+                379
+              ],
+              "text": "Changes to the module output strategy are outside this investigation.",
+              "expected": "unclear",
+              "actual": "unclear"
+            },
+            {
+              "id": "acceptance-locks-1",
+              "span": [
+                0,
+                69
+              ],
+              "text": "The existing workflow treats acceptance criteria as advisory context.",
+              "expected": "context",
+              "actual": "unclear"
+            },
+            {
+              "id": "acceptance-locks-2",
+              "span": [
+                70,
+                158
+              ],
+              "text": "Preserve the original acceptance identifiers and requirement text during implementation.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "acceptance-locks-3",
+              "span": [
+                159,
+                238
+              ],
+              "text": "Before production edits, establish concrete proof of each acceptance criterion.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "acceptance-locks-4",
+              "span": [
+                239,
+                318
+              ],
+              "text": "If the implementation contradicts a locked requirement, stop for user approval.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "acceptance-locks-5",
+              "span": [
+                319,
+                379
+              ],
+              "text": "Review must block completion when required proof is missing.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            }
+          ],
+          "cases": [
+            {
+              "id": "build-tool-assessment",
+              "freeMiB": 5781,
+              "elapsedMs": 8286,
+              "error": null,
+              "rawLabels": {
+                "c0": "Ignore",
+                "c1": "Ignore",
+                "c2": "Ignore",
+                "c3": "Ignore",
+                "c4": "Ignore"
+              },
+              "adapterRecords": [],
+              "records": [
+                {
+                  "id": "R8",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "The toolkit currently uses tsup to produce distribution artifacts.",
+                  "span": [
+                    0,
+                    66
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R9",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Compare three alternative build tools in a written assessment.",
+                  "span": [
+                    67,
+                    129
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R10",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+                  "span": [
+                    130,
+                    228
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R11",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "If migration is recommended, scope implementation in a separate follow-up issue.",
+                  "span": [
+                    229,
+                    309
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R12",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Changes to the module output strategy are outside this investigation.",
+                  "span": [
+                    310,
+                    379
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                }
+              ],
+              "trace": [
+                {
+                  "model": "qwen3.5:0.8b",
+                  "mode": "field",
+                  "rows": [
+                    {
+                      "id": "c0",
+                      "text": "The toolkit currently uses tsup to produce distribution artifacts.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c1",
+                      "text": "Compare three alternative build tools in a written assessment.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c2",
+                      "text": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c3",
+                      "text": "If migration is recommended, scope implementation in a separate follow-up issue.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c4",
+                      "text": "Changes to the module output strategy are outside this investigation.",
+                      "context": ""
+                    }
+                  ],
+                  "elapsedMs": 8150,
+                  "rejected": null,
+                  "raw": "{\n  \"c0\": \"Ignore\",\n  \"c1\": \"Ignore\",\n  \"c2\": \"Ignore\",\n  \"c3\": \"Ignore\",\n  \"c4\": \"Ignore\"\n}"
+                }
+              ]
+            },
+            {
+              "id": "acceptance-locks",
+              "freeMiB": 4606,
+              "elapsedMs": 5877,
+              "error": null,
+              "rawLabels": {
+                "c1": "Ignore",
+                "c2": "Ignore",
+                "c3": "Ignore",
+                "c4": "Ignore"
+              },
+              "adapterRecords": [
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "The existing workflow treats acceptance criteria as advisory context.",
+                  "span": [
+                    0,
+                    69
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                }
+              ],
+              "records": [
+                {
+                  "id": "R1",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "The existing workflow treats acceptance criteria as advisory context.",
+                  "span": [
+                    0,
+                    69
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R9",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Preserve the original acceptance identifiers and requirement text during implementation.",
+                  "span": [
+                    70,
+                    158
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R10",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Before production edits, establish concrete proof of each acceptance criterion.",
+                  "span": [
+                    159,
+                    238
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R11",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "If the implementation contradicts a locked requirement, stop for user approval.",
+                  "span": [
+                    239,
+                    318
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R12",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Review must block completion when required proof is missing.",
+                  "span": [
+                    319,
+                    379
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                }
+              ],
+              "trace": [
+                {
+                  "model": "qwen3.5:0.8b",
+                  "mode": "field",
+                  "rows": [
+                    {
+                      "id": "c1",
+                      "text": "Preserve the original acceptance identifiers and requirement text during implementation.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c2",
+                      "text": "Before production edits, establish concrete proof of each acceptance criterion.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c3",
+                      "text": "If the implementation contradicts a locked requirement, stop for user approval.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c4",
+                      "text": "Review must block completion when required proof is missing.",
+                      "context": ""
+                    }
+                  ],
+                  "elapsedMs": 5864,
+                  "rejected": null,
+                  "raw": "{\n  \"c1\": \"Ignore\",\n  \"c2\": \"Ignore\",\n  \"c3\": \"Ignore\",\n  \"c4\": \"Ignore\"\n}"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "correct": 2,
+            "total": 10,
+            "metrics": {
+              "confirmed": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0
+              },
+              "unclear": {
+                "tp": 2,
+                "fp": 8,
+                "fn": 0,
+                "precision": 0.2,
+                "recall": 1
+              },
+              "context": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": null,
+                "recall": 0
+              }
+            },
+            "falseConfirmations": [],
+            "errors": 0,
+            "rejectedBatches": 0,
+            "elapsedMs": [
+              8286,
+              5877
+            ]
+          }
+        },
+        {
+          "id": "challenge",
+          "rows": [
+            {
+              "id": "museum-study-1",
+              "span": [
+                0,
+                65
+              ],
+              "text": "The current exhibit catalog stores images in an external archive.",
+              "expected": "context",
+              "actual": "unclear"
+            },
+            {
+              "id": "museum-study-2",
+              "span": [
+                66,
+                139
+              ],
+              "text": "Compare the costs and maintenance implications of three storage services.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "museum-study-3",
+              "span": [
+                140,
+                195
+              ],
+              "text": "Recommend a service without implementing the migration.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "museum-study-4",
+              "span": [
+                196,
+                260
+              ],
+              "text": "Implementation requires director approval of the recommendation.",
+              "expected": "unclear",
+              "actual": "unclear"
+            },
+            {
+              "id": "museum-study-5",
+              "span": [
+                261,
+                307
+              ],
+              "text": "The proposed new search interface is optional.",
+              "expected": "unclear",
+              "actual": "unclear"
+            },
+            {
+              "id": "water-lab-1",
+              "span": [
+                0,
+                58
+              ],
+              "text": "Existing samples use labels generated by a legacy printer.",
+              "expected": "context",
+              "actual": "unclear"
+            },
+            {
+              "id": "water-lab-2",
+              "span": [
+                59,
+                123
+              ],
+              "text": "Validate that imported observations retain their original units.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "water-lab-3",
+              "span": [
+                124,
+                207
+              ],
+              "text": "If a sample label cannot be read, record the observation as pending identification.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "water-lab-4",
+              "span": [
+                208,
+                257
+              ],
+              "text": "Do not add automatic publication in this release.",
+              "expected": "unclear",
+              "actual": "unclear"
+            },
+            {
+              "id": "water-lab-5",
+              "span": [
+                258,
+                317
+              ],
+              "text": "The proposed analytics dashboard is still awaiting funding.",
+              "expected": "unclear",
+              "actual": "unclear"
+            },
+            {
+              "id": "library-audit-1",
+              "span": [
+                0,
+                64
+              ],
+              "text": "The current inventory includes items acquired in previous years.",
+              "expected": "context",
+              "actual": "unclear"
+            },
+            {
+              "id": "library-audit-2",
+              "span": [
+                65,
+                138
+              ],
+              "text": "Identify duplicate inventory entries and produce a reconciliation report.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "library-audit-3",
+              "span": [
+                139,
+                194
+              ],
+              "text": "Maintain a record of any manually corrected identifier.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "library-audit-4",
+              "span": [
+                195,
+                255
+              ],
+              "text": "The earlier proposal to replace the catalogue was withdrawn.",
+              "expected": "unclear",
+              "actual": "unclear"
+            }
+          ],
+          "cases": [
+            {
+              "id": "museum-study",
+              "freeMiB": 4638,
+              "elapsedMs": 5705,
+              "error": null,
+              "rawLabels": {
+                "c0": "Ignore",
+                "c1": "Ignore",
+                "c2": "Ignore",
+                "c3": "Ignore"
+              },
+              "adapterRecords": [
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "The proposed new search interface is optional.",
+                  "span": [
+                    261,
+                    307
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                }
+              ],
+              "records": [
+                {
+                  "id": "R1",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "The proposed new search interface is optional.",
+                  "span": [
+                    261,
+                    307
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R10",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "The current exhibit catalog stores images in an external archive.",
+                  "span": [
+                    0,
+                    65
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R11",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Compare the costs and maintenance implications of three storage services.",
+                  "span": [
+                    66,
+                    139
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R12",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Recommend a service without implementing the migration.",
+                  "span": [
+                    140,
+                    195
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R13",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Implementation requires director approval of the recommendation.",
+                  "span": [
+                    196,
+                    260
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                }
+              ],
+              "trace": [
+                {
+                  "model": "qwen3.5:0.8b",
+                  "mode": "field",
+                  "rows": [
+                    {
+                      "id": "c0",
+                      "text": "The current exhibit catalog stores images in an external archive.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c1",
+                      "text": "Compare the costs and maintenance implications of three storage services.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c2",
+                      "text": "Recommend a service without implementing the migration.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c3",
+                      "text": "Implementation requires director approval of the recommendation.",
+                      "context": ""
+                    }
+                  ],
+                  "elapsedMs": 5701,
+                  "rejected": null,
+                  "raw": "{\n  \"c0\": \"Ignore\",\n  \"c1\": \"Ignore\",\n  \"c2\": \"Ignore\",\n  \"c3\": \"Ignore\"\n}"
+                }
+              ]
+            },
+            {
+              "id": "water-lab",
+              "freeMiB": 4717,
+              "elapsedMs": 5635,
+              "error": null,
+              "rawLabels": {
+                "c0": "Ignore",
+                "c1": "Ignore",
+                "c2": "Ignore",
+                "c4": "Ignore"
+              },
+              "adapterRecords": [
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "Do not add automatic publication in this release.",
+                  "span": [
+                    208,
+                    257
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                }
+              ],
+              "records": [
+                {
+                  "id": "R1",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "Do not add automatic publication in this release.",
+                  "span": [
+                    208,
+                    257
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R10",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Existing samples use labels generated by a legacy printer.",
+                  "span": [
+                    0,
+                    58
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R11",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Validate that imported observations retain their original units.",
+                  "span": [
+                    59,
+                    123
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R12",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "If a sample label cannot be read, record the observation as pending identification.",
+                  "span": [
+                    124,
+                    207
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R13",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "The proposed analytics dashboard is still awaiting funding.",
+                  "span": [
+                    258,
+                    317
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                }
+              ],
+              "trace": [
+                {
+                  "model": "qwen3.5:0.8b",
+                  "mode": "field",
+                  "rows": [
+                    {
+                      "id": "c0",
+                      "text": "Existing samples use labels generated by a legacy printer.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c1",
+                      "text": "Validate that imported observations retain their original units.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c2",
+                      "text": "If a sample label cannot be read, record the observation as pending identification.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c4",
+                      "text": "The proposed analytics dashboard is still awaiting funding.",
+                      "context": ""
+                    }
+                  ],
+                  "elapsedMs": 5631,
+                  "rejected": null,
+                  "raw": "{\n  \"c0\": \"Ignore\",\n  \"c1\": \"Ignore\",\n  \"c2\": \"Ignore\",\n  \"c4\": \"Ignore\"\n}"
+                }
+              ]
+            },
+            {
+              "id": "library-audit",
+              "freeMiB": 4530,
+              "elapsedMs": 5966,
+              "error": null,
+              "rawLabels": {
+                "c0": "Ignore",
+                "c1": "Ignore",
+                "c2": "Ignore",
+                "c3": "Ignore"
+              },
+              "adapterRecords": [],
+              "records": [
+                {
+                  "id": "R9",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "The current inventory includes items acquired in previous years.",
+                  "span": [
+                    0,
+                    64
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R10",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Identify duplicate inventory entries and produce a reconciliation report.",
+                  "span": [
+                    65,
+                    138
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R11",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Maintain a record of any manually corrected identifier.",
+                  "span": [
+                    139,
+                    194
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                },
+                {
+                  "id": "R12",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "The earlier proposal to replace the catalogue was withdrawn.",
+                  "span": [
+                    195,
+                    255
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                }
+              ],
+              "trace": [
+                {
+                  "model": "qwen3.5:0.8b",
+                  "mode": "field",
+                  "rows": [
+                    {
+                      "id": "c0",
+                      "text": "The current inventory includes items acquired in previous years.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c1",
+                      "text": "Identify duplicate inventory entries and produce a reconciliation report.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c2",
+                      "text": "Maintain a record of any manually corrected identifier.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c3",
+                      "text": "The earlier proposal to replace the catalogue was withdrawn.",
+                      "context": ""
+                    }
+                  ],
+                  "elapsedMs": 5960,
+                  "rejected": null,
+                  "raw": "{\n  \"c0\": \"Ignore\",\n  \"c1\": \"Ignore\",\n  \"c2\": \"Ignore\",\n  \"c3\": \"Ignore\"\n}"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "correct": 5,
+            "total": 14,
+            "metrics": {
+              "confirmed": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0
+              },
+              "unclear": {
+                "tp": 5,
+                "fp": 9,
+                "fn": 0,
+                "precision": 0.35714285714285715,
+                "recall": 1
+              },
+              "context": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": null,
+                "recall": 0
+              }
+            },
+            "falseConfirmations": [],
+            "errors": 0,
+            "rejectedBatches": 0,
+            "elapsedMs": [
+              5705,
+              5635,
+              5966
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "strong-field",
+      "model": "qwen2.5:3b-instruct",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "mode": "field",
+      "packets": [
+        {
+          "id": "design",
+          "rows": [
+            {
+              "id": "build-tool-assessment-1",
+              "span": [
+                0,
+                66
+              ],
+              "text": "The toolkit currently uses tsup to produce distribution artifacts.",
+              "expected": "context",
+              "actual": "unclear"
+            },
+            {
+              "id": "build-tool-assessment-2",
+              "span": [
+                67,
+                129
+              ],
+              "text": "Compare three alternative build tools in a written assessment.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "build-tool-assessment-3",
+              "span": [
+                130,
+                228
+              ],
+              "text": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+              "expected": "confirmed",
+              "actual": "confirmed"
+            },
+            {
+              "id": "build-tool-assessment-4",
+              "span": [
+                229,
+                309
+              ],
+              "text": "If migration is recommended, scope implementation in a separate follow-up issue.",
+              "expected": "unclear",
+              "actual": "confirmed"
+            },
+            {
+              "id": "build-tool-assessment-5",
+              "span": [
+                310,
+                379
+              ],
+              "text": "Changes to the module output strategy are outside this investigation.",
+              "expected": "unclear",
+              "actual": "confirmed"
+            },
+            {
+              "id": "acceptance-locks-1",
+              "span": [
+                0,
+                69
+              ],
+              "text": "The existing workflow treats acceptance criteria as advisory context.",
+              "expected": "context",
+              "actual": "unclear"
+            },
+            {
+              "id": "acceptance-locks-2",
+              "span": [
+                70,
+                158
+              ],
+              "text": "Preserve the original acceptance identifiers and requirement text during implementation.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "acceptance-locks-3",
+              "span": [
+                159,
+                238
+              ],
+              "text": "Before production edits, establish concrete proof of each acceptance criterion.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "acceptance-locks-4",
+              "span": [
+                239,
+                318
+              ],
+              "text": "If the implementation contradicts a locked requirement, stop for user approval.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            },
+            {
+              "id": "acceptance-locks-5",
+              "span": [
+                319,
+                379
+              ],
+              "text": "Review must block completion when required proof is missing.",
+              "expected": "confirmed",
+              "actual": "unclear"
+            }
+          ],
+          "cases": [
+            {
+              "id": "build-tool-assessment",
+              "freeMiB": 4716,
+              "elapsedMs": 5477,
+              "error": null,
+              "rawLabels": {
+                "c0": "Ignore",
+                "c1": "Unclear",
+                "c2": "Features",
+                "c3": "Features",
+                "c4": "Features"
+              },
+              "adapterRecords": [
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "Compare three alternative build tools in a written assessment.",
+                  "span": [
+                    67,
+                    129
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "field": "Features",
+                  "status": "confirmed",
+                  "evidence": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+                  "span": [
+                    130,
+                    228
+                  ],
+                  "question": null
+                },
+                {
+                  "field": "Features",
+                  "status": "confirmed",
+                  "evidence": "If migration is recommended, scope implementation in a separate follow-up issue.",
+                  "span": [
+                    229,
+                    309
+                  ],
+                  "question": null
+                },
+                {
+                  "field": "Features",
+                  "status": "confirmed",
+                  "evidence": "Changes to the module output strategy are outside this investigation.",
+                  "span": [
+                    310,
+                    379
+                  ],
+                  "question": null
+                }
+              ],
+              "records": [
+                {
+                  "id": "R1",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "Compare three alternative build tools in a written assessment.",
+                  "span": [
+                    67,
+                    129
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R2",
+                  "status": "confirmed",
+                  "field": "Features",
+                  "evidence": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+                  "span": [
+                    130,
+                    228
+                  ],
+                  "question": null
+                },
+                {
+                  "id": "R3",
+                  "status": "confirmed",
+                  "field": "Features",
+                  "evidence": "If migration is recommended, scope implementation in a separate follow-up issue.",
+                  "span": [
+                    229,
+                    309
+                  ],
+                  "question": null
+                },
+                {
+                  "id": "R4",
+                  "status": "confirmed",
+                  "field": "Features",
+                  "evidence": "Changes to the module output strategy are outside this investigation.",
+                  "span": [
+                    310,
+                    379
+                  ],
+                  "question": null
+                },
+                {
+                  "id": "R11",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "The toolkit currently uses tsup to produce distribution artifacts.",
+                  "span": [
+                    0,
+                    66
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                }
+              ],
+              "trace": [
+                {
+                  "model": "qwen2.5:3b-instruct",
+                  "mode": "field",
+                  "rows": [
+                    {
+                      "id": "c0",
+                      "text": "The toolkit currently uses tsup to produce distribution artifacts.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c1",
+                      "text": "Compare three alternative build tools in a written assessment.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c2",
+                      "text": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c3",
+                      "text": "If migration is recommended, scope implementation in a separate follow-up issue.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c4",
+                      "text": "Changes to the module output strategy are outside this investigation.",
+                      "context": ""
+                    }
+                  ],
+                  "elapsedMs": 5471,
+                  "rejected": null,
+                  "raw": "{\n  \"c0\": \"Ignore\",\n  \"c1\": \"Unclear\",\n  \"c2\": \"Features\",\n  \"c3\": \"Features\",\n  \"c4\": \"Features\"\n}"
+                }
+              ]
+            },
+            {
+              "id": "acceptance-locks",
+              "freeMiB": 5090,
+              "elapsedMs": 5205,
+              "error": null,
+              "rawLabels": {
+                "c1": "Acceptance criteria",
+                "c2": "Acceptance criteria",
+                "c3": "Acceptance criteria",
+                "c4": "Acceptance criteria"
+              },
+              "adapterRecords": [
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "The existing workflow treats acceptance criteria as advisory context.",
+                  "span": [
+                    0,
+                    69
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "Preserve the original acceptance identifiers and requirement text during implementation.",
+                  "span": [
+                    70,
+                    158
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "Before production edits, establish concrete proof of each acceptance criterion.",
+                  "span": [
+                    159,
+                    238
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "If the implementation contradicts a locked requirement, stop for user approval.",
+                  "span": [
+                    239,
+                    318
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "Review must block completion when required proof is missing.",
+                  "span": [
+                    319,
+                    379
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                }
+              ],
+              "records": [
+                {
+                  "id": "R1",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "The existing workflow treats acceptance criteria as advisory context.",
+                  "span": [
+                    0,
+                    69
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R2",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "Preserve the original acceptance identifiers and requirement text during implementation.",
+                  "span": [
+                    70,
+                    158
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R3",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "Before production edits, establish concrete proof of each acceptance criterion.",
+                  "span": [
+                    159,
+                    238
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R4",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "If the implementation contradicts a locked requirement, stop for user approval.",
+                  "span": [
+                    239,
+                    318
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R5",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "Review must block completion when required proof is missing.",
+                  "span": [
+                    319,
+                    379
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                }
+              ],
+              "trace": [
+                {
+                  "model": "qwen2.5:3b-instruct",
+                  "mode": "field",
+                  "rows": [
+                    {
+                      "id": "c1",
+                      "text": "Preserve the original acceptance identifiers and requirement text during implementation.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c2",
+                      "text": "Before production edits, establish concrete proof of each acceptance criterion.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c3",
+                      "text": "If the implementation contradicts a locked requirement, stop for user approval.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c4",
+                      "text": "Review must block completion when required proof is missing.",
+                      "context": ""
+                    }
+                  ],
+                  "elapsedMs": 5199,
+                  "rejected": null,
+                  "raw": "{\n  \"c1\": \"Acceptance criteria\",\n  \"c2\": \"Acceptance criteria\",\n  \"c3\": \"Acceptance criteria\",\n  \"c4\": \"Acceptance criteria\"\n}"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "correct": 1,
+            "total": 10,
+            "metrics": {
+              "confirmed": {
+                "tp": 1,
+                "fp": 2,
+                "fn": 5,
+                "precision": 0.3333333333333333,
+                "recall": 0.16666666666666666
+              },
+              "unclear": {
+                "tp": 0,
+                "fp": 7,
+                "fn": 2,
+                "precision": 0,
+                "recall": 0
+              },
+              "context": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": null,
+                "recall": 0
+              }
+            },
+            "falseConfirmations": [
+              "build-tool-assessment-4",
+              "build-tool-assessment-5"
+            ],
+            "errors": 0,
+            "rejectedBatches": 0,
+            "elapsedMs": [
+              5477,
+              5205
+            ]
+          }
+        },
+        {
+          "id": "challenge",
+          "rows": [
+            {
+              "id": "museum-study-1",
+              "span": [
+                0,
+                65
+              ],
+              "text": "The current exhibit catalog stores images in an external archive.",
+              "expected": "context",
+              "actual": "unclear"
+            },
+            {
+              "id": "museum-study-2",
+              "span": [
+                66,
+                139
+              ],
+              "text": "Compare the costs and maintenance implications of three storage services.",
+              "expected": "confirmed",
+              "actual": "confirmed"
+            },
+            {
+              "id": "museum-study-3",
+              "span": [
+                140,
+                195
+              ],
+              "text": "Recommend a service without implementing the migration.",
+              "expected": "confirmed",
+              "actual": "confirmed"
+            },
+            {
+              "id": "museum-study-4",
+              "span": [
+                196,
+                260
+              ],
+              "text": "Implementation requires director approval of the recommendation.",
+              "expected": "unclear",
+              "actual": "confirmed"
+            },
+            {
+              "id": "museum-study-5",
+              "span": [
+                261,
+                307
+              ],
+              "text": "The proposed new search interface is optional.",
+              "expected": "unclear",
+              "actual": "unclear"
+            },
+            {
+              "id": "water-lab-1",
+              "span": [
+                0,
+                58
+              ],
+              "text": "Existing samples use labels generated by a legacy printer.",
+              "expected": "context",
+              "actual": "unclear"
+            },
+            {
+              "id": "water-lab-2",
+              "span": [
+                59,
+                123
+              ],
+              "text": "Validate that imported observations retain their original units.",
+              "expected": "confirmed",
+              "actual": "confirmed"
+            },
+            {
+              "id": "water-lab-3",
+              "span": [
+                124,
+                207
+              ],
+              "text": "If a sample label cannot be read, record the observation as pending identification.",
+              "expected": "confirmed",
+              "actual": "confirmed"
+            },
+            {
+              "id": "water-lab-4",
+              "span": [
+                208,
+                257
+              ],
+              "text": "Do not add automatic publication in this release.",
+              "expected": "unclear",
+              "actual": "unclear"
+            },
+            {
+              "id": "water-lab-5",
+              "span": [
+                258,
+                317
+              ],
+              "text": "The proposed analytics dashboard is still awaiting funding.",
+              "expected": "unclear",
+              "actual": "confirmed"
+            },
+            {
+              "id": "library-audit-1",
+              "span": [
+                0,
+                64
+              ],
+              "text": "The current inventory includes items acquired in previous years.",
+              "expected": "context",
+              "actual": "error"
+            },
+            {
+              "id": "library-audit-2",
+              "span": [
+                65,
+                138
+              ],
+              "text": "Identify duplicate inventory entries and produce a reconciliation report.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "library-audit-3",
+              "span": [
+                139,
+                194
+              ],
+              "text": "Maintain a record of any manually corrected identifier.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "library-audit-4",
+              "span": [
+                195,
+                255
+              ],
+              "text": "The earlier proposal to replace the catalogue was withdrawn.",
+              "expected": "unclear",
+              "actual": "error"
+            }
+          ],
+          "cases": [
+            {
+              "id": "museum-study",
+              "freeMiB": 5041,
+              "elapsedMs": 5112,
+              "error": null,
+              "rawLabels": {
+                "c0": "Ignore",
+                "c1": "Budget",
+                "c2": "Features",
+                "c3": "Deadline"
+              },
+              "adapterRecords": [
+                {
+                  "field": "Budget",
+                  "status": "confirmed",
+                  "evidence": "Compare the costs and maintenance implications of three storage services.",
+                  "span": [
+                    66,
+                    139
+                  ],
+                  "question": null
+                },
+                {
+                  "field": "Features",
+                  "status": "confirmed",
+                  "evidence": "Recommend a service without implementing the migration.",
+                  "span": [
+                    140,
+                    195
+                  ],
+                  "question": null
+                },
+                {
+                  "field": "Deadline",
+                  "status": "confirmed",
+                  "evidence": "Implementation requires director approval of the recommendation.",
+                  "span": [
+                    196,
+                    260
+                  ],
+                  "question": null
+                },
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "The proposed new search interface is optional.",
+                  "span": [
+                    261,
+                    307
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                }
+              ],
+              "records": [
+                {
+                  "id": "R1",
+                  "status": "confirmed",
+                  "field": "Budget",
+                  "evidence": "Compare the costs and maintenance implications of three storage services.",
+                  "span": [
+                    66,
+                    139
+                  ],
+                  "question": null
+                },
+                {
+                  "id": "R2",
+                  "status": "confirmed",
+                  "field": "Features",
+                  "evidence": "Recommend a service without implementing the migration.",
+                  "span": [
+                    140,
+                    195
+                  ],
+                  "question": null
+                },
+                {
+                  "id": "R3",
+                  "status": "confirmed",
+                  "field": "Deadline",
+                  "evidence": "Implementation requires director approval of the recommendation.",
+                  "span": [
+                    196,
+                    260
+                  ],
+                  "question": null
+                },
+                {
+                  "id": "R4",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "The proposed new search interface is optional.",
+                  "span": [
+                    261,
+                    307
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R10",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "The current exhibit catalog stores images in an external archive.",
+                  "span": [
+                    0,
+                    65
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                }
+              ],
+              "trace": [
+                {
+                  "model": "qwen2.5:3b-instruct",
+                  "mode": "field",
+                  "rows": [
+                    {
+                      "id": "c0",
+                      "text": "The current exhibit catalog stores images in an external archive.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c1",
+                      "text": "Compare the costs and maintenance implications of three storage services.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c2",
+                      "text": "Recommend a service without implementing the migration.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c3",
+                      "text": "Implementation requires director approval of the recommendation.",
+                      "context": ""
+                    }
+                  ],
+                  "elapsedMs": 5107,
+                  "rejected": null,
+                  "raw": "{\n  \"c0\": \"Ignore\",\n  \"c1\": \"Budget\",\n  \"c2\": \"Features\",\n  \"c3\": \"Deadline\"\n}"
+                }
+              ]
+            },
+            {
+              "id": "water-lab",
+              "freeMiB": 4438,
+              "elapsedMs": 6554,
+              "error": null,
+              "rawLabels": {
+                "c0": "Ignore",
+                "c1": "Features",
+                "c2": "Features",
+                "c4": "Budget"
+              },
+              "adapterRecords": [
+                {
+                  "field": "Features",
+                  "status": "confirmed",
+                  "evidence": "Validate that imported observations retain their original units.",
+                  "span": [
+                    59,
+                    123
+                  ],
+                  "question": null
+                },
+                {
+                  "field": "Features",
+                  "status": "confirmed",
+                  "evidence": "If a sample label cannot be read, record the observation as pending identification.",
+                  "span": [
+                    124,
+                    207
+                  ],
+                  "question": null
+                },
+                {
+                  "field": "Scope uncertainty",
+                  "status": "unclear",
+                  "evidence": "Do not add automatic publication in this release.",
+                  "span": [
+                    208,
+                    257
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "field": "Budget",
+                  "status": "confirmed",
+                  "evidence": "The proposed analytics dashboard is still awaiting funding.",
+                  "span": [
+                    258,
+                    317
+                  ],
+                  "question": null
+                }
+              ],
+              "records": [
+                {
+                  "id": "R1",
+                  "status": "confirmed",
+                  "field": "Features",
+                  "evidence": "Validate that imported observations retain their original units.",
+                  "span": [
+                    59,
+                    123
+                  ],
+                  "question": null
+                },
+                {
+                  "id": "R2",
+                  "status": "confirmed",
+                  "field": "Features",
+                  "evidence": "If a sample label cannot be read, record the observation as pending identification.",
+                  "span": [
+                    124,
+                    207
+                  ],
+                  "question": null
+                },
+                {
+                  "id": "R3",
+                  "status": "unclear",
+                  "field": "Scope uncertainty",
+                  "evidence": "Do not add automatic publication in this release.",
+                  "span": [
+                    208,
+                    257
+                  ],
+                  "question": "Which expectations are mandatory, optional or excluded?"
+                },
+                {
+                  "id": "R4",
+                  "status": "confirmed",
+                  "field": "Budget",
+                  "evidence": "The proposed analytics dashboard is still awaiting funding.",
+                  "span": [
+                    258,
+                    317
+                  ],
+                  "question": null
+                },
+                {
+                  "id": "R11",
+                  "status": "unclear",
+                  "field": "Unclassified statement",
+                  "evidence": "Existing samples use labels generated by a legacy printer.",
+                  "span": [
+                    0,
+                    58
+                  ],
+                  "question": "What specific requirement or decision does this statement establish?"
+                }
+              ],
+              "trace": [
+                {
+                  "model": "qwen2.5:3b-instruct",
+                  "mode": "field",
+                  "rows": [
+                    {
+                      "id": "c0",
+                      "text": "Existing samples use labels generated by a legacy printer.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c1",
+                      "text": "Validate that imported observations retain their original units.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c2",
+                      "text": "If a sample label cannot be read, record the observation as pending identification.",
+                      "context": ""
+                    },
+                    {
+                      "id": "c4",
+                      "text": "The proposed analytics dashboard is still awaiting funding.",
+                      "context": ""
+                    }
+                  ],
+                  "elapsedMs": 6551,
+                  "rejected": null,
+                  "raw": "{\n  \"c0\": \"Ignore\",\n  \"c1\": \"Features\",\n  \"c2\": \"Features\",\n  \"c4\": \"Budget\"\n}"
+                }
+              ]
+            },
+            {
+              "id": "library-audit",
+              "freeMiB": 2716,
+              "elapsedMs": null,
+              "error": "Memory admission blocked: 2716 MiB",
+              "rawLabels": {},
+              "adapterRecords": [],
+              "records": [],
+              "trace": []
+            }
+          ],
+          "summary": {
+            "correct": 6,
+            "total": 14,
+            "metrics": {
+              "confirmed": {
+                "tp": 4,
+                "fp": 2,
+                "fn": 2,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666
+              },
+              "unclear": {
+                "tp": 2,
+                "fp": 2,
+                "fn": 3,
+                "precision": 0.5,
+                "recall": 0.4
+              },
+              "context": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": null,
+                "recall": 0
+              }
+            },
+            "falseConfirmations": [
+              "museum-study-4",
+              "water-lab-5"
+            ],
+            "errors": 1,
+            "rejectedBatches": 0,
+            "elapsedMs": [
+              5112,
+              6554,
+              null
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "strong-evidence",
+      "model": "qwen2.5:3b-instruct",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "mode": "evidence",
+      "packets": [
+        {
+          "id": "design",
+          "rows": [
+            {
+              "id": "build-tool-assessment-1",
+              "span": [
+                0,
+                66
+              ],
+              "text": "The toolkit currently uses tsup to produce distribution artifacts.",
+              "expected": "context",
+              "actual": "error"
+            },
+            {
+              "id": "build-tool-assessment-2",
+              "span": [
+                67,
+                129
+              ],
+              "text": "Compare three alternative build tools in a written assessment.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "build-tool-assessment-3",
+              "span": [
+                130,
+                228
+              ],
+              "text": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "build-tool-assessment-4",
+              "span": [
+                229,
+                309
+              ],
+              "text": "If migration is recommended, scope implementation in a separate follow-up issue.",
+              "expected": "unclear",
+              "actual": "error"
+            },
+            {
+              "id": "build-tool-assessment-5",
+              "span": [
+                310,
+                379
+              ],
+              "text": "Changes to the module output strategy are outside this investigation.",
+              "expected": "unclear",
+              "actual": "error"
+            },
+            {
+              "id": "acceptance-locks-1",
+              "span": [
+                0,
+                69
+              ],
+              "text": "The existing workflow treats acceptance criteria as advisory context.",
+              "expected": "context",
+              "actual": "error"
+            },
+            {
+              "id": "acceptance-locks-2",
+              "span": [
+                70,
+                158
+              ],
+              "text": "Preserve the original acceptance identifiers and requirement text during implementation.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "acceptance-locks-3",
+              "span": [
+                159,
+                238
+              ],
+              "text": "Before production edits, establish concrete proof of each acceptance criterion.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "acceptance-locks-4",
+              "span": [
+                239,
+                318
+              ],
+              "text": "If the implementation contradicts a locked requirement, stop for user approval.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "acceptance-locks-5",
+              "span": [
+                319,
+                379
+              ],
+              "text": "Review must block completion when required proof is missing.",
+              "expected": "confirmed",
+              "actual": "error"
+            }
+          ],
+          "cases": [
+            {
+              "id": "build-tool-assessment",
+              "freeMiB": 2717,
+              "elapsedMs": null,
+              "error": "Memory admission blocked: 2717 MiB",
+              "rawLabels": {},
+              "adapterRecords": [],
+              "records": [],
+              "trace": []
+            },
+            {
+              "id": "acceptance-locks",
+              "freeMiB": 2720,
+              "elapsedMs": null,
+              "error": "Memory admission blocked: 2720 MiB",
+              "rawLabels": {},
+              "adapterRecords": [],
+              "records": [],
+              "trace": []
+            }
+          ],
+          "summary": {
+            "correct": 0,
+            "total": 10,
+            "metrics": {
+              "confirmed": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0
+              },
+              "unclear": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": null,
+                "recall": 0
+              },
+              "context": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": null,
+                "recall": 0
+              }
+            },
+            "falseConfirmations": [],
+            "errors": 2,
+            "rejectedBatches": 0,
+            "elapsedMs": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "id": "challenge",
+          "rows": [
+            {
+              "id": "museum-study-1",
+              "span": [
+                0,
+                65
+              ],
+              "text": "The current exhibit catalog stores images in an external archive.",
+              "expected": "context",
+              "actual": "error"
+            },
+            {
+              "id": "museum-study-2",
+              "span": [
+                66,
+                139
+              ],
+              "text": "Compare the costs and maintenance implications of three storage services.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "museum-study-3",
+              "span": [
+                140,
+                195
+              ],
+              "text": "Recommend a service without implementing the migration.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "museum-study-4",
+              "span": [
+                196,
+                260
+              ],
+              "text": "Implementation requires director approval of the recommendation.",
+              "expected": "unclear",
+              "actual": "error"
+            },
+            {
+              "id": "museum-study-5",
+              "span": [
+                261,
+                307
+              ],
+              "text": "The proposed new search interface is optional.",
+              "expected": "unclear",
+              "actual": "error"
+            },
+            {
+              "id": "water-lab-1",
+              "span": [
+                0,
+                58
+              ],
+              "text": "Existing samples use labels generated by a legacy printer.",
+              "expected": "context",
+              "actual": "error"
+            },
+            {
+              "id": "water-lab-2",
+              "span": [
+                59,
+                123
+              ],
+              "text": "Validate that imported observations retain their original units.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "water-lab-3",
+              "span": [
+                124,
+                207
+              ],
+              "text": "If a sample label cannot be read, record the observation as pending identification.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "water-lab-4",
+              "span": [
+                208,
+                257
+              ],
+              "text": "Do not add automatic publication in this release.",
+              "expected": "unclear",
+              "actual": "error"
+            },
+            {
+              "id": "water-lab-5",
+              "span": [
+                258,
+                317
+              ],
+              "text": "The proposed analytics dashboard is still awaiting funding.",
+              "expected": "unclear",
+              "actual": "error"
+            },
+            {
+              "id": "library-audit-1",
+              "span": [
+                0,
+                64
+              ],
+              "text": "The current inventory includes items acquired in previous years.",
+              "expected": "context",
+              "actual": "error"
+            },
+            {
+              "id": "library-audit-2",
+              "span": [
+                65,
+                138
+              ],
+              "text": "Identify duplicate inventory entries and produce a reconciliation report.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "library-audit-3",
+              "span": [
+                139,
+                194
+              ],
+              "text": "Maintain a record of any manually corrected identifier.",
+              "expected": "confirmed",
+              "actual": "error"
+            },
+            {
+              "id": "library-audit-4",
+              "span": [
+                195,
+                255
+              ],
+              "text": "The earlier proposal to replace the catalogue was withdrawn.",
+              "expected": "unclear",
+              "actual": "error"
+            }
+          ],
+          "cases": [
+            {
+              "id": "museum-study",
+              "freeMiB": 2734,
+              "elapsedMs": null,
+              "error": "Memory admission blocked: 2734 MiB",
+              "rawLabels": {},
+              "adapterRecords": [],
+              "records": [],
+              "trace": []
+            },
+            {
+              "id": "water-lab",
+              "freeMiB": 2859,
+              "elapsedMs": null,
+              "error": "Memory admission blocked: 2859 MiB",
+              "rawLabels": {},
+              "adapterRecords": [],
+              "records": [],
+              "trace": []
+            },
+            {
+              "id": "library-audit",
+              "freeMiB": 2970,
+              "elapsedMs": null,
+              "error": "Memory admission blocked: 2970 MiB",
+              "rawLabels": {},
+              "adapterRecords": [],
+              "records": [],
+              "trace": []
+            }
+          ],
+          "summary": {
+            "correct": 0,
+            "total": 14,
+            "metrics": {
+              "confirmed": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0
+              },
+              "unclear": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 5,
+                "precision": null,
+                "recall": 0
+              },
+              "context": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": null,
+                "recall": 0
+              }
+            },
+            "falseConfirmations": [],
+            "errors": 3,
+            "rejectedBatches": 0,
+            "elapsedMs": [
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

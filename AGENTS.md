@@ -314,3 +314,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Design authorization and gated migration duties (2026-12-06)
 - Bounded approval-gate, context and migration dependency repairs. Focused 18/18, full 1190/1190, historical live 116/116 including 48 owner-approved decisions; prior five failures recovered. New untouched public-source packet 2/10, zero provisional false confirmations but confirmed recall 0%, no generalization acceptance. See verification/model-dependencies/README.md. No approval unlock, independent review, deployment or browser recheck.
+
+### Semantic verifier experiment (2026-12-06)
+- Research-only evidence-constrained fetch adapter and trace benchmark; no default runtime change. 11/11 focused and 1201/1201 full tests. Field baseline 7/24; 3B field 7/24 (four provisional false confirmations, one blocked); 3B evidence retry 10/24 (one false confirmation, two blocked); small evidence 9/24 (zero false confirmations, low recall). First 3B evidence run entirely memory-blocked. 17 completed of 25 attempts. No candidate promotion; separate intent/field admission and background handling next. See verification/model-dependencies/README.md. No independent acceptance or browser/deployment verification.

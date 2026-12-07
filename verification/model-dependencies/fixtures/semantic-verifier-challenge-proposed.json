@@ -1,0 +1,20 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "decisions": {
+    "museum-study-1": "context",
+    "museum-study-2": "confirmed",
+    "museum-study-3": "confirmed",
+    "museum-study-4": "unclear",
+    "museum-study-5": "unclear",
+    "water-lab-1": "context",
+    "water-lab-2": "confirmed",
+    "water-lab-3": "confirmed",
+    "water-lab-4": "unclear",
+    "water-lab-5": "unclear",
+    "library-audit-1": "context",
+    "library-audit-2": "confirmed",
+    "library-audit-3": "confirmed",
+    "library-audit-4": "unclear"
+  }
+}
