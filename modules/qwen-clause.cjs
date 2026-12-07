@@ -1,6 +1,6 @@
 'use strict';
 const {scopeWithdrawal,isUnverifiedAssumption,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans}=require('./briefcompiler.js');
-const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService}=require('./document-intent.cjs');
+const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment}=require('./document-intent.cjs');
 const dialogueDecisions=require('./dialogue-decisions.cjs');
 const contradictions=require('./contradiction-matcher.cjs');
 const MODEL='qwen3.5:0.8b';
@@ -131,7 +131,7 @@ function publicDocumentDuty(t){
  if(/^(?:travel|expenses|purchases|reimbursements)\s+must\s+receive\s+(?:[a-z-]+\s+){1,6}approval\s+before\s+(?:booking|purchase|reimbursement|payment)[.!]?$/i.test(t))return 'Operational constraint';
  return null;
 }
-function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':contradictions.withdrawal(t)||contradictions.conditionalApproval(t)||bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||scopeAuthorization.test(t)||tentativeDecision.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||scopeWithdrawal(t)||isUnverifiedAssumption(t)||uncertain.test(t)||speculativeProposal.test(t)||possibleApproach.test(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
+function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':contradictions.withdrawal(t)||contradictions.conditionalApproval(t)||bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||scopeAuthorization.test(t)||tentativeDecision.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||scopeWithdrawal(t)||isUnverifiedAssumption(t)||uncertain.test(t)||speculativeProposal.test(t)||possibleApproach.test(t)||unresolvedDeployment(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
 // Source-preserving segmentation. Keep qualifiers and subordinate conditions attached.
 // Speaker tags are presentation metadata, never authentication or approval.
 function dialogueSource(source){
@@ -184,6 +184,15 @@ function clauses(source){
   if(administrativeStatement(t)||tentativeService(t)){emit(t,offset,'Unclear',context);return;}
   const hard=guard(t);if(hard==='Ignore'){emit(t,offset,'Ignore');return;}
   if(inherited==='Unclear'){emit(t,offset,'Unclear',context);return;}
+  // Only the narrow contract frame can separate an optional suffix from its
+  // mandatory term. Other uncertain, conditional or malformed text stays intact.
+  const term=contractTermParts(t);
+  if(term&&!guard(term[0].text)&&!injection.test(t)){
+   for(const f of term)emit(f.text,offset+f.start,f.field,t);
+   return;
+  }
+  if(!hard&&specifiedDevelopmentHost(t)){emit(t,offset,'Deployment and maintenance',context);return;}
+
   if(uncertaintyField(t)&&/\b(?:TBD|conflicting|no longer approved|not yet approved|not approved)\b/i.test(t)){emit(t,offset,'Unclear',context);return;}
   // Explicit evaluation and review duties are obligations, not adoption of candidate controls.
   // Recognize only bounded affirmative frames; all inherited and hard guards run first.

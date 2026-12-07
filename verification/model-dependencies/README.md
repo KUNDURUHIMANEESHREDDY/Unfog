@@ -127,3 +127,16 @@ node verification/model-dependencies/run-owner-approved.cjs local-data/verificat
 The runner pins both original source and exact owner decision bytes. It does not certify reviewer provenance or general semantic accuracy. Fresh owner-reviewed public-source validation remains separate.
 
 Additional browser verification: rebuilt static Edge 9/9. Initial live ScopeGuard replay passed SG01-SG03, failed SG04/SG05 with empty assertion errors before successful analysis timing was recorded; no page errors. Diagnostic retry of those exact two unchanged fixture cases passed 2/2 (three analyses) with no page errors. Root cause of initial intermittent failure not established; not a clean 5/5 first-pass run. No claim of live runtime reliability or production readiness.
+
+## Owner-approved atomic decomposition (2026-12-06)
+
+The owner explicitly approved T1a confirmed, T1b unclear, T5a confirmed and T5b unclear. This decision is stored separately in fixtures/owner-approved-atomic.json, SHA256 4B2640845FF064486428E147F62B85654861DB18E3D7F1C70C7594D4C64228B3. Original source and first owner decision files remain byte-for-byte unchanged. D1 remains unscored. The runner verifies all three hashes; --atomic scores 19 approved decisions and requires four exact, nonoverlapping atomic evidence records with the correct statuses. The legacy invocation still scores the original 15 decisions.
+
+Reproduce:
+node verification/model-dependencies/run-owner-approved.cjs local-data/verification/owner-review-pilot/NEW_ATOMIC_RUN --atomic
+
+Implementation: bounded contract-term frame splits a mandatory base/initial contract duration from an explicitly optional renewal or extension suffix, preserving original UTF-16 offsets. Development/testing/staging host directives can resolve independently of an explicitly unresolved environment. No generic semantic decomposition claim: only these guarded English forms are deterministic. Unrecognized compound conditions stay with the existing extractor. Inherited optional context, assumptions, funding conditions, question forms, and injection remain protected in the focused tests.
+
+Observed red 10/18, green 18/18; full suite 1028/1028, zero failures/skips. Real Qwen3.5:0.8b adapter plus engine and ScopeGuard completed all four public-derived briefs: 19/19 approved statuses; confirmed TP11 FP0 FN0, unclear TP4 FP0 FN0, context TP4 FP0 FN0, zero forbidden confirmations/errors. Four exact atomic spans, 4/4 strict matches. TDRS and Grants API used zero inference calls; Data.gov and FAC one each; measured adapter times 6172/588/3/5 ms. This is a development replay of previously reviewed/tuned data, not unseen or independent-human acceptance. Raw report SHA256 7121F02250AF24D616F46CE21E76DFBE0A84D7F4F448244D7D0C08D2143BB994 retained under ignored local-data. Runtime approval lock remains unchanged. No deployment.
+
+Static regression: rebuilt allowlisted preview and exercised real Edge at loopback, 9/9 checks passed, zero page errors. This is not a live-model browser verification; live extraction evidence is the actual adapter + engine + ScopeGuard assessment reported above. The earlier intermittent ScopeGuard browser failure has not been resolved or retested in this change.

@@ -1,0 +1,12 @@
+{
+  "sourceSha256": "a14fbc2448f291df16da817668f22a92e1dafae7c8fb74d5177c286c78021f0f",
+  "priorApprovalSha256": "6938e1e0bdcca25408027f6a25845164c72d1ebaba5cdeb22bbe2fc43eaf1b0d",
+  "mode": "owner-reviewed-development",
+  "decisions": {
+    "T1a": "confirmed",
+    "T1b": "unclear",
+    "T5a": "confirmed",
+    "T5b": "unclear"
+  },
+  "independentHumanAcceptance": false
+}

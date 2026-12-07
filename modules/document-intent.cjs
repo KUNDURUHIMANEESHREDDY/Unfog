@@ -113,4 +113,17 @@ function uncertaintyField(t){
  if(/^(?:(?:deadline|delivery date)\s*:|(?:the\s+)?(?:delivery date|deadline)\s+(?:is|was|remains|has been)\b|(?:the\s+)?client reports conflicting delivery dates\b)/i.test(s))return 'Deadline';
  return null;
 }
-module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService};
+// Bounded mixed-intent frames; retain exact substrings and leave unsupported
+// compound conditions intact. An optional renewal never licenses its execution.
+function contractTermParts(t){
+ const m=t.match(/^((?:the\s+)?(?:base|initial)\s+contract\s+covers\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[1-9]\d?)\s+(?:days?|weeks?|months?|years?))\s+(with\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|[1-9]\d?)\s+optional\s+(?:(?:annual|monthly|quarterly)\s+)?(?:extensions?|renewals?)[.]?)$/i);
+ if(!m)return null;
+ return [frame(m[1],'Operational constraint'),frame(m[2],'Unclear',t.indexOf(m[2],m[1].length))];
+}
+function specifiedDevelopmentHost(t){
+ return /^(?:please\s+)?Use\s+(?:[a-z0-9-]+(?:\.[a-z0-9-]+)+|(?:a|the)\s+(?:local|private|dedicated|internal)\s+(?:server|cloud|environment|platform))\s+for\s+(?:development|testing|staging)[.;]?$/i.test(t);
+}
+function unresolvedDeployment(t){
+ return /^(?:the\s+)?(?:[a-z0-9-]+\s+){0,5}(?:environment|platform|hosting provider|deployment target)\s+(?:has not (?:yet )?been (?:selected|chosen|decided)|is (?:still )?undecided)[.!]?$/i.test(t);
+}
+module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment};
