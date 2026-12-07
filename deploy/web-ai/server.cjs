@@ -3,7 +3,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 async function waitHealthy(url,deadline,fetchImpl=fetch){
  let reason='unreachable';
  while(Date.now()<deadline){
-  try{const r=await fetchImpl(url,{redirect:'error',signal:AbortSignal.timeout(Math.max(1,Math.min(5000,deadline-Date.now())))});await r.body?.cancel();if(r.ok)return;reason='http_'+r.status;}catch(e){reason=e?.cause?.code||e?.name||'network';}
+  try{const r=await fetchImpl(url,{headers:{Connection:'close'},redirect:'error',signal:AbortSignal.timeout(Math.max(1,Math.min(5000,deadline-Date.now())))});await r.text();if(r.ok)return;reason='http_'+r.status;}catch(e){reason=e?.cause?.code||e?.name||'network';}
   await new Promise(r=>setTimeout(r,Math.min(1000,Math.max(0,deadline-Date.now()))));
  }
  console.warn('PRIVATE_READINESS_FAILED '+String(reason).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,60));throw Error('Private readiness timeout');
@@ -30,12 +30,12 @@ function createWeb({root,origin,demoCode,token,upstream='http://unfog-inference-
  try{let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>80000)return reply(413,{error:'Request too large'});chunks.push(chunk);}
  let data;try{data=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return reply(400,{error:'Invalid JSON'})}
  if(!data||Object.keys(data).length!==1||typeof data.source!=='string'||!data.source.trim()||data.source.length>12000)return reply(400,{error:'Invalid source'});
- count++;await waitHealthy(new URL('/health',dest),Date.now()+55000,fetchImpl);const r=await fetchImpl(new URL('/api/analyze',dest),{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(100000)});
+ count++;await waitHealthy(new URL('/health',dest),Date.now()+55000,fetchImpl);const r=await fetchImpl(new URL('/api/analyze',dest),{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Connection:'close'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(100000)});
  if(!r.ok){console.warn('PRIVATE_GATEWAY_HTTP '+r.status);return reply(r.status===429?429:503,{error:'AI unavailable; review only'});}
  const raw=await r.text();if(raw.length>2000000)throw Error('Oversized upstream response');
  const result=JSON.parse(raw);if(result.mode!=='qwen'||result.result?.source!==data.source)throw Error('Invalid upstream result');
  return reply(200,result);
- }catch(e){console.warn('WEB_INFERENCE_FAILED '+(e?.name==='AbortError'||e?.name==='TimeoutError'?'timeout':'verification_or_transport'));return reply(503,{error:'AI unavailable; review only'})}finally{busy=false;next=Date.now()+1000;}
+ }catch(e){console.warn('WEB_INFERENCE_FAILED '+String(e?.cause?.code||e?.code||e?.name||'unknown').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,60));return reply(503,{error:'AI unavailable; review only'})}finally{busy=false;next=Date.now()+1000;}
  });
  server.requestTimeout=165000;server.headersTimeout=10000;server.maxHeadersCount=40;return server;
 }
