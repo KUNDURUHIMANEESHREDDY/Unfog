@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "real missing-model failure cannot advance or confirm scope",
+    "explicit offline recovery and stale-source blocking",
+    "new project resets navigation without inheriting decisions",
+    "advanced workspace remains available; prior project isolated"
+  ],
+  "base": "98a5a931a32f6ea2f95f7dd2c669e96c0e9d6819",
+  "runtimeSha256": {
+    "index.html": "5a7cf6487d6ac4a5e29cd9383e47855eff4e0e6ad674d8987852d101aab2fa94",
+    "app.js": "cf0aa2e0a7027c86d21770bf72cf5d51e00ecdc6e612a90d796200bc0b504d22",
+    "server.js": "0a268fe185bdd70fa51000c6b17690ba72c5f189c620a6895ae3c88c210fff5e",
+    "engine.js": "e84f7f68d395c131473e8af254231a2b67fbde4b00a34fb68d82320450a4b0cc",
+    "modules/scopeguard-view.js": "b49ad402cd1dc2bd0c13c29d944bc523dcd796a20eb674bc7044a61e2ec2d294"
+  }
+}

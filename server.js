@@ -15,7 +15,8 @@ function createServer({adapter=createAdapter(),port=8000}={}){
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','no-store');
   function json(code,data){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data));}
   if(!permittedHosts.has(req.headers.host))return json(403,{error:'Local host required'});
-  if(req.method==='GET'&&Object.hasOwn(routes,req.url)){try{const data=await fs.readFile(path.join(__dirname,routes[req.url]));res.writeHead(200,{'Content-Type':/\.(?:cjs|js)$/.test(req.url)?'text/javascript; charset=utf-8':'text/html; charset=utf-8'});return res.end(data);}catch{return json(404,{error:'File unavailable'});}}
+  const staticPath=req.url.split('?',1)[0];
+  if(req.method==='GET'&&Object.hasOwn(routes,staticPath)){try{const data=await fs.readFile(path.join(__dirname,routes[staticPath]));res.writeHead(200,{'Content-Type':/\.(?:cjs|js)$/.test(staticPath)?'text/javascript; charset=utf-8':'text/html; charset=utf-8'});return res.end(data);}catch{return json(404,{error:'File unavailable'});}}
   if(req.method!=='POST'||!['/api/analyze','/api/scopedna','/api/scopeguard'].includes(req.url))return json(404,{error:'Not found'});
   if(req.headers.origin!==`http://${req.headers.host}`||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return json(403,{error:'Same-origin JSON requests only'});
   if(busy)return json(429,{error:'One analysis at a time'});busy=true;

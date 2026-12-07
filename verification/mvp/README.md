@@ -19,3 +19,9 @@ Demonstrate real AI inference with the local edition and label the hosted static
 The local edition includes the bounded semantic fixes and standalone heading filter. The static build includes the same shared heading filter and preserves the visual design. Use a new output directory for each build and test. release-validation.json records the fresh 158-test run, nine static checks and exact five-case live regression (16 initial, 21 after clarification, zero extra or forbidden confirmations). The fixture is authored and repeated, not independent gold. The ZIP contains exactly four allowlisted files; extract them at the static host document root. HTTPS and public access must be tested after deployment; never publish the entire repository as a static directory. Render hosts the public preview; no credentials are required by the static bundle. Roll back by redeploying the previously verified bundle if public verification fails.
 
 See [public deployment verification](../../docs/deployment/README.md) for current HTTPS evidence and release information.
+
+## Guided submission interface
+The full local application opens the guided five-step journey by default. Use Advanced view to access the previous workspace, project tabs and editor tools. The static rules-only preview remains the legacy limited edition; do not advertise that build as the full five-module workflow. Run the real Edge/Ollama tests in test-guided-journey.py and test-guided-recovery.py. Measured reports are tied to the base plus exact modified runtime hashes.
+
+### Submission consolidation
+The widened reference-derived frontend is verified locally with all five modules. See wide-submission-20261207-measured.json for live browser, recovery, layout and legacy static-preview results. The server remains loopback-only; publishing to GitHub does not deploy a hosted full-stack app.

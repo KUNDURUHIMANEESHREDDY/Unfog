@@ -4,7 +4,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from playwright.sync_api import sync_playwright
-import json, os, sys
+import json, os, sys, time
 
 site = Path(sys.argv[1]).resolve()
 assert {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()} == {"index.html","app.js","engine.js","modules/briefcompiler.js"}
@@ -16,6 +16,16 @@ thread.start()
 origin = f"http://127.0.0.1:{server.server_port}"
 edge = Path(os.environ.get("ProgramFiles(x86)",r"C:\Program Files (x86)")) / "Microsoft/Edge/Application/msedge.exe"
 checks = []
+# Poll via direct CDP evaluation instead of wait_for_function's page-side eval.
+# Keep the restrictive CSP in place and preserve the exact assertions.
+def wait_for_predicate(page, expression, timeout=5):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if page.evaluate(expression):
+            return
+        time.sleep(0.05)
+    raise AssertionError('Timed out: ' + expression)
+
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=str(edge),headless=True)
@@ -50,7 +60,7 @@ try:
         draft=pg.locator("#draft").input_value()+"\nReviewed in static MVP test."
         pg.fill("#draft",draft)
         pg.click("#copyDraft")
-        pg.wait_for_function("document.getElementById('toast').textContent==='Copied to clipboard'")
+        wait_for_predicate(pg, "document.getElementById('toast').textContent==='Copied to clipboard'")
         actual=pg.evaluate("navigator.clipboard.readText()")
         assert actual.replace("\r\n","\n")==draft.replace("\r\n","\n")
         with pg.expect_download() as d: pg.click("#download")
@@ -78,7 +88,7 @@ try:
         assert not any("/api/analyze" in q["url"] for q in requests)
         checks.append("no external requests, no model API, no CSP violations or JS errors")
         assert pg.evaluate("fetch('/api/analyze',{method:'POST',body:'{}'}).then(()=>false,()=>true)")
-        pg.wait_for_function("window.__violations.includes('connect-src')")
+        wait_for_predicate(pg, "window.__violations.includes('connect-src')")
         checks.append("CSP blocks explicit network fetch")
         report={"scope":"static demo, real Edge loopback origin, not public HTTPS or live AI","passed":len(checks),"checks":checks,"observed_requests":len(requests),"page_errors":errors,"intentional_csp_probe":True}
         b.close()

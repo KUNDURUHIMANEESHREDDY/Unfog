@@ -28,7 +28,27 @@
   if(run.disabled)status.textContent='Analyze the current request before assessing risks.';
   function renderReport(data){
    output.replaceChildren();
+   if(document.body.dataset.guidedView==='guided'){
+    const head=el('div',undefined,'guided-result-head'),text=el('div');
+    const icon=el('span','\u2713','guided-result-icon');icon.setAttribute('aria-hidden','true');
+    text.append(el('h2','Review prepared'),el('p','Advisory findings are ready for human review. Automated approval remains locked.'));head.append(icon,text);output.append(head);
+    const stats=el('div',undefined,'stats');
+    for(const [value,label,kind] of [[r.confirmed.length,'Stated candidates','confirmed'],[r.unclear.length+r.missing.length,'Open decisions','unclear'],[data.risks.filter(x=>x.kind==='scope-expansion').length,'Expansion findings','missing']]){
+     const stat=el('div',undefined,'stat');stat.dataset.stat=kind;stat.append(el('b',String(value)),el('span',label));stats.append(stat);
+    }
+    output.append(stats);
+   }
+
    const summary=el('p',data.risks.length+' findings shown; '+data.omitted+' omitted. ClientTwin omitted: '+data.coverage.clientTwinOmitted+'; AmbiguityLab omitted: '+data.coverage.ambiguityLabOmitted+'; manual review decisions: '+data.coverage.clientTwinManualReview+'.','small');summary.id='sg-summary';output.append(summary);
+   const download=button('Export advisory review (.json)','sg-export');
+   download.onclick=()=>{
+    if(!current())return;
+    const report={status:'advisory',approvalAutomation:'locked',humanReviewRequired:true,source:r.source,draft:document.getElementById('draft').value,assessment:data};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
+    const a=el('a');a.href=url;a.download='unfog-scope-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   };
+   output.append(download);
+
    const graph=data.dependencyGraph;
    if(graph&&(graph.nodes.length||graph.limited)){
     const section=el('section',undefined,'record');section.id='sg-dependency-graph';
@@ -42,9 +62,15 @@
    }
 
    if(!data.risks.length)output.append(el('p','No supported findings detected. Review the entire source; this is not clearance.','small'));
+   const guided=document.body.dataset.guidedView==='guided';
+   const riskList=guided?el('div',undefined,'guided-risk-list'):output;
+   if(guided&&data.risks.length){output.append(el('h3','ScopeGuard findings','section-title'),riskList);}
    for(const [index,risk] of data.risks.entries()){
     const card=el('article',undefined,'record');card.dataset.sgKind=risk.kind;card.style.overflowWrap='anywhere';card.style.borderInlineStart='4px solid '+(['unresolved-conflict','dependency-impact'].includes(risk.kind)?'var(--orange)':'var(--blue)');
-    card.append(el('strong',(index+1)+'. '+(labels[risk.kind]||risk.kind)+' | '+risk.field));
+    const title=el('strong',(index+1)+'. '+(labels[risk.kind]||risk.kind)+' | '+risk.field);
+    if(guided){const row=el('div',undefined,'guided-risk-row');row.append(title,el('span','Review required','guided-risk-tag'));card.append(row);}else card.append(title);
+    const details=guided?el('details',undefined,'guided-risk-details'):card;
+    if(guided)details.append(el('summary','View evidence and review question'));
     if(risk.requirementIds?.length===2&&['dependency-impact','dependency-review'].includes(risk.kind)){
      const edge=el('div');edge.dataset.sgDependency='';edge.style.display='flex';edge.style.flexWrap='wrap';edge.style.gap='8px';
      for(const [id,title] of [[risk.requirementIds[0],'Dependent'],[risk.requirementIds[1],'Prerequisite']]){
@@ -52,7 +78,7 @@
       const requirement=base?.requirements.find(x=>x.id===id);
       edge.append(el('span',title+' '+id+(requirement?' | '+requirement.evidence:''),'quote'));
      }
-     card.append(edge,el('p','Candidate relationship; verify the effect before accepting any change.','small'));
+     details.append(edge,el('p','Candidate relationship; verify the effect before accepting any change.','small'));
     }
     const pair=el('div');pair.style.display='grid';pair.style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,180px),1fr))';pair.style.gap='8px';
     for(const [source,title] of [['baseline','Reviewed baseline evidence'],['current','Current request evidence']]){
@@ -71,12 +97,16 @@
      }
      pair.append(col);
     }
-    card.append(pair);
-    if(risk.alternatives)for(const a of risk.alternatives)card.append(el('p','Hypothetical: '+a.label,'small'));
-    const q=el('p',risk.question);q.dataset.sgQuestion='';card.append(q);
+    if(guided){
+     const currentEvidence=risk.evidence.find(e=>e.source==='current');
+     card.append(el('p',currentEvidence?currentEvidence.text:risk.question,'small'),details);
+    }
+    details.append(pair);
+    if(risk.alternatives)for(const a of risk.alternatives)details.append(el('p','Hypothetical: '+a.label,'small'));
+    const q=el('p',risk.question);q.dataset.sgQuestion='';details.append(q);
     const cp=button('Copy question');cp.onclick=()=>{if(current())ui.copy(risk.question);};
-    const answer=button('Enter client answer');answer.onclick=()=>{if(current()){const input=document.getElementById('answer');input.focus();input.scrollIntoView({block:'center'});}};
-    card.append(cp,answer);output.append(card);
+    const answer=button('Enter client answer');answer.onclick=()=>{if(current()){if(typeof revealGuidedSource==='function')revealGuidedSource();const input=document.getElementById('answer');input.focus();input.scrollIntoView({block:'center'});}};
+    details.append(cp,answer);riskList.append(card);
    }
   }
   run.onclick=async()=>{
