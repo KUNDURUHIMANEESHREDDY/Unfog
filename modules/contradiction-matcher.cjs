@@ -41,4 +41,21 @@ function matches(target,candidate){
  (target.actor===candidate.actor||(!target.actor&&generic.test(candidate.actor||'')));
 }
 function conditionalApproval(t){return /^\s*(?:if|unless|once|when|whenever)\s+(?:the\s+)?(?:board|sponsor|client|committee|customer|project owner)\s+(?:approves?|authori[sz]es?|agrees?|signs? off)\b[^.!?,]{0,120}\b(?:funding|scope|budget|authorization|permission|proposal|additional work)\b[^.!?,]*,/i.test(t);}
-module.exports={identity,withdrawal,matches,conditionalApproval};
+// Scope notices differ from an operation such as cancelling an appointment.
+// A work-level decision may refer to several earlier requirements; without a
+// reliable mapping hold the earlier scope for review, never assert its removal.
+function workScopeHold(text){
+ const t=text.normalize('NFKC').trim();
+ if(/[?"]/.test(t)||/\b(?:example|hypothetical|might|maybe|could|would|unless|if|should|not yet)\b/i.test(t))return false;
+ return /^(?:After (?:discovery|review|discussion|assessment),\s+)?(?:the (?:client|customer|sponsor|project owner|team|committee|board)(?: and the team)?|we|[A-Z][A-Za-z0-9-]{1,30} and the team)\s+(?:(?:has|have)\s+)?(?:agreed|decided)\s+not to (?:pursue|proceed with)\s+(?:(?:this|the)\s+(?:project|work|initiative|implementation)|the\s+(?:[a-z0-9-]+\s+){1,6}(?:work|project|initiative|implementation))(?:\s+(?:at this time|for now))?[.!]?$/i.test(t);
+}
+function scopeNotice(text){
+ const t=text.normalize('NFKC').trim();
+ if(workScopeHold(t))return true;
+ if(/[?":;]/.test(t)||/\b(?:if|unless|might|maybe|could|would|hypothetical|example|rather than|but|however)\b/i.test(t))return false;
+ return /^Defer\s+[^.!?]{1,180}\s+to\s+(?:later work|a later phase|a future release|a future ticket)[.!]?$/i.test(t)||
+ /^(?:the\s+)?(?:original\s+)?(?:acceptance criterion|acceptance criteria|requirement|requirements)\s+[^.!?]{1,160}\s+(?:was|were|is|are)\s+struck out[.!]?$/i.test(t)||
+ /^[^.!?]{1,220}\s+(?:is|are|was|were)\s+outside\s+(?:this work|the scope of this work|this ticket|this release)[.!]?$/i.test(t)||
+ /^(?:changes to|implementation of|support for|work on)\s+[^.!?]{1,160}\s+(?:is|are|was|were)\s+(?:deliberately\s+)?deferred(?:\s+to\s+(?:later work|a later phase|a future release))?[.!]?$/i.test(t);
+}
+module.exports={identity,withdrawal,matches,conditionalApproval,workScopeHold,scopeNotice};

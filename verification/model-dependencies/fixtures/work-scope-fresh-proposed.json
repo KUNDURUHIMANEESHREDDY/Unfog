@@ -1,0 +1,14 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "decisions": {
+    "webpush-removal-1": "confirmed",
+    "webpush-removal-2": "unclear",
+    "criterion-edit-1": "confirmed",
+    "criterion-edit-2": "unclear",
+    "criterion-edit-3": "confirmed",
+    "chart-design-1": "confirmed",
+    "chart-design-2": "confirmed",
+    "chart-design-3": "unclear"
+  }
+}

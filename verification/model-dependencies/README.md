@@ -158,3 +158,26 @@ node verification/model-dependencies/run-owner-review.cjs verification/model-dep
 node verification/model-dependencies/score-owner-fresh-ten.cjs local-data/verification/owner-fresh-ten/NEW_RUN/result.json local-data/verification/owner-fresh-ten/NEW_COMPARISON.json
 
 Alternatively score the versioned measured file. This validates frozen input hashes, per-case coverage and evidence slices, then compares stored statement projections against pending proposed labels. It is a diagnostic scorer, not an acceptance gate. Failures include scope-wide withdrawal, struck-out criteria, deferred features, context misclassification and mandatory conditional behavior. Do not tune to unapproved labels or reuse this packet as untouched evaluation. Owner review next; no faculty recruitment, deployment, approval unlock or claim of independent acceptance.
+
+## Work-level scope hold and deferral regression (2026-12-06)
+
+Starting revision 3a5d1c04fdbc5d4dfeab2839920496b2cf4f6894. The prior 29 proposed labels remain unchanged and owner-pending. No owner approval inferred. Implemented bounded explicit work-level non-pursuit detection, and scoped deferral/struck-out/outside-work notices kept intact and classified for review. For a recognized work-level non-pursuit notice with ambiguous affected identities, prior confirmed records become unclear with a clarification question. This conservative hold is not a proof of specific revocation, can over-hold earlier unrelated requirements, and does not establish authorization of subsequent work. Ordinary runtime deferral and named exclusions do not trigger a blanket hold. No general discourse resolution or new authenticated approval.
+
+Behavioral tests: initial test helper failed on non-string evidence; corrected helper only, red 3/11 then green 11/11. Full suite 1039/1039. Tests cover work/project non-pursuit, removed acceptance criteria, deferral, named exclusions, ordinary runtime deferral, conditional/hypothetical examples, later unrelated work, exact source evidence and locked ScopeGuard assessment.
+
+Live default Qwen3.5 0.8B adapter + engine + actual ScopeGuard assessment (not browser): all ten existing samples and three new samples executed, zero recorded errors, exact source spans checked, approval locked. Regression against unchanged pending labels 19/29 (previous 13/29), confirmed TP7 FP3 FN6 (precision 70%, recall 53.85%), unclear TP12 FP7 FN0 (precision 63.16%, recall 100%), context TP0 FP0 FN4. Provisional false confirmations 9 -> 3 (three historical/context errors remain). Connectivity 0/3 -> 3/3, opportunity editor 3/4 -> 4/4, authorization study 2/3 -> 3/3, ephemeral cluster 1/3 -> 2/3. No claim of improved confirmed recall. Previously owner-approved atomic packet replayed independently: 19/19 statuses, 4/4 exact atomic spans, zero forbidden confirmations/errors.
+
+Three new indexed public issue excerpt paraphrases, not full briefs, frozen before runtime implementation, with assistant-proposed labels withheld from candidate. Sources: vibexp/vibexp issue 688, kuhlman-labs/fishhawk issue 2512, kirakosyan/word.net issue 31. Fresh evaluation 4/8 (confirmed TP1 FP0 FN4, unclear TP3 FP4 FN0), no provisional false confirmations, four mandatory requirements withheld. Failed accuracy target; no generalization claim. No new reviewer model qualification or owner-approved references. Source novelty is relative to this repository's evaluation packets, not demonstrated model training isolation.
+
+Exact bytes in fixtures/:
+- work-scope-fresh-source.json: EFFFFAEA5FAD4608BDB8ED54318EC41C2A7299CA45F4402B810BCF5CAB3E96C6
+- work-scope-fresh-proposed.json: 5D7B5D14A247C5DA96E0594B697906D6C8A6839416C0C5E21CFA6E9AD17B8FD4
+- work-scope-regression-measured.json: EE2741D5BF243D1175D21F1A73D83FF5EAB6ADB6A5F45408DC4DA835B63C10F7
+- work-scope-fresh-measured.json: 8630EC32A7F0812443062354F8B9F2D6281FB22D76431EE915D695A6B7BDDB34
+
+Reproduce:
+node verification/model-dependencies/run-work-scope-review.cjs regression local-data/verification/scope-hold/NEW_REGRESSION
+node verification/model-dependencies/run-work-scope-review.cjs fresh local-data/verification/scope-hold/NEW_FRESH
+node verification/model-dependencies/run-owner-approved.cjs local-data/verification/scope-hold/NEW_APPROVED --atomic
+
+Runner checks original source and reference hashes, source-span validity, ScopeGuard lock, model digest, and unchanged runtime file hashes during scoring. Statement projections remain coarse; not atomic-field completeness or human-certified acceptance. Runtime hashes record actual working-tree bytes (line endings can differ on checkout). Manual review only; no independent subagent review or new live browser test. Prior intermittent browser failures remain unresolved. No deployment or release-gate changes.

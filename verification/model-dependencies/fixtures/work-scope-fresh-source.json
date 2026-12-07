@@ -1,0 +1,35 @@
+{
+  "mode": "llm-assisted-development",
+  "sourceKind": "Three new public issue indexed-excerpt paraphrases; not full briefs; proposed statuses are pre-frozen diagnostic labels, not owner approval.",
+  "cases": [
+    {
+      "id": "webpush-removal",
+      "url": "https://github.com/vibexp/vibexp/issues/688",
+      "locator": "Issue title and out-of-scope excerpt",
+      "lines": [
+        "Remove the Firebase web push notification subsystem.",
+        "Changes to the web_push boolean in the preferences contract are deferred."
+      ]
+    },
+    {
+      "id": "criterion-edit",
+      "url": "https://github.com/kuhlman-labs/fishhawk/issues/2512",
+      "locator": "Indexed issue title and scope exclusions",
+      "lines": [
+        "Allow structured edits of acceptance criteria at the plan gate.",
+        "Changes to the issue-comment surfaces are outside the scope of this work.",
+        "Keep the existing notification mechanism and outcome record schema unchanged."
+      ]
+    },
+    {
+      "id": "chart-design",
+      "url": "https://github.com/kirakosyan/word.net/issues/31",
+      "locator": "Indexed acceptance criteria and deferred-scope excerpt",
+      "lines": [
+        "Produce a design decision record defining the supported chart types and equation constructs.",
+        "Provide an independent fixture plan and a trace for each acceptance criterion.",
+        "Do not publish packages or change release credentials as part of this issue."
+      ]
+    }
+  ]
+}
