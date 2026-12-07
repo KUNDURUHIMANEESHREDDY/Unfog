@@ -1,0 +1,115 @@
+{
+  "origin": "http://127.0.0.1:65273",
+  "checks": [
+    {
+      "module": "BriefCompiler",
+      "details": {
+        "confirmed": 2,
+        "unclear": 1,
+        "missing": 7
+      }
+    },
+    {
+      "module": "ClientTwin",
+      "details": {
+        "clarified": true
+      }
+    },
+    {
+      "module": "AmbiguityLab",
+      "details": {
+        "sourceHighlight": true
+      }
+    },
+    {
+      "module": "ScopeDNA",
+      "details": {
+        "baselineCandidates": 3,
+        "additions": 1
+      }
+    },
+    {
+      "module": "ScopeGuard",
+      "details": {
+        "risks": 11,
+        "approvalAutomation": "locked",
+        "exports": 2
+      }
+    }
+  ],
+  "edition": "hosted-rules-only",
+  "manifest": {
+    "edition": "hosted-rules-only",
+    "files": {
+      "index.html": "e2e03e174bb58a163bfe5cff8fb264331953c0b682e78eea52af2d4199124903",
+      "app.js": "da4637d41632a0914ce30078a3659e2a83329f9a3a093851ae781ce69307b0f3",
+      "hosted-review.js": "e9a33391e55c713e505508ba596bfdbbfc71ffa9f532c295cd72ce603a182758",
+      "engine.js": "e84f7f68d395c131473e8af254231a2b67fbde4b00a34fb68d82320450a4b0cc",
+      "modules/briefcompiler.js": "ce4bfd487ccbee7ce93addcf10883edde161d194433425724aa413d681f4d5de",
+      "modules/clienttwin.js": "c2e7c78ff48357ef53f4887f346e24b1cff8aff5783b4dbe6577cb79785f51d3",
+      "modules/ambiguitylab.js": "8be4900aa32d795a1bca05c072abed969c6defaf3118430b0643914cd1687095",
+      "modules/scopedna-view.js": "4b745ff2bb9f412a416df78f126c619e00648edf24f4cdf3843c81ceebdd3d8b",
+      "modules/scopeguard-view.js": "140dd0e6a64cfaf52e6318b0b21f82543632d046b039db3286b4acf7ce714aed"
+    }
+  },
+  "pageErrors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:65273/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65273/modules/briefcompiler.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65273/engine.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65273/modules/clienttwin.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65273/modules/ambiguitylab.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65273/modules/scopedna-view.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65273/modules/scopeguard-view.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65273/hosted-review.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65273/app.js",
+      "method": "GET"
+    }
+  ],
+  "networkPosts": 0,
+  "mobile": true,
+  "approvalAutomation": "locked",
+  "passed": 5,
+  "base": "69555a715794d6eee72166c9fe4cf6ddc82fa062",
+  "runtimePromotion": false,
+  "cloudModel": false,
+  "parity": {
+    "cases": 3,
+    "matched": true,
+    "invalidFingerprintRejected": true
+  },
+  "regression": {
+    "total": 1241,
+    "passed": 1241
+  },
+  "vendor": {
+    "package": "js-sha256@0.11.1",
+    "license": "MIT",
+    "integrity": "sha512-o6WSo/LUvY2uC4j7mO50a2ms7E/EAdbP0swigLV+nzHKTTaYnaLIWJ02VdXrsJX0vGedDESQnLsOekr94ryfjg=="
+  }
+}

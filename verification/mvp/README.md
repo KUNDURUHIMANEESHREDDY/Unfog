@@ -25,3 +25,6 @@ The full local application opens the guided five-step journey by default. Use Ad
 
 ### Submission consolidation
 The widened reference-derived frontend is verified locally with all five modules. See wide-submission-20261207-measured.json for live browser, recovery, layout and legacy static-preview results. The server remains loopback-only; publishing to GitHub does not deploy a hosted full-stack app.
+
+### Full guided hosted edition
+Build with UNFOG_PUBLIC_GUIDED=1 node verification/mvp/build-static-demo.cjs NEW_OUTPUT_DIR (set the environment variable using your shell). The generated 10-file allowlist includes release.json, with nine asset hashes. This is rule-based, all five modules execute in the browser, no hosted AI. Keep the CSP and the advisory lock. Verify using python verification/mvp/test-hosted-guided.py NEW_REPORT_DIR SITE_DIRECTORY_OR_HTTPS_URL. No customer brief leaves the browser during this tested journey. Browser storage remains opt-in; reviews are self-declared, not authenticated.
