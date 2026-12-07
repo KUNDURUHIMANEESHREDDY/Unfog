@@ -1,0 +1,160 @@
+{
+  "origin": "https://unfog-briefready.onrender.com",
+  "checks": [
+    {
+      "module": "BriefCompiler",
+      "details": {
+        "confirmed": 2,
+        "unclear": 1,
+        "missing": 7
+      }
+    },
+    {
+      "module": "ClientTwin",
+      "details": {
+        "clarified": true
+      }
+    },
+    {
+      "module": "AmbiguityLab",
+      "details": {
+        "sourceHighlight": true
+      }
+    },
+    {
+      "module": "ScopeDNA",
+      "details": {
+        "baselineCandidates": 3,
+        "additions": 1
+      }
+    },
+    {
+      "module": "ScopeGuard",
+      "details": {
+        "risks": 11,
+        "approvalAutomation": "locked",
+        "exports": 2
+      }
+    }
+  ],
+  "edition": "hosted-rules-only",
+  "manifest": {
+    "edition": "hosted-rules-only",
+    "files": {
+      "index.html": "e2e03e174bb58a163bfe5cff8fb264331953c0b682e78eea52af2d4199124903",
+      "app.js": "da4637d41632a0914ce30078a3659e2a83329f9a3a093851ae781ce69307b0f3",
+      "hosted-review.js": "1b10b179cb1b180e112c52316c21c2ffb46af81db4821a7c6c3177e974408d59",
+      "engine.js": "710514d94a1ea13e82afc5fae02c80784c9e0d3dc69e36595f71b23d3e0654df",
+      "modules/briefcompiler.js": "7688712c000c0ac7e6c2f3ab208d94364789e74eacf49d84ab7c66da93baad15",
+      "modules/clienttwin.js": "0ab7a28455ab3c5ae582586e492aa5bc96846594a8d5f444fd6e0883c5fca370",
+      "modules/ambiguitylab.js": "130d36c064db411e8c54828293fe1cd510db399ffd2dd9af476f33424e85a2ef",
+      "modules/scopedna-view.js": "60f8d7cb1dcf997efd0b74e40c146faba17db218fa773e7c0c7849d5c2d0bb9d",
+      "modules/scopeguard-view.js": "140dd0e6a64cfaf52e6318b0b21f82543632d046b039db3286b4acf7ce714aed"
+    }
+  },
+  "pageErrors": [],
+  "requests": [
+    {
+      "url": "https://unfog-briefready.onrender.com/",
+      "method": "GET"
+    },
+    {
+      "url": "https://unfog-briefready.onrender.com/modules/briefcompiler.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://unfog-briefready.onrender.com/engine.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://unfog-briefready.onrender.com/modules/clienttwin.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://unfog-briefready.onrender.com/modules/ambiguitylab.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://unfog-briefready.onrender.com/modules/scopedna-view.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://unfog-briefready.onrender.com/modules/scopeguard-view.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://unfog-briefready.onrender.com/hosted-review.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://unfog-briefready.onrender.com/app.js",
+      "method": "GET"
+    }
+  ],
+  "networkPosts": 0,
+  "mobile": true,
+  "approvalAutomation": "locked",
+  "passed": 5,
+  "deployment": {
+    "id": "dep-dcbdtnu8bjmc73d2mn10",
+    "commit": "1186f001d589e01402b9cc60867319b86f444d15",
+    "status": "live",
+    "verifiedBy": "Render deploy status and actual public HTTPS Edge browser journey"
+  },
+  "assetComparisons": [
+    {
+      "path": "index.html",
+      "sha256": "e2e03e174bb58a163bfe5cff8fb264331953c0b682e78eea52af2d4199124903",
+      "matchesLocalAfterNewlineNormalization": true
+    },
+    {
+      "path": "app.js",
+      "sha256": "da4637d41632a0914ce30078a3659e2a83329f9a3a093851ae781ce69307b0f3",
+      "matchesLocalAfterNewlineNormalization": true
+    },
+    {
+      "path": "hosted-review.js",
+      "sha256": "1b10b179cb1b180e112c52316c21c2ffb46af81db4821a7c6c3177e974408d59",
+      "matchesLocalAfterNewlineNormalization": true
+    },
+    {
+      "path": "engine.js",
+      "sha256": "710514d94a1ea13e82afc5fae02c80784c9e0d3dc69e36595f71b23d3e0654df",
+      "matchesLocalAfterNewlineNormalization": true
+    },
+    {
+      "path": "modules/briefcompiler.js",
+      "sha256": "7688712c000c0ac7e6c2f3ab208d94364789e74eacf49d84ab7c66da93baad15",
+      "matchesLocalAfterNewlineNormalization": true
+    },
+    {
+      "path": "modules/clienttwin.js",
+      "sha256": "0ab7a28455ab3c5ae582586e492aa5bc96846594a8d5f444fd6e0883c5fca370",
+      "matchesLocalAfterNewlineNormalization": true
+    },
+    {
+      "path": "modules/ambiguitylab.js",
+      "sha256": "130d36c064db411e8c54828293fe1cd510db399ffd2dd9af476f33424e85a2ef",
+      "matchesLocalAfterNewlineNormalization": true
+    },
+    {
+      "path": "modules/scopedna-view.js",
+      "sha256": "60f8d7cb1dcf997efd0b74e40c146faba17db218fa773e7c0c7849d5c2d0bb9d",
+      "matchesLocalAfterNewlineNormalization": true
+    },
+    {
+      "path": "modules/scopeguard-view.js",
+      "sha256": "140dd0e6a64cfaf52e6318b0b21f82543632d046b039db3286b4acf7ce714aed",
+      "matchesLocalAfterNewlineNormalization": true
+    }
+  ],
+  "privatePathChecks": {
+    "/server.js": 404,
+    "/.git/config": 404,
+    "/AGENTS.md": 404,
+    "/verification/mvp/hosted-guided-local-20261207-measured.json": 404,
+    "/api/analyze": 404
+  },
+  "cloudModel": false,
+  "independentHumanAcceptance": false
+}
