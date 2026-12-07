@@ -1,0 +1,48 @@
+{
+  "mode": "llm-assisted-development",
+  "sourceKind": "factual paraphrases of public project requirement documents; not verbatim briefs; source selection may overlap prior model training",
+  "cases": [
+    {
+      "id": "datagov-5665",
+      "url": "https://github.com/GSA/data.gov/issues/5665",
+      "lines": [
+        "Expose original metadata links in API search results when the metadata exists.",
+        "Geospatial consumers currently need richer original metadata than the catalog representation provides.",
+        "Synchronizing the information into OpenSearch is a possible implementation approach."
+      ]
+    },
+    {
+      "id": "fac-377",
+      "url": "https://github.com/GSA-TTS/FAC/issues/377",
+      "lines": [
+        "Design reusable layouts for informational pages after issues 458 and 457 are finalized.",
+        "Make resources, contact information and frequently asked questions easy to find.",
+        "Maintain a minimum text contrast ratio of 4.5 to 1.",
+        "Document keyboard and screen-reader navigation considerations.",
+        "Provide the possibility of multilingual support."
+      ]
+    },
+    {
+      "id": "grants-api",
+      "url": "https://github.com/HHS/simpler-grants-gov/blob/main/documentation/wiki/product/deliverables/get-opportunities.md",
+      "lines": [
+        "Review infrastructure and code security practices with HHS before the API becomes publicly available.",
+        "Evaluate API tokens and rate limiting as possible security controls.",
+        "The project tracks publicly displayed metrics.",
+        "The measurement changed from unique users to issued API keys on April 10, 2024."
+      ]
+    },
+    {
+      "id": "tdrs-rfq",
+      "url": "https://github.com/18F/tdrs-app-rfq/blob/main/Final-RFQ/FINAL-TDRS-software-development-RFQ.md",
+      "lines": [
+        "The base contract covers one year with two optional annual extensions.",
+        "The base-period estimate is USD 1.4 million.",
+        "The preliminary user stories illustrate possible scope and are not a complete commitment.",
+        "Require at least 90 percent test coverage for delivered code.",
+        "Use Cloud.gov for development; the eventual ACF cloud environment has not been selected.",
+        "Travel must receive contracting officer representative approval before booking."
+      ]
+    }
+  ]
+}

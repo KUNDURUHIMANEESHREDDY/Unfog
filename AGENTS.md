@@ -278,3 +278,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Continuity reviewer diagnostic (2026-12-06)
 - Unchanged extraction runtime on e001013; previously frozen 28-unit synthetic packet, first reviewer execution: Qwen2.5 3B 21/28, withdrawals-only 26/28, combined 27/28; four forbidden confirmations eliminated, precision and recall 93.75% each, reviewer not qualified. Actual repeated Edge packet 28/28, zero forbidden, 987/987 Node tests and 22/22 intake/pilot tests. See docs/validation/continuity-reviewer-qualification.json. No independent submissions obtained. Prioritize consented, blinded human review; keep raw data private, 100-brief acceptance and ScopeGuard locked. No runtime promotion or deployment.
+
+### Owner-reviewed development route (2026-12-06)
+- Owner chose LLM-assisted public-source review rather than faculty recruitment. Four real project sources, 18 paraphrased statements; blind Gemma/Llama agreement 1/18; Qwen 2.5 3B adjudication 17 disputes; actual default Qwen 0.8B extracted all four briefs. Provisional confirmed precision 75%, recall 37.5%; reviewers not qualified and owner decisions pending. Reproduce using run-owner-review.cjs and exact source hash in README. Do not tune against unapproved gold or claim independent human certification. Runtime/approval gates remain locked.
