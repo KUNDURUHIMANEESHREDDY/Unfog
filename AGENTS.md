@@ -296,3 +296,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Owner-approved ten-source obligation repair (2026-12-06)
 - Owner approved all 29 reference decisions without changing their bytes; separate hash-bound approval record. Bounded context/operational obligation and named shorthand removal fixes. Actual Qwen replay 29/29 and earlier approved 19/19 including four exact atoms; full 1065/1065, focused 26/26. Prior three-source packet still 4/8; no new untouched measurement, no human certification, no release or approval unlock. See verification/model-dependencies/README.md; prioritize broader mandatory duty recognition and untouched owner-reviewed validation.
+
+### Maintenance-duty recognition (2026-12-06)
+- Bounded imperative frames and component-removal self-revocation repair; prior three-source packet 4/8 -> 8/8 (provisional), owner-approved 48/48 including four exact atoms. Focused 21/21, full suite 1086/1086. New frozen public-source packet 8/12, zero provisional false confirmations, two missed obligations/two context errors. No generalization acceptance, independent certification, deployment or unlock. See verification/model-dependencies/README.md. New references owner-pending; earlier three-source labels still pending. Preserve all existing approved labels.

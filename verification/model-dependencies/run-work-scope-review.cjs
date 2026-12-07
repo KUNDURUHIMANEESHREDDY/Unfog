@@ -5,9 +5,10 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const [mode,dir]=process.argv.slice(2);
 const config={
  regression:['owner-fresh-ten-source.json','40b30f5a92970e90fe2c0afc42dafedbb044a2580377e0599105c70368d1728c','owner-fresh-ten-proposed.json','f36379a0ce50d32414a9bd10188124020baea64331df4292aead0da2e09442ac'],
- fresh:['work-scope-fresh-source.json','effffaea5fad4608bdb8ed54318ec41c2a7299ca45f4402b810bcf5cab3e96c6','work-scope-fresh-proposed.json','5d7b5d14a247c5da96e0594b697906d6c8a6839416c0c5e21cfa6e9ad17b8fd4']
+ fresh:['work-scope-fresh-source.json','effffaea5fad4608bdb8ed54318ec41c2a7299ca45f4402b810bcf5cab3e96c6','work-scope-fresh-proposed.json','5d7b5d14a247c5da96e0594b697906d6c8a6839416c0c5e21cfa6e9ad17b8fd4'],
+ maintenance:['maintenance-duty-fresh-source.json','5377545eabd098a71c05be06a6d717d21058014103ab4da90fd7ddf24a2a4054','maintenance-duty-fresh-proposed.json','0d57ed9921b55a2f6f8700025fc47f5e4d999189439f35709738cc41d975277c']
 };
-if(!Object.hasOwn(config,mode)||!dir)throw Error('usage: regression|fresh NEW_OUTPUT_DIR');
+if(!Object.hasOwn(config,mode)||!dir)throw Error('usage: regression|fresh|maintenance NEW_OUTPUT_DIR');
 const [sf,sh,gf,gh]=config[mode],read=f=>fs.readFileSync(path.join(__dirname,'fixtures',f));
 const sourceBytes=read(sf),goldBytes=read(gf);
 if(sha(sourceBytes)!==sh||sha(goldBytes)!==gh)throw Error('Frozen source or proposed reference hash mismatch');

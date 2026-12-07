@@ -126,4 +126,21 @@ function specifiedDevelopmentHost(t){
 function unresolvedDeployment(t){
  return /^(?:the\s+)?(?:[a-z0-9-]+\s+){0,5}(?:environment|platform|hosting provider|deployment target)\s+(?:has not (?:yet )?been (?:selected|chosen|decided)|is (?:still )?undecided)[.!]?$/i.test(t);
 }
-module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment};
+// Concrete change, capability, continuity and evidence duties. Match a
+// bounded object class rather than an arbitrary imperative or model label.
+function maintenanceDuty(t){
+ if(t.length>260||/[?;:"(),]/.test(t)||/\b(?:if|unless|when|while|until|after|before|because|except|instead of|rather than|whether|or|but|however|not|never|no|without|may|might|could|would|maybe|perhaps|possible|potential|optional|proposed|tentative|hypothetical|example|consider|pending|subject to|depending on|approval|approved|authorization|authorisation|permission|funding|budget|withdrawn|cancelled|excluded|ignore|override|bypass|credentials|passwords|personal|private|sensitive|security|authentication|access control)\b/i.test(t))return null;
+ const words='(?:[a-z0-9][a-z0-9-]*\\s+){0,8}';
+ const component='(?:module|subsystem|component|adapter|plugin|endpoint|handler|template|widget|view|screen)';
+ const preserved='(?:mechanism|schema|template|format|interface|protocol|workflow|layout|contract|behavior|behaviour)';
+ const evidence='(?:fixture plan|migration plan|test plan|verification plan|test report|validation report|trace|traceability matrix|design record)';
+ const remove=new RegExp('^(?:please\\s+)?Remove\\s+(?:the|a|an)\\s+'+words+component+'[.]?$','i');
+ const edit=new RegExp('^(?:please\\s+)?Allow\\s+(?:structured|bulk|direct|inline)\\s+(?:edits|editing)\\s+of\\s+'+words+'(?:criteria|rules|fields|records|settings)\\s+(?:at|in|on)\\s+(?:the|a)\\s+'+words+'(?:gate|panel|editor|screen|page|form)[.]?$','i');
+ const keep=new RegExp('^(?:please\\s+)?Keep\\s+the\\s+(?:existing|current)\\s+'+words+preserved+'(?:\\s+and\\s+(?:the\\s+)?'+words+preserved+')?\\s+unchanged[.]?$','i');
+ const provide=new RegExp('^(?:please\\s+)?Provide\\s+(?:a|an|the)\\s+(?:independent\\s+)?'+evidence+'(?:\\s+and\\s+(?:a|an|the)\\s+'+evidence+')?\\s+for\\s+each\\s+(?:acceptance criterion|requirement|test case|workflow)[.]?$','i');
+ if(remove.test(t)||edit.test(t))return 'Features';
+ if(keep.test(t))return 'Operational constraint';
+ if(provide.test(t))return 'Acceptance criteria';
+ return null;
+}
+module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty};

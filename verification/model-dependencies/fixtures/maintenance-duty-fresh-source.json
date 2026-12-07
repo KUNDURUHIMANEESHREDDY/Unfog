@@ -1,0 +1,39 @@
+{
+  "mode": "llm-assisted-development",
+  "sourceKind": "Fresh public-source factual paraphrases; not full briefs; first issue is an unapproved proposal, second indexed excerpt only. No training isolation claim.",
+  "cases": [
+    {
+      "id": "test-inventory",
+      "url": "https://github.com/mattpocock/skills/issues/654",
+      "locator": "Proposal and non-goals; proposed capability, conditional on agreement",
+      "lines": [
+        "The existing testing workflow already includes focused tests and change review.",
+        "A review-only test inventory is proposed, subject to agreement on placement and output shape.",
+        "For the proposed inventory, identify which requirements have executable test evidence.",
+        "Do not modify tests as part of the proposed review."
+      ]
+    },
+    {
+      "id": "durable-adapter",
+      "url": "https://github.com/Ivannivi/e6client/issues/70",
+      "locator": "Search-indexed acceptance criteria and scope excerpt; full page unavailable",
+      "lines": [
+        "Implement a shared interface for transactions and database migrations.",
+        "Records must survive restarting the Android and iOS applications.",
+        "Keep the implementation within a single pull request."
+      ]
+    },
+    {
+      "id": "topic-pagination",
+      "url": "https://github.com/CherryHQ/cherry-studio/issues/16994",
+      "locator": "Scope, baseline and technical acceptance sections",
+      "lines": [
+        "The existing topic group identifier has already been removed.",
+        "Persist sidebar sorting and display preferences across open windows.",
+        "Retain existing loaded-window size when refreshing after a deletion.",
+        "Offline conflict resolution and multi-device synchronization are outside this work.",
+        "Default page size is a proposed range of 30 to 50 records, pending measurement."
+      ]
+    }
+  ]
+}

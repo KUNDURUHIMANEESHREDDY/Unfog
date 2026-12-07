@@ -193,3 +193,24 @@ Starting revision b1f1a02. Baseline 1039/1039. Focused red 6/23, green 23/23; li
 Evidence: owner-fresh-ten-approved-measured.json SHA256 CBB71BAE1ABD2B6BA5C3E7F3B7A9D3DB550877350F3CC2A66F84E05F04A4C3E2. Local final atomic report SHA256 5C0CACABA13D4209F871CE53C270D9B6697E95F66E1B785D3C21E43A012A7FC2; prior three-source replay SHA256 1001B3308E69D3E11F38E00FE7CE1E1B1D86BE2813F5D8A9F84B83532D08C33F. Raw logs in local-data/verification/owner-ten-approved. Reproduce using run-work-scope-review.cjs regression NEW_OUTPUT, run-owner-approved.cjs NEW_OUTPUT --atomic, and run-work-scope-review.cjs fresh NEW_OUTPUT. Earlier intermittent live browser failures unresolved; no deployment.
 
 Static preview verification: fresh allowlisted build and actual Edge loopback browser 9/9 checks passed, zero page errors. Not a live-model browser test.
+
+## Maintenance-duty recognition (2026-12-06)
+
+Starting revision ede152f. Bounded imperative frames recognize component removal, structured editing, preservation of existing interfaces/schemas, and verification/traceability artifacts without requiring a positive model label. Existing guard and inherited optional context run before recognition. Reconciliation no longer treats the identical recognized component-removal directive as its own withdrawal; other matching adverse statements still downgrade it. This is narrow English grammar and heuristic reconciliation, not general semantic decomposition or authorization to remove software. No approval gate changes.
+
+Baseline 1065/1065; initial focused red 10/19; first repair 16/19. Added two removal reconciliation tests (17/21 red), then 21/21 green. Final suite 1086/1086 with zero failures/skips. Actual default Qwen adapter + engine + ScopeGuard assessment: 8/8 on prior three-source packet (previously 4/8; all four missed duties recovered), 29/29 on ten-source owner-approved packet, 19/19 on earlier owner-approved packet including 4/4 exact atomic spans. No false confirmations on those replays. Earlier three-source labels remain provisional, not owner-approved.
+
+New frozen public-derived packet: 3 samples / 12 statements from mattpocock/skills issue 654, Ivannivi/e6client issue 70 (indexed excerpt only), CherryHQ/cherry-studio issue 16994. Source and proposed reference frozen before code change; not used for repair tuning. Factual paraphrases, not full briefs, no demonstrated model training isolation. Actual evaluation: 8/12 correct; confirmed TP3 FP0 FN2, unclear TP5 FP4 FN0, context TP0 FP0 FN2. Zero provisional false confirmations, two missed obligations and two background statements over-held. Proposed references remain owner-pending. Generalization target not met. All 20 brief executions across the four packets completed without recorded errors. ScopeGuard approval lock unchanged, exact source spans checked. No new live browser run, independent human certification or deployment.
+
+Frozen files in fixtures/:
+- maintenance-duty-fresh-source.json: 5377545EABD098A71C05BE06A6D717D21058014103AB4DA90FD7DDF24A2A4054
+- maintenance-duty-fresh-proposed.json: 0D57ED9921B55A2F6F8700025FC47F5E4D999189439F35709738CC41D975277C
+- maintenance-duty-regression-measured.json: 11BAAEBE8383A0F41EFDF3CDED3950AED5D7494796F0BD9CA14E547146EC15D1
+- maintenance-duty-fresh-measured.json: 8FD379F2CE35DFC8CD26E0479593808C75B2448C3B3C1FEAD8C3692E8F3D871C
+
+Local approved-ten report SHA256 B8A484E5D25B1C7CE0AAD59A029DEC35FD56F3DD8834C482A389A152A3ABB754; approved-atomic report SHA256 8BDBC7B27C2502E19BBB8105074EA998B1F6F978D282E9F7EA4D3F56CF94ABFF. Reproduce using fresh output directories:
+node verification/model-dependencies/run-work-scope-review.cjs fresh local-data/verification/maintenance-duty/NEW_EIGHT
+node verification/model-dependencies/run-work-scope-review.cjs regression local-data/verification/maintenance-duty/NEW_TEN
+node verification/model-dependencies/run-owner-approved.cjs local-data/verification/maintenance-duty/NEW_ATOMIC --atomic
+node verification/model-dependencies/run-work-scope-review.cjs maintenance local-data/verification/maintenance-duty/NEW_UNTOUCHED_REPLAY
+Manual standards and specification diff review, no independent subagents. Existing prior intermittent live browser failures remain unresolved. Do not relabel or tune to the new packet and call it untouched.

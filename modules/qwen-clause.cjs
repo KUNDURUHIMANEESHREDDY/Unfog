@@ -1,6 +1,6 @@
 'use strict';
 const {scopeWithdrawal,isUnverifiedAssumption,isStructuralHeading,isContextualPreamble,conditionalListHeader,punctuationState,sentenceSpans,sourceSentenceSpans}=require('./briefcompiler.js');
-const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment}=require('./document-intent.cjs');
+const {operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty}=require('./document-intent.cjs');
 const dialogueDecisions=require('./dialogue-decisions.cjs');
 const contradictions=require('./contradiction-matcher.cjs');
 const MODEL='qwen3.5:0.8b';
@@ -210,7 +210,7 @@ function clauses(source){
   // Explicit evaluation and review duties are obligations, not adoption of candidate controls.
   // Recognize only bounded affirmative frames; all inherited and hard guards run first.
   if(!hard){
-   const duty=publicDocumentDuty(t);
+   const duty=publicDocumentDuty(t)||maintenanceDuty(t);
    if(duty){emit(t,offset,duty,context);return;}
   }
   if(!hard&&operationalContinuity(t)){emit(t,offset,'Operational constraint',context);return;}
@@ -430,7 +430,13 @@ function reconcile(source,records){
   const adverse=(!cancellationAction(t)&&revoke.test(t))||conflict.test(t)||!!negative;
   if(!adverse)continue;
   const target=subject(negative?negative[1]:t);
-  const matched=featureGroups.filter(r=>{const terms=subject(r.evidence);return terms.length>0&&terms.every(x=>target.includes(x));});
+  const componentRemoval=/^Remove\s/i.test(t)&&maintenanceDuty(t)==='Features';
+  const matched=featureGroups.filter(r=>{
+   // Do not interpret a recognized implementation removal as withdrawing itself.
+   // Other adverse statements still reconcile with this duty normally.
+   if(componentRemoval&&norm(r.evidence).trim()===t)return false;
+   const terms=subject(r.evidence);return terms.length>0&&terms.every(x=>target.includes(x));
+  });
   // Explicit correction targets may omit a generic product actor or use approval as a noun.
   const explicitCorrection=t.match(/^correction\s*:\s*(.+?)\s+(?:is|are|was|were)\s+(?:no longer (?:required|needed|approved)|not approved|withdrawn|cancelled|canceled|out of scope)[.!;]?$/i);
   if(explicitCorrection){

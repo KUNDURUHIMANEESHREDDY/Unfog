@@ -1,0 +1,18 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "decisions": {
+    "test-inventory-1": "context",
+    "test-inventory-2": "unclear",
+    "test-inventory-3": "unclear",
+    "test-inventory-4": "unclear",
+    "durable-adapter-1": "confirmed",
+    "durable-adapter-2": "confirmed",
+    "durable-adapter-3": "confirmed",
+    "topic-pagination-1": "context",
+    "topic-pagination-2": "confirmed",
+    "topic-pagination-3": "confirmed",
+    "topic-pagination-4": "unclear",
+    "topic-pagination-5": "unclear"
+  }
+}
