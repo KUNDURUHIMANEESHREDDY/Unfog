@@ -332,3 +332,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Broad independent intent qualification (2026-12-07)
 - Llama3.2 3B 47/58, 84.85% precision, 96.55% recall, five false confirmations; Qwen2.5 3B 39/58, 77.42% precision, 82.76% recall, seven false confirmations. Fresh owner-pending challenge 6/7 and 4/7 respectively. Gemma 6/7 executed, three blocked; final retry blocked. No candidate qualifies for promotion. Preserve default runtime and owner-approved references; see verification/model-dependencies/README.md.
+
+### Exact imperative withdrawal reconciliation (2026-12-07)
+- Named withdrawal now matches bounded actorless imperative action/object identities without widening actor or qualifier matching. 4 red failures -> 7/7 focused; full 1224/1224. Frozen actual model trace reconciliation replay 130 unchanged statuses before/after; historical reconciliation-only Llama 50/58 (2 false confirmations), Qwen 42/58 (4 false confirmations), no improvement attributable to patch on that corpus. No new live inference, model qualification or deployment. ScopeGuard locked.

@@ -452,7 +452,7 @@ function reconcile(source,records){
   if(dialogueDecisions.referentialRefusal.test(t)&&dialogueSource(source).turns.length)continue;
   const named=contradictions.withdrawal(t);
   if(named){
-   for(const r of records)if(r.status==='confirmed'&&(contradictions.matches(named,contradictions.identity(r.evidence)||contradictions.identity(cancellationAction(r.evidence)||'',true))||contradictions.withdrawal(r.evidence)))downgrade(r,'Confirm this specific action and object after the withdrawal.');
+   for(const r of records)if(r.status==='confirmed'&&(contradictions.matches(named,contradictions.candidateIdentity(r.evidence)||contradictions.identity(cancellationAction(r.evidence)||'',true))||contradictions.withdrawal(r.evidence)))downgrade(r,'Confirm this specific action and object after the withdrawal.');
    continue;
   }
   const negative=t.match(/^\s*(?:no|do not|don't|exclude|avoid|remove|drop)\s+(?:(?:include|add|use|support|enable)\s+)?(.+?)[.!;]?$/i);

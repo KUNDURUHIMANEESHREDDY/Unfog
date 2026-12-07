@@ -30,6 +30,16 @@ function identity(t,notice=false){
  if(!action&&notice){hit=t.match(/^(.+?) ([a-z]+)$/);action=hit&&Object.hasOwn(nouns,hit[2])&&nouns[hit[2]];obj=action&&objectKey(hit[1]);}
  return action&&obj?{actor,action,object:obj}:null;
 }
+// An imperative has no named actor. Admit only canonical action verbs and
+// the same bounded object grammar; do not infer an actor or parse a gerund
+// or noun phrase as an obligation.
+function candidateIdentity(text){
+ const explicit=identity(text);
+ if(explicit)return explicit;
+ const t=clean(text),hit=t.match(/^([a-z]+) (.+)$/);
+ if(!hit||!Object.hasOwn(forms,hit[1])||forms[hit[1]]!==hit[1])return null;
+ return identity(t,true);
+}
 function withdrawal(t){
  t=clean(t);
  const suffix=t.match(/^(?:correction:\s*)?(.+?) (?:is|are|was|were) (?:excluded(?: from (?:this|the) release)?|outside the agreed scope|out of scope|withdrawn|no longer (?:approved|required|needed)|not approved|revoked|cancelled|canceled)$/);
@@ -68,4 +78,4 @@ function shorthandMatches(target,text){
  const m=clean(text).match(/^permit (?:the )?([a-z][a-z0-9-]{0,30}) keyword as shorthand for ([a-z][a-z0-9-]{0,30})-level (visibility|access)$/);
  return !!m&&target.keyword===m[1]&&target.keyword===m[2]&&target.qualifier===m[3];
 }
-module.exports={identity,withdrawal,matches,conditionalApproval,workScopeHold,scopeNotice,shorthandRemoval,shorthandMatches};
+module.exports={identity,candidateIdentity,withdrawal,matches,conditionalApproval,workScopeHold,scopeNotice,shorthandRemoval,shorthandMatches};
