@@ -1,0 +1,38 @@
+{
+  "mode": "llm-assisted-development",
+  "sourceKind": "Second holdout frozen after final runtime changes but before inference; factual paraphrases of original issue-time requirements, not current implementation commitments. One indexed excerpt. Some project-family overlap.",
+  "cases": [
+    {
+      "id": "archive-stream",
+      "url": "https://github.com/mattpocock/skills/issues/546",
+      "locator": "Issue-time acceptance criteria; subsequently closed as not planned; evaluation of original request only",
+      "lines": [
+        "Copy only the files explicitly selected by the user.",
+        "Persist a transactional manifest containing each file's checksum and operation status.",
+        "Show per-file transfer progress in the desktop interface without blocking it.",
+        "Interrupted-copy resumption and restoration are outside this work."
+      ]
+    },
+    {
+      "id": "checkpoint-receipt",
+      "url": "https://github.com/Hmbown/CodeWhale/issues/4631",
+      "locator": "Issue-time scope and acceptance criteria; subsequently closed as not planned; evaluation of original request only",
+      "lines": [
+        "The existing noninteractive path exits before the normal turn-completion save occurs.",
+        "Store the waiting checkpoint before emitting a resumable receipt.",
+        "If saving fails, report a non-resumable error and omit the resume target.",
+        "Live provider testing is outside this work."
+      ]
+    },
+    {
+      "id": "persona-selection",
+      "url": "https://github.com/schlessera/brain-kit/issues/3617",
+      "locator": "Indexed acceptance excerpt only; full page unavailable",
+      "lines": [
+        "Persist the selected persona in operational settings.",
+        "Freeze the conversation's selected persona at its start so subsequent edits cannot alter its recorded history.",
+        "Use real browser tests to verify selection and reload behavior."
+      ]
+    }
+  ]
+}

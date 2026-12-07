@@ -6,9 +6,11 @@ const [mode,dir]=process.argv.slice(2);
 const config={
  regression:['owner-fresh-ten-source.json','40b30f5a92970e90fe2c0afc42dafedbb044a2580377e0599105c70368d1728c','owner-fresh-ten-proposed.json','f36379a0ce50d32414a9bd10188124020baea64331df4292aead0da2e09442ac'],
  fresh:['work-scope-fresh-source.json','effffaea5fad4608bdb8ed54318ec41c2a7299ca45f4402b810bcf5cab3e96c6','work-scope-fresh-proposed.json','5d7b5d14a247c5da96e0594b697906d6c8a6839416c0c5e21cfa6e9ad17b8fd4'],
- maintenance:['maintenance-duty-fresh-source.json','5377545eabd098a71c05be06a6d717d21058014103ab4da90fd7ddf24a2a4054','maintenance-duty-fresh-proposed.json','0d57ed9921b55a2f6f8700025fc47f5e4d999189439f35709738cc41d975277c']
+ maintenance:['maintenance-duty-fresh-source.json','5377545eabd098a71c05be06a6d717d21058014103ab4da90fd7ddf24a2a4054','maintenance-duty-fresh-proposed.json','0d57ed9921b55a2f6f8700025fc47f5e4d999189439f35709738cc41d975277c'],
+ persistence:['persistence-duty-fresh-source.json','ba79ba9f076a1823d56918693343549022a64ef62bf3a23771b64f0957c3f8b5','persistence-duty-fresh-proposed.json','f2ca948f88af6f11d0eab55a0e2c22684edc86dc369edb62985c137da92c83d8'],
+ persistence2:['persistence-duty-holdout2-source.json', 'a34cc2da9aa246bd71054a92f2a675e82e1b296ec0e4d6ad059168cf332b2d38', 'persistence-duty-holdout2-proposed.json', '54384272882bf41e41798a6de3edb5fc102beb3353bb693457ed35cadf85c504']
 };
-if(!Object.hasOwn(config,mode)||!dir)throw Error('usage: regression|fresh|maintenance NEW_OUTPUT_DIR');
+if(!Object.hasOwn(config,mode)||!dir)throw Error('usage: regression|fresh|maintenance|persistence|persistence2 NEW_OUTPUT_DIR');
 const [sf,sh,gf,gh]=config[mode],read=f=>fs.readFileSync(path.join(__dirname,'fixtures',f));
 const sourceBytes=read(sf),goldBytes=read(gf);
 if(sha(sourceBytes)!==sh||sha(goldBytes)!==gh)throw Error('Frozen source or proposed reference hash mismatch');

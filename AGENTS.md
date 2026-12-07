@@ -299,3 +299,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Maintenance-duty recognition (2026-12-06)
 - Bounded imperative frames and component-removal self-revocation repair; prior three-source packet 4/8 -> 8/8 (provisional), owner-approved 48/48 including four exact atoms. Focused 21/21, full suite 1086/1086. New frozen public-source packet 8/12, zero provisional false confirmations, two missed obligations/two context errors. No generalization acceptance, independent certification, deployment or unlock. See verification/model-dependencies/README.md. New references owner-pending; earlier three-source labels still pending. Preserve all existing approved labels.
+
+### Persistence and historical context (2026-12-06)
+- Bounded lifecycle-state recognition and completed-context/provisional proposal guards. Focused 29/29; suite 1115/1115; approved decisions 48/48; prior eight 8/8. Earlier 12 improved 8/12 -> 11/12 but one proposal-scoped false confirmation remains. First holdout 6/12 then 7/12 development replay; second untouched 8/11, 75% confirmed recall and zero provisional false confirmations. All new references owner-pending; generalization failed. No independent acceptance, live browser recheck, deployment or approval unlock. See verification/model-dependencies/README.md.

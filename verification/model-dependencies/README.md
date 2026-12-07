@@ -214,3 +214,23 @@ node verification/model-dependencies/run-work-scope-review.cjs regression local-
 node verification/model-dependencies/run-owner-approved.cjs local-data/verification/maintenance-duty/NEW_ATOMIC --atomic
 node verification/model-dependencies/run-work-scope-review.cjs maintenance local-data/verification/maintenance-duty/NEW_UNTOUCHED_REPLAY
 Manual standards and specification diff review, no independent subagents. Existing prior intermittent live browser failures remain unresolved. Do not relabel or tune to the new packet and call it untouched.
+
+## Persistence and historical context (2026-12-06)
+
+Starting revision 8684150. Added bounded lifecycle-aware state duties and explicit standalone completed implementation context recognition. Added guards for proposals subject to agreement, pending numeric ranges, and an explicitly historical manual workflow after the first live run exposed false confirmations. Existing safety guards and inherited optional contexts remain ahead of deterministic recognition. No general discourse-resolution or sensitive-data retention authorization claim. No release or approval-gate change.
+
+Focused red 11/22, green 22/22; safety follow-up red 23/29, green 29/29; full suite 1115/1115. Actual default Qwen adapter + engine + ScopeGuard assessment: earlier approved packets 29/29 and 19/19, four exact atoms, zero incorrect confirmations; prior maintenance eight-statement packet 8/8. Earlier 12-statement packet improved from 8/12 to 10/12 after initial changes (two provisional false confirmations), then 11/12 after safeguards (one remaining false confirmation on test-inventory-3: instruction scoped to a proposed inventory). All five mandatory and both context statements in that packet correct on final replay. This remaining false confirmation prevents semantic acceptance.
+
+First new frozen public-source packet: 6/12 (confirmed TP3 FP1 FN3), then 7/12 (TP3 FP0 FN3) after fixing historical manual-workflow misclassification. It is now development regression data, not untouched. Second untouched packet frozen after final runtime changes but before inference: 8/11, confirmed TP6 FP0 FN2, unclear TP2 FP3 FN0, context TP0 FP0 FN1; zero provisional false confirmations, 75% confirmed recall. All 26 final brief executions completed without recorded errors. Exact spans and ScopeGuard lock verified by runners. Both packets are issue-time factual paraphrases, not full briefs or proof of upstream implementation. One indexed excerpt in each packet; some project-family overlap; no model training isolation claim. New references remain owner-pending. No independent reviewer qualification, new live browser verification or deployment.
+
+Frozen files in fixtures/:
+- persistence-duty-fresh-source.json: BA79BA9F076A1823D56918693343549022A64EF62BF3A23771B64F0957C3F8B5
+- persistence-duty-fresh-proposed.json: F2CA948F88AF6F11D0EAB55A0E2C22684EDC86DC369EDB62985C137DA92C83D8
+- persistence-duty-holdout2-source.json: A34CC2DA9AA246BD71054A92F2A675E82E1B296EC0E4D6AD059168CF332B2D38
+- persistence-duty-holdout2-proposed.json: 54384272882BF41E41798A6DE3EDB5FC102BEB3353BB693457ED35CADF85C504
+- persistence-duty-first-measured.json: 25BA070E040988B5FD6A2968E15AEE7C6ED4CD1A07FB5D1D45A2AC5594D51627
+- persistence-duty-maintenance-replay.json: 4FF1FC73C8E239C6B572F6DC7F5BF171E1FD925C59836D4863DDDA31BA5370A8
+- persistence-duty-first-replay.json: 85ED68EF950375D9E0A5F6FAA63013482EF26CF0DA6E6681BADCB2CBDEBE599D
+- persistence-duty-holdout2-measured.json: F1761607E32D28FA7E30253C3706AE715D3301E391488D6F8F79B4F52B31C68F
+
+Local final regression SHA256 E6B8A21AD3B193B630F967389A20697C375D348F8F3D057DDDCD4D7E7EABBA22 and atomic SHA256 1C53C32C067F91E061B15091A28A26116436F5904DE5F201AFC74ECB29E32363. Reproduce via run-work-scope-review.cjs maintenance|fresh|regression|persistence|persistence2 NEW_OUTPUT_DIR (choose one mode) and run-owner-approved.cjs NEW_OUTPUT_DIR --atomic. Replays are not fresh evaluations. Manual diff review only; no isolated review agents. Earlier intermittent browser failures remain unresolved. Preserve all prior owner labels. Next priority: proposal-scoped task inheritance and operational checkpoint obligations; no promotion until untouched evaluation meets acceptance.

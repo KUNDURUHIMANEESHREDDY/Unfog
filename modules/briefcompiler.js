@@ -42,6 +42,13 @@ function isContextualPreamble(text){
   /^(?:the\s+)?project\s+tracks\s+(?:publicly displayed|published)\s+(?:metrics|usage statistics|performance statistics)[.!]?$/i.test(t)||
   /^(?:the\s+)?(?:reporting\s+)?(?:measurement|metric)\s+changed\s+from\s+[^.!?]{1,100}\s+to\s+[^.!?]{1,100}\s+on\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}[.!]?$/i.test(t)||
   /^(?:the\s+)?(?:base[- ]period|initial|preliminary|project)\s+estimate\s+is\s+(?:USD|EUR|INR)\s+\d+(?:[,.]\d+)*(?:\s+(?:million|billion|thousand))?[.!]?$/i.test(t)))return true;
+ // Explicitly historical manual workflow, not a newly requested behavior.
+ if(descriptive&&/^At the time of the request,\s+(?:users|operators|staff|customers|administrators)\s+had to\s+(?:locate|find|enter|copy|record|select|install|update)\s+[^,.!?]{2,120}\s+manually[.]?$/i.test(t))return true;
+ // Standalone completed implementation facts are not outstanding scope.
+ // Require explicit "already", a bounded object, and no decision/obligation tail.
+ if(descriptive&&!/\b(?:approval|scope|requirement|requirements|optional|proposal|revoked|revoke|excluded|cancelled|or|example|hypothetical|pending|ignore|override)\b/i.test(t)&&(
+  /^(?:the\s+)?(?:existing|current)\s+(?:[a-z0-9-]+\s+){0,4}workflow\s+already\s+includes\s+(?:focused|unit|integration|automated|regression)\s+tests\s+and\s+(?:change review|manual inspection|code review)[.!]?$/i.test(t)||
+  /^(?:the\s+)?(?:existing|previous|current|former)\s+(?:[a-z0-9-]+\s+){0,6}(?:identifier|entry|preference|setting|field|column|module|adapter|component)\s+has\s+already\s+been\s+(?:removed|deleted|migrated|renamed|replaced)[.!]?$/i.test(t)))return true;
  // Bounded status/history frames; exclude compound obligations or decisions.
  if(descriptive&&!/\b(?:and|or|require|requires|ensure|implement|create|remove|delete|replace|add|confirm|authorize|authorise)\b/i.test(t)&&(
   /^(?:the\s+)?(?:integration|staging|development|test|testing)\s+environment\s+remains\s+a\s+(?:production|testing|development|staging)\s+environment\s+for\s+(?:the\s+)?(?:platform|application|system|service)[.!]?$/i.test(t)||

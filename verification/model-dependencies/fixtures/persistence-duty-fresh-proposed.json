@@ -1,0 +1,18 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "decisions": {
+    "rollback-choice-1": "context",
+    "rollback-choice-2": "confirmed",
+    "rollback-choice-3": "confirmed",
+    "rollback-choice-4": "confirmed",
+    "rollback-choice-5": "unclear",
+    "persistence-assessment-1": "context",
+    "persistence-assessment-2": "confirmed",
+    "persistence-assessment-3": "confirmed",
+    "persistence-assessment-4": "unclear",
+    "refresh-telemetry-1": "context",
+    "refresh-telemetry-2": "confirmed",
+    "refresh-telemetry-3": "unclear"
+  }
+}

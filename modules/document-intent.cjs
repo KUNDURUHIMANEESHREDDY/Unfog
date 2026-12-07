@@ -143,4 +143,13 @@ function maintenanceDuty(t){
  if(provide.test(t))return 'Acceptance criteria';
  return null;
 }
-module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty};
+// State continuity through a concrete UI lifecycle is a requirement, not
+// an assertion of existing persistence or permission to retain sensitive data.
+const stateObject='(?:[a-z0-9-]+\\s+){0,5}(?:sorting|preferences?|filters?|layout|size|selection|tab|view|position|page|order|scroll offset)';
+const lifecycle='(?:across (?:open windows|(?:application|app|browser|page|window|session) (?:restarts?|reloads?|refreshes?))|when refreshing after (?:a|an) (?:deletion|update|edit)|after restarting (?:the )?(?:application|app|browser))';
+const persistenceFrame=new RegExp('^(?:please\\s+)?(?:Persist|Preserve|Retain|Save|Restore)\\s+(?:the\\s+)?'+stateObject+'(?:\\s+and\\s+'+stateObject+')?\\s+'+lifecycle+'[.]?$','i');
+function persistenceDuty(t){
+ if(t.length>240||/\b(?:if|unless|or|but|however|not|never|without|may|might|could|would|maybe|perhaps|optional|proposed|tentative|example|hypothetical|pending|approval|approved|authorization|authorisation|funding|budget|scope|credentials|passwords|secrets?|tokens?|personal|private|sensitive|security|authentication|ignore|override|bypass|withdrawn|excluded)\b/i.test(t))return null;
+ return persistenceFrame.test(t)?'Features':null;
+}
+module.exports={operationalContinuity,explicitIntent,procurementSection,administrativeList,administrativeStatement,uncertaintyField,tentativeService,contractTermParts,specifiedDevelopmentHost,unresolvedDeployment,maintenanceDuty,persistenceDuty};

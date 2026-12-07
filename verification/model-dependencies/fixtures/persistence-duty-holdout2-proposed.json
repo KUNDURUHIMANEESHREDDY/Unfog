@@ -1,0 +1,17 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "decisions": {
+    "archive-stream-1": "confirmed",
+    "archive-stream-2": "confirmed",
+    "archive-stream-3": "confirmed",
+    "archive-stream-4": "unclear",
+    "checkpoint-receipt-1": "context",
+    "checkpoint-receipt-2": "confirmed",
+    "checkpoint-receipt-3": "confirmed",
+    "checkpoint-receipt-4": "unclear",
+    "persona-selection-1": "confirmed",
+    "persona-selection-2": "confirmed",
+    "persona-selection-3": "confirmed"
+  }
+}

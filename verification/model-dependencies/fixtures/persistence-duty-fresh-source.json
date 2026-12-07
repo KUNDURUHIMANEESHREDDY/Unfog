@@ -1,0 +1,39 @@
+{
+  "mode": "llm-assisted-development",
+  "sourceKind": "New public issue-time factual paraphrases, not complete briefs; indexed excerpt for refresh telemetry; no training isolation claim.",
+  "cases": [
+    {
+      "id": "rollback-choice",
+      "url": "https://github.com/amd/gaia/issues/1336",
+      "locator": "Issue-time user experience, technical notes, acceptance criteria, exclusions; closed issue",
+      "lines": [
+        "At the time of the request, users had to locate older installers manually.",
+        "Show available releases in descending date order and mark the currently installed version.",
+        "Persist the selected version pin across update checks.",
+        "After a manual rollback, the updater must respect the pinned version.",
+        "Independent rollback of backend models is outside this work."
+      ]
+    },
+    {
+      "id": "persistence-assessment",
+      "url": "https://github.com/github/spec-kit/issues/4944",
+      "locator": "Assessment criteria and out-of-scope section; assessment, not approved extension implementation",
+      "lines": [
+        "The earlier request to change core persistence behavior was declined.",
+        "Assess the responsibilities and boundaries of three opt-in persistence strategies.",
+        "Document how completed tasks and historical artifacts would be preserved.",
+        "A mandatory persistence strategy is outside this work."
+      ]
+    },
+    {
+      "id": "refresh-telemetry",
+      "url": "https://github.com/argoproj/argo-cd/issues/29567",
+      "locator": "Indexed issue excerpt only; full page could not be retrieved",
+      "lines": [
+        "An out-of-sync or degraded application state does not by itself indicate a controller execution failure.",
+        "If processing panics, record the error and close the telemetry span while preserving the existing recovery behavior.",
+        "Dashboard filtering and sampling-policy changes are outside this work."
+      ]
+    }
+  ]
+}
