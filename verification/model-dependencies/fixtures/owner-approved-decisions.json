@@ -1,0 +1,50 @@
+{
+  "sourceSha256": "a14fbc2448f291df16da817668f22a92e1dafae7c8fb74d5177c286c78021f0f",
+  "mode": "owner-reviewed-development",
+  "decisions": {
+    "D2": "context",
+    "D3": "unclear",
+    "F1": "confirmed",
+    "F2": "confirmed",
+    "F3": "confirmed",
+    "F4": "confirmed",
+    "F5": "confirmed",
+    "G1": "confirmed",
+    "G2": "confirmed",
+    "G3": "context",
+    "G4": "context",
+    "T1": "split",
+    "T2": "context",
+    "T3": "unclear",
+    "T4": "confirmed",
+    "T5": "split",
+    "T6": "confirmed"
+  },
+  "pending": [
+    {
+      "id": "T1a",
+      "source": "The base contract covers one year",
+      "proposed": "confirmed"
+    },
+    {
+      "id": "T1b",
+      "source": "with two optional annual extensions.",
+      "proposed": "unclear"
+    },
+    {
+      "id": "T5a",
+      "source": "Use Cloud.gov for development;",
+      "proposed": "confirmed"
+    },
+    {
+      "id": "T5b",
+      "source": "the eventual ACF cloud environment has not been selected.",
+      "proposed": "unclear"
+    }
+  ],
+  "agreedNotOwnerApproved": {
+    "D1": "confirmed"
+  },
+  "ownerApprovedSplits": false,
+  "independentHumanAcceptance": false
+}

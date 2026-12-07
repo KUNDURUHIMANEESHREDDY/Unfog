@@ -281,3 +281,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Owner-reviewed development route (2026-12-06)
 - Owner chose LLM-assisted public-source review rather than faculty recruitment. Four real project sources, 18 paraphrased statements; blind Gemma/Llama agreement 1/18; Qwen 2.5 3B adjudication 17 disputes; actual default Qwen 0.8B extracted all four briefs. Provisional confirmed precision 75%, recall 37.5%; reviewers not qualified and owner decisions pending. Reproduce using run-owner-review.cjs and exact source hash in README. Do not tune against unapproved gold or claim independent human certification. Runtime/approval gates remain locked.
+
+### Owner-approved public-source repair (2026-12-06)
+- Preserve exact owner decisions in fixtures/owner-approved-decisions.json; 15 approved single statements, two compound split decisions with four pending atomic labels; D1 model-agreed only, unscored. Actual default Qwen replay improved 6/15 to 15/15 with no false confirmations, exact evidence and ScopeGuard locked; targeted 23/23, suite 1010/1010. Shared context and bounded obligation/proposal fixes. Repaired development regression, not unseen or human-certified acceptance. No faculty recruitment, no approval unlock or deployment. See verification/model-dependencies/README.md.

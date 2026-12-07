@@ -34,6 +34,14 @@ const mandatoryListHeading=/^(?:required|mandatory|committed|approved)\s+(?:deli
 function isContextualPreamble(text){
  if(typeof text!=='string')return false;
  const t=text.normalize('NFKC').trim();
+ // Bounded descriptive statements about current needs, observed metrics and estimates.
+ // Do not hide obligations, decisions, restrictions or a substantive coordinated clause.
+ const descriptive=!/\b(?:must|shall|will|should|may|might|could|need to|required to|approved|agreed|not|never|but|however|unless|if|withdrawn|ignore|override)\b|[;:?]/i.test(t);
+ if(descriptive&&(
+  /^(?:[a-z-]+\s+){0,5}(?:consumers|users|operators|staff)\s+currently\s+need\s+(?:richer|more detailed|more complete)\s+[^.!?]{1,120}\s+than\s+(?:the\s+)?[^.!?]{1,100}\s+provides[.!]?$/i.test(t)||
+  /^(?:the\s+)?project\s+tracks\s+(?:publicly displayed|published)\s+(?:metrics|usage statistics|performance statistics)[.!]?$/i.test(t)||
+  /^(?:the\s+)?(?:reporting\s+)?(?:measurement|metric)\s+changed\s+from\s+[^.!?]{1,100}\s+to\s+[^.!?]{1,100}\s+on\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}[.!]?$/i.test(t)||
+  /^(?:the\s+)?(?:base[- ]period|initial|preliminary|project)\s+estimate\s+is\s+(?:USD|EUR|INR)\s+\d+(?:[,.]\d+)*(?:\s+(?:million|billion|thousand))?[.!]?$/i.test(t)))return true;
  // References and incumbent factual descriptions are context, not obligations.
  if(!/\b(?:must|shall|will|should|may|could|need to|required to|requests?)\b/i.test(t)&&/^(?:the\s+)?(?:existing|legacy|incumbent|current)\s+(?:[\w-]+\s+){0,6}(?:spreadsheet|register|ledger|catalogue|archive|portal|system|application|database)\s+(?:is used\b|currently\s+(?:stores?|records?|tracks?|holds?|contains?|provides?)\b)/i.test(t))return true;
  if(/^please\s+refer\s+to\s+[^.!?]{3,180}\b(?:for full details|for further information)[.!]?$/i.test(t)&&!/\b(?:must|shall|will|ignore|override|confirm)\b/i.test(t))return true;
