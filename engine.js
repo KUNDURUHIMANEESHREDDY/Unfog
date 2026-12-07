@@ -11,20 +11,34 @@ function paymentsExclusivelyExcluded(source){
 
  return mentions.length>0&&mentions.every(compiler.isExplicitPaymentExclusion);
 }
-function analyze(input, semantic=null){
+function analyze(input, semantic=null, background=[]){
  compiler.validateInput(input);
  const source=input, records=[], seen=new Set();
+ // Optional research-only exact-sentence exclusions. Default callers pass none.
+ // Do not allow partial, fabricated or overlapping background to hide scope.
+ if(!Array.isArray(background)||(semantic===null&&background.length))throw Error('Invalid background input');
+ const backgroundKeys=new Set();
+ if(background.length){
+  const sentences=compiler.sourceSentenceSpans(source).map(m=>{const text=m[0].trim(),start=m.index+m[0].indexOf(text);return [start,start+text.length,text];});
+  for(const x of background){
+   if(!x||!Array.isArray(x.span)||x.span.length!==2||typeof x.evidence!=='string'||!sentences.some(([a,b,t])=>a===x.span[0]&&b===x.span[1]&&t===x.evidence))throw Error('Invalid background evidence');
+   const key=x.span.join(':');
+   if(backgroundKeys.has(key)||semantic.some(r=>r.span&&r.span[0]<x.span[1]&&x.span[0]<r.span[1]))throw Error('Overlapping background evidence');
+   backgroundKeys.add(key);
+  }
+ }
+
  function add(status,field,evidence,question,start=null,speaker=null,decisionEvidence=null){if(evidence!==null&&source.slice(start,start+evidence.length)!==evidence)throw Error('Invalid evidence');if(compiler.isStructuralHeading(evidence)||(semantic!==null&&(compiler.isContextualPreamble(evidence)||compiler.isConversationFiller(evidence))))return;const key=[status,field,evidence?.toLowerCase(),speaker].join('|');if(seen.has(key))return;seen.add(key);records.push({id:`R${records.length+1}`,status,field,evidence,span:start===null?null:[start,start+evidence.length],question:status==='confirmed'?null:question,...(speaker?{speaker}:{}),...(decisionEvidence?{decisionEvidence}:{})});}
  // BriefCompiler owns extraction and evidence validation; semantic aggregation also excludes context-only preambles.
  for(const record of (semantic===null?compiler.extract(source):semantic))add(record.status,record.field,record.evidence,record.question,record.span[0],record.speaker,record.decisionEvidence);
  for(const [field,trigger,explicit,q] of extras){if(!trigger.test(source)||(field==='Payment provider'&&paymentsExclusivelyExcluded(source)))continue;if(semantic!==null){if(!records.some(r=>r.field===field))add('missing',field,null,q);continue;}const m=source.match(explicit);if(m&&!compiler.uncertain(source,m))add('confirmed',field,m[0],q,m.index);else if(m)add('unclear',field,m[0],q,m.index);else add('missing',field,null,q);}
  for(const [field,,q] of fields){if(!records.some(r=>r.field===field&&r.status==='confirmed')){if(!records.some(r=>r.field===field&&r.status==='unclear'))add('missing',field,null,q);}}
  // Preserve unrecognized statements for manual review rather than inventing scope.
- for(const m of (semantic===null?source.matchAll(/[^.!?;\n]+[.!?]?/g):compiler.sourceSentenceSpans(source))){const s=m[0].trim();if(s.length<4)continue;const start=m.index+m[0].indexOf(s);if(!records.some(r=>r.span&&(semantic===null?r.span[0]>=start&&r.span[0]<start+s.length:r.span[0]<start+s.length&&r.span[1]>start)))add('unclear','Unclassified statement',s,'What specific requirement or decision does this statement establish?',start);}
+ for(const m of (semantic===null?source.matchAll(/[^.!?;\n]+[.!?]?/g):compiler.sourceSentenceSpans(source))){const s=m[0].trim();if(s.length<4)continue;const start=m.index+m[0].indexOf(s);if(backgroundKeys.has(start+':'+(start+s.length)))continue;if(!records.some(r=>r.span&&(semantic===null?r.span[0]>=start&&r.span[0]<start+s.length:r.span[0]<start+s.length&&r.span[1]>start)))add('unclear','Unclassified statement',s,'What specific requirement or decision does this statement establish?',start);}
  const confirmed=records.filter(r=>r.status==='confirmed'), unclear=records.filter(r=>r.status==='unclear'),missing=records.filter(r=>r.status==='missing');
  const questions=clarificationPlan({source,records}).active;
  const decisionFields=[...new Set(records.map(r=>r.field))];const resolved=decisionFields.filter(f=>confirmed.some(r=>r.field===f)&&!unclear.some(r=>r.field===f)&&!missing.some(r=>r.field===f)).length;
- return {source,records,confirmed,unclear,missing,questions,extractionMode:semantic===null?'rules':'qwen',checklist:confirmed.filter(r=>['Deliverable','Features'].includes(r.field)).map(r=>r.evidence),readiness:Math.round(100*resolved/decisionFields.length),resolved,total:decisionFields.length};
+ return {source,records,confirmed,unclear,missing,questions,...(background.length?{background:background.map(x=>({evidence:x.evidence,span:[...x.span]}))}:{}),extractionMode:semantic===null?'rules':'qwen',checklist:confirmed.filter(r=>['Deliverable','Features'].includes(r.field)).map(r=>r.evidence),readiness:Math.round(100*resolved/decisionFields.length),resolved,total:decisionFields.length};
 }
 // Automatic failure recovery is a review-only artifact, never confirmed scope.
 function reviewOnly(input){const baseline=analyze(input);const candidates=baseline.records.filter(r=>r.span!==null).map(r=>({...r,status:'unclear',question:r.question||'Confirm this candidate with the client; automatic verification did not complete.'}));return {...analyze(input,candidates),extractionMode:'review-only'};}

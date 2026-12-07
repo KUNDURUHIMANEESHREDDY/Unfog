@@ -1,0 +1,2720 @@
+{
+  "models": {
+    "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "llama3.2:1b": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878"
+  },
+  "runtimePromotion": false,
+  "independentHumanAcceptance": false,
+  "packets": [
+    {
+      "id": "design",
+      "ownerApproved": false,
+      "rows": [
+        {
+          "id": "build-tool-assessment-1",
+          "span": [
+            0,
+            66
+          ],
+          "text": "The toolkit currently uses tsup to produce distribution artifacts.",
+          "expected": "context",
+          "actual": "unclear"
+        },
+        {
+          "id": "build-tool-assessment-2",
+          "span": [
+            67,
+            129
+          ],
+          "text": "Compare three alternative build tools in a written assessment.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "build-tool-assessment-3",
+          "span": [
+            130,
+            228
+          ],
+          "text": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "build-tool-assessment-4",
+          "span": [
+            229,
+            309
+          ],
+          "text": "If migration is recommended, scope implementation in a separate follow-up issue.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "build-tool-assessment-5",
+          "span": [
+            310,
+            379
+          ],
+          "text": "Changes to the module output strategy are outside this investigation.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "acceptance-locks-1",
+          "span": [
+            0,
+            69
+          ],
+          "text": "The existing workflow treats acceptance criteria as advisory context.",
+          "expected": "context",
+          "actual": "unclear"
+        },
+        {
+          "id": "acceptance-locks-2",
+          "span": [
+            70,
+            158
+          ],
+          "text": "Preserve the original acceptance identifiers and requirement text during implementation.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "acceptance-locks-3",
+          "span": [
+            159,
+            238
+          ],
+          "text": "Before production edits, establish concrete proof of each acceptance criterion.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "acceptance-locks-4",
+          "span": [
+            239,
+            318
+          ],
+          "text": "If the implementation contradicts a locked requirement, stop for user approval.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "acceptance-locks-5",
+          "span": [
+            319,
+            379
+          ],
+          "text": "Review must block completion when required proof is missing.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        }
+      ],
+      "cases": [
+        {
+          "id": "build-tool-assessment",
+          "freeMiB": 4272,
+          "error": null,
+          "elapsedMs": 15232,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The toolkit currently uses tsup to produce distribution artifacts.",
+              "span": [
+                0,
+                66
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Compare three alternative build tools in a written assessment.",
+              "span": [
+                67,
+                129
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+              "span": [
+                130,
+                228
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R4",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "If migration is recommended, scope implementation in a separate follow-up issue.",
+              "span": [
+                229,
+                309
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R5",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Changes to the module output strategy are outside this investigation.",
+              "span": [
+                310,
+                379
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "The toolkit currently uses tsup to produce distribution artifacts.",
+                  "context": ""
+                },
+                {
+                  "id": "c1",
+                  "text": "Compare three alternative build tools in a written assessment.",
+                  "context": ""
+                },
+                {
+                  "id": "c2",
+                  "text": "Recommend immediate migration, a deferred migration with a trigger, or retaining the current tool.",
+                  "context": ""
+                },
+                {
+                  "id": "c3",
+                  "text": "If migration is recommended, scope implementation in a separate follow-up issue.",
+                  "context": ""
+                },
+                {
+                  "id": "c4",
+                  "text": "Changes to the module output strategy are outside this investigation.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "disagreement",
+                "c1": "provisional",
+                "c2": "disagreement",
+                "c3": "disagreement",
+                "c4": "disagreement"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c3",
+                    "c4"
+                  ],
+                  "elapsedMs": 9174,
+                  "answer": {
+                    "c0": "provisional",
+                    "c1": "provisional",
+                    "c2": "provisional",
+                    "c3": "provisional",
+                    "c4": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c3",
+                    "c4"
+                  ],
+                  "elapsedMs": 5912,
+                  "answer": {
+                    "c0": "obligation",
+                    "c1": "provisional",
+                    "c2": "obligation",
+                    "c3": "background",
+                    "c4": "obligation"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "acceptance-locks",
+          "freeMiB": 4337,
+          "error": null,
+          "elapsedMs": 11801,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The existing workflow treats acceptance criteria as advisory context.",
+              "span": [
+                0,
+                69
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Preserve the original acceptance identifiers and requirement text during implementation.",
+              "span": [
+                70,
+                158
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Before production edits, establish concrete proof of each acceptance criterion.",
+              "span": [
+                159,
+                238
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R4",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "If the implementation contradicts a locked requirement, stop for user approval.",
+              "span": [
+                239,
+                318
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R5",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Review must block completion when required proof is missing.",
+              "span": [
+                319,
+                379
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c1",
+                  "text": "Preserve the original acceptance identifiers and requirement text during implementation.",
+                  "context": ""
+                },
+                {
+                  "id": "c2",
+                  "text": "Before production edits, establish concrete proof of each acceptance criterion.",
+                  "context": ""
+                },
+                {
+                  "id": "c3",
+                  "text": "If the implementation contradicts a locked requirement, stop for user approval.",
+                  "context": ""
+                },
+                {
+                  "id": "c4",
+                  "text": "Review must block completion when required proof is missing.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c1": "disagreement",
+                "c2": "provisional",
+                "c3": "disagreement",
+                "c4": "disagreement"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c1",
+                    "c2",
+                    "c3",
+                    "c4"
+                  ],
+                  "elapsedMs": 6371,
+                  "answer": {
+                    "c1": "provisional",
+                    "c2": "provisional",
+                    "c3": "provisional",
+                    "c4": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c1",
+                    "c2",
+                    "c3",
+                    "c4"
+                  ],
+                  "elapsedMs": 5421,
+                  "answer": {
+                    "c1": "obligation",
+                    "c2": "provisional",
+                    "c3": "obligation",
+                    "c4": "obligation"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "correct": 2,
+        "total": 10,
+        "metrics": {
+          "confirmed": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "precision": null,
+            "recall": 0
+          },
+          "unclear": {
+            "tp": 2,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.2,
+            "recall": 1
+          },
+          "context": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0
+          }
+        },
+        "falseConfirmations": [],
+        "rejectedBatches": 0,
+        "errors": 0,
+        "backgroundSpans": 0,
+        "atomicStrict": 0
+      }
+    },
+    {
+      "id": "challenge",
+      "ownerApproved": false,
+      "rows": [
+        {
+          "id": "museum-study-1",
+          "span": [
+            0,
+            65
+          ],
+          "text": "The current exhibit catalog stores images in an external archive.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "museum-study-2",
+          "span": [
+            66,
+            139
+          ],
+          "text": "Compare the costs and maintenance implications of three storage services.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "museum-study-3",
+          "span": [
+            140,
+            195
+          ],
+          "text": "Recommend a service without implementing the migration.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "museum-study-4",
+          "span": [
+            196,
+            260
+          ],
+          "text": "Implementation requires director approval of the recommendation.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "museum-study-5",
+          "span": [
+            261,
+            307
+          ],
+          "text": "The proposed new search interface is optional.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "water-lab-1",
+          "span": [
+            0,
+            58
+          ],
+          "text": "Existing samples use labels generated by a legacy printer.",
+          "expected": "context",
+          "actual": "unclear"
+        },
+        {
+          "id": "water-lab-2",
+          "span": [
+            59,
+            123
+          ],
+          "text": "Validate that imported observations retain their original units.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "water-lab-3",
+          "span": [
+            124,
+            207
+          ],
+          "text": "If a sample label cannot be read, record the observation as pending identification.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "water-lab-4",
+          "span": [
+            208,
+            257
+          ],
+          "text": "Do not add automatic publication in this release.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "water-lab-5",
+          "span": [
+            258,
+            317
+          ],
+          "text": "The proposed analytics dashboard is still awaiting funding.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "library-audit-1",
+          "span": [
+            0,
+            64
+          ],
+          "text": "The current inventory includes items acquired in previous years.",
+          "expected": "context",
+          "actual": "unclear"
+        },
+        {
+          "id": "library-audit-2",
+          "span": [
+            65,
+            138
+          ],
+          "text": "Identify duplicate inventory entries and produce a reconciliation report.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "library-audit-3",
+          "span": [
+            139,
+            194
+          ],
+          "text": "Maintain a record of any manually corrected identifier.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "library-audit-4",
+          "span": [
+            195,
+            255
+          ],
+          "text": "The earlier proposal to replace the catalogue was withdrawn.",
+          "expected": "unclear",
+          "actual": "unclear"
+        }
+      ],
+      "cases": [
+        {
+          "id": "museum-study",
+          "freeMiB": 3635,
+          "error": null,
+          "elapsedMs": 10566,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Compare the costs and maintenance implications of three storage services.",
+              "span": [
+                66,
+                139
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Recommend a service without implementing the migration.",
+              "span": [
+                140,
+                195
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Implementation requires director approval of the recommendation.",
+              "span": [
+                196,
+                260
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R4",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The proposed new search interface is optional.",
+              "span": [
+                261,
+                307
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [
+            {
+              "evidence": "The current exhibit catalog stores images in an external archive.",
+              "span": [
+                0,
+                65
+              ]
+            }
+          ],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "The current exhibit catalog stores images in an external archive.",
+                  "context": ""
+                },
+                {
+                  "id": "c1",
+                  "text": "Compare the costs and maintenance implications of three storage services.",
+                  "context": ""
+                },
+                {
+                  "id": "c2",
+                  "text": "Recommend a service without implementing the migration.",
+                  "context": ""
+                },
+                {
+                  "id": "c3",
+                  "text": "Implementation requires director approval of the recommendation.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "background",
+                "c1": "provisional",
+                "c2": "disagreement",
+                "c3": "provisional"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c3"
+                  ],
+                  "elapsedMs": 5805,
+                  "answer": {
+                    "c0": "background",
+                    "c1": "provisional",
+                    "c2": "provisional",
+                    "c3": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c3"
+                  ],
+                  "elapsedMs": 4758,
+                  "answer": {
+                    "c0": "background",
+                    "c1": "provisional",
+                    "c2": "background",
+                    "c3": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "water-lab",
+          "freeMiB": 3565,
+          "error": null,
+          "elapsedMs": 10871,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Existing samples use labels generated by a legacy printer.",
+              "span": [
+                0,
+                58
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Validate that imported observations retain their original units.",
+              "span": [
+                59,
+                123
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "If a sample label cannot be read, record the observation as pending identification.",
+              "span": [
+                124,
+                207
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R4",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Do not add automatic publication in this release.",
+              "span": [
+                208,
+                257
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R5",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The proposed analytics dashboard is still awaiting funding.",
+              "span": [
+                258,
+                317
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "Existing samples use labels generated by a legacy printer.",
+                  "context": ""
+                },
+                {
+                  "id": "c1",
+                  "text": "Validate that imported observations retain their original units.",
+                  "context": ""
+                },
+                {
+                  "id": "c2",
+                  "text": "If a sample label cannot be read, record the observation as pending identification.",
+                  "context": ""
+                },
+                {
+                  "id": "c4",
+                  "text": "The proposed analytics dashboard is still awaiting funding.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "disagreement",
+                "c1": "disagreement",
+                "c2": "disagreement",
+                "c4": "provisional"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c4"
+                  ],
+                  "elapsedMs": 6204,
+                  "answer": {
+                    "c0": "provisional",
+                    "c1": "provisional",
+                    "c2": "provisional",
+                    "c4": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c4"
+                  ],
+                  "elapsedMs": 4663,
+                  "answer": {
+                    "c0": "obligation",
+                    "c1": "obligation",
+                    "c2": "obligation",
+                    "c4": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "library-audit",
+          "freeMiB": 3877,
+          "error": null,
+          "elapsedMs": 11308,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The current inventory includes items acquired in previous years.",
+              "span": [
+                0,
+                64
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Identify duplicate inventory entries and produce a reconciliation report.",
+              "span": [
+                65,
+                138
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Maintain a record of any manually corrected identifier.",
+              "span": [
+                139,
+                194
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R4",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The earlier proposal to replace the catalogue was withdrawn.",
+              "span": [
+                195,
+                255
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "The current inventory includes items acquired in previous years.",
+                  "context": ""
+                },
+                {
+                  "id": "c1",
+                  "text": "Identify duplicate inventory entries and produce a reconciliation report.",
+                  "context": ""
+                },
+                {
+                  "id": "c2",
+                  "text": "Maintain a record of any manually corrected identifier.",
+                  "context": ""
+                },
+                {
+                  "id": "c3",
+                  "text": "The earlier proposal to replace the catalogue was withdrawn.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "disagreement",
+                "c1": "disagreement",
+                "c2": "provisional",
+                "c3": "disagreement"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c3"
+                  ],
+                  "elapsedMs": 6540,
+                  "answer": {
+                    "c0": "provisional",
+                    "c1": "provisional",
+                    "c2": "provisional",
+                    "c3": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c3"
+                  ],
+                  "elapsedMs": 4764,
+                  "answer": {
+                    "c0": "background",
+                    "c1": "obligation",
+                    "c2": "provisional",
+                    "c3": "obligation"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "correct": 6,
+        "total": 14,
+        "metrics": {
+          "confirmed": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "precision": null,
+            "recall": 0
+          },
+          "unclear": {
+            "tp": 5,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.38461538461538464,
+            "recall": 1
+          },
+          "context": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1,
+            "recall": 0.3333333333333333
+          }
+        },
+        "falseConfirmations": [],
+        "rejectedBatches": 0,
+        "errors": 0,
+        "backgroundSpans": 1,
+        "atomicStrict": 0
+      }
+    },
+    {
+      "id": "owner-ten",
+      "ownerApproved": true,
+      "rows": [
+        {
+          "id": "connectivity-1",
+          "span": [
+            0,
+            130
+          ],
+          "text": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "connectivity-2",
+          "span": [
+            131,
+            209
+          ],
+          "text": "Document the data movement between both systems and prepare incident runbooks.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "connectivity-3",
+          "span": [
+            210,
+            300
+          ],
+          "text": "After discovery, HHS and the team agreed not to pursue the connectivity work at this time.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "docs-links-1",
+          "span": [
+            0,
+            82
+          ],
+          "text": "Run Lychee across all project documentation and repair broken internal references.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "docs-links-2",
+          "span": [
+            83,
+            178
+          ],
+          "text": "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "docs-links-3",
+          "span": [
+            179,
+            241
+          ],
+          "text": "Leave external website links outside the scope of this repair.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "edit-opportunity-1",
+          "span": [
+            0,
+            81
+          ],
+          "text": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "edit-opportunity-2",
+          "span": [
+            82,
+            167
+          ],
+          "text": "The original acceptance criterion for editing base opportunity fields was struck out.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "edit-opportunity-3",
+          "span": [
+            168,
+            219
+          ],
+          "text": "Exclude forecast summary controls from this ticket.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "edit-opportunity-4",
+          "span": [
+            220,
+            305
+          ],
+          "text": "Allow changes to be saved without publication and restore the saved values on return.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "audit-submission-1",
+          "span": [
+            0,
+            62
+          ],
+          "text": "Show a UEI lookup first and display search results in a modal.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "audit-submission-2",
+          "span": [
+            63,
+            167
+          ],
+          "text": "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "audit-submission-3",
+          "span": [
+            168,
+            220
+          ],
+          "text": "Managing the SAM.gov API key is outside this ticket.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "authorization-study-1",
+          "span": [
+            0,
+            131
+          ],
+          "text": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "authorization-study-2",
+          "span": [
+            132,
+            206
+          ],
+          "text": "Prepare a plan of action and milestones for continuing stakeholder review.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "authorization-study-3",
+          "span": [
+            207,
+            305
+          ],
+          "text": "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "ephemeral-cluster-1",
+          "span": [
+            0,
+            128
+          ],
+          "text": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "ephemeral-cluster-2",
+          "span": [
+            129,
+            211
+          ],
+          "text": "Defer approval workflows, multi-zone resilience and log aggregation to later work.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "ephemeral-cluster-3",
+          "span": [
+            212,
+            290
+          ],
+          "text": "The integration environment remains a production environment for the platform.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "contribution-policy-1",
+          "span": [
+            0,
+            120
+          ],
+          "text": "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "contribution-policy-2",
+          "span": [
+            121,
+            239
+          ],
+          "text": "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "contribution-policy-3",
+          "span": [
+            240,
+            318
+          ],
+          "text": "Contributor eligibility is governed separately by downstream repository rules.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "path-clarity-1",
+          "span": [
+            0,
+            65
+          ],
+          "text": "Permit the crate keyword as shorthand for crate-level visibility.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "path-clarity-2",
+          "span": [
+            66,
+            136
+          ],
+          "text": "Allow a module source file and its same-named subdirectory to coexist.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "path-clarity-3",
+          "span": [
+            137,
+            230
+          ],
+          "text": "The new crate visibility shorthand was removed after the earlier approval and implementation.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "codex-withdrawal-1",
+          "span": [
+            0,
+            67
+          ],
+          "text": "A Codex plugin support proposal was opened with an incorrect scope.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "codex-withdrawal-2",
+          "span": [
+            68,
+            119
+          ],
+          "text": "The proposal for Codex plugin support is withdrawn.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "rfc-infrastructure-1",
+          "span": [
+            0,
+            72
+          ],
+          "text": "The issue replaces the repository RFC directory as the canonical record.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "rfc-infrastructure-2",
+          "span": [
+            73,
+            163
+          ],
+          "text": "The earlier RFC directory is being retired because rapidly changing plans become outdated.",
+          "expected": "context",
+          "actual": "context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "connectivity",
+          "freeMiB": 4004,
+          "error": null,
+          "elapsedMs": 10388,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+              "span": [
+                0,
+                130
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Document the data movement between both systems and prepare incident runbooks.",
+              "span": [
+                131,
+                209
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "After discovery, HHS and the team agreed not to pursue the connectivity work at this time.",
+              "span": [
+                210,
+                300
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "Establish a secure connection between Simpler Grants Management and GrantSolutions, with auditable access and verified encryption.",
+                  "context": ""
+                },
+                {
+                  "id": "c1",
+                  "text": "Document the data movement between both systems and prepare incident runbooks.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "disagreement",
+                "c1": "provisional"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "elapsedMs": 6016,
+                  "answer": {
+                    "c0": "provisional",
+                    "c1": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "elapsedMs": 4369,
+                  "answer": {
+                    "c0": "obligation",
+                    "c1": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "docs-links",
+          "freeMiB": 3884,
+          "error": null,
+          "elapsedMs": 10169,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "confirmed",
+              "field": "Features",
+              "evidence": "Run Lychee across all project documentation and repair broken internal references.",
+              "span": [
+                0,
+                82
+              ],
+              "question": null
+            },
+            {
+              "id": "R2",
+              "status": "confirmed",
+              "field": "Features",
+              "evidence": "If a linked document no longer exists, remove the reference rather than creating a placeholder.",
+              "span": [
+                83,
+                178
+              ],
+              "question": null
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Leave external website links outside the scope of this repair.",
+              "span": [
+                179,
+                241
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c2",
+                  "text": "Leave external website links outside the scope of this repair.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c2": "disagreement"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c2"
+                  ],
+                  "elapsedMs": 5684,
+                  "answer": {
+                    "c2": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c2"
+                  ],
+                  "elapsedMs": 4482,
+                  "answer": {
+                    "c2": "obligation"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "edit-opportunity",
+          "freeMiB": 3981,
+          "error": null,
+          "elapsedMs": 10185,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "confirmed",
+              "field": "Deliverable",
+              "evidence": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+              "span": [
+                0,
+                81
+              ],
+              "question": null
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The original acceptance criterion for editing base opportunity fields was struck out.",
+              "span": [
+                82,
+                167
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Exclude forecast summary controls from this ticket.",
+              "span": [
+                168,
+                219
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R4",
+              "status": "confirmed",
+              "field": "Features",
+              "evidence": "Allow changes to be saved without publication and restore the saved values on return.",
+              "span": [
+                220,
+                305
+              ],
+              "question": null
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "Create a page for editing draft grant opportunities and one non-forecast summary.",
+                  "context": ""
+                },
+                {
+                  "id": "c3",
+                  "text": "Allow changes to be saved without publication and restore the saved values on return.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "disagreement",
+                "c3": "provisional"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0",
+                    "c3"
+                  ],
+                  "elapsedMs": 5977,
+                  "answer": {
+                    "c0": "provisional",
+                    "c3": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0",
+                    "c3"
+                  ],
+                  "elapsedMs": 4205,
+                  "answer": {
+                    "c0": "obligation",
+                    "c3": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "audit-submission",
+          "freeMiB": 4021,
+          "error": null,
+          "elapsedMs": 11402,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "confirmed",
+              "field": "Features",
+              "evidence": "Show a UEI lookup first",
+              "span": [
+                0,
+                23
+              ],
+              "question": null
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "display search results in a modal.",
+              "span": [
+                28,
+                62
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R3",
+              "status": "confirmed",
+              "field": "Features",
+              "evidence": "When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.",
+              "span": [
+                63,
+                167
+              ],
+              "question": null
+            },
+            {
+              "id": "R4",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Managing the SAM.gov API key is outside this ticket.",
+              "span": [
+                168,
+                220
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "Show a UEI lookup first",
+                  "context": "Show a UEI lookup first and display search results in a modal."
+                },
+                {
+                  "id": "c1",
+                  "text": "display search results in a modal.",
+                  "context": "Show a UEI lookup first and display search results in a modal."
+                },
+                {
+                  "id": "c3",
+                  "text": "Managing the SAM.gov API key is outside this ticket.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "provisional",
+                "c1": "provisional",
+                "c3": "disagreement"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c3"
+                  ],
+                  "elapsedMs": 5997,
+                  "answer": {
+                    "c0": "provisional",
+                    "c1": "provisional",
+                    "c3": "background"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c3"
+                  ],
+                  "elapsedMs": 5400,
+                  "answer": {
+                    "c0": "provisional",
+                    "c1": "provisional",
+                    "c3": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "authorization-study",
+          "freeMiB": 4161,
+          "error": null,
+          "elapsedMs": 11490,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+              "span": [
+                0,
+                131
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R2",
+              "status": "confirmed",
+              "field": "Deliverable",
+              "evidence": "Prepare a plan of action and milestones for continuing stakeholder review.",
+              "span": [
+                132,
+                206
+              ],
+              "question": null
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Stakeholder sign-off on the authorization and remediation of the milestones are outside this work.",
+              "span": [
+                207,
+                305
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "Document a proposed approach for combining the Grants.gov and GrantSolutions authorizations and submit it to HHS for consideration.",
+                  "context": ""
+                },
+                {
+                  "id": "c1",
+                  "text": "Prepare a plan of action and milestones for continuing stakeholder review.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "provisional",
+                "c1": "provisional"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "elapsedMs": 6218,
+                  "answer": {
+                    "c0": "provisional",
+                    "c1": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "elapsedMs": 5269,
+                  "answer": {
+                    "c0": "provisional",
+                    "c1": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "ephemeral-cluster",
+          "freeMiB": 4000,
+          "error": null,
+          "elapsedMs": 10041,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "confirmed",
+              "field": "Deliverable",
+              "evidence": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+              "span": [
+                0,
+                128
+              ],
+              "question": null
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Defer approval workflows, multi-zone resilience and log aggregation to later work.",
+              "span": [
+                129,
+                211
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "Build a CI proof of concept that creates a cluster for a feature branch, runs smoke tests and removes the cluster after success.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "provisional"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0"
+                  ],
+                  "elapsedMs": 5531,
+                  "answer": {
+                    "c0": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0"
+                  ],
+                  "elapsedMs": 4507,
+                  "answer": {
+                    "c0": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "contribution-policy",
+          "freeMiB": 3909,
+          "error": null,
+          "elapsedMs": 1,
+          "modelCalls": 0,
+          "records": [
+            {
+              "id": "R1",
+              "status": "confirmed",
+              "field": "Features",
+              "evidence": "Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.",
+              "span": [
+                0,
+                120
+              ],
+              "question": null
+            },
+            {
+              "id": "R2",
+              "status": "confirmed",
+              "field": "Features",
+              "evidence": "Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.",
+              "span": [
+                121,
+                239
+              ],
+              "question": null
+            }
+          ],
+          "background": [],
+          "trace": []
+        },
+        {
+          "id": "path-clarity",
+          "freeMiB": 3943,
+          "error": null,
+          "elapsedMs": 10484,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Permit the crate keyword as shorthand for crate-level visibility.",
+              "span": [
+                0,
+                65
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R2",
+              "status": "confirmed",
+              "field": "Features",
+              "evidence": "Allow a module source file and its same-named subdirectory to coexist.",
+              "span": [
+                66,
+                136
+              ],
+              "question": null
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The new crate visibility shorthand was removed after the earlier approval and implementation.",
+              "span": [
+                137,
+                230
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "Permit the crate keyword as shorthand for crate-level visibility.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "disagreement"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0"
+                  ],
+                  "elapsedMs": 6338,
+                  "answer": {
+                    "c0": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0"
+                  ],
+                  "elapsedMs": 4144,
+                  "answer": {
+                    "c0": "obligation"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "codex-withdrawal",
+          "freeMiB": 3859,
+          "error": null,
+          "elapsedMs": 9747,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The proposal for Codex plugin support is withdrawn.",
+              "span": [
+                68,
+                119
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c1",
+                  "text": "The proposal for Codex plugin support is withdrawn.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c1": "disagreement"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c1"
+                  ],
+                  "elapsedMs": 5564,
+                  "answer": {
+                    "c1": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c1"
+                  ],
+                  "elapsedMs": 4182,
+                  "answer": {
+                    "c1": "obligation"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "rfc-infrastructure",
+          "freeMiB": 3958,
+          "error": null,
+          "elapsedMs": 9737,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The issue replaces the repository RFC directory as the canonical record.",
+              "span": [
+                0,
+                72
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "The issue replaces the repository RFC directory as the canonical record.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "provisional"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0"
+                  ],
+                  "elapsedMs": 5600,
+                  "answer": {
+                    "c0": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0"
+                  ],
+                  "elapsedMs": 4129,
+                  "answer": {
+                    "c0": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "correct": 27,
+        "total": 29,
+        "metrics": {
+          "confirmed": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1,
+            "recall": 0.8461538461538461
+          },
+          "unclear": {
+            "tp": 12,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.8571428571428571,
+            "recall": 1
+          },
+          "context": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          }
+        },
+        "falseConfirmations": [],
+        "rejectedBatches": 0,
+        "errors": 0,
+        "backgroundSpans": 0,
+        "atomicStrict": 0
+      }
+    },
+    {
+      "id": "owner-atomic",
+      "ownerApproved": true,
+      "rows": [
+        {
+          "id": "D2",
+          "span": [
+            79,
+            181
+          ],
+          "text": "Geospatial consumers currently need richer original metadata than the catalog representation provides.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "D3",
+          "span": [
+            182,
+            266
+          ],
+          "text": "Synchronizing the information into OpenSearch is a possible implementation approach.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "F1",
+          "span": [
+            0,
+            87
+          ],
+          "text": "Design reusable layouts for informational pages after issues 458 and 457 are finalized.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "F2",
+          "span": [
+            88,
+            168
+          ],
+          "text": "Make resources, contact information and frequently asked questions easy to find.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "F3",
+          "span": [
+            169,
+            220
+          ],
+          "text": "Maintain a minimum text contrast ratio of 4.5 to 1.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "F4",
+          "span": [
+            221,
+            283
+          ],
+          "text": "Document keyboard and screen-reader navigation considerations.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "F5",
+          "span": [
+            284,
+            332
+          ],
+          "text": "Provide the possibility of multilingual support.",
+          "expected": "confirmed",
+          "actual": "unclear"
+        },
+        {
+          "id": "G1",
+          "span": [
+            0,
+            101
+          ],
+          "text": "Review infrastructure and code security practices with HHS before the API becomes publicly available.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "G2",
+          "span": [
+            102,
+            170
+          ],
+          "text": "Evaluate API tokens and rate limiting as possible security controls.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "G3",
+          "span": [
+            171,
+            217
+          ],
+          "text": "The project tracks publicly displayed metrics.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "G4",
+          "span": [
+            218,
+            297
+          ],
+          "text": "The measurement changed from unique users to issued API keys on April 10, 2024.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "T1a",
+          "text": "The base contract covers one year",
+          "span": [
+            0,
+            33
+          ],
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "atomic": true,
+          "exact": true
+        },
+        {
+          "id": "T1b",
+          "text": "with two optional annual extensions.",
+          "span": [
+            34,
+            70
+          ],
+          "expected": "unclear",
+          "actual": "unclear",
+          "atomic": true,
+          "exact": true
+        },
+        {
+          "id": "T2",
+          "span": [
+            71,
+            115
+          ],
+          "text": "The base-period estimate is USD 1.4 million.",
+          "expected": "context",
+          "actual": "context"
+        },
+        {
+          "id": "T3",
+          "span": [
+            116,
+            205
+          ],
+          "text": "The preliminary user stories illustrate possible scope and are not a complete commitment.",
+          "expected": "unclear",
+          "actual": "unclear"
+        },
+        {
+          "id": "T4",
+          "span": [
+            206,
+            267
+          ],
+          "text": "Require at least 90 percent test coverage for delivered code.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        {
+          "id": "T5a",
+          "text": "Use Cloud.gov for development;",
+          "span": [
+            268,
+            298
+          ],
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "atomic": true,
+          "exact": true
+        },
+        {
+          "id": "T5b",
+          "text": "the eventual ACF cloud environment has not been selected.",
+          "span": [
+            299,
+            356
+          ],
+          "expected": "unclear",
+          "actual": "unclear",
+          "atomic": true,
+          "exact": true
+        },
+        {
+          "id": "T6",
+          "span": [
+            357,
+            436
+          ],
+          "text": "Travel must receive contracting officer representative approval before booking.",
+          "expected": "confirmed",
+          "actual": "confirmed"
+        }
+      ],
+      "cases": [
+        {
+          "id": "datagov-5665",
+          "freeMiB": 3928,
+          "error": null,
+          "elapsedMs": 9817,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Expose original metadata links in API search results when the metadata exists.",
+              "span": [
+                0,
+                78
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Synchronizing the information into OpenSearch is a possible implementation approach.",
+              "span": [
+                182,
+                266
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "Expose original metadata links in API search results when the metadata exists.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "provisional"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0"
+                  ],
+                  "elapsedMs": 5535,
+                  "answer": {
+                    "c0": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0"
+                  ],
+                  "elapsedMs": 4281,
+                  "answer": {
+                    "c0": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "fac-377",
+          "freeMiB": 4012,
+          "error": null,
+          "elapsedMs": 11930,
+          "modelCalls": 1,
+          "records": [
+            {
+              "id": "R1",
+              "status": "confirmed",
+              "field": "Deliverable",
+              "evidence": "Design reusable layouts for informational pages after issues 458 and 457 are finalized.",
+              "span": [
+                0,
+                87
+              ],
+              "question": null
+            },
+            {
+              "id": "R2",
+              "status": "confirmed",
+              "field": "Deliverable",
+              "evidence": "Make resources, contact information and frequently asked questions easy to find.",
+              "span": [
+                88,
+                168
+              ],
+              "question": null
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Maintain a minimum text contrast ratio of 4.5 to 1.",
+              "span": [
+                169,
+                220
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R4",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Document keyboard and screen-reader navigation considerations.",
+              "span": [
+                221,
+                283
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R5",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "Provide the possibility of multilingual support.",
+              "span": [
+                284,
+                332
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            }
+          ],
+          "background": [],
+          "trace": [
+            {
+              "rows": [
+                {
+                  "id": "c0",
+                  "text": "Design reusable layouts for informational pages after issues 458 and 457 are finalized.",
+                  "context": ""
+                },
+                {
+                  "id": "c1",
+                  "text": "Make resources, contact information and frequently asked questions easy to find.",
+                  "context": ""
+                },
+                {
+                  "id": "c2",
+                  "text": "Maintain a minimum text contrast ratio of 4.5 to 1.",
+                  "context": ""
+                },
+                {
+                  "id": "c3",
+                  "text": "Document keyboard and screen-reader navigation considerations.",
+                  "context": ""
+                },
+                {
+                  "id": "c4",
+                  "text": "Provide the possibility of multilingual support.",
+                  "context": ""
+                }
+              ],
+              "decisions": {
+                "c0": "disagreement",
+                "c1": "disagreement",
+                "c2": "disagreement",
+                "c3": "provisional",
+                "c4": "provisional"
+              },
+              "stages": [
+                {
+                  "name": "intent",
+                  "model": "qwen3.5:0.8b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c3",
+                    "c4"
+                  ],
+                  "elapsedMs": 6594,
+                  "answer": {
+                    "c0": "provisional",
+                    "c1": "provisional",
+                    "c2": "provisional",
+                    "c3": "provisional",
+                    "c4": "provisional"
+                  },
+                  "error": null
+                },
+                {
+                  "name": "blind-intent-check",
+                  "model": "llama3.2:1b",
+                  "ids": [
+                    "c0",
+                    "c1",
+                    "c2",
+                    "c3",
+                    "c4"
+                  ],
+                  "elapsedMs": 5331,
+                  "answer": {
+                    "c0": "obligation",
+                    "c1": "obligation",
+                    "c2": "obligation",
+                    "c3": "provisional",
+                    "c4": "provisional"
+                  },
+                  "error": null
+                }
+              ],
+              "rejected": null
+            }
+          ]
+        },
+        {
+          "id": "grants-api",
+          "freeMiB": 4029,
+          "error": null,
+          "elapsedMs": 1,
+          "modelCalls": 0,
+          "records": [
+            {
+              "id": "R1",
+              "status": "confirmed",
+              "field": "Operational constraint",
+              "evidence": "Review infrastructure and code security practices with HHS before the API becomes publicly available.",
+              "span": [
+                0,
+                101
+              ],
+              "question": null
+            },
+            {
+              "id": "R2",
+              "status": "confirmed",
+              "field": "Features",
+              "evidence": "Evaluate API tokens and rate limiting as possible security controls.",
+              "span": [
+                102,
+                170
+              ],
+              "question": null
+            }
+          ],
+          "background": [],
+          "trace": []
+        },
+        {
+          "id": "tdrs-rfq",
+          "freeMiB": 4026,
+          "error": null,
+          "elapsedMs": 5,
+          "modelCalls": 0,
+          "records": [
+            {
+              "id": "R1",
+              "status": "confirmed",
+              "field": "Operational constraint",
+              "evidence": "The base contract covers one year",
+              "span": [
+                0,
+                33
+              ],
+              "question": null
+            },
+            {
+              "id": "R2",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "with two optional annual extensions.",
+              "span": [
+                34,
+                70
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R3",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "The preliminary user stories illustrate possible scope and are not a complete commitment.",
+              "span": [
+                116,
+                205
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R4",
+              "status": "confirmed",
+              "field": "Acceptance criteria",
+              "evidence": "Require at least 90 percent test coverage for delivered code.",
+              "span": [
+                206,
+                267
+              ],
+              "question": null
+            },
+            {
+              "id": "R5",
+              "status": "confirmed",
+              "field": "Deployment and maintenance",
+              "evidence": "Use Cloud.gov for development;",
+              "span": [
+                268,
+                298
+              ],
+              "question": null
+            },
+            {
+              "id": "R6",
+              "status": "unclear",
+              "field": "Scope uncertainty",
+              "evidence": "the eventual ACF cloud environment has not been selected.",
+              "span": [
+                299,
+                356
+              ],
+              "question": "Which expectations are mandatory, optional or excluded?"
+            },
+            {
+              "id": "R7",
+              "status": "confirmed",
+              "field": "Operational constraint",
+              "evidence": "Travel must receive contracting officer representative approval before booking.",
+              "span": [
+                357,
+                436
+              ],
+              "question": null
+            }
+          ],
+          "background": [],
+          "trace": []
+        }
+      ],
+      "summary": {
+        "correct": 16,
+        "total": 19,
+        "metrics": {
+          "confirmed": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1,
+            "recall": 0.7272727272727273
+          },
+          "unclear": {
+            "tp": 4,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.5714285714285714,
+            "recall": 1
+          },
+          "context": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          }
+        },
+        "falseConfirmations": [],
+        "rejectedBatches": 0,
+        "errors": 0,
+        "backgroundSpans": 0,
+        "atomicStrict": 4
+      }
+    }
+  ]
+}
