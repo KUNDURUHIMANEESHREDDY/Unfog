@@ -1,0 +1,58 @@
+{
+  "mode": "assistant-proposed-owner-pending",
+  "ownerApproved": false,
+  "independentHumanAcceptance": false,
+  "cases": [
+    {
+      "id": "dashboard-accessibility",
+      "url": "https://github.com/naninu123/4evergent/issues/59",
+      "locator": "Indexed issue description and acceptance criteria",
+      "statements": [
+        {
+          "id": "H1",
+          "text": "Several dashboard forms currently lack complete accessibility markup."
+        },
+        {
+          "id": "H2",
+          "text": "Keep keyboard focus within the create-agent dialog until it closes."
+        },
+        {
+          "id": "H3",
+          "text": "Provide descriptive labels for adding and removing entries in each allowlist."
+        },
+        {
+          "id": "H4",
+          "text": "Visual styling changes are outside this task."
+        }
+      ]
+    },
+    {
+      "id": "vuetify-assessment",
+      "url": "https://github.com/photoprism/photoprism/issues/5557",
+      "locator": "Indexed description and decision criteria",
+      "statements": [
+        {
+          "id": "V1",
+          "text": "The application is currently pinned to Vuetify 3.12.2."
+        },
+        {
+          "id": "V2",
+          "text": "Assess the migration risk and identify caveats in Vuetify 4."
+        },
+        {
+          "id": "V3",
+          "text": "A substantial refactor would require a separate tracking issue with a migration plan."
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "H1": "context",
+    "H2": "confirmed",
+    "H3": "confirmed",
+    "H4": "unclear",
+    "V1": "context",
+    "V2": "confirmed",
+    "V3": "confirmed"
+  }
+}

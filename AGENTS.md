@@ -329,3 +329,6 @@ v0.21: Automatic Qwen failure is review-only, including enabled semantic/admissi
 
 ### Qwen and Llama ten-statement completion (2026-12-07)
 - Qwen2.5 3B combined two-run coverage 8/10, 100% precision/80% recall, zero false confirmations. Llama3.2 3B 10/10, 100% precision/recall, zero false confirmations: small packet gate passed, not general qualification. Gemma3 4B remains memory-blocked. Default runtime unchanged. Raw reports and targeted script in verification/model-dependencies/fixtures.
+
+### Broad independent intent qualification (2026-12-07)
+- Llama3.2 3B 47/58, 84.85% precision, 96.55% recall, five false confirmations; Qwen2.5 3B 39/58, 77.42% precision, 82.76% recall, seven false confirmations. Fresh owner-pending challenge 6/7 and 4/7 respectively. Gemma 6/7 executed, three blocked; final retry blocked. No candidate qualifies for promotion. Preserve default runtime and owner-approved references; see verification/model-dependencies/README.md.
