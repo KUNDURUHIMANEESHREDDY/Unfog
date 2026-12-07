@@ -13,6 +13,9 @@ const sourceBytes=read(sf),goldBytes=read(gf);
 if(sha(sourceBytes)!==sh||sha(goldBytes)!==gh)throw Error('Frozen source or proposed reference hash mismatch');
 const s=JSON.parse(sourceBytes),g=JSON.parse(goldBytes);
 if(g.ownerApproved!==false)throw Error('Expected provisional, owner-pending reference');
+const approvalBytes=mode==='regression'?read('owner-fresh-ten-approval.json'):null;
+const approval=approvalBytes?JSON.parse(approvalBytes):null;
+if(approval&&(sha(approvalBytes)!=='77a0b69184e27e9a8043988c88d518b3007b770d2c92a43f68062e5a606a5ab2'||approval.sourceSha256!==sh||approval.referenceSha256!==gh||approval.approvedDecisionCount!==29||approval.ownerApproved!==true||approval.independentHumanAcceptance!==false||approval.mode!=='owner-reviewed-development'))throw Error('Owner approval mismatch');
 const expectedIds=s.cases.flatMap(c=>c.lines.map((_,i)=>c.id+'-'+(i+1)));
 const states=['confirmed','unclear','context'];
 if(Object.keys(g.decisions).length!==expectedIds.length||expectedIds.some(id=>!states.includes(g.decisions[id])))throw Error('Invalid proposed labels');
@@ -23,7 +26,7 @@ const hashes=()=>Object.fromEntries(files.map(f=>[f,sha(fs.readFileSync(path.res
  const tags=await(await fetch('http://127.0.0.1:11434/api/tags',{signal:AbortSignal.timeout(5000)})).json();
  const digest=tags.models.find(m=>m.name===adapter.model)?.digest;if(!digest)throw Error('Required model missing');
  fs.mkdirSync(dir,{recursive:false});
- const report={mode,sourceHash:sh,proposedHash:gh,model:adapter.model,modelDigest:digest,runtimeHashes:hashes(),ownerApproved:false,independentHumanAcceptance:false,cases:[],rows:[],errors:0};
+ const report={mode,sourceHash:sh,proposedHash:gh,model:adapter.model,modelDigest:digest,runtimeHashes:hashes(),ownerApproved:!!approval,approvalHash:approvalBytes?sha(approvalBytes):null,independentHumanAcceptance:false,cases:[],rows:[],errors:0};
  const save=()=>fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2)+'\n');
  for(const c of s.cases){
   const source=c.lines.join('\n');let offset=0;

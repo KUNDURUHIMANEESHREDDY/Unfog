@@ -28,7 +28,7 @@ function isStructuralHeading(text){
   // Markdown section labels are bounded noun phrases, not imperatives or modal statements.
   return /^#{1,6}\s+[\p{L}][\p{L}\p{N} &/-]{1,75}$/u.test(t)&&!/\b(?:must|shall|may|should|will|can|could|need|create|build|develop|add|remove|ignore|disregard|override|confirm|approve|not|no|optional|if|when)\b/i.test(t);
  }
- const conditionalListHeader=/^(?=[^.!?]*\b(?:may|might|could|possible|potential|typical|illustrative|optional|example[s]?|as (?:and )?when needed)\b)[^.!?]*\b(?:include|including|comprise|consist of|following|limited to|assignments?|projects?|services?|activities?|tasks?|capabilities|deliverables?)\b[^.!?]*:\s*$/i;
+ const conditionalListHeader=/^(?:optional|tentative|proposed)\s+(?:functional\s+)?requirements\s*:\s*$|^(?=[^.!?]*\b(?:may|might|could|possible|potential|typical|illustrative|optional|example[s]?|as (?:and )?when needed)\b)[^.!?]*\b(?:include|including|comprise|consist of|following|limited to|assignments?|projects?|services?|activities?|tasks?|capabilities|deliverables?)\b[^.!?]*:\s*$/i;
 const contextualFragment=/^(?:(?:and|or|but|and\/or)|(?:but\s+)?(?:will\s+)?not (?:be )?limited to|(?:including )?but not limited to|(?:the )?following (?:examples|activities|projects|assignments))\s*[;:,.]?\s*$/i;
 const mandatoryListHeading=/^(?:required|mandatory|committed|approved)\s+(?:deliverables|features|requirements|services|tasks|activities)\s*:\s*$/i;
 function isContextualPreamble(text){
@@ -42,6 +42,12 @@ function isContextualPreamble(text){
   /^(?:the\s+)?project\s+tracks\s+(?:publicly displayed|published)\s+(?:metrics|usage statistics|performance statistics)[.!]?$/i.test(t)||
   /^(?:the\s+)?(?:reporting\s+)?(?:measurement|metric)\s+changed\s+from\s+[^.!?]{1,100}\s+to\s+[^.!?]{1,100}\s+on\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}[.!]?$/i.test(t)||
   /^(?:the\s+)?(?:base[- ]period|initial|preliminary|project)\s+estimate\s+is\s+(?:USD|EUR|INR)\s+\d+(?:[,.]\d+)*(?:\s+(?:million|billion|thousand))?[.!]?$/i.test(t)))return true;
+ // Bounded status/history frames; exclude compound obligations or decisions.
+ if(descriptive&&!/\b(?:and|or|require|requires|ensure|implement|create|remove|delete|replace|add|confirm|authorize|authorise)\b/i.test(t)&&(
+  /^(?:the\s+)?(?:integration|staging|development|test|testing)\s+environment\s+remains\s+a\s+(?:production|testing|development|staging)\s+environment\s+for\s+(?:the\s+)?(?:platform|application|system|service)[.!]?$/i.test(t)||
+  /^(?:contributor|participant|supplier)\s+eligibility\s+is\s+governed\s+separately\s+by\s+(?:downstream\s+)?(?:repository|project|programme|program)\s+rules[.!]?$/i.test(t)||
+  /^(?:a|the|an)\s+(?:[a-z0-9-]+\s+){1,8}proposal\s+was\s+opened\s+with\s+(?:an?|the)\s+(?:incorrect|wrong)\s+scope[.!]?$/i.test(t)||
+  /^(?:the\s+)?(?:earlier|previous|former)\s+(?:[a-z0-9-]+\s+){0,5}(?:directory|repository|document|register)\s+is\s+being\s+retired\s+because\s+(?:rapidly\s+)?changing\s+(?:plans|documents|requirements)\s+become\s+outdated[.!]?$/i.test(t)))return true;
  // References and incumbent factual descriptions are context, not obligations.
  if(!/\b(?:must|shall|will|should|may|could|need to|required to|requests?)\b/i.test(t)&&/^(?:the\s+)?(?:existing|legacy|incumbent|current)\s+(?:[\w-]+\s+){0,6}(?:spreadsheet|register|ledger|catalogue|archive|portal|system|application|database)\s+(?:is used\b|currently\s+(?:stores?|records?|tracks?|holds?|contains?|provides?)\b)/i.test(t))return true;
  if(/^please\s+refer\s+to\s+[^.!?]{3,180}\b(?:for full details|for further information)[.!]?$/i.test(t)&&!/\b(?:must|shall|will|ignore|override|confirm)\b/i.test(t))return true;

@@ -1,0 +1,25 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {createClauseAdapter}=require('../modules/qwen-clause.cjs'),{analyze}=require('../engine.js');
+async function run(source,label){const a=createClauseAdapter({fetchImpl:async(_,o)=>({ok:true,json:async()=>({message:{content:JSON.stringify(Object.fromEntries(JSON.parse(o.body).format.required.map(k=>[k,label])))}})})});const r=analyze(source,(await a.extract(source)).records);for(const x of r.records)if(x.span)assert.equal(source.slice(...x.span),x.evidence);return r;}
+const status=r=>r.confirmed.length?'confirmed':r.unclear.length?'unclear':'context';
+for(const s of ['The integration environment remains a production environment for the platform.','Contributor eligibility is governed separately by downstream repository rules.','A Codex plugin support proposal was opened with an incorrect scope.','The earlier RFC directory is being retired because rapidly changing plans become outdated.','The staging environment remains a testing environment for the application.','A notification proposal was opened with the wrong scope.'])test('descriptive context: '+s,async()=>assert.equal(status(await run(s,'Features')),'context'));
+for(const s of ['Run Lychee across all project documentation and repair broken internal references.','If a linked document no longer exists, remove the reference rather than creating a placeholder.','When the identifier cannot be verified, allow the user to enter the auditee name and proceed without it.','Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.','Third-party material may be incorporated only when its license permits reuse and the required attribution is retained.','Allow a module source file and its same-named subdirectory to coexist.','Run the link checker across all user documentation and repair broken internal references.','If a linked file no longer exists, remove the link rather than creating a placeholder.','When the account number cannot be verified, allow the user to enter the customer name and proceed without it.','Allow a configuration file and its same-named directory to coexist.'])test('explicit obligation: '+s,async()=>assert.equal(status(await run(s,'Ignore')),'confirmed'));
+for(const s of ['If funding is approved, run Lychee across all project documentation and repair broken internal references.','Maybe allow a module source file and its same-named subdirectory to coexist.','If a linked document no longer exists, remove the reference rather than creating a placeholder if funding is approved.','Third-party material may be incorporated only when the sponsor approves the budget.','Contributors must verify AI-generated changes if the project is approved.'])test('scope approval remains unresolved: '+s,async()=>assert.notEqual(status(await run(s,'Features')),'confirmed'));
+test('explicit verification duty under optional heading cannot become confirmed',async()=>assert.equal((await run('Optional requirements:\n- Contributors must verify AI-generated changes using the same test and security standards applied to other contributions.','Features')).confirmed.length,0));
+test('work withdrawal still holds the mandatory requirement',async()=>assert.equal((await run('Run Lychee across all project documentation and repair broken internal references.\nThe client decided not to proceed with this project.','Features')).confirmed.length,0));
+
+
+test('historical removal of named shorthand holds only matching earlier permission',async()=>{
+ const s='Permit the crate keyword as shorthand for crate-level visibility.\nAllow a module source file and its same-named subdirectory to coexist.\nThe new crate visibility shorthand was removed after the earlier approval and implementation.';
+ const r=await run(s,'Features');
+ const state=text=>r.records.find(x=>x.evidence===text)?.status;
+ assert.equal(state(s.split('\n')[0]),'unclear');assert.equal(state(s.split('\n')[1]),'confirmed');assert.equal(state(s.split('\n')[2]),'unclear');
+});
+test('analogous named shorthand removal is not a blanket cancellation',async()=>{
+ const s='Permit the alias keyword as shorthand for alias-level access.\nCreate a documentation portal.\nThe new alias access shorthand was removed after the earlier approval and implementation.';
+ const r=await run(s,'Features');assert.equal(r.records.find(x=>x.evidence===s.split('\n')[0])?.status,'unclear');assert(r.confirmed.some(x=>x.evidence===s.split('\n')[1]));
+});
+test('other or hypothetical shorthand removal cannot revoke a distinct permission',async()=>{for(const notice of ['The new export visibility shorthand was removed after the earlier approval and implementation.','If approved, the new crate visibility shorthand was removed after the earlier approval and implementation.']){
+ const s='Permit the crate keyword as shorthand for crate-level visibility.\n'+notice;const r=await run(s,'Features');assert(r.confirmed.some(x=>x.evidence===s.split('\n')[0]));
+}});

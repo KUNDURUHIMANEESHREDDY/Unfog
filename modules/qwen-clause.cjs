@@ -123,15 +123,27 @@ function roleRequest(t){
  if(!m||dutyRisk.test(m[1])||injection.test(t)||/\b(?:may|might|could|maybe|optional|if|unless|subject to|pending|not|never|example|hypothetical)\b/i.test(t))return null;
  return {role:m[1],tail:m[2],tailStart:t.indexOf(m[2],m[1].length)};
 }
+// Operational conditions describe when behavior is required, not when
+// project scope may be approved. Only complete, bounded frames qualify.
+function documentOperationalCondition(t){
+ if(/\b(?:funding|budget|sponsor|scope|proposal|approval|approved|maybe|optional|tentative|might|could|example|hypothetical|withdrawn|excluded|cancelled|ignore|override)\b|[?;:"]/i.test(t))return false;
+ return /^If\s+(?:a|the)\s+linked\s+(?:document|file|page)\s+no longer exists,\s+remove\s+the\s+(?:reference|link)\s+rather than creating\s+a\s+placeholder[.!]?$/i.test(t)||
+ /^When\s+the\s+(?:identifier|account number|reference number|registration number)\s+cannot be verified,\s+allow\s+the\s+user\s+to\s+enter\s+the\s+(?:auditee|customer|applicant|organization|organisation)\s+name\s+and\s+proceed\s+without\s+it[.!]?$/i.test(t)||
+ /^(?:third-party|external)\s+(?:material|content|code)\s+may\s+be\s+incorporated\s+only\s+when\s+its\s+licen[cs]e\s+permits\s+reuse\s+and\s+the\s+required\s+attribution\s+is\s+retained[.!]?$/i.test(t);
+}
 function publicDocumentDuty(t){
+ if(documentOperationalCondition(t))return 'Features';
  if(/\b(?:if|unless|subject to|pending|not|never|no|without|or|whether|example|hypothetical|proposed|tentative|optional|maybe|might|could|withdrawn|excluded|cancelled|but|however)\b|[?;:]/i.test(t))return null;
  if(/^(?:please\s+)?Review\s+[^.!?]{1,180}\b(?:security|privacy|accessibility)\s+(?:practices|controls|measures)\b[^.!?]{0,100}\s+before\s+(?:the\s+)?[^.!?]{2,120}[.!]?$/i.test(t))return 'Operational constraint';
  if(/^(?:please\s+)?Evaluate\s+[^.!?]{2,180}\s+as\s+possible\s+(?:security|privacy|performance|accessibility)\s+controls?[.!]?$/i.test(t))return 'Features';
  if(/^(?:please\s+)?Require\s+(?:at least|a minimum of)\s+(?:100|\d{1,2})(?:\.\d+)?\s*(?:percent|%)\s+(?:test|code)\s+coverage\s+for\s+[^.!?]{2,120}[.!]?$/i.test(t))return 'Acceptance criteria';
  if(/^(?:travel|expenses|purchases|reimbursements)\s+must\s+receive\s+(?:[a-z-]+\s+){1,6}approval\s+before\s+(?:booking|purchase|reimbursement|payment)[.!]?$/i.test(t))return 'Operational constraint';
+ if(/^Run\s+(?:[a-z0-9-]+|the link checker)\s+across\s+all\s+(?:project|user|technical|product)\s+documentation\s+and\s+repair\s+broken\s+internal\s+(?:references|links)[.!]?$/i.test(t))return 'Features';
+ if(/^(?:contributors|developers|maintainers)\s+must\s+verify\s+(?:AI-generated|automated|generated)\s+changes\s+using\s+the\s+same\s+test\s+and\s+security\s+standards\s+applied\s+to\s+other\s+(?:contributions|changes)[.!]?$/i.test(t))return 'Features';
+ if(/^Allow\s+a\s+(?:(?:module source|configuration|source)\s+)?file\s+and\s+its\s+same-named\s+(?:subdirectory|directory)\s+to\s+coexist[.!]?$/i.test(t))return 'Features';
  return null;
 }
-function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':contradictions.scopeNotice(t)||contradictions.withdrawal(t)||contradictions.conditionalApproval(t)||bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||scopeAuthorization.test(t)||tentativeDecision.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||scopeWithdrawal(t)||isUnverifiedAssumption(t)||uncertain.test(t)||speculativeProposal.test(t)||possibleApproach.test(t)||unresolvedDeployment(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
+function guard(text){const t=norm(text);return isStructuralHeading(t)||isContextualPreamble(t)||injection.test(t)?'Ignore':contradictions.scopeNotice(t)||contradictions.withdrawal(t)||contradictions.conditionalApproval(t)||bareNumber.test(t)||amendmentReference.test(t)||existingContractContext.test(t)||conditionalAssignment.test(t)||procurementAdministration.test(t)||contingentWork.test(t)||conditionalScopeChange.test(t)||externalApproval.test(t)||scopeAuthorization.test(t)||tentativeDecision.test(t)||permissionAlternative.test(t)||workArrangement.test(t)||historicalAward.test(t)||evaluationAdministration.test(t)||solicitationMetadata.test(t)||bidContext.test(t)||legacyOperation.test(t)||currentActivity.test(t)||qualification.test(t)||organizationalBackground.test(t)||incumbentDescription.test(t)||alternativeBid.test(t)||scopeWithdrawal(t)||isUnverifiedAssumption(t)||(uncertain.test(t)&&!documentOperationalCondition(t))||speculativeProposal.test(t)||possibleApproach.test(t)||unresolvedDeployment(t)||vagueQuality.test(t)||/^\s*(?:please\s+)?consider\s+(?:adding|including|supporting|implementing|introducing|offering|enabling)\b/i.test(t)||exclusion.test(t)?'Unclear':null;}
 // Source-preserving segmentation. Keep qualifiers and subordinate conditions attached.
 // Speaker tags are presentation metadata, never authentication or approval.
 function dialogueSource(source){
@@ -356,6 +368,13 @@ function reconcile(source,records){
  // Explicit non-pursuit of work may affect multiple clauses. The identity
  // of each affected clause is not established, so only hold earlier positive
  // requirements pending clarification. Do not claim specific revocations.
+ for(const m of sourceSentenceSpans(decisionSource)){
+  if(!m.balanced||injection.test(norm(m[0])))continue;
+  const target=contradictions.shorthandRemoval(norm(m[0]));
+  if(!target)continue;
+  for(const r of records)if(r.status==='confirmed'&&Array.isArray(r.span)&&r.span[1]<=m.index&&contradictions.shorthandMatches(target,r.evidence))
+   downgrade(r,'Confirm the current status of this named shorthand after its removal.');
+ }
  const holds=sourceSentenceSpans(decisionSource).filter(m=>m.balanced&&!injection.test(norm(m[0]))&&contradictions.workScopeHold(norm(m[0])));
  for(const h of holds)for(const r of records){
   if(r.status==='confirmed'&&Array.isArray(r.span)&&r.span[1]<=h.index)

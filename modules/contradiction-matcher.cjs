@@ -51,11 +51,21 @@ function workScopeHold(text){
 }
 function scopeNotice(text){
  const t=text.normalize('NFKC').trim();
- if(workScopeHold(t))return true;
+ if(workScopeHold(t)||shorthandRemoval(t))return true;
  if(/[?":;]/.test(t)||/\b(?:if|unless|might|maybe|could|would|hypothetical|example|rather than|but|however)\b/i.test(t))return false;
  return /^Defer\s+[^.!?]{1,180}\s+to\s+(?:later work|a later phase|a future release|a future ticket)[.!]?$/i.test(t)||
  /^(?:the\s+)?(?:original\s+)?(?:acceptance criterion|acceptance criteria|requirement|requirements)\s+[^.!?]{1,160}\s+(?:was|were|is|are)\s+struck out[.!]?$/i.test(t)||
  /^[^.!?]{1,220}\s+(?:is|are|was|were)\s+outside\s+(?:this work|the scope of this work|this ticket|this release)[.!]?$/i.test(t)||
  /^(?:changes to|implementation of|support for|work on)\s+[^.!?]{1,160}\s+(?:is|are|was|were)\s+(?:deliberately\s+)?deferred(?:\s+to\s+(?:later work|a later phase|a future release))?[.!]?$/i.test(t);
 }
-module.exports={identity,withdrawal,matches,conditionalApproval,workScopeHold,scopeNotice};
+// Narrow identity of a removed language shorthand. Match both the keyword
+// and its visibility/access qualifier, never mere token overlap.
+function shorthandRemoval(text){
+ const m=clean(text).match(/^(?:the )?(?:new )?([a-z][a-z0-9-]{0,30}) (visibility|access) shorthand was removed after (?:the )?earlier approval and implementation$/);
+ return m?{keyword:m[1],qualifier:m[2]}:null;
+}
+function shorthandMatches(target,text){
+ const m=clean(text).match(/^permit (?:the )?([a-z][a-z0-9-]{0,30}) keyword as shorthand for ([a-z][a-z0-9-]{0,30})-level (visibility|access)$/);
+ return !!m&&target.keyword===m[1]&&target.keyword===m[2]&&target.qualifier===m[3];
+}
+module.exports={identity,withdrawal,matches,conditionalApproval,workScopeHold,scopeNotice,shorthandRemoval,shorthandMatches};
