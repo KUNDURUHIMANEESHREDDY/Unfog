@@ -1,0 +1,6 @@
+:{$PORT:8080} {
+    root * /app/public-demo
+    header X-Content-Type-Options nosniff
+    header Cache-Control "no-store"
+    file_server
+}
