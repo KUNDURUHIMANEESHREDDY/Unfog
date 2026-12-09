@@ -18,7 +18,7 @@ function createWeb({root,origin,token,upstream='http://unfog-inference-gateway.r
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'};
  const reply=(status,body)=>{res.writeHead(status,{...headers,'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(body))};
  if(req.method==='GET'&&req.url==='/health')return reply(200,{status:'ok'});
- if(req.method==='GET'){const name=req.url==='/'?'index.html':req.url.slice(1);if(!files.has(name))return reply(404,{error:'Not found'});const file=path.join(root,name);const mime=name.endsWith('.js')?'text/javascript':name.endsWith('.json')?'application/json':'text/html';res.writeHead(200,{...headers,'Content-Type':mime+'; charset=utf-8'});return res.end(fs.readFileSync(file));}
+ if(req.method==='GET'){const pathname=req.url.split('?')[0];const name=pathname==='/'?'index.html':pathname.slice(1);if(!files.has(name))return reply(404,{error:'Not found'});const file=path.join(root,name);const mime=name.endsWith('.js')?'text/javascript':name.endsWith('.json')?'application/json':'text/html';res.writeHead(200,{...headers,'Content-Type':mime+'; charset=utf-8'});return res.end(fs.readFileSync(file));}
  if(req.method!=='POST'||req.url!=='/api/analyze')return reply(404,{error:'Not found'});
  if(req.headers.origin!==origin||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return reply(403,{error:'Same-origin JSON required'});
  if(busy||Date.now()<next)return reply(429,{error:'Inference busy; retry shortly'});
@@ -27,7 +27,14 @@ function createWeb({root,origin,token,upstream='http://unfog-inference-gateway.r
  try{let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>80000)return reply(413,{error:'Request too large'});chunks.push(chunk);}
  let data;try{data=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return reply(400,{error:'Invalid JSON'})}
  if(!data||Object.keys(data).length!==1||typeof data.source!=='string'||!data.source.trim()||data.source.length>12000)return reply(400,{error:'Invalid source'});
- await waitHealthy(new URL('/health',dest),Date.now()+55000,fetchImpl);const r=await fetchImpl(new URL('/api/analyze',dest),{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Connection:'close'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(100000)});
+ await waitHealthy(new URL('/health',dest),Date.now()+55000,fetchImpl);
+ const deadline=Date.now()+100000;let r;
+ // A gateway 429 means admission was refused before inference, including startup cooldown.
+ for(let attempt=0;attempt<3;attempt++){
+  r=await fetchImpl(new URL('/api/analyze',dest),{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Connection:'close'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(Math.max(1,deadline-Date.now()))});
+  if(r.status!==429||attempt===2||Date.now()+1500>=deadline)break;
+  await r.text();await new Promise(resolve=>setTimeout(resolve,1250));
+ }
  if(!r.ok){console.warn('PRIVATE_GATEWAY_HTTP '+r.status);return reply(r.status===429?429:503,{error:'AI unavailable; review only'});}
  const raw=await r.text();if(raw.length>2000000)throw Error('Oversized upstream response');
  const result=JSON.parse(raw);if(result.mode!=='qwen'||result.result?.source!==data.source)throw Error('Invalid upstream result');
