@@ -27,16 +27,26 @@ function createWeb({root,origin,token,upstream='http://unfog-inference-gateway.r
  try{let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>80000)return reply(413,{error:'Request too large'});chunks.push(chunk);}
  let data;try{data=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return reply(400,{error:'Invalid JSON'})}
  if(!data||Object.keys(data).length!==1||typeof data.source!=='string'||!data.source.trim()||data.source.length>12000)return reply(400,{error:'Invalid source'});
- await waitHealthy(new URL('/health',dest),Date.now()+55000,fetchImpl);
- const deadline=Date.now()+100000;let r;
- // A gateway 429 means admission was refused before inference, including startup cooldown.
+ const deadline=Date.now()+155000;let r,raw,checkReady=true;
+ // Cloud wake-up can reset an admitted connection. Analysis is read-only;
+ // retry only transient transport/admission errors, never invalid model data.
+ const transient=new Set(['UND_ERR_SOCKET','ECONNRESET','ECONNREFUSED','EPIPE','UND_ERR_CONNECT_TIMEOUT','ETIMEDOUT']);
  for(let attempt=0;attempt<3;attempt++){
-  r=await fetchImpl(new URL('/api/analyze',dest),{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Connection:'close'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(Math.max(1,deadline-Date.now()))});
+  if(checkReady)await waitHealthy(new URL('/health',dest),Math.min(deadline-1500,Date.now()+55000),fetchImpl);
+  try{
+   r=await fetchImpl(new URL('/api/analyze',dest),{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Connection:'close'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(Math.max(1,Math.min(100000,deadline-Date.now())))});
+   raw=await r.text();
+  }catch(e){
+   const code=e?.cause?.code||e?.code;
+   if(!transient.has(code)||attempt===2||Date.now()+3000>=deadline)throw e;
+   console.warn('PRIVATE_TRANSPORT_RETRY '+code);
+   checkReady=true;await new Promise(resolve=>setTimeout(resolve,1250));continue;
+  }
   if(r.status!==429||attempt===2||Date.now()+1500>=deadline)break;
-  await r.text();await new Promise(resolve=>setTimeout(resolve,1250));
+  checkReady=false;await new Promise(resolve=>setTimeout(resolve,1250));
  }
- if(!r.ok){console.warn('PRIVATE_GATEWAY_HTTP '+r.status);return reply(r.status===429?429:503,{error:'AI unavailable; review only'});}
- const raw=await r.text();if(raw.length>2000000)throw Error('Oversized upstream response');
+ if(!r?.ok){console.warn('PRIVATE_GATEWAY_HTTP '+(r?.status||'unknown'));return reply(r?.status===429?429:503,{error:'AI unavailable; review only'});}
+ if(raw.length>2000000)throw Error('Oversized upstream response');
  const result=JSON.parse(raw);if(result.mode!=='qwen'||result.result?.source!==data.source)throw Error('Invalid upstream result');
  return reply(200,result);
  }catch(e){console.warn('WEB_INFERENCE_FAILED '+String(e?.cause?.code||e?.code||e?.name||'unknown').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,60));return reply(503,{error:'AI unavailable; review only'})}finally{busy=false;next=Date.now()+1000;}

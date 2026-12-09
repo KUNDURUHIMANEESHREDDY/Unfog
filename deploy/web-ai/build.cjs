@@ -7,11 +7,11 @@ let html=fs.readFileSync(path.join(root,'index.html'),'utf8'),app=fs.readFileSyn
 const mode='<select id="mode"><option value="rules">Rule-based (offline)</option><option value="qwen">Qwen (local Ollama)</option></select>';
 html=once(html,mode,'<select id="mode" aria-describedby="publicDemoNotice"><option value="qwen" selected>Cloud AI - Railway Qwen (preview)</option><option value="rules">Rule-based (offline)</option></select><p id="publicDemoNotice" role="note"><strong>Cloud AI preview.</strong> Cloud analysis sends your brief to Railway. Offline mode stays in your browser. Results require human review.</p>');
 html=once(html,'<meta charset="utf-8">',"<meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'\">");
-app=once(app,"if(!response.ok)throw Error('Local Qwen unavailable or output rejected');","if(!response.ok)throw Error('Hosted Qwen unavailable or output rejected');");
+app=once(app,"if(!response.ok)throw Error('Local Qwen unavailable or output rejected');","if(response.status===429)throw Error('Cloud AI is busy. Retry analysis in a moment');if(response.status===503)throw Error('Cloud AI could not complete analysis. Retry the request');if(!response.ok)throw Error('Cloud AI request failed (HTTP '+response.status+')');");
 app=app.replaceAll('Running local Qwen clause classification.','Running self-hosted Qwen classification...');
 app=app.replaceAll('Local Ollama selected. Analyze to check availability.','Cloud AI selected. Analysis runs on Railway.');
 app=once(app,"draft:'',mode:'rules',status:","draft:'',mode:'qwen',status:");
-app=once(app,"$('error').textContent='Automatic verification did not complete. All extracted candidates require review; nothing is confirmed.';","$('error').textContent=e.message+' - automatic verification incomplete. Nothing is confirmed; select offline mode to use rules.';");
+app=once(app,"$('error').textContent='Automatic verification did not complete. All extracted candidates require review; nothing is confirmed.';","$('error').textContent=e.message+' - no requirements were confirmed by this attempt.';");
 
 // Hosted presentation only. Reuse the qualified guided workflow and its evidence.
 const studioCss=fs.readFileSync(path.join(__dirname,'studio.css'),'utf8');
@@ -25,12 +25,12 @@ html=once(html,'Offline rules selected.</p>','Cloud AI selected.</p>');
 html=once(html,'Try example','Load sample brief');
 html=once(html,'Original client request</h2>','Client brief <span class="studio-kicker">EDITABLE SOURCE</span></h2>');
 html=once(html,'Original message</label>','Paste an email, meeting note or client request</label>');
-html=once(html,'Cloud AI - Railway Qwen (preview)','Cloud AI � Qwen');
-html=once(html,'<strong>Cloud AI preview.</strong> Cloud analysis sends your brief to Railway. Offline mode stays in your browser. Results require human review.','<strong>Railway-hosted Qwen</strong> � No account required. Results are evidence-linked candidates for review.');
+html=once(html,'Cloud AI - Railway Qwen (preview)','Cloud AI ? Qwen');
+html=once(html,'<strong>Cloud AI preview.</strong> Cloud analysis sends your brief to Railway. Offline mode stays in your browser. Results require human review.','<strong>Railway-hosted Qwen</strong> ? No account required. Results are evidence-linked candidates for review.');
 app=once(app,'Start with the client brief','Turn client requests into clear scope');
 app=once(app,'Turn an unstructured request into clear requirements, one step at a time.','Capture the source, expose uncertain commitments, and produce a reviewable project scope.');
 app=once(app,'See what the client actually requested','Review the extracted requirements');
-app=once(app,'Event booking website','Northstar Retail � Fictional demo');
+app=once(app,'Event booking website','Northstar Retail ? Fictional demo');
 const example=JSON.stringify("Hi team,\n\nWe need a retailer portal for Northstar, replacing our spreadsheet order process. Retailers must browse the wholesale catalog. Retailers must submit purchase orders. Staff must export order reports.\n\nOur launch budget is INR 180000. The deadline is 2027-02-15. Make it modern. The client will supply product descriptions and photos.\n\nMaybe include online payments. No mobile app is included.\n\nThanks.");
 app=once(app,app.match(/const guidedSample="(?:[^"\\]|\\.)*";/)[0],'const guidedSample='+example+';');
 app=app.replaceAll('Self-hosted Qwen selected. Demo access code required.','Cloud AI selected. Analysis runs on Railway.');
