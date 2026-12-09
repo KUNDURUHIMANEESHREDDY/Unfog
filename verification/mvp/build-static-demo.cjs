@@ -19,7 +19,7 @@ html=once(html,'<script src="modules/scopeguard-view.js"></script>','');
 }
 
 const mode='<select id="mode"><option value="rules">Rule-based (offline)</option><option value="qwen">Qwen (local Ollama)</option></select>';
-html=once(html,mode,'<select id="mode" aria-describedby="publicDemoNotice"><option value="rules">Rule-based (offline)</option></select><p id="publicDemoNotice" role="note"><strong>Rule-based MVP preview</strong> — no AI model used. Candidate requirements need human review. Use the local Ollama edition for local AI, or <a href="https://unfog-guided-production.up.railway.app" target="_blank" rel="noopener noreferrer">open Cloud AI (Railway Qwen preview)</a>. Cloud access requires a demo code; your brief is not transferred by this link.</p>');
+html=once(html,mode,'<select id="mode" aria-describedby="publicDemoNotice"><option value="rules">Rule-based (offline)</option></select><p id="publicDemoNotice" role="note"><strong>Rule-based MVP preview</strong> — no AI model used. Candidate requirements need human review. Use the local Ollama edition for local AI, or <a href="https://unfog-guided-production.up.railway.app" target="_blank" rel="noopener noreferrer">open Cloud AI (Railway Qwen preview)</a>. Your brief is not transferred by this link.</p>');
 html=once(html,'<meta charset="utf-8">',"<meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'\">");
 const anchor="if($('mode').value==='qwen'){if(text.length>12000)";
 const start=app.indexOf(anchor),end=app.indexOf('render(Unfog.analyze(text));',start);
