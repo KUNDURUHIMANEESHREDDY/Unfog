@@ -1,0 +1,27 @@
+/* Hosted studio: concise, evidence-first workspace, with responsive guided stages. */
+html:not([data-theme=dark]) body[data-guided-view=guided]{--ink:#192434;--muted:#637084;--line:#dce3eb;--bg:#f3f6f9;--paper:#fff;--guide-accent:#2456b5;--guide-dark:#18418b;--guide-tint:#edf3ff;--guide-subtle:#f7f9fc;--guide-ring:#89a9ea;--guide-button-ink:#fff;--green:#13704f;--mint:#e7f6ed;--amber:#915b12;--orange:#a6464c}
+body[data-guided-view=guided] header .brand{letter-spacing:-1.1px}
+body[data-guided-view=guided] header .chip{border-radius:100px}
+body[data-guided-view=guided] #guidedWork.work{border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 26px rgba(22,35,55,.06)}
+body[data-guided-view=guided] .project{margin-bottom:16px}
+body[data-guided-view=guided] #guidedHeading.heading{padding:24px 30px 18px}
+body[data-guided-view=guided] #guidedTitle{font-size:clamp(25px,3vw,36px);letter-spacing:-1.2px;font-weight:720}
+body[data-guided-view=guided] #guidedDescription{font-size:14px;max-width:76ch}
+body[data-guided-view=guided] .guided-steps{margin-bottom:18px}
+body[data-guided-view=guided] .workspace.content{padding:22px 30px;min-height:0}
+body[data-guided-view=guided] #guidedRequestEditor #request{min-height:280px;font-size:14px;line-height:1.65;padding:16px;background:var(--paper)}
+body[data-guided-view=guided] #guidedIntro.side{background:var(--guide-subtle);padding:18px;gap:12px;align-content:start}
+body[data-guided-view=guided] #guidedIntro .guided-explainer{background:var(--paper);padding:12px;color:var(--ink);border-color:var(--line)}
+.studio-flow{margin:0;padding-left:19px;font-size:12px;line-height:1.7}
+.studio-flow li{padding:3px 0}
+.studio-flow b{display:block;font-size:13px}
+.studio-kicker{font-size:10px;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-left:6px}
+body[data-guided-view=guided] #publicDemoNotice{font-size:11px!important;line-height:1.5}
+body[data-guided-view=guided] #guidedFooter.actions{padding:14px 30px;background:var(--paper)}
+body[data-guided-view=guided] #guidedPrimarySlot #analyze{min-width:180px}
+body[data-guided-view=guided] .stats .stat{border-radius:9px}
+body[data-guided-view=guided] #evidence>.record:not([hidden]){padding:14px 17px}
+body[data-guided-view=guided] #guidedModeSummary{font-variant-numeric:tabular-nums}
+@media(min-width:901px){body[data-guided-view=guided] main{max-width:1280px;padding:22px 32px 30px}body[data-guided-view=guided] header{height:60px;padding:0 max(32px,calc((100vw - 1216px)/2))}body[data-guided-view=guided][data-guided-step="0"]:not([data-guided-has-result]) .workspace,body[data-guided-view=guided][data-guided-step="0"][data-guided-edit] .workspace{grid-template-columns:minmax(0,1fr) minmax(250px,.4fr);gap:24px}}
+@media(max-width:700px){body[data-guided-view=guided] main{padding:14px 12px}body[data-guided-view=guided] #guidedHeading.heading{padding:18px 16px}body[data-guided-view=guided] .workspace.content{padding:16px}body[data-guided-view=guided] #guidedFooter.actions{padding:12px 16px}body[data-guided-view=guided] #guidedRequestEditor #request{min-height:235px}.studio-kicker{display:none}}
+.studio-flow b{display:inline;margin-right:4px}.studio-flow li{padding:5px 0}body[data-guided-view=guided] #guidedFooter.actions{position:sticky;bottom:0;z-index:5;border-radius:0 0 13px 13px;box-shadow:0 -3px 12px rgba(20,35,50,.04)}body[data-guided-view=guided] #guidedIntro.side{gap:9px}body[data-guided-view=guided] #guidedIntro .guided-explainer{padding:10px}body[data-guided-view=guided] #guidedRequestEditor #request{min-height:315px}@media(max-width:700px){body[data-guided-view=guided] #guidedRequestEditor #request{min-height:235px}}

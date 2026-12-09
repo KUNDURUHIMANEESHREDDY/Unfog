@@ -22,3 +22,4 @@
 !deploy/web-ai/build.cjs
 !deploy/web-ai/server.cjs
 !deploy/web-ai/Dockerfile
+!deploy/web-ai/studio.css
