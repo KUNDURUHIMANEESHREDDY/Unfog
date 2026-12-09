@@ -23,3 +23,4 @@
 !deploy/web-ai/server.cjs
 !deploy/web-ai/Dockerfile
 !deploy/web-ai/studio.css
+!deploy/web-ai/client-retry.cjs

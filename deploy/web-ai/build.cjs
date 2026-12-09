@@ -14,6 +14,10 @@ app=once(app,"draft:'',mode:'rules',status:","draft:'',mode:'qwen',status:");
 app=once(app,"$('error').textContent='Automatic verification did not complete. All extracted candidates require review; nothing is confirmed.';","$('error').textContent=e.message+' - no requirements were confirmed by this attempt.';");
 
 // Hosted presentation only. Reuse the qualified guided workflow and its evidence.
+const {cloudAnalyze}=require('./client-retry.cjs');
+const cloudRequest="const response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:text}),signal:AbortSignal.timeout(190000)});";
+app=once(app,cloudRequest,"const response=await cloudAnalyze(text,{onRetry:()=>{$('modeStatus').textContent='Reconnecting to Cloud AI...';}});");
+app=cloudAnalyze.toString()+'\n'+app;
 const studioCss=fs.readFileSync(path.join(__dirname,'studio.css'),'utf8');
 html=once(html,'</style></head>',studioCss+'\n</style></head>');
 html=once(html,'What happens next?','Review workflow');
