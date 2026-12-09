@@ -111,6 +111,7 @@ const mandatoryPrivacyDuty=/^(?:the\s+)?(?:system|application|app|portal|platfor
 function boundedMandatoryDuty(t,qualifier){
  if(guard(t)||qualifier.test(t)||/[,;:]/.test(t))return false;
  if(mandatoryRecordDuty.test(t))return !dutyRisk.test(t)&&!/\b(?:when|while|after|before|until|provided that|depending on|except|but|however|approval|authorization|permission|approved|provisional)\b/i.test(t);
+ if(/^(?:the\s+)?(?:system|application|app|portal|platform|software|service|dashboard|website)\s+(?:must|shall)\s+(?:retain|store|preserve|keep)\s+[a-z][a-z0-9 -]{1,100}\s+for\s+(?:at least\s+)?[1-9]\d*\s+(?:days?|weeks?|months?|years?)[.!]?$/i.test(t))return !dutyRisk.test(t)&&!/\b(?:when|while|after|before|until|provided|depending|except|but|however|approval|authorization|permission|approved|provisional|withdraw|withdrawn|cancel|cancelled|conflict)\b/i.test(t);
  if(!mandatoryPrivacyDuty.test(t))return false;
  const object=t.replace(/^(?:the\s+)?(?:system|application|app|portal|platform|software|service|dashboard|website)\s+(?:must|shall)\s+not\s+/i,'');
  return !dutyRisk.test(object)&&!/\b(?:but|except|however|until|when|while|unless|subject to|depending on|provided that)\b/i.test(object)&&/\b(?:private|personal|confidential|sensitive|contact details|addresses|credentials|passwords|identifiers)\b/i.test(object);
@@ -459,6 +460,19 @@ function reconcile(source,records){
  }
  for(const t of sentences){
   if(dialogueDecisions.referentialRefusal.test(t)&&dialogueSource(source).turns.length)continue;
+  // Retention denials apply to the same named object, including a
+  // generic product actor omitted from a correction. Different objects
+  // and explicit conditions do not inherit this bounded conflict.
+  const retentionPattern=/^(?:(?:the\s+)?(?:system|application|app|portal|platform|software|service|dashboard|website)\s+(?:must|shall)\s+)?(?:retain|store|preserve|keep)\s+([a-z][a-z0-9 -]{1,100}?)(?:\s+for\s+(?:at least\s+)?([1-9]\d*)\s+(days?|weeks?|months?|years?))?[.!]?$/i;
+  const retentionDenial=t.match(/^(?:(?:the\s+)?(?:system|application|app|portal|platform|software|service|dashboard|website)\s+(?:must|shall)\s+not|do not|don't)\s+(.+)$/i);
+  const denied=retentionDenial&&retentionDenial[1].match(retentionPattern);
+  if(denied&&!dutyRisk.test(denied[1])&&!/\b(?:when|while|after|before|until|provided|depending|except|but|however|approval|permission)\b/i.test(denied[1])){
+   const key=v=>norm(v).toLowerCase().replace(/^(?:the|a|an)\s+/,'').replace(/\s+/g,' ').trim();
+   for(const r of featureGroups){
+    const obligation=norm(r.evidence).match(retentionPattern);
+    if(obligation&&obligation[2]&&key(obligation[1])===key(denied[1])&&(!denied[2]||(denied[2]===obligation[2]&&denied[3].replace(/s$/i,'').toLowerCase()===obligation[3].replace(/s$/i,'').toLowerCase())))downgrade(r,'Confirm the retention obligation after the contradictory instruction.');
+   }
+  }
   const named=contradictions.withdrawal(t);
   if(named){
    for(const r of records)if(r.status==='confirmed'&&(contradictions.matches(named,contradictions.candidateIdentity(r.evidence)||contradictions.identity(cancellationAction(r.evidence)||'',true))||contradictions.withdrawal(r.evidence)))downgrade(r,'Confirm this specific action and object after the withdrawal.');
